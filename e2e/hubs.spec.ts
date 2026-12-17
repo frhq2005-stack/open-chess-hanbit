@@ -70,6 +70,19 @@ test('the tab chosen in Openings survives a reload', async ({ page }) => {
   await expect(page.getByRole('radio', { name: 'Explorer' })).not.toBeChecked()
 })
 
+test('the opening library lists courses, opens one and keeps its tab after a reload', async ({ page }) => {
+  await page.goto('/#/openings')
+  await page.getByRole('radio', { name: 'Learn' }).click()
+  await expect(page).toHaveURL(/tab=library/)
+  await expect(page.getByRole('heading', { name: 'Opening library' })).toBeVisible()
+  const course = page.locator('li', { hasText: 'Italian Game' }).first()
+  await expect(course).toBeVisible({ timeout: 15_000 })
+  await course.getByRole('button', { name: 'Study' }).click()
+  await expect(page.getByText(/A classical open game/).first()).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('radio', { name: 'Learn' })).toBeChecked()
+})
+
 test('the opening explorer offers Retry when its stats cannot be loaded', async ({ page }) => {
   await page.goto('/#/settings')
   await page.getByLabel('Lichess token (optional)').fill('e2e-token')

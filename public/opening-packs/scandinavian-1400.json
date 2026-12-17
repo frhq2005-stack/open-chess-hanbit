@@ -1,0 +1,1172 @@
+{
+  "format": "open-chess-opening-pack",
+  "id": "scandinavian-1400",
+  "version": 1,
+  "name": "Scandinavian Defence",
+  "eco": "B01",
+  "color": "b",
+  "summary": {
+    "en": "Black challenges e4 immediately with d5, often developing the queen early and aiming for a compact camp.",
+    "es": "Negras desafían e4 de inmediato con d5, a menudo sacando la dama pronto y buscando un campamento compacto."
+  },
+  "ideas": [
+    {
+      "en": "Do not let the queen become a target.",
+      "es": "No dejes que la dama se convierta en un blanco."
+    },
+    {
+      "en": "The c8 bishop wants f5 or g4.",
+      "es": "El alfil de c8 quiere f5 o g4."
+    }
+  ],
+  "guide": {
+    "goal": {
+      "en": "Challenge e4 at once, develop the queen safely and build a compact camp.",
+      "es": "Desafía e4 de inmediato, desarrolla la dama con seguridad y monta un campamento compacto."
+    },
+    "strengths": [
+      {
+        "en": "Simple plans",
+        "es": "Planes sencillos"
+      },
+      {
+        "en": "Quick development",
+        "es": "Desarrollo rápido"
+      }
+    ],
+    "weaknesses": [
+      {
+        "en": "Early queen moves",
+        "es": "Movimientos tempranos de dama"
+      },
+      {
+        "en": "Can lag in development",
+        "es": "Puede quedarse atrás en desarrollo"
+      }
+    ]
+  },
+  "source": "Open Chess: masters for the repertoire, Lichess 1400 sample for the opponent",
+  "updated": "2026-12-14",
+  "chapters": [
+    {
+      "id": "explorer-0-exd5",
+      "title": "Scandinavian Defence 1",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "d5",
+              "children": [
+                {
+                  "san": "exd5",
+                  "children": [
+                    {
+                      "san": "Qxd5",
+                      "comment": {
+                        "en": "Repertoire move: Qxd5, 17023 master games (70%). It reaches Scandinavian Defense: Mieses-Kotrč Variation.",
+                        "es": "Jugada del repertorio: Qxd5, 17023 partidas de maestros (70%). Llega a Scandinavian Defense: Mieses-Kotrč Variation."
+                      },
+                      "meta": {
+                        "games": 17023,
+                        "share": 70.4,
+                        "opening": "Scandinavian Defense: Mieses-Kotrč Variation",
+                        "positionGames": 24164,
+                        "score": 30
+                      },
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "comment": {
+                            "en": "Common reply: Nc3, 75 master games (71%).",
+                            "es": "Respuesta común: Nc3, 75 partidas de maestros (71%)."
+                          },
+                          "meta": {
+                            "games": 75,
+                            "share": 70.8,
+                            "positionGames": 106,
+                            "score": 34
+                          },
+                          "children": [
+                            {
+                              "san": "Qa5",
+                              "comment": {
+                                "en": "Repertoire move: Qa5, 7969 master games (52%). It reaches Scandinavian Defense: Main Line.",
+                                "es": "Jugada del repertorio: Qa5, 7969 partidas de maestros (52%). Llega a Scandinavian Defense: Main Line."
+                              },
+                              "meta": {
+                                "games": 7969,
+                                "share": 51.6,
+                                "opening": "Scandinavian Defense: Main Line",
+                                "positionGames": 15441,
+                                "score": 22
+                              },
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 8 master games (32%).",
+                                    "es": "Respuesta común: Nf3, 8 partidas de maestros (32%)."
+                                  },
+                                  "meta": {
+                                    "games": 8,
+                                    "share": 32,
+                                    "positionGames": 25,
+                                    "score": 8
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nf6, 585 master games (87%).",
+                                        "es": "Jugada del repertorio: Nf6, 585 partidas de maestros (87%)."
+                                      },
+                                      "meta": {
+                                        "games": 585,
+                                        "share": 86.7,
+                                        "positionGames": 675,
+                                        "score": 36
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "d4",
+                                          "comment": {
+                                            "en": "Common reply: d4, 343 master games (52%).",
+                                            "es": "Respuesta común: d4, 343 partidas de maestros (52%)."
+                                          },
+                                          "meta": {
+                                            "games": 343,
+                                            "share": 52.1,
+                                            "positionGames": 658,
+                                            "score": 31
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "c6",
+                                              "comment": {
+                                                "en": "Repertoire move: c6, 1456 master games (40%).",
+                                                "es": "Jugada del repertorio: c6, 1456 partidas de maestros (40%)."
+                                              },
+                                              "meta": {
+                                                "games": 1456,
+                                                "share": 40.1,
+                                                "positionGames": 3628,
+                                                "score": 17
+                                              },
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d4",
+                                  "comment": {
+                                    "en": "Common reply: d4, 7 master games (28%).",
+                                    "es": "Respuesta común: d4, 7 partidas de maestros (28%)."
+                                  },
+                                  "meta": {
+                                    "games": 7,
+                                    "share": 28,
+                                    "positionGames": 25,
+                                    "score": 16
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nf6, 4599 master games (74%). It reaches Scandinavian Defense: Main Line, Mieses Variation.",
+                                        "es": "Jugada del repertorio: Nf6, 4599 partidas de maestros (74%). Llega a Scandinavian Defense: Main Line, Mieses Variation."
+                                      },
+                                      "meta": {
+                                        "games": 4599,
+                                        "share": 74.2,
+                                        "opening": "Scandinavian Defense: Main Line, Mieses Variation",
+                                        "positionGames": 6195,
+                                        "score": 32
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d3",
+                                  "comment": {
+                                    "en": "Common reply: d3, 6 master games (24%).",
+                                    "es": "Respuesta común: d3, 6 partidas de maestros (24%)."
+                                  },
+                                  "meta": {
+                                    "games": 6,
+                                    "share": 24,
+                                    "positionGames": 25,
+                                    "score": 20
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nf3",
+                          "comment": {
+                            "en": "Common reply: Nf3, 13 master games (12%).",
+                            "es": "Respuesta común: Nf3, 13 partidas de maestros (12%)."
+                          },
+                          "meta": {
+                            "games": 13,
+                            "share": 12.3,
+                            "positionGames": 106,
+                            "score": 6
+                          },
+                          "children": [
+                            {
+                              "san": "Bg4",
+                              "comment": {
+                                "en": "Repertoire move: Bg4, 651 master games (53%).",
+                                "es": "Jugada del repertorio: Bg4, 651 partidas de maestros (53%)."
+                              },
+                              "meta": {
+                                "games": 651,
+                                "share": 53.4,
+                                "positionGames": 1219,
+                                "score": 22
+                              },
+                              "children": [
+                                {
+                                  "san": "Be2",
+                                  "comment": {
+                                    "en": "Common reply: Be2, 618 master games (95%).",
+                                    "es": "Respuesta común: Be2, 618 partidas de maestros (95%)."
+                                  },
+                                  "meta": {
+                                    "games": 618,
+                                    "share": 94.9,
+                                    "positionGames": 651,
+                                    "score": 56
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "d4",
+                          "comment": {
+                            "en": "Common reply: d4, 12 master games (11%).",
+                            "es": "Respuesta común: d4, 12 partidas de maestros (11%)."
+                          },
+                          "meta": {
+                            "games": 12,
+                            "share": 11.3,
+                            "positionGames": 106,
+                            "score": 6
+                          },
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Repertoire move: Nc6, 129 master games (34%). It reaches Nimzowitsch Defense: Scandinavian Variation, Exchange Variation.",
+                                "es": "Jugada del repertorio: Nc6, 129 partidas de maestros (34%). Llega a Nimzowitsch Defense: Scandinavian Variation, Exchange Variation."
+                              },
+                              "meta": {
+                                "games": 129,
+                                "share": 34.5,
+                                "opening": "Nimzowitsch Defense: Scandinavian Variation, Exchange Variation",
+                                "positionGames": 374,
+                                "score": 18
+                              },
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 221 master games (83%).",
+                                    "es": "Respuesta común: Nf3, 221 partidas de maestros (83%)."
+                                  },
+                                  "meta": {
+                                    "games": 221,
+                                    "share": 83.4,
+                                    "positionGames": 265,
+                                    "score": 44
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer-1-e5",
+      "title": "Scandinavian Defence 2",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "d5",
+              "children": [
+                {
+                  "san": "e5",
+                  "children": [
+                    {
+                      "san": "c5",
+                      "comment": {
+                        "en": "Repertoire move: c5, 72 master games (81%).",
+                        "es": "Jugada del repertorio: c5, 72 partidas de maestros (81%)."
+                      },
+                      "meta": {
+                        "games": 72,
+                        "share": 80.9,
+                        "positionGames": 89,
+                        "score": 52
+                      },
+                      "children": [
+                        {
+                          "san": "f4",
+                          "comment": {
+                            "en": "Common reply: f4, 26 master games (36%).",
+                            "es": "Respuesta común: f4, 26 partidas de maestros (36%)."
+                          },
+                          "meta": {
+                            "games": 26,
+                            "share": 36.1,
+                            "positionGames": 72,
+                            "score": 13
+                          },
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Repertoire move: Nc6, 43 master games (90%).",
+                                "es": "Jugada del repertorio: Nc6, 43 partidas de maestros (90%)."
+                              },
+                              "meta": {
+                                "games": 43,
+                                "share": 89.6,
+                                "positionGames": 48,
+                                "score": 59
+                              },
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 34 master games (79%).",
+                                    "es": "Respuesta común: Nf3, 34 partidas de maestros (79%)."
+                                  },
+                                  "meta": {
+                                    "games": 34,
+                                    "share": 79.1,
+                                    "positionGames": 43,
+                                    "score": 26
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Bg4",
+                                      "comment": {
+                                        "en": "Repertoire move: Bg4, 25 master games (71%).",
+                                        "es": "Jugada del repertorio: Bg4, 25 partidas de maestros (71%)."
+                                      },
+                                      "meta": {
+                                        "games": 25,
+                                        "share": 71.4,
+                                        "positionGames": 35,
+                                        "score": 50
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Be2",
+                                          "comment": {
+                                            "en": "Common reply: Be2, 12 master games (48%).",
+                                            "es": "Respuesta común: Be2, 12 partidas de maestros (48%)."
+                                          },
+                                          "meta": {
+                                            "games": 12,
+                                            "share": 48,
+                                            "positionGames": 25,
+                                            "score": 14
+                                          },
+                                          "children": []
+                                        },
+                                        {
+                                          "san": "c3",
+                                          "comment": {
+                                            "en": "Common reply: c3, 5 master games (20%).",
+                                            "es": "Respuesta común: c3, 5 partidas de maestros (20%)."
+                                          },
+                                          "meta": {
+                                            "games": 5,
+                                            "share": 20,
+                                            "positionGames": 25,
+                                            "score": 2
+                                          },
+                                          "children": []
+                                        },
+                                        {
+                                          "san": "h3",
+                                          "comment": {
+                                            "en": "Common reply: h3, 5 master games (20%).",
+                                            "es": "Respuesta común: h3, 5 partidas de maestros (20%)."
+                                          },
+                                          "meta": {
+                                            "games": 5,
+                                            "share": 20,
+                                            "positionGames": 25,
+                                            "score": 8
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "c3",
+                          "comment": {
+                            "en": "Common reply: c3, 13 master games (18%).",
+                            "es": "Respuesta común: c3, 13 partidas de maestros (18%)."
+                          },
+                          "meta": {
+                            "games": 13,
+                            "share": 18.1,
+                            "positionGames": 72,
+                            "score": 7
+                          },
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Repertoire move: Nc6, 23 master games (70%).",
+                                "es": "Jugada del repertorio: Nc6, 23 partidas de maestros (70%)."
+                              },
+                              "meta": {
+                                "games": 23,
+                                "share": 69.7,
+                                "positionGames": 33,
+                                "score": 56
+                              },
+                              "children": [
+                                {
+                                  "san": "d4",
+                                  "comment": {
+                                    "en": "Common reply: d4, 14 master games (61%).",
+                                    "es": "Respuesta común: d4, 14 partidas de maestros (61%)."
+                                  },
+                                  "meta": {
+                                    "games": 14,
+                                    "share": 60.9,
+                                    "positionGames": 23,
+                                    "score": 11
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nf3",
+                          "comment": {
+                            "en": "Common reply: Nf3, 10 master games (14%).",
+                            "es": "Respuesta común: Nf3, 10 partidas de maestros (14%)."
+                          },
+                          "meta": {
+                            "games": 10,
+                            "share": 13.9,
+                            "positionGames": 72,
+                            "score": 4
+                          },
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer-2-Nf3",
+      "title": "Scandinavian Defence 3",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "d5",
+              "children": [
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "dxe4",
+                      "comment": {
+                        "en": "Repertoire move: dxe4, 12 master games (48%).",
+                        "es": "Jugada del repertorio: dxe4, 12 partidas de maestros (48%)."
+                      },
+                      "meta": {
+                        "games": 12,
+                        "share": 48,
+                        "positionGames": 25,
+                        "score": 34
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer-3-Nc3",
+      "title": "Scandinavian Defence 4",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "d5",
+              "children": [
+                {
+                  "san": "Nc3",
+                  "children": [
+                    {
+                      "san": "d4",
+                      "comment": {
+                        "en": "Repertoire move: d4, 720 master games (41%).",
+                        "es": "Jugada del repertorio: d4, 720 partidas de maestros (41%)."
+                      },
+                      "meta": {
+                        "games": 720,
+                        "share": 40.8,
+                        "positionGames": 1765,
+                        "score": 23
+                      },
+                      "children": [
+                        {
+                          "san": "Nce2",
+                          "comment": {
+                            "en": "Common reply: Nce2, 711 master games (99%).",
+                            "es": "Respuesta común: Nce2, 711 partidas de maestros (99%)."
+                          },
+                          "meta": {
+                            "games": 711,
+                            "share": 98.8,
+                            "positionGames": 720,
+                            "score": 44
+                          },
+                          "children": [
+                            {
+                              "san": "e5",
+                              "comment": {
+                                "en": "Repertoire move: e5, 458 master games (64%).",
+                                "es": "Jugada del repertorio: e5, 458 partidas de maestros (64%)."
+                              },
+                              "meta": {
+                                "games": 458,
+                                "share": 64.4,
+                                "positionGames": 711,
+                                "score": 36
+                              },
+                              "children": [
+                                {
+                                  "san": "Ng3",
+                                  "comment": {
+                                    "en": "Common reply: Ng3, 291 master games (64%).",
+                                    "es": "Respuesta común: Ng3, 291 partidas de maestros (64%)."
+                                  },
+                                  "meta": {
+                                    "games": 291,
+                                    "share": 63.5,
+                                    "positionGames": 458,
+                                    "score": 29
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Be6",
+                                      "comment": {
+                                        "en": "Repertoire move: Be6, 249 master games (86%).",
+                                        "es": "Jugada del repertorio: Be6, 249 partidas de maestros (86%)."
+                                      },
+                                      "meta": {
+                                        "games": 249,
+                                        "share": 85.6,
+                                        "positionGames": 291,
+                                        "score": 49
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "comment": {
+                                            "en": "Common reply: Nf3, 147 master games (59%).",
+                                            "es": "Respuesta común: Nf3, 147 partidas de maestros (59%)."
+                                          },
+                                          "meta": {
+                                            "games": 147,
+                                            "share": 59,
+                                            "positionGames": 249,
+                                            "score": 23
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "f6",
+                                              "comment": {
+                                                "en": "Repertoire move: f6, 123 master games (84%).",
+                                                "es": "Jugada del repertorio: f6, 123 partidas de maestros (84%)."
+                                              },
+                                              "meta": {
+                                                "games": 123,
+                                                "share": 83.7,
+                                                "positionGames": 147,
+                                                "score": 54
+                                              },
+                                              "children": []
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "c3",
+                                          "comment": {
+                                            "en": "Common reply: c3, 81 master games (33%).",
+                                            "es": "Respuesta común: c3, 81 partidas de maestros (33%)."
+                                          },
+                                          "meta": {
+                                            "games": 81,
+                                            "share": 32.5,
+                                            "positionGames": 249,
+                                            "score": 16
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 75 master games (16%).",
+                                    "es": "Respuesta común: Nf3, 75 partidas de maestros (16%)."
+                                  },
+                                  "meta": {
+                                    "games": 75,
+                                    "share": 16.4,
+                                    "positionGames": 458,
+                                    "score": 6
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "f6",
+                                      "comment": {
+                                        "en": "Repertoire move: f6, 31 master games (39%).",
+                                        "es": "Jugada del repertorio: f6, 31 partidas de maestros (39%)."
+                                      },
+                                      "meta": {
+                                        "games": 31,
+                                        "share": 39.2,
+                                        "positionGames": 79,
+                                        "score": 27
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d3",
+                                  "comment": {
+                                    "en": "Common reply: d3, 47 master games (10%).",
+                                    "es": "Respuesta común: d3, 47 partidas de maestros (10%)."
+                                  },
+                                  "meta": {
+                                    "games": 47,
+                                    "share": 10.3,
+                                    "positionGames": 458,
+                                    "score": 4
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "c5",
+                                      "comment": {
+                                        "en": "Repertoire move: c5, 21 master games (45%).",
+                                        "es": "Jugada del repertorio: c5, 21 partidas de maestros (45%)."
+                                      },
+                                      "meta": {
+                                        "games": 21,
+                                        "share": 44.7,
+                                        "positionGames": 47,
+                                        "score": 26
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nb1",
+                          "comment": {
+                            "en": "Common reply: Nb1, 9 master games (1%).",
+                            "es": "Respuesta común: Nb1, 9 partidas de maestros (1%)."
+                          },
+                          "meta": {
+                            "games": 9,
+                            "share": 1.3,
+                            "positionGames": 720,
+                            "score": 0
+                          },
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ratingIndex": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -": {
+      "1400": [
+        {
+          "san": "e4",
+          "games": 1925,
+          "share": 58,
+          "white": 967,
+          "draws": 74,
+          "black": 884
+        },
+        {
+          "san": "d4",
+          "games": 904,
+          "share": 27,
+          "white": 470,
+          "draws": 36,
+          "black": 398
+        },
+        {
+          "san": "Nf3",
+          "games": 95,
+          "share": 3,
+          "white": 45,
+          "draws": 4,
+          "black": 46
+        },
+        {
+          "san": "c4",
+          "games": 87,
+          "share": 3,
+          "white": 50,
+          "draws": 5,
+          "black": 32
+        },
+        {
+          "san": "e3",
+          "games": 62,
+          "share": 2,
+          "white": 35,
+          "draws": 3,
+          "black": 24
+        }
+      ]
+    },
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "1400": [
+        {
+          "san": "e5",
+          "games": 781,
+          "share": 40,
+          "white": 423,
+          "draws": 32,
+          "black": 326
+        },
+        {
+          "san": "c5",
+          "games": 273,
+          "share": 14,
+          "white": 134,
+          "draws": 8,
+          "black": 131
+        },
+        {
+          "san": "e6",
+          "games": 208,
+          "share": 11,
+          "white": 109,
+          "draws": 7,
+          "black": 92
+        },
+        {
+          "san": "d5",
+          "games": 207,
+          "share": 11,
+          "white": 92,
+          "draws": 3,
+          "black": 112
+        },
+        {
+          "san": "c6",
+          "games": 180,
+          "share": 9,
+          "white": 82,
+          "draws": 6,
+          "black": 92
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "1400": [
+        {
+          "san": "exd5",
+          "games": 152,
+          "share": 66,
+          "white": 74,
+          "draws": 3,
+          "black": 75
+        },
+        {
+          "san": "e5",
+          "games": 32,
+          "share": 14,
+          "white": 16,
+          "draws": 0,
+          "black": 16
+        },
+        {
+          "san": "Nf3",
+          "games": 17,
+          "share": 7,
+          "white": 9,
+          "draws": 0,
+          "black": 8
+        },
+        {
+          "san": "Nc3",
+          "games": 14,
+          "share": 6,
+          "white": 8,
+          "draws": 1,
+          "black": 5
+        },
+        {
+          "san": "d3",
+          "games": 8,
+          "share": 3,
+          "white": 3,
+          "draws": 0,
+          "black": 5
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "1400": [
+        {
+          "san": "Qxd5",
+          "games": 102,
+          "share": 72,
+          "white": 43,
+          "draws": 0,
+          "black": 59
+        },
+        {
+          "san": "Nf6",
+          "games": 28,
+          "share": 20,
+          "white": 13,
+          "draws": 2,
+          "black": 13
+        },
+        {
+          "san": "c6",
+          "games": 4,
+          "share": 3,
+          "white": 3,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "e6",
+          "games": 4,
+          "share": 3,
+          "white": 0,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "e5",
+          "games": 3,
+          "share": 2,
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "1400": [
+        {
+          "san": "Nc3",
+          "games": 75,
+          "share": 71,
+          "white": 36,
+          "draws": 0,
+          "black": 39
+        },
+        {
+          "san": "Nf3",
+          "games": 13,
+          "share": 12,
+          "white": 6,
+          "draws": 0,
+          "black": 7
+        },
+        {
+          "san": "d4",
+          "games": 12,
+          "share": 11,
+          "white": 6,
+          "draws": 0,
+          "black": 6
+        },
+        {
+          "san": "c4",
+          "games": 2,
+          "share": 2,
+          "white": 0,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "Qe2",
+          "games": 1,
+          "share": 1,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq -": {
+      "1400": [
+        {
+          "san": "Qd8",
+          "games": 30,
+          "share": 40,
+          "white": 18,
+          "draws": 0,
+          "black": 12
+        },
+        {
+          "san": "Qa5",
+          "games": 28,
+          "share": 37,
+          "white": 11,
+          "draws": 0,
+          "black": 17
+        },
+        {
+          "san": "Qe5+",
+          "games": 8,
+          "share": 11,
+          "white": 1,
+          "draws": 0,
+          "black": 7
+        },
+        {
+          "san": "Qe6+",
+          "games": 5,
+          "share": 7,
+          "white": 0,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "Qd6",
+          "games": 1,
+          "share": 1,
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq -": {
+      "1400": [
+        {
+          "san": "Nf3",
+          "games": 8,
+          "share": 32,
+          "white": 2,
+          "draws": 0,
+          "black": 6
+        },
+        {
+          "san": "d4",
+          "games": 7,
+          "share": 28,
+          "white": 4,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "d3",
+          "games": 6,
+          "share": 24,
+          "white": 5,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Bc4",
+          "games": 2,
+          "share": 8,
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "b4",
+          "games": 1,
+          "share": 4,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "1400": [
+        {
+          "san": "d4",
+          "games": 7,
+          "share": 27,
+          "white": 4,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Bf5",
+          "games": 5,
+          "share": 19,
+          "white": 2,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Nc6",
+          "games": 4,
+          "share": 15,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "e6",
+          "games": 4,
+          "share": 15,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "c5",
+          "games": 4,
+          "share": 15,
+          "white": 1,
+          "draws": 0,
+          "black": 3
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
+      "1400": [
+        {
+          "san": "dxe4",
+          "games": 20,
+          "share": 95,
+          "white": 12,
+          "draws": 0,
+          "black": 8
+        },
+        {
+          "san": "Nc6",
+          "games": 1,
+          "share": 5,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "traps": [
+    {
+      "id": "scandinavian-1400-d4fe4b4b67",
+      "move": "Nf3",
+      "line": [
+        "e4",
+        "d5",
+        "Nc3",
+        "d4",
+        "Nce2",
+        "e5",
+        "Nf3",
+        "f6"
+      ],
+      "punish": [
+        "f6"
+      ],
+      "games": 75,
+      "share": 16.4,
+      "score": 6,
+      "bestScore": 29
+    },
+    {
+      "id": "scandinavian-1400-f1ef645ba5",
+      "move": "d3",
+      "line": [
+        "e4",
+        "d5",
+        "Nc3",
+        "d4",
+        "Nce2",
+        "e5",
+        "d3",
+        "c5"
+      ],
+      "punish": [
+        "c5"
+      ],
+      "games": 47,
+      "share": 10.3,
+      "score": 4,
+      "bestScore": 29
+    }
+  ]
+}

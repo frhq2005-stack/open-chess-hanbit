@@ -135,7 +135,7 @@ export default defineConfig({
           {
             // puzzle buckets are ~0.5 MB each: keep the cached copy instead of refetching it on every
             // first open (stale-while-revalidate did); a regenerated bucket is picked up after a month
-            urlPattern: /\/data\/.*\.json$/,
+            urlPattern: /\/(data|opening-packs)\/.*\.json(?:\?.*)?$/,
             handler: 'CacheFirst',
             options: { cacheName: 'chess-data', expiration: { maxEntries: 400, maxAgeSeconds: 30 * 24 * 3600 } },
           },

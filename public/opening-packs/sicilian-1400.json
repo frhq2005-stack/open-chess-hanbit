@@ -1,0 +1,2240 @@
+{
+  "format": "open-chess-opening-pack",
+  "id": "sicilian-1400",
+  "version": 1,
+  "name": "Sicilian Defence",
+  "eco": "B50",
+  "color": "b",
+  "summary": {
+    "en": "Black answers 1.e4 with c5, fighting for d4 and playing for a queenside pawn majority instead of a symmetric centre.",
+    "es": "Negras responden a 1.e4 con c5, luchan por d4 y buscan mayoría de peones en el flanco de dama en vez de un centro simétrico."
+  },
+  "ideas": [
+    {
+      "en": "Trade the c-pawn for a central pawn.",
+      "es": "Cambia el peón c por un peón central."
+    },
+    {
+      "en": "The Open Sicilian gives Black a dynamic imbalance.",
+      "es": "El Siciliano abierto da a negras un desequilibrio dinámico."
+    },
+    {
+      "en": "Know the traps in your chosen branch.",
+      "es": "Conoce las trampas de la variante que elijas."
+    }
+  ],
+  "guide": {
+    "goal": {
+      "en": "Trade the c-pawn for a central pawn and counterattack on the queenside.",
+      "es": "Cambia el peón c por uno central y contraataca en el flanco de dama."
+    },
+    "strengths": [
+      {
+        "en": "Dynamic imbalance",
+        "es": "Desequilibrio dinámico"
+      },
+      {
+        "en": "Strong queenside counterplay",
+        "es": "Fuerte contrajuego en dama"
+      }
+    ],
+    "weaknesses": [
+      {
+        "en": "Development can lag",
+        "es": "El desarrollo puede quedarse atrás"
+      },
+      {
+        "en": "White can attack quickly",
+        "es": "Blancas pueden atacar rápido"
+      }
+    ]
+  },
+  "source": "Open Chess: masters for the repertoire, Lichess 1400 sample for the opponent",
+  "updated": "2026-12-14",
+  "chapters": [
+    {
+      "id": "explorer-0-Nf3",
+      "title": "Sicilian Defence 1",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "c5",
+              "children": [
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "d6",
+                      "comment": {
+                        "en": "Repertoire move: d6, 242681 master games (46%). It reaches Sicilian Defense: Modern Variations.",
+                        "es": "Jugada del repertorio: d6, 242681 partidas de maestros (46%). Llega a Sicilian Defense: Modern Variations."
+                      },
+                      "meta": {
+                        "games": 242681,
+                        "share": 46.4,
+                        "opening": "Sicilian Defense: Modern Variations",
+                        "positionGames": 523463,
+                        "score": 22
+                      },
+                      "children": [
+                        {
+                          "san": "d4",
+                          "comment": {
+                            "en": "Common reply: d4, 12 master games (35%).",
+                            "es": "Respuesta común: d4, 12 partidas de maestros (35%)."
+                          },
+                          "meta": {
+                            "games": 12,
+                            "share": 35.3,
+                            "positionGames": 34,
+                            "score": 12
+                          },
+                          "children": [
+                            {
+                              "san": "cxd4",
+                              "comment": {
+                                "en": "Repertoire move: cxd4, 188737 master games (96%). It reaches Sicilian Defense.",
+                                "es": "Jugada del repertorio: cxd4, 188737 partidas de maestros (96%). Llega a Sicilian Defense."
+                              },
+                              "meta": {
+                                "games": 188737,
+                                "share": 96.3,
+                                "opening": "Sicilian Defense",
+                                "positionGames": 196077,
+                                "score": 45
+                              },
+                              "children": [
+                                {
+                                  "san": "Nxd4",
+                                  "comment": {
+                                    "en": "Common reply: Nxd4, 181510 master games (96%).",
+                                    "es": "Respuesta común: Nxd4, 181510 partidas de maestros (96%)."
+                                  },
+                                  "meta": {
+                                    "games": 181510,
+                                    "share": 96.1,
+                                    "positionGames": 188891,
+                                    "score": 51
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nf6, 180685 master games (100%). It reaches Sicilian Defense: Modern Variations, Main Line.",
+                                        "es": "Jugada del repertorio: Nf6, 180685 partidas de maestros (100%). Llega a Sicilian Defense: Modern Variations, Main Line."
+                                      },
+                                      "meta": {
+                                        "games": 180685,
+                                        "share": 99.5,
+                                        "opening": "Sicilian Defense: Modern Variations, Main Line",
+                                        "positionGames": 181560,
+                                        "score": 46
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "comment": {
+                                            "en": "Common reply: Nc3, 176753 master games (98%).",
+                                            "es": "Respuesta común: Nc3, 176753 partidas de maestros (98%)."
+                                          },
+                                          "meta": {
+                                            "games": 176753,
+                                            "share": 97.8,
+                                            "positionGames": 180687,
+                                            "score": 52
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "a6",
+                                              "comment": {
+                                                "en": "Repertoire move: a6, 133143 master games (72%). It reaches Sicilian Defense: Najdorf Variation.",
+                                                "es": "Jugada del repertorio: a6, 133143 partidas de maestros (72%). Llega a Sicilian Defense: Najdorf Variation."
+                                              },
+                                              "meta": {
+                                                "games": 133143,
+                                                "share": 71.5,
+                                                "opening": "Sicilian Defense: Najdorf Variation",
+                                                "positionGames": 186090,
+                                                "score": 34
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Be3",
+                                                  "comment": {
+                                                    "en": "Common reply: Be3, 44889 master games (33%). It reaches Sicilian Defense: Najdorf Variation, English Attack.",
+                                                    "es": "Respuesta común: Be3, 44889 partidas de maestros (33%). Llega a Sicilian Defense: Najdorf Variation, English Attack."
+                                                  },
+                                                  "meta": {
+                                                    "games": 44889,
+                                                    "share": 33.5,
+                                                    "opening": "Sicilian Defense: Najdorf Variation, English Attack",
+                                                    "positionGames": 134173,
+                                                    "score": 18
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "e5",
+                                                      "comment": {
+                                                        "en": "Repertoire move: e5, 32783 master games (72%).",
+                                                        "es": "Jugada del repertorio: e5, 32783 partidas de maestros (72%)."
+                                                      },
+                                                      "meta": {
+                                                        "games": 32783,
+                                                        "share": 71.5,
+                                                        "positionGames": 45847,
+                                                        "score": 33
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Nb3",
+                                                          "comment": {
+                                                            "en": "Common reply: Nb3, 28287 master games (86%).",
+                                                            "es": "Respuesta común: Nb3, 28287 partidas de maestros (86%)."
+                                                          },
+                                                          "meta": {
+                                                            "games": 28287,
+                                                            "share": 86.3,
+                                                            "positionGames": 32783,
+                                                            "score": 46
+                                                          },
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Bg5",
+                                                  "comment": {
+                                                    "en": "Common reply: Bg5, 27802 master games (21%). It reaches Sicilian Defense: Najdorf Variation.",
+                                                    "es": "Respuesta común: Bg5, 27802 partidas de maestros (21%). Llega a Sicilian Defense: Najdorf Variation."
+                                                  },
+                                                  "meta": {
+                                                    "games": 27802,
+                                                    "share": 20.7,
+                                                    "opening": "Sicilian Defense: Najdorf Variation",
+                                                    "positionGames": 134173,
+                                                    "score": 11
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "e6",
+                                                      "comment": {
+                                                        "en": "Repertoire move: e6, 21945 master games (79%). It reaches Sicilian Defense: Najdorf Variation.",
+                                                        "es": "Jugada del repertorio: e6, 21945 partidas de maestros (79%). Llega a Sicilian Defense: Najdorf Variation."
+                                                      },
+                                                      "meta": {
+                                                        "games": 21945,
+                                                        "share": 78.9,
+                                                        "opening": "Sicilian Defense: Najdorf Variation",
+                                                        "positionGames": 27803,
+                                                        "score": 37
+                                                      },
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "f3",
+                                          "comment": {
+                                            "en": "Common reply: f3, 3438 master games (2%). It reaches Sicilian Defense: Prins Variation.",
+                                            "es": "Respuesta común: f3, 3438 partidas de maestros (2%). Llega a Sicilian Defense: Prins Variation."
+                                          },
+                                          "meta": {
+                                            "games": 3438,
+                                            "share": 1.9,
+                                            "opening": "Sicilian Defense: Prins Variation",
+                                            "positionGames": 180687,
+                                            "score": 1
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "e5",
+                                              "comment": {
+                                                "en": "Repertoire move: e5, 1997 master games (58%).",
+                                                "es": "Jugada del repertorio: e5, 1997 partidas de maestros (58%)."
+                                              },
+                                              "meta": {
+                                                "games": 1997,
+                                                "share": 57.7,
+                                                "positionGames": 3461,
+                                                "score": 26
+                                              },
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Qxd4",
+                                  "comment": {
+                                    "en": "Common reply: Qxd4, 7264 master games (4%). It reaches Sicilian Defense: Chekhover Variation.",
+                                    "es": "Respuesta común: Qxd4, 7264 partidas de maestros (4%). Llega a Sicilian Defense: Chekhover Variation."
+                                  },
+                                  "meta": {
+                                    "games": 7264,
+                                    "share": 3.8,
+                                    "opening": "Sicilian Defense: Chekhover Variation",
+                                    "positionGames": 188891,
+                                    "score": 2
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nc6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nc6, 3860 master games (53%).",
+                                        "es": "Jugada del repertorio: Nc6, 3860 partidas de maestros (53%)."
+                                      },
+                                      "meta": {
+                                        "games": 3860,
+                                        "share": 53.1,
+                                        "positionGames": 7265,
+                                        "score": 24
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Bb5",
+                                          "comment": {
+                                            "en": "Common reply: Bb5, 3340 master games (87%).",
+                                            "es": "Respuesta común: Bb5, 3340 partidas de maestros (87%)."
+                                          },
+                                          "meta": {
+                                            "games": 3340,
+                                            "share": 86.5,
+                                            "positionGames": 3860,
+                                            "score": 47
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "Bd7",
+                                              "comment": {
+                                                "en": "Repertoire move: Bd7, 3384 master games (85%).",
+                                                "es": "Jugada del repertorio: Bd7, 3384 partidas de maestros (85%)."
+                                              },
+                                              "meta": {
+                                                "games": 3384,
+                                                "share": 85.3,
+                                                "positionGames": 3969,
+                                                "score": 39
+                                              },
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Bc4",
+                          "comment": {
+                            "en": "Common reply: Bc4, 11 master games (32%).",
+                            "es": "Respuesta común: Bc4, 11 partidas de maestros (32%)."
+                          },
+                          "meta": {
+                            "games": 11,
+                            "share": 32.4,
+                            "positionGames": 34,
+                            "score": 15
+                          },
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "comment": {
+                                "en": "Repertoire move: Nf6, 1787 master games (69%).",
+                                "es": "Jugada del repertorio: Nf6, 1787 partidas de maestros (69%)."
+                              },
+                              "meta": {
+                                "games": 1787,
+                                "share": 69.1,
+                                "positionGames": 2587,
+                                "score": 32
+                              },
+                              "children": [
+                                {
+                                  "san": "d3",
+                                  "comment": {
+                                    "en": "Common reply: d3, 1378 master games (77%).",
+                                    "es": "Respuesta común: d3, 1378 partidas de maestros (77%)."
+                                  },
+                                  "meta": {
+                                    "games": 1378,
+                                    "share": 77.1,
+                                    "positionGames": 1787,
+                                    "score": 42
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nc6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nc6, 892 master games (65%).",
+                                        "es": "Jugada del repertorio: Nc6, 892 partidas de maestros (65%)."
+                                      },
+                                      "meta": {
+                                        "games": 892,
+                                        "share": 64.6,
+                                        "positionGames": 1381,
+                                        "score": 30
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Qe2",
+                                  "comment": {
+                                    "en": "Common reply: Qe2, 170 master games (10%).",
+                                    "es": "Respuesta común: Qe2, 170 partidas de maestros (10%)."
+                                  },
+                                  "meta": {
+                                    "games": 170,
+                                    "share": 9.5,
+                                    "positionGames": 1787,
+                                    "score": 5
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nc6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nc6, 141 master games (82%).",
+                                        "es": "Jugada del repertorio: Nc6, 141 partidas de maestros (82%)."
+                                      },
+                                      "meta": {
+                                        "games": 141,
+                                        "share": 81.5,
+                                        "positionGames": 173,
+                                        "score": 36
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer-1-Bc4",
+      "title": "Sicilian Defence 2",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "c5",
+              "children": [
+                {
+                  "san": "Bc4",
+                  "children": [
+                    {
+                      "san": "e6",
+                      "comment": {
+                        "en": "Repertoire move: e6, 93 master games (57%).",
+                        "es": "Jugada del repertorio: e6, 93 partidas de maestros (57%)."
+                      },
+                      "meta": {
+                        "games": 93,
+                        "share": 57.1,
+                        "positionGames": 163,
+                        "score": 36
+                      },
+                      "children": [
+                        {
+                          "san": "Qe2",
+                          "comment": {
+                            "en": "Common reply: Qe2, 56 master games (60%).",
+                            "es": "Respuesta común: Qe2, 56 partidas de maestros (60%)."
+                          },
+                          "meta": {
+                            "games": 56,
+                            "share": 60.2,
+                            "positionGames": 93,
+                            "score": 26
+                          },
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Repertoire move: Nc6, 42 master games (75%).",
+                                "es": "Jugada del repertorio: Nc6, 42 partidas de maestros (75%)."
+                              },
+                              "meta": {
+                                "games": 42,
+                                "share": 75,
+                                "positionGames": 56,
+                                "score": 43
+                              },
+                              "children": [
+                                {
+                                  "san": "c3",
+                                  "comment": {
+                                    "en": "Common reply: c3, 27 master games (64%).",
+                                    "es": "Respuesta común: c3, 27 partidas de maestros (64%)."
+                                  },
+                                  "meta": {
+                                    "games": 27,
+                                    "share": 64.3,
+                                    "positionGames": 42,
+                                    "score": 25
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "g6",
+                                      "comment": {
+                                        "en": "Repertoire move: g6, 8 master games (27%).",
+                                        "es": "Jugada del repertorio: g6, 8 partidas de maestros (27%)."
+                                      },
+                                      "meta": {
+                                        "games": 8,
+                                        "share": 26.7,
+                                        "positionGames": 30,
+                                        "score": 22
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 15 master games (36%).",
+                                    "es": "Respuesta común: Nf3, 15 partidas de maestros (36%)."
+                                  },
+                                  "meta": {
+                                    "games": 15,
+                                    "share": 35.7,
+                                    "positionGames": 42,
+                                    "score": 18
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "a6",
+                                      "comment": {
+                                        "en": "Repertoire move: a6, 21 master games (35%).",
+                                        "es": "Jugada del repertorio: a6, 21 partidas de maestros (35%)."
+                                      },
+                                      "meta": {
+                                        "games": 21,
+                                        "share": 35,
+                                        "positionGames": 60,
+                                        "score": 23
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "c3",
+                                          "comment": {
+                                            "en": "Common reply: c3, 12 master games (57%).",
+                                            "es": "Respuesta común: c3, 12 partidas de maestros (57%)."
+                                          },
+                                          "meta": {
+                                            "games": 12,
+                                            "share": 57.1,
+                                            "positionGames": 21,
+                                            "score": 17
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nc3",
+                          "comment": {
+                            "en": "Common reply: Nc3, 25 master games (27%).",
+                            "es": "Respuesta común: Nc3, 25 partidas de maestros (27%)."
+                          },
+                          "meta": {
+                            "games": 25,
+                            "share": 26.9,
+                            "positionGames": 93,
+                            "score": 8
+                          },
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Repertoire move: Nc6, 30 master games (47%).",
+                                "es": "Jugada del repertorio: Nc6, 30 partidas de maestros (47%)."
+                              },
+                              "meta": {
+                                "games": 30,
+                                "share": 46.9,
+                                "positionGames": 64,
+                                "score": 26
+                              },
+                              "children": [
+                                {
+                                  "san": "d3",
+                                  "comment": {
+                                    "en": "Common reply: d3, 35 master games (54%).",
+                                    "es": "Respuesta común: d3, 35 partidas de maestros (54%)."
+                                  },
+                                  "meta": {
+                                    "games": 35,
+                                    "share": 53.8,
+                                    "positionGames": 65,
+                                    "score": 24
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nf6, 19 master games (53%).",
+                                        "es": "Jugada del repertorio: Nf6, 19 partidas de maestros (53%)."
+                                      },
+                                      "meta": {
+                                        "games": 19,
+                                        "share": 52.8,
+                                        "positionGames": 36,
+                                        "score": 31
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 11 master games (17%).",
+                                    "es": "Respuesta común: Nf3, 11 partidas de maestros (17%)."
+                                  },
+                                  "meta": {
+                                    "games": 11,
+                                    "share": 16.9,
+                                    "positionGames": 65,
+                                    "score": 7
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nf3",
+                          "comment": {
+                            "en": "Common reply: Nf3, 6 master games (6%).",
+                            "es": "Respuesta común: Nf3, 6 partidas de maestros (6%)."
+                          },
+                          "meta": {
+                            "games": 6,
+                            "share": 6.5,
+                            "positionGames": 93,
+                            "score": 3
+                          },
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer-2-Nc3",
+      "title": "Sicilian Defence 3",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "c5",
+              "children": [
+                {
+                  "san": "Nc3",
+                  "children": [
+                    {
+                      "san": "Nc6",
+                      "comment": {
+                        "en": "Repertoire move: Nc6, 27201 master games (57%). It reaches Sicilian Defense: Closed, Traditional.",
+                        "es": "Jugada del repertorio: Nc6, 27201 partidas de maestros (57%). Llega a Sicilian Defense: Closed, Traditional."
+                      },
+                      "meta": {
+                        "games": 27201,
+                        "share": 57.5,
+                        "opening": "Sicilian Defense: Closed, Traditional",
+                        "positionGames": 47319,
+                        "score": 28
+                      },
+                      "children": [
+                        {
+                          "san": "g3",
+                          "comment": {
+                            "en": "Common reply: g3, 8094 master games (30%). It reaches Sicilian Defense: Closed, Fianchetto Variation.",
+                            "es": "Respuesta común: g3, 8094 partidas de maestros (30%). Llega a Sicilian Defense: Closed, Fianchetto Variation."
+                          },
+                          "meta": {
+                            "games": 8094,
+                            "share": 29.8,
+                            "opening": "Sicilian Defense: Closed, Fianchetto Variation",
+                            "positionGames": 27201,
+                            "score": 14
+                          },
+                          "children": [
+                            {
+                              "san": "g6",
+                              "comment": {
+                                "en": "Repertoire move: g6, 7568 master games (93%). It reaches Sicilian Defense: Closed.",
+                                "es": "Jugada del repertorio: g6, 7568 partidas de maestros (93%). Llega a Sicilian Defense: Closed."
+                              },
+                              "meta": {
+                                "games": 7568,
+                                "share": 93.5,
+                                "opening": "Sicilian Defense: Closed",
+                                "positionGames": 8096,
+                                "score": 51
+                              },
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "comment": {
+                                    "en": "Common reply: Bg2, 7208 master games (95%).",
+                                    "es": "Respuesta común: Bg2, 7208 partidas de maestros (95%)."
+                                  },
+                                  "meta": {
+                                    "games": 7208,
+                                    "share": 94.8,
+                                    "positionGames": 7602,
+                                    "score": 43
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Bg7",
+                                      "comment": {
+                                        "en": "Repertoire move: Bg7, 7202 master games (99%). It reaches Sicilian Defense: Closed.",
+                                        "es": "Jugada del repertorio: Bg7, 7202 partidas de maestros (99%). Llega a Sicilian Defense: Closed."
+                                      },
+                                      "meta": {
+                                        "games": 7202,
+                                        "share": 99,
+                                        "opening": "Sicilian Defense: Closed",
+                                        "positionGames": 7272,
+                                        "score": 54
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "d3",
+                                          "comment": {
+                                            "en": "Common reply: d3, 6934 master games (90%).",
+                                            "es": "Respuesta común: d3, 6934 partidas de maestros (90%)."
+                                          },
+                                          "meta": {
+                                            "games": 6934,
+                                            "share": 90.3,
+                                            "positionGames": 7677,
+                                            "score": 42
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "comment": {
+                                                "en": "Repertoire move: d6, 5388 master games (74%). It reaches Sicilian Defense: Closed.",
+                                                "es": "Jugada del repertorio: d6, 5388 partidas de maestros (74%). Llega a Sicilian Defense: Closed."
+                                              },
+                                              "meta": {
+                                                "games": 5388,
+                                                "share": 74.2,
+                                                "opening": "Sicilian Defense: Closed",
+                                                "positionGames": 7264,
+                                                "score": 40
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Be3",
+                                                  "comment": {
+                                                    "en": "Common reply: Be3, 2960 master games (44%). It reaches Sicilian Defense: Closed.",
+                                                    "es": "Respuesta común: Be3, 2960 partidas de maestros (44%). Llega a Sicilian Defense: Closed."
+                                                  },
+                                                  "meta": {
+                                                    "games": 2960,
+                                                    "share": 44.1,
+                                                    "opening": "Sicilian Defense: Closed",
+                                                    "positionGames": 6717,
+                                                    "score": 20
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Rb8",
+                                                      "comment": {
+                                                        "en": "Repertoire move: Rb8, 987 master games (33%).",
+                                                        "es": "Jugada del repertorio: Rb8, 987 partidas de maestros (33%)."
+                                                      },
+                                                      "meta": {
+                                                        "games": 987,
+                                                        "share": 32.6,
+                                                        "positionGames": 3025,
+                                                        "score": 18
+                                                      },
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Nge2",
+                                          "comment": {
+                                            "en": "Common reply: Nge2, 403 master games (5%).",
+                                            "es": "Respuesta común: Nge2, 403 partidas de maestros (5%)."
+                                          },
+                                          "meta": {
+                                            "games": 403,
+                                            "share": 5.2,
+                                            "positionGames": 7677,
+                                            "score": 2
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "comment": {
+                                                "en": "Repertoire move: d6, 300 master games (49%).",
+                                                "es": "Jugada del repertorio: d6, 300 partidas de maestros (49%)."
+                                              },
+                                              "meta": {
+                                                "games": 300,
+                                                "share": 49.4,
+                                                "positionGames": 607,
+                                                "score": 27
+                                              },
+                                              "children": []
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "f4",
+                                          "comment": {
+                                            "en": "Common reply: f4, 282 master games (4%).",
+                                            "es": "Respuesta común: f4, 282 partidas de maestros (4%)."
+                                          },
+                                          "meta": {
+                                            "games": 282,
+                                            "share": 3.7,
+                                            "positionGames": 7677,
+                                            "score": 1
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d3",
+                                  "comment": {
+                                    "en": "Common reply: d3, 374 master games (5%).",
+                                    "es": "Respuesta común: d3, 374 partidas de maestros (5%)."
+                                  },
+                                  "meta": {
+                                    "games": 374,
+                                    "share": 4.9,
+                                    "positionGames": 7602,
+                                    "score": 2
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Bg7",
+                                      "comment": {
+                                        "en": "Repertoire move: Bg7, 414 master games (95%).",
+                                        "es": "Jugada del repertorio: Bg7, 414 partidas de maestros (95%)."
+                                      },
+                                      "meta": {
+                                        "games": 414,
+                                        "share": 94.7,
+                                        "positionGames": 437,
+                                        "score": 50
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Be3",
+                                          "comment": {
+                                            "en": "Common reply: Be3, 273 master games (62%).",
+                                            "es": "Respuesta común: Be3, 273 partidas de maestros (62%)."
+                                          },
+                                          "meta": {
+                                            "games": 273,
+                                            "share": 62.3,
+                                            "positionGames": 438,
+                                            "score": 30
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Bb5",
+                          "comment": {
+                            "en": "Common reply: Bb5, 5988 master games (22%).",
+                            "es": "Respuesta común: Bb5, 5988 partidas de maestros (22%)."
+                          },
+                          "meta": {
+                            "games": 5988,
+                            "share": 22,
+                            "positionGames": 27201,
+                            "score": 13
+                          },
+                          "children": [
+                            {
+                              "san": "Nd4",
+                              "comment": {
+                                "en": "Repertoire move: Nd4, 4409 master games (74%).",
+                                "es": "Jugada del repertorio: Nd4, 4409 partidas de maestros (74%)."
+                              },
+                              "meta": {
+                                "games": 4409,
+                                "share": 73.6,
+                                "positionGames": 5988,
+                                "score": 33
+                              },
+                              "children": [
+                                {
+                                  "san": "Bc4",
+                                  "comment": {
+                                    "en": "Common reply: Bc4, 2429 master games (55%).",
+                                    "es": "Respuesta común: Bc4, 2429 partidas de maestros (55%)."
+                                  },
+                                  "meta": {
+                                    "games": 2429,
+                                    "share": 55.1,
+                                    "positionGames": 4409,
+                                    "score": 30
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "e6",
+                                      "comment": {
+                                        "en": "Repertoire move: e6, 1579 master games (65%).",
+                                        "es": "Jugada del repertorio: e6, 1579 partidas de maestros (65%)."
+                                      },
+                                      "meta": {
+                                        "games": 1579,
+                                        "share": 65,
+                                        "positionGames": 2429,
+                                        "score": 30
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 1747 master games (40%).",
+                                    "es": "Respuesta común: Nf3, 1747 partidas de maestros (40%)."
+                                  },
+                                  "meta": {
+                                    "games": 1747,
+                                    "share": 39.6,
+                                    "positionGames": 4409,
+                                    "score": 22
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nf3",
+                          "comment": {
+                            "en": "Common reply: Nf3, 4581 master games (17%).",
+                            "es": "Respuesta común: Nf3, 4581 partidas de maestros (17%)."
+                          },
+                          "meta": {
+                            "games": 4581,
+                            "share": 16.8,
+                            "positionGames": 27201,
+                            "score": 9
+                          },
+                          "children": [
+                            {
+                              "san": "e5",
+                              "comment": {
+                                "en": "Repertoire move: e5, 4305 master games (26%). It reaches Sicilian Defense: Closed, Anti-Sveshnikov Variation.",
+                                "es": "Jugada del repertorio: e5, 4305 partidas de maestros (26%). Llega a Sicilian Defense: Closed, Anti-Sveshnikov Variation."
+                              },
+                              "meta": {
+                                "games": 4305,
+                                "share": 25.6,
+                                "opening": "Sicilian Defense: Closed, Anti-Sveshnikov Variation",
+                                "positionGames": 16798,
+                                "score": 11
+                              },
+                              "children": [
+                                {
+                                  "san": "Bc4",
+                                  "comment": {
+                                    "en": "Common reply: Bc4, 4194 master games (97%).",
+                                    "es": "Respuesta común: Bc4, 4194 partidas de maestros (97%)."
+                                  },
+                                  "meta": {
+                                    "games": 4194,
+                                    "share": 97.4,
+                                    "positionGames": 4306,
+                                    "score": 55
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Be7",
+                                      "comment": {
+                                        "en": "Repertoire move: Be7, 2959 master games (71%).",
+                                        "es": "Jugada del repertorio: Be7, 2959 partidas de maestros (71%)."
+                                      },
+                                      "meta": {
+                                        "games": 2959,
+                                        "share": 70.5,
+                                        "positionGames": 4197,
+                                        "score": 31
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer-3-c3",
+      "title": "Sicilian Defence 4",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "c5",
+              "children": [
+                {
+                  "san": "c3",
+                  "children": [
+                    {
+                      "san": "Nf6",
+                      "comment": {
+                        "en": "Repertoire move: Nf6, 17602 master games (45%).",
+                        "es": "Jugada del repertorio: Nf6, 17602 partidas de maestros (45%)."
+                      },
+                      "meta": {
+                        "games": 17602,
+                        "share": 44.9,
+                        "positionGames": 39207,
+                        "score": 23
+                      },
+                      "children": [
+                        {
+                          "san": "e5",
+                          "comment": {
+                            "en": "Common reply: e5, 17325 master games (98%).",
+                            "es": "Respuesta común: e5, 17325 partidas de maestros (98%)."
+                          },
+                          "meta": {
+                            "games": 17325,
+                            "share": 98.4,
+                            "positionGames": 17603,
+                            "score": 49
+                          },
+                          "children": [
+                            {
+                              "san": "Nd5",
+                              "comment": {
+                                "en": "Repertoire move: Nd5, 17320 master games (100%).",
+                                "es": "Jugada del repertorio: Nd5, 17320 partidas de maestros (100%)."
+                              },
+                              "meta": {
+                                "games": 17320,
+                                "share": 100,
+                                "positionGames": 17325,
+                                "score": 50
+                              },
+                              "children": [
+                                {
+                                  "san": "d4",
+                                  "comment": {
+                                    "en": "Common reply: d4, 9671 master games (56%).",
+                                    "es": "Respuesta común: d4, 9671 partidas de maestros (56%)."
+                                  },
+                                  "meta": {
+                                    "games": 9671,
+                                    "share": 55.8,
+                                    "positionGames": 17320,
+                                    "score": 27
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "cxd4",
+                                      "comment": {
+                                        "en": "Repertoire move: cxd4, 9414 master games (97%). It reaches Sicilian Defense: Alapin Variation, Smith-Morra Declined.",
+                                        "es": "Jugada del repertorio: cxd4, 9414 partidas de maestros (97%). Llega a Sicilian Defense: Alapin Variation, Smith-Morra Declined."
+                                      },
+                                      "meta": {
+                                        "games": 9414,
+                                        "share": 97.3,
+                                        "opening": "Sicilian Defense: Alapin Variation, Smith-Morra Declined",
+                                        "positionGames": 9671,
+                                        "score": 51
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "comment": {
+                                            "en": "Common reply: Nf3, 6974 master games (69%).",
+                                            "es": "Respuesta común: Nf3, 6974 partidas de maestros (69%)."
+                                          },
+                                          "meta": {
+                                            "games": 6974,
+                                            "share": 68.8,
+                                            "positionGames": 10140,
+                                            "score": 33
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "Nc6",
+                                              "comment": {
+                                                "en": "Repertoire move: Nc6, 3745 master games (53%).",
+                                                "es": "Jugada del repertorio: Nc6, 3745 partidas de maestros (53%)."
+                                              },
+                                              "meta": {
+                                                "games": 3745,
+                                                "share": 53.2,
+                                                "positionGames": 7034,
+                                                "score": 27
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "cxd4",
+                                                  "comment": {
+                                                    "en": "Common reply: cxd4, 3479 master games (56%).",
+                                                    "es": "Respuesta común: cxd4, 3479 partidas de maestros (56%)."
+                                                  },
+                                                  "meta": {
+                                                    "games": 3479,
+                                                    "share": 55.8,
+                                                    "positionGames": 6233,
+                                                    "score": 27
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "d6",
+                                                      "comment": {
+                                                        "en": "Repertoire move: d6, 3423 master games (95%).",
+                                                        "es": "Jugada del repertorio: d6, 3423 partidas de maestros (95%)."
+                                                      },
+                                                      "meta": {
+                                                        "games": 3423,
+                                                        "share": 95,
+                                                        "positionGames": 3602,
+                                                        "score": 49
+                                                      },
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "cxd4",
+                                          "comment": {
+                                            "en": "Common reply: cxd4, 2073 master games (20%).",
+                                            "es": "Respuesta común: cxd4, 2073 partidas de maestros (20%)."
+                                          },
+                                          "meta": {
+                                            "games": 2073,
+                                            "share": 20.4,
+                                            "positionGames": 10140,
+                                            "score": 9
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "comment": {
+                                                "en": "Repertoire move: d6, 1343 master games (65%).",
+                                                "es": "Jugada del repertorio: d6, 1343 partidas de maestros (65%)."
+                                              },
+                                              "meta": {
+                                                "games": 1343,
+                                                "share": 64.8,
+                                                "positionGames": 2073,
+                                                "score": 35
+                                              },
+                                              "children": []
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Qxd4",
+                                          "comment": {
+                                            "en": "Common reply: Qxd4, 905 master games (9%).",
+                                            "es": "Respuesta común: Qxd4, 905 partidas de maestros (9%)."
+                                          },
+                                          "meta": {
+                                            "games": 905,
+                                            "share": 8.9,
+                                            "positionGames": 10140,
+                                            "score": 4
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 6264 master games (36%).",
+                                    "es": "Respuesta común: Nf3, 6264 partidas de maestros (36%)."
+                                  },
+                                  "meta": {
+                                    "games": 6264,
+                                    "share": 36.2,
+                                    "positionGames": 17320,
+                                    "score": 19
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nc6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nc6, 3508 master games (55%).",
+                                        "es": "Jugada del repertorio: Nc6, 3508 partidas de maestros (55%)."
+                                      },
+                                      "meta": {
+                                        "games": 3508,
+                                        "share": 54.7,
+                                        "positionGames": 6415,
+                                        "score": 26
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Bc4",
+                                          "comment": {
+                                            "en": "Common reply: Bc4, 2675 master games (51%).",
+                                            "es": "Respuesta común: Bc4, 2675 partidas de maestros (51%)."
+                                          },
+                                          "meta": {
+                                            "games": 2675,
+                                            "share": 51.1,
+                                            "positionGames": 5239,
+                                            "score": 28
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Bc4",
+                                  "comment": {
+                                    "en": "Common reply: Bc4, 942 master games (5%).",
+                                    "es": "Respuesta común: Bc4, 942 partidas de maestros (5%)."
+                                  },
+                                  "meta": {
+                                    "games": 942,
+                                    "share": 5.4,
+                                    "positionGames": 17320,
+                                    "score": 3
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nb6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nb6, 779 master games (83%).",
+                                        "es": "Jugada del repertorio: Nb6, 779 partidas de maestros (83%)."
+                                      },
+                                      "meta": {
+                                        "games": 779,
+                                        "share": 82.7,
+                                        "positionGames": 942,
+                                        "score": 39
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Bb3",
+                                          "comment": {
+                                            "en": "Common reply: Bb3, 770 master games (99%).",
+                                            "es": "Respuesta común: Bb3, 770 partidas de maestros (99%)."
+                                          },
+                                          "meta": {
+                                            "games": 770,
+                                            "share": 98.8,
+                                            "positionGames": 779,
+                                            "score": 52
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "d3",
+                          "comment": {
+                            "en": "Common reply: d3, 220 master games (1%).",
+                            "es": "Respuesta común: d3, 220 partidas de maestros (1%)."
+                          },
+                          "meta": {
+                            "games": 220,
+                            "share": 1.2,
+                            "positionGames": 17603,
+                            "score": 1
+                          },
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Repertoire move: Nc6, 159 master games (72%).",
+                                "es": "Jugada del repertorio: Nc6, 159 partidas de maestros (72%)."
+                              },
+                              "meta": {
+                                "games": 159,
+                                "share": 71.6,
+                                "positionGames": 222,
+                                "score": 37
+                              },
+                              "children": [
+                                {
+                                  "san": "f4",
+                                  "comment": {
+                                    "en": "Common reply: f4, 100 master games (62%).",
+                                    "es": "Respuesta común: f4, 100 partidas de maestros (62%)."
+                                  },
+                                  "meta": {
+                                    "games": 100,
+                                    "share": 62.1,
+                                    "positionGames": 161,
+                                    "score": 30
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "d6",
+                                      "comment": {
+                                        "en": "Repertoire move: d6, 57 master games (56%).",
+                                        "es": "Jugada del repertorio: d6, 57 partidas de maestros (56%)."
+                                      },
+                                      "meta": {
+                                        "games": 57,
+                                        "share": 56.4,
+                                        "positionGames": 101,
+                                        "score": 29
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 49 master games (30%).",
+                                    "es": "Respuesta común: Nf3, 49 partidas de maestros (30%)."
+                                  },
+                                  "meta": {
+                                    "games": 49,
+                                    "share": 30.4,
+                                    "positionGames": 161,
+                                    "score": 16
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "g6",
+                                      "comment": {
+                                        "en": "Repertoire move: g6, 38 master games (31%).",
+                                        "es": "Jugada del repertorio: g6, 38 partidas de maestros (31%)."
+                                      },
+                                      "meta": {
+                                        "games": 38,
+                                        "share": 30.6,
+                                        "positionGames": 124,
+                                        "score": 14
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer-4-d4",
+      "title": "Sicilian Defence 5",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "c5",
+              "children": [
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "cxd4",
+                      "comment": {
+                        "en": "Repertoire move: cxd4, 3692 master games (97%).",
+                        "es": "Jugada del repertorio: cxd4, 3692 partidas de maestros (97%)."
+                      },
+                      "meta": {
+                        "games": 3692,
+                        "share": 97.4,
+                        "positionGames": 3791,
+                        "score": 53
+                      },
+                      "children": [
+                        {
+                          "san": "c3",
+                          "comment": {
+                            "en": "Common reply: c3, 2943 master games (80%). It reaches Sicilian Defense: Smith-Morra Gambit.",
+                            "es": "Respuesta común: c3, 2943 partidas de maestros (80%). Llega a Sicilian Defense: Smith-Morra Gambit."
+                          },
+                          "meta": {
+                            "games": 2943,
+                            "share": 79.7,
+                            "opening": "Sicilian Defense: Smith-Morra Gambit",
+                            "positionGames": 3693,
+                            "score": 35
+                          },
+                          "children": [
+                            {
+                              "san": "dxc3",
+                              "comment": {
+                                "en": "Repertoire move: dxc3, 1609 master games (55%). It reaches Sicilian Defense: Smith-Morra Gambit Accepted.",
+                                "es": "Jugada del repertorio: dxc3, 1609 partidas de maestros (55%). Llega a Sicilian Defense: Smith-Morra Gambit Accepted."
+                              },
+                              "meta": {
+                                "games": 1609,
+                                "share": 54.7,
+                                "opening": "Sicilian Defense: Smith-Morra Gambit Accepted",
+                                "positionGames": 2943,
+                                "score": 31
+                              },
+                              "children": [
+                                {
+                                  "san": "Nxc3",
+                                  "comment": {
+                                    "en": "Common reply: Nxc3, 1602 master games (100%).",
+                                    "es": "Respuesta común: Nxc3, 1602 partidas de maestros (100%)."
+                                  },
+                                  "meta": {
+                                    "games": 1602,
+                                    "share": 99.5,
+                                    "positionGames": 1610,
+                                    "score": 43
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nc6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nc6, 1177 master games (73%).",
+                                        "es": "Jugada del repertorio: Nc6, 1177 partidas de maestros (73%)."
+                                      },
+                                      "meta": {
+                                        "games": 1177,
+                                        "share": 73.5,
+                                        "positionGames": 1602,
+                                        "score": 42
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "comment": {
+                                            "en": "Common reply: Nf3, 1101 master games (94%).",
+                                            "es": "Respuesta común: Nf3, 1101 partidas de maestros (94%)."
+                                          },
+                                          "meta": {
+                                            "games": 1101,
+                                            "share": 93.5,
+                                            "positionGames": 1177,
+                                            "score": 41
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "e6",
+                                              "comment": {
+                                                "en": "Repertoire move: e6, 631 master games (54%).",
+                                                "es": "Jugada del repertorio: e6, 631 partidas de maestros (54%)."
+                                              },
+                                              "meta": {
+                                                "games": 631,
+                                                "share": 53.5,
+                                                "positionGames": 1179,
+                                                "score": 31
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Bc4",
+                                                  "comment": {
+                                                    "en": "Common reply: Bc4, 697 master games (92%).",
+                                                    "es": "Respuesta común: Bc4, 697 partidas de maestros (92%)."
+                                                  },
+                                                  "meta": {
+                                                    "games": 697,
+                                                    "share": 91.6,
+                                                    "positionGames": 761,
+                                                    "score": 39
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "a6",
+                                                      "comment": {
+                                                        "en": "Repertoire move: a6, 416 master games (55%). It reaches Sicilian Defense: Smith-Morra Gambit Accepted, Paulsen Formation.",
+                                                        "es": "Jugada del repertorio: a6, 416 partidas de maestros (55%). Llega a Sicilian Defense: Smith-Morra Gambit Accepted, Paulsen Formation."
+                                                      },
+                                                      "meta": {
+                                                        "games": 416,
+                                                        "share": 55.5,
+                                                        "opening": "Sicilian Defense: Smith-Morra Gambit Accepted, Paulsen Formation",
+                                                        "positionGames": 750,
+                                                        "score": 33
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "comment": {
+                                                            "en": "Common reply: O-O, 432 master games (94%).",
+                                                            "es": "Respuesta común: O-O, 432 partidas de maestros (94%)."
+                                                          },
+                                                          "meta": {
+                                                            "games": 432,
+                                                            "share": 93.7,
+                                                            "positionGames": 461,
+                                                            "score": 39
+                                                          },
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Be2",
+                                                  "comment": {
+                                                    "en": "Common reply: Be2, 39 master games (5%).",
+                                                    "es": "Respuesta común: Be2, 39 partidas de maestros (5%)."
+                                                  },
+                                                  "meta": {
+                                                    "games": 39,
+                                                    "share": 5.1,
+                                                    "positionGames": 761,
+                                                    "score": 2
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "d6",
+                                                      "comment": {
+                                                        "en": "Repertoire move: d6, 13 master games (33%).",
+                                                        "es": "Jugada del repertorio: d6, 13 partidas de maestros (33%)."
+                                                      },
+                                                      "meta": {
+                                                        "games": 13,
+                                                        "share": 33.3,
+                                                        "positionGames": 39,
+                                                        "score": 17
+                                                      },
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Bc4",
+                                          "comment": {
+                                            "en": "Common reply: Bc4, 74 master games (6%).",
+                                            "es": "Respuesta común: Bc4, 74 partidas de maestros (6%)."
+                                          },
+                                          "meta": {
+                                            "games": 74,
+                                            "share": 6.3,
+                                            "positionGames": 1177,
+                                            "score": 2
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "e6",
+                                              "comment": {
+                                                "en": "Repertoire move: e6, 53 master games (72%).",
+                                                "es": "Jugada del repertorio: e6, 53 partidas de maestros (72%)."
+                                              },
+                                              "meta": {
+                                                "games": 53,
+                                                "share": 71.6,
+                                                "positionGames": 74,
+                                                "score": 52
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "comment": {
+                                                    "en": "Common reply: Nf3, 53 master games (90%).",
+                                                    "es": "Respuesta común: Nf3, 53 partidas de maestros (90%)."
+                                                  },
+                                                  "meta": {
+                                                    "games": 53,
+                                                    "share": 89.8,
+                                                    "positionGames": 59,
+                                                    "score": 22
+                                                  },
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nf3",
+                          "comment": {
+                            "en": "Common reply: Nf3, 442 master games (12%). It reaches Sicilian Defense: Morphy Gambit.",
+                            "es": "Respuesta común: Nf3, 442 partidas de maestros (12%). Llega a Sicilian Defense: Morphy Gambit."
+                          },
+                          "meta": {
+                            "games": 442,
+                            "share": 12,
+                            "opening": "Sicilian Defense: Morphy Gambit",
+                            "positionGames": 3693,
+                            "score": 6
+                          },
+                          "children": [
+                            {
+                              "san": "d6",
+                              "comment": {
+                                "en": "Repertoire move: d6, 154 master games (35%). It reaches Sicilian Defense.",
+                                "es": "Jugada del repertorio: d6, 154 partidas de maestros (35%). Llega a Sicilian Defense."
+                              },
+                              "meta": {
+                                "games": 154,
+                                "share": 34.8,
+                                "opening": "Sicilian Defense",
+                                "positionGames": 442,
+                                "score": 16
+                              },
+                              "children": [
+                                {
+                                  "san": "Nxd4",
+                                  "comment": {
+                                    "en": "Common reply: Nxd4, 181510 master games (96%).",
+                                    "es": "Respuesta común: Nxd4, 181510 partidas de maestros (96%)."
+                                  },
+                                  "meta": {
+                                    "games": 181510,
+                                    "share": 96.1,
+                                    "positionGames": 188891,
+                                    "score": 51
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nf6, 180685 master games (100%). It reaches Sicilian Defense: Modern Variations, Main Line.",
+                                        "es": "Jugada del repertorio: Nf6, 180685 partidas de maestros (100%). Llega a Sicilian Defense: Modern Variations, Main Line."
+                                      },
+                                      "meta": {
+                                        "games": 180685,
+                                        "share": 99.5,
+                                        "opening": "Sicilian Defense: Modern Variations, Main Line",
+                                        "positionGames": 181560,
+                                        "score": 46
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Qxd4",
+                                  "comment": {
+                                    "en": "Common reply: Qxd4, 7264 master games (4%). It reaches Sicilian Defense: Chekhover Variation.",
+                                    "es": "Respuesta común: Qxd4, 7264 partidas de maestros (4%). Llega a Sicilian Defense: Chekhover Variation."
+                                  },
+                                  "meta": {
+                                    "games": 7264,
+                                    "share": 3.8,
+                                    "opening": "Sicilian Defense: Chekhover Variation",
+                                    "positionGames": 188891,
+                                    "score": 2
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Qxd4",
+                          "comment": {
+                            "en": "Common reply: Qxd4, 300 master games (8%).",
+                            "es": "Respuesta común: Qxd4, 300 partidas de maestros (8%)."
+                          },
+                          "meta": {
+                            "games": 300,
+                            "share": 8.1,
+                            "positionGames": 3693,
+                            "score": 4
+                          },
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Repertoire move: Nc6, 287 master games (96%).",
+                                "es": "Jugada del repertorio: Nc6, 287 partidas de maestros (96%)."
+                              },
+                              "meta": {
+                                "games": 287,
+                                "share": 95.7,
+                                "positionGames": 300,
+                                "score": 48
+                              },
+                              "children": [
+                                {
+                                  "san": "Qd3",
+                                  "comment": {
+                                    "en": "Common reply: Qd3, 242 master games (84%).",
+                                    "es": "Respuesta común: Qd3, 242 partidas de maestros (84%)."
+                                  },
+                                  "meta": {
+                                    "games": 242,
+                                    "share": 84.3,
+                                    "positionGames": 287,
+                                    "score": 44
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nf6, 98 master games (40%).",
+                                        "es": "Jugada del repertorio: Nf6, 98 partidas de maestros (40%)."
+                                      },
+                                      "meta": {
+                                        "games": 98,
+                                        "share": 40.5,
+                                        "positionGames": 242,
+                                        "score": 20
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ratingIndex": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -": {
+      "1400": [
+        {
+          "san": "e4",
+          "games": 1925,
+          "share": 58,
+          "white": 967,
+          "draws": 74,
+          "black": 884
+        },
+        {
+          "san": "d4",
+          "games": 904,
+          "share": 27,
+          "white": 470,
+          "draws": 36,
+          "black": 398
+        },
+        {
+          "san": "Nf3",
+          "games": 95,
+          "share": 3,
+          "white": 45,
+          "draws": 4,
+          "black": 46
+        },
+        {
+          "san": "c4",
+          "games": 87,
+          "share": 3,
+          "white": 50,
+          "draws": 5,
+          "black": 32
+        },
+        {
+          "san": "e3",
+          "games": 62,
+          "share": 2,
+          "white": 35,
+          "draws": 3,
+          "black": 24
+        }
+      ]
+    },
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "1400": [
+        {
+          "san": "e5",
+          "games": 781,
+          "share": 40,
+          "white": 423,
+          "draws": 32,
+          "black": 326
+        },
+        {
+          "san": "c5",
+          "games": 273,
+          "share": 14,
+          "white": 134,
+          "draws": 8,
+          "black": 131
+        },
+        {
+          "san": "e6",
+          "games": 208,
+          "share": 11,
+          "white": 109,
+          "draws": 7,
+          "black": 92
+        },
+        {
+          "san": "d5",
+          "games": 207,
+          "share": 11,
+          "white": 92,
+          "draws": 3,
+          "black": 112
+        },
+        {
+          "san": "c6",
+          "games": 180,
+          "share": 9,
+          "white": 82,
+          "draws": 6,
+          "black": 92
+        }
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "1400": [
+        {
+          "san": "Nf3",
+          "games": 147,
+          "share": 50,
+          "white": 71,
+          "draws": 8,
+          "black": 68
+        },
+        {
+          "san": "Bc4",
+          "games": 32,
+          "share": 11,
+          "white": 15,
+          "draws": 0,
+          "black": 17
+        },
+        {
+          "san": "Nc3",
+          "games": 30,
+          "share": 10,
+          "white": 19,
+          "draws": 0,
+          "black": 11
+        },
+        {
+          "san": "c3",
+          "games": 21,
+          "share": 7,
+          "white": 5,
+          "draws": 2,
+          "black": 14
+        },
+        {
+          "san": "d4",
+          "games": 21,
+          "share": 7,
+          "white": 10,
+          "draws": 0,
+          "black": 11
+        }
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
+      "1400": [
+        {
+          "san": "Nc6",
+          "games": 73,
+          "share": 54,
+          "white": 32,
+          "draws": 4,
+          "black": 37
+        },
+        {
+          "san": "d6",
+          "games": 32,
+          "share": 24,
+          "white": 18,
+          "draws": 1,
+          "black": 13
+        },
+        {
+          "san": "e6",
+          "games": 19,
+          "share": 14,
+          "white": 11,
+          "draws": 1,
+          "black": 7
+        },
+        {
+          "san": "g6",
+          "games": 5,
+          "share": 4,
+          "white": 1,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "a6",
+          "games": 2,
+          "share": 1,
+          "white": 0,
+          "draws": 0,
+          "black": 2
+        }
+      ]
+    },
+    "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -": {
+      "1400": [
+        {
+          "san": "d4",
+          "games": 12,
+          "share": 35,
+          "white": 4,
+          "draws": 0,
+          "black": 8
+        },
+        {
+          "san": "Bc4",
+          "games": 11,
+          "share": 32,
+          "white": 5,
+          "draws": 0,
+          "black": 6
+        },
+        {
+          "san": "Bb5+",
+          "games": 4,
+          "share": 12,
+          "white": 2,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "san": "c3",
+          "games": 4,
+          "share": 12,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "Be2",
+          "games": 1,
+          "share": 3,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/8/2p5/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq -": {
+      "1400": [
+        {
+          "san": "Nc6",
+          "games": 13,
+          "share": 46,
+          "white": 5,
+          "draws": 0,
+          "black": 8
+        },
+        {
+          "san": "e6",
+          "games": 11,
+          "share": 39,
+          "white": 6,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "d6",
+          "games": 2,
+          "share": 7,
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Nf6",
+          "games": 2,
+          "share": 7,
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq -": {
+      "1400": [
+        {
+          "san": "Nc6",
+          "games": 13,
+          "share": 50,
+          "white": 8,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "e6",
+          "games": 7,
+          "share": 27,
+          "white": 6,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "d6",
+          "games": 3,
+          "share": 12,
+          "white": 3,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "e5",
+          "games": 1,
+          "share": 4,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "g6",
+          "games": 1,
+          "share": 4,
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq -": {
+      "1400": [
+        {
+          "san": "Nc6",
+          "games": 10,
+          "share": 50,
+          "white": 2,
+          "draws": 1,
+          "black": 7
+        },
+        {
+          "san": "d6",
+          "games": 6,
+          "share": 30,
+          "white": 3,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "e6",
+          "games": 2,
+          "share": 10,
+          "white": 0,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "e5",
+          "games": 1,
+          "share": 5,
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Qc7",
+          "games": 1,
+          "share": 5,
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    }
+  },
+  "traps": [
+    {
+      "id": "sicilian-1400-6b3e865a7f",
+      "move": "cxd4",
+      "line": [
+        "e4",
+        "c5",
+        "c3",
+        "Nf6",
+        "e5",
+        "Nd5",
+        "d4",
+        "cxd4",
+        "cxd4",
+        "d6"
+      ],
+      "punish": [
+        "d6"
+      ],
+      "games": 2073,
+      "share": 20.4,
+      "score": 9,
+      "bestScore": 33
+    },
+    {
+      "id": "sicilian-1400-0ef0b90a9a",
+      "move": "Nc3",
+      "line": [
+        "e4",
+        "c5",
+        "Bc4",
+        "e6",
+        "Nc3",
+        "Nc6",
+        "d3",
+        "Nf6"
+      ],
+      "punish": [
+        "Nc6",
+        "d3",
+        "Nf6"
+      ],
+      "games": 25,
+      "share": 26.9,
+      "score": 8,
+      "bestScore": 26
+    },
+    {
+      "id": "sicilian-1400-b34868eaca",
+      "move": "Nf3",
+      "line": [
+        "e4",
+        "c5",
+        "c3",
+        "Nf6",
+        "d3",
+        "Nc6",
+        "Nf3",
+        "g6"
+      ],
+      "punish": [
+        "g6"
+      ],
+      "games": 49,
+      "share": 30.4,
+      "score": 16,
+      "bestScore": 30
+    },
+    {
+      "id": "sicilian-1400-6f87be73e1",
+      "move": "Qe2",
+      "line": [
+        "e4",
+        "c5",
+        "Nf3",
+        "d6",
+        "Bc4",
+        "Nf6",
+        "Qe2",
+        "Nc6"
+      ],
+      "punish": [
+        "Nc6"
+      ],
+      "games": 170,
+      "share": 9.5,
+      "score": 5,
+      "bestScore": 42
+    }
+  ]
+}

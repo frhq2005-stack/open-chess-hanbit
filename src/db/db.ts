@@ -108,6 +108,13 @@ export interface CloneRow {
   errors?: Record<'opening' | 'middlegame' | 'endgame', ErrorCounts>
 }
 
+/** A locally downloaded opening course. It is not synced: only the cards it creates are. */
+export interface OpeningPackRow {
+  id: string
+  version: number
+  installedAt: number
+}
+
 /** Small key/value records: ratings, settings, rush records, bot results. */
 export interface KvRow extends SyncRow {
   value: unknown
@@ -120,6 +127,7 @@ export class OpenChessDB extends Dexie {
   lessonProgress!: EntityTable<LessonProgressRow, 'id'>
   kv!: EntityTable<KvRow, 'id'>
   clones!: EntityTable<CloneRow, 'id'>
+  openingPacks!: EntityTable<OpeningPackRow, 'id'>
 
   constructor() {
     super('open-chess')
@@ -133,6 +141,7 @@ export class OpenChessDB extends Dexie {
     this.version(2).stores({ clones: 'id, createdAt' })
     // the record against one bot reads only that bot's games, not every game with its PGN and review
     this.version(3).stores({ games: 'id, updatedAt, date, source, externalId, [source+botId]' })
+    this.version(4).stores({ openingPacks: 'id, version, installedAt' })
   }
 }
 
