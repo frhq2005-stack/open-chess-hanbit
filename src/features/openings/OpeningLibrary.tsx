@@ -1,0 +1,291 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { ArrowLeft, Download, Brain, Plus, Trash, BookOpen, MagnifyingGlass } from '@phosphor-icons/react'
+import { PieceIcon } from '../../board/PieceIcon'
+import { ErrorNotice, Segmented, SkeletonRows, toast } from '../../ui/kit'
+import { installedPacks, markPackInstalled, removeInstalledPack } from '../../db/openingPacks'
+import type { Lang } from '../../settings'
+import { addLine } from './repertoire'
+import {
+  clearCatalogCache,
+  loadCatalog,
+  loadPack,
+  localized,
+  packLines,
+  packToPgn,
+  PackError,
+  type PackColor,
+  type PackEntry,
+  type OpeningPack,
+  type PackErrorKind,
+} from './packCatalog'
+
+type ColorFilter = 'all' | PackColor
+
+export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], color: PackColor) => void }) {
+  const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
+  const lang = (i18n.resolvedLanguage ?? 'en') as Lang
+  const [entries, setEntries] = useState<PackEntry[] | null>(null)
+  const [error, setError] = useState<PackErrorKind | null>(null)
+  const [query, setQuery] = useState('')
+  const [color, setColor] = useState<ColorFilter>('all')
+  const [rating, setRating] = useState<'all' | number>('all')
+  const [selected, setSelected] = useState<{ entry: PackEntry; pack: OpeningPack } | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [confirmId, setConfirmId] = useState<string | null>(null)
+  const installed = useLiveQuery(() => installedPacks(), [])
+
+  const refresh = () => {
+    setError(null)
+    setEntries(null)
+    clearCatalogCache()
+    void loadCatalog().then(setEntries).catch((e: unknown) => setError(e instanceof PackError ? e.kind : 'format'))
+  }
+  useEffect(() => {
+    void loadCatalog().then(setEntries).catch((e: unknown) => setError(e instanceof PackError ? e.kind : 'format'))
+  }, [])
+
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase()
+    return (entries ?? []).filter((e) => {
+      if (color !== 'all' && e.color !== color) return false
+      if (rating !== 'all' && e.rating !== rating) return false
+      if (!needle) return true
+      return [e.name, e.family, e.eco, localized(e.summary, lang)].some((v) => v.toLowerCase().includes(needle))
+    })
+  }, [entries, query, color, rating, lang])
+
+  const open = async (entry: PackEntry, install: boolean) => {
+    if (busy) return
+    setBusy(true)
+    try {
+      const pack = await loadPack(entry)
+      if (install) await markPackInstalled(entry.id, entry.version)
+      setSelected({ entry, pack })
+    } catch (e) {
+      toast(t(`openingLib.downloadError.${e instanceof PackError ? e.kind : 'format'}`), 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const remove = async (entry: PackEntry) => {
+    if (confirmId !== entry.id) {
+      setConfirmId(entry.id)
+      return
+    }
+    setConfirmId(null)
+    await removeInstalledPack(entry.id)
+    if (selected?.entry.id === entry.id) setSelected(null)
+  }
+
+  const addPack = async () => {
+    if (!selected || busy) return
+    setBusy(true)
+    try {
+      const lines = packLines(selected.pack, lang)
+      let added = 0
+      for (const line of lines) added += await addLine(line.sans, selected.entry.color)
+      toast(t('openingLib.added', { count: added }), 'success')
+      await markPackInstalled(selected.entry.id, selected.entry.version)
+      navigate(`/openings/trainer/${selected.entry.color}`)
+    } catch {
+      toast(t('common.error'), 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const savePgn = () => {
+    if (!selected) return
+    const text = packToPgn(selected.entry, selected.pack, lang)
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/x-chess-pgn' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${selected.entry.id}.pgn`
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  if (error) return <ErrorNotice className="p-4" text={t(`openingLib.downloadError.${error}`)} onRetry={refresh} />
+  if (!entries) return <div className="p-3"><SkeletonRows count={5} /></div>
+
+  if (selected) {
+    return (
+      <PackDetail
+        selected={selected}
+        lang={lang}
+        busy={busy}
+        onBack={() => setSelected(null)}
+        onStudy={(sans) => onShow(sans, selected.entry.color)}
+        onAdd={() => void addPack()}
+        onPgn={savePgn}
+      />
+    )
+  }
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="border-b border-line p-3">
+        <h2 className="text-lg font-extrabold">{t('openingLib.title')}</h2>
+        <p className="mt-1 text-sm text-fg-3">{t('openingLib.intro')}</p>
+        <label className="mt-3 flex items-center gap-2 rounded-ui bg-panel-2 px-3">
+          <MagnifyingGlass size={18} weight="bold" className="shrink-0 text-fg-3" />
+          <span className="sr-only">{t('openings.searchLabel')}</span>
+          <input className="min-h-10 min-w-0 flex-1 bg-transparent text-ui outline-none" value={query} onChange={(e) => setQuery(e.target.value)} />
+        </label>
+        <Segmented
+          className="mt-2"
+          label={t('openingLib.importColor')}
+          value={color}
+          onChange={setColor}
+          options={[
+            { value: 'all', label: t('openingLib.allLevels') },
+            { value: 'w', label: t('common.white') },
+            { value: 'b', label: t('common.black') },
+          ]}
+        />
+        <select className="field mt-2 min-h-9 text-ui" value={rating} onChange={(e) => setRating(e.target.value === 'all' ? 'all' : Number(e.target.value))} aria-label={t('openingLib.allLevels')}>
+          <option value="all">{t('openingLib.allLevels')}</option>
+          {[1400, 1600, 1800, 2000, 2200].map((n) => (
+            <option key={n} value={n}>{n}</option>
+          ))}
+        </select>
+      </div>
+      <ul className="min-h-0 flex-1 divide-y divide-line overflow-y-auto">
+        {filtered.map((entry) => {
+          const row = installed?.find((i) => i.id === entry.id && i.version === entry.version)
+          const update = installed?.find((i) => i.id === entry.id && i.version < entry.version)
+          return (
+            <li key={entry.id} className="p-3">
+              <div className="flex items-start gap-2">
+                <PieceIcon piece="k" color={entry.color} size={22} />
+                <div className="min-w-0 flex-1">
+                  <div className="font-bold"><span className="tabular text-fg-3">{entry.eco}</span> {entry.name}</div>
+                  <div className="text-xs text-fg-3">
+                    {t('openingLib.linesCount', { count: entry.stats.lines })} · {t('openingLib.trainable', { count: entry.stats.trainable })}
+                  </div>
+                  <p className="mt-1 text-sm text-fg-2">{localized(entry.summary, lang)}</p>
+                  {row && <span className="mt-1 inline-block rounded bg-raise px-2 py-0.5 text-xs font-semibold text-fg-2">{t('openingLib.installed')}</span>}
+                </div>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button className="btn min-h-9 px-3 text-ui" disabled={busy} onClick={() => void open(entry, false)}>
+                  <BookOpen size={16} weight="bold" /> {t('openingLib.study')}
+                </button>
+                <button className="btn btn-primary min-h-9 px-3 text-ui" disabled={busy} onClick={() => void open(entry, true)}>
+                  <Download size={16} weight="bold" /> {t(update ? 'openingLib.update' : 'openingLib.downloadCourse')}
+                </button>
+                {(row || update) && (
+                  <button className="btn btn-ghost min-h-9 px-3 text-ui" onClick={() => void remove(entry)}>
+                    <Trash size={16} /> {t(confirmId === entry.id ? 'openingLib.confirmDelete' : 'openingLib.delete')}
+                  </button>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="border-t border-line p-3 text-xs text-fg-3">{t('openingLib.offlineNote')}</p>
+    </div>
+  )
+}
+
+function PackDetail({
+  selected,
+  lang,
+  busy,
+  onBack,
+  onStudy,
+  onAdd,
+  onPgn,
+}: {
+  selected: { entry: PackEntry; pack: OpeningPack }
+  lang: Lang
+  busy: boolean
+  onBack: () => void
+  onStudy: (sans: string[]) => void
+  onAdd: () => void
+  onPgn: () => void
+}) {
+  const { t } = useTranslation()
+  const { entry, pack } = selected
+  const lines = useMemo(() => packLines(pack, lang), [pack, lang])
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="sticky top-0 z-(--z-sticky) flex items-center gap-2 border-b border-line bg-panel p-3">
+        <button className="btn btn-ghost btn-icon" onClick={onBack} aria-label={t('openingLib.backToCourse')} title={t('openingLib.backToCourse')}>
+          <ArrowLeft size={20} weight="bold" />
+        </button>
+        <div className="min-w-0 flex-1">
+          <div className="truncate font-bold"><span className="tabular text-fg-3">{entry.eco}</span> {entry.name}</div>
+          <div className="text-xs text-fg-3">
+            {t('openingLib.coverage', { pct: entry.stats.responseCoverage })} · {t('openingLib.practicalCoverage', { pct: entry.stats.practicalCoverage })}
+          </div>
+        </div>
+      </div>
+      <div className="grid gap-3 p-3">
+        <p className="text-ui text-fg-2">{localized(pack.summary, lang)}</p>
+        {pack.guide && (
+          <div className="rounded-ui-lg bg-panel-2 p-3">
+            <div className="text-xs font-bold text-fg-3">{t('openingLib.goal')}</div>
+            <p className="mt-1 text-ui">{localized(pack.guide.goal, lang)}</p>
+            <div className="mt-2 text-xs font-bold text-fg-3">{t('openingLib.strengths')}</div>
+            <p className="text-sm">{pack.guide.strengths.map((s) => localized(s, lang)).join(' · ')}</p>
+            <div className="mt-2 text-xs font-bold text-fg-3">{t('openingLib.weaknesses')}</div>
+            <p className="text-sm">{pack.guide.weaknesses.map((s) => localized(s, lang)).join(' · ')}</p>
+          </div>
+        )}
+        {pack.ideas.length > 0 && (
+          <div>
+            <div className="text-xs font-bold text-fg-3">{t('openingLib.idea')}</div>
+            <ul className="mt-1 list-disc pl-5 text-sm text-fg-2">
+              {pack.ideas.map((idea, i) => <li key={i}>{localized(idea, lang)}</li>)}
+            </ul>
+          </div>
+        )}
+        <div className="flex flex-wrap gap-2">
+          <button className="btn btn-primary min-h-9 px-3 text-ui" disabled={busy} onClick={onAdd}>
+            <Plus size={16} weight="bold" /> {t('openingLib.practiceAll')}
+          </button>
+          <button className="btn min-h-9 px-3 text-ui" onClick={onPgn}>
+            <Download size={16} weight="bold" /> {t('openingLib.download')}
+          </button>
+        </div>
+        <div className="text-xs font-bold text-fg-3">{t('openingLib.sectionLibrary')}</div>
+        <ul className="divide-y divide-line">
+          {lines.map((line) => (
+            <li key={line.id} className="py-2">
+              <button className="w-full text-left" onClick={() => onStudy(line.sans)}>
+                <div className="text-sm font-semibold text-accent underline underline-offset-2">{line.chapter}</div>
+                <div className="mt-0.5 font-mono text-xs text-fg-2">{line.sans.join(' ')}</div>
+                {line.comments.map((c, i) => <p key={i} className="mt-1 text-xs text-fg-3">{c}</p>)}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {pack.traps.length > 0 && (
+          <>
+            <div className="mt-2 text-xs font-bold text-fg-3">{t('openingLib.tabTraps')}</div>
+            <p className="text-xs text-fg-3">{t('openingLib.trapsIntro')}</p>
+            <ul className="divide-y divide-line">
+              {pack.traps.map((trap) => (
+                <li key={trap.id} className="py-2">
+                  <div className="text-sm font-bold">{trap.move}</div>
+                  <div className="font-mono text-xs text-fg-2">{trap.line.join(' ')}</div>
+                  <p className="mt-1 text-xs text-fg-3">{t('openingLib.trapExplain', { move: trap.move })}</p>
+                  <button className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-accent underline underline-offset-2" onClick={() => onStudy(trap.line)}>
+                    <Brain size={14} weight="bold" /> {t('openingLib.studyTrap')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}

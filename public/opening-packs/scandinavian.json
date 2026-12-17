@@ -1,0 +1,3134 @@
+{
+  "format": "open-chess-opening-pack",
+  "id": "scandinavian",
+  "version": 2,
+  "name": "Scandinavian Defence",
+  "eco": "B01",
+  "color": "b",
+  "summary": {
+    "en": "Black challenges e4 immediately with d5, often developing the queen early and aiming for a compact camp.",
+    "es": "Negras desafían e4 de inmediato con d5, a menudo sacando la dama pronto y buscando un campamento compacto."
+  },
+  "ideas": [
+    {
+      "en": "Do not let the queen become a target.",
+      "es": "No dejes que la dama se convierta en un blanco."
+    },
+    {
+      "en": "The c8 bishop wants f5 or g4.",
+      "es": "El alfil de c8 quiere f5 o g4."
+    }
+  ],
+  "guide": {
+    "goal": {
+      "en": "Challenge e4 at once, develop the queen safely and build a compact camp.",
+      "es": "Desafía e4 de inmediato, desarrolla la dama con seguridad y monta un campamento compacto."
+    },
+    "strengths": [
+      {
+        "en": "Simple plans",
+        "es": "Planes sencillos"
+      },
+      {
+        "en": "Quick development",
+        "es": "Desarrollo rápido"
+      }
+    ],
+    "weaknesses": [
+      {
+        "en": "Early queen moves",
+        "es": "Movimientos tempranos de dama"
+      },
+      {
+        "en": "Can lag in development",
+        "es": "Puede quedarse atrás en desarrollo"
+      }
+    ]
+  },
+  "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
+  "updated": "2026-12-14",
+  "chapters": [
+    {
+      "id": "explorer-0-exd5",
+      "title": "Scandinavian Defence 1",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "d5",
+              "children": [
+                {
+                  "san": "exd5",
+                  "children": [
+                    {
+                      "san": "Qxd5",
+                      "comment": {
+                        "en": "Repertoire move: Qxd5, 17023 master games (70%). It reaches Scandinavian Defense: Mieses-Kotrč Variation.",
+                        "es": "Jugada del repertorio: Qxd5, 17023 partidas de maestros (70%). Llega a Scandinavian Defense: Mieses-Kotrč Variation."
+                      },
+                      "meta": {
+                        "games": 17023,
+                        "share": 70.4,
+                        "opening": "Scandinavian Defense: Mieses-Kotrč Variation",
+                        "positionGames": 24164,
+                        "score": 30
+                      },
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "comment": {
+                            "en": "Common reply: Nc3, 15391 master games (90%).",
+                            "es": "Respuesta común: Nc3, 15391 partidas de maestros (90%)."
+                          },
+                          "meta": {
+                            "games": 15391,
+                            "share": 90.4,
+                            "positionGames": 17023,
+                            "score": 52
+                          },
+                          "children": [
+                            {
+                              "san": "Qa5",
+                              "comment": {
+                                "en": "Repertoire move: Qa5, 7969 master games (52%). It reaches Scandinavian Defense: Main Line.",
+                                "es": "Jugada del repertorio: Qa5, 7969 partidas de maestros (52%). Llega a Scandinavian Defense: Main Line."
+                              },
+                              "meta": {
+                                "games": 7969,
+                                "share": 51.6,
+                                "opening": "Scandinavian Defense: Main Line",
+                                "positionGames": 15441,
+                                "score": 22
+                              },
+                              "children": [
+                                {
+                                  "san": "d4",
+                                  "comment": {
+                                    "en": "Common reply: d4, 6193 master games (78%).",
+                                    "es": "Respuesta común: d4, 6193 partidas de maestros (78%)."
+                                  },
+                                  "meta": {
+                                    "games": 6193,
+                                    "share": 77.7,
+                                    "positionGames": 7969,
+                                    "score": 45
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nf6, 4599 master games (74%). It reaches Scandinavian Defense: Main Line, Mieses Variation.",
+                                        "es": "Jugada del repertorio: Nf6, 4599 partidas de maestros (74%). Llega a Scandinavian Defense: Main Line, Mieses Variation."
+                                      },
+                                      "meta": {
+                                        "games": 4599,
+                                        "share": 74.2,
+                                        "opening": "Scandinavian Defense: Main Line, Mieses Variation",
+                                        "positionGames": 6195,
+                                        "score": 32
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "comment": {
+                                            "en": "Common reply: Nf3, 3284 master games (71%).",
+                                            "es": "Respuesta común: Nf3, 3284 partidas de maestros (71%)."
+                                          },
+                                          "meta": {
+                                            "games": 3284,
+                                            "share": 70.8,
+                                            "positionGames": 4640,
+                                            "score": 41
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "c6",
+                                              "comment": {
+                                                "en": "Repertoire move: c6, 1456 master games (40%).",
+                                                "es": "Jugada del repertorio: c6, 1456 partidas de maestros (40%)."
+                                              },
+                                              "meta": {
+                                                "games": 1456,
+                                                "share": 40.1,
+                                                "positionGames": 3628,
+                                                "score": 17
+                                              },
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Bc4",
+                                  "comment": {
+                                    "en": "Common reply: Bc4, 696 master games (9%).",
+                                    "es": "Respuesta común: Bc4, 696 partidas de maestros (9%)."
+                                  },
+                                  "meta": {
+                                    "games": 696,
+                                    "share": 8.7,
+                                    "positionGames": 7969,
+                                    "score": 5
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Repertoire move: Nf6, 554 master games (80%).",
+                                        "es": "Jugada del repertorio: Nf6, 554 partidas de maestros (80%)."
+                                      },
+                                      "meta": {
+                                        "games": 554,
+                                        "share": 79.6,
+                                        "positionGames": 696,
+                                        "score": 35
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 675 master games (8%).",
+                                    "es": "Respuesta común: Nf3, 675 partidas de maestros (8%)."
+                                  },
+                                  "meta": {
+                                    "games": 675,
+                                    "share": 8.5,
+                                    "positionGames": 7969,
+                                    "score": 5
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nf3",
+                          "comment": {
+                            "en": "Common reply: Nf3, 1219 master games (7%).",
+                            "es": "Respuesta común: Nf3, 1219 partidas de maestros (7%)."
+                          },
+                          "meta": {
+                            "games": 1219,
+                            "share": 7.2,
+                            "positionGames": 17023,
+                            "score": 4
+                          },
+                          "children": [
+                            {
+                              "san": "Bg4",
+                              "comment": {
+                                "en": "Repertoire move: Bg4, 651 master games (53%).",
+                                "es": "Jugada del repertorio: Bg4, 651 partidas de maestros (53%)."
+                              },
+                              "meta": {
+                                "games": 651,
+                                "share": 53.4,
+                                "positionGames": 1219,
+                                "score": 22
+                              },
+                              "children": [
+                                {
+                                  "san": "Be2",
+                                  "comment": {
+                                    "en": "Common reply: Be2, 618 master games (95%).",
+                                    "es": "Respuesta común: Be2, 618 partidas de maestros (95%)."
+                                  },
+                                  "meta": {
+                                    "games": 618,
+                                    "share": 94.9,
+                                    "positionGames": 651,
+                                    "score": 56
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "d4",
+                          "comment": {
+                            "en": "Common reply: d4, 374 master games (2%).",
+                            "es": "Respuesta común: d4, 374 partidas de maestros (2%)."
+                          },
+                          "meta": {
+                            "games": 374,
+                            "share": 2.2,
+                            "positionGames": 17023,
+                            "score": 1
+                          },
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Repertoire move: Nc6, 129 master games (34%). It reaches Nimzowitsch Defense: Scandinavian Variation, Exchange Variation.",
+                                "es": "Jugada del repertorio: Nc6, 129 partidas de maestros (34%). Llega a Nimzowitsch Defense: Scandinavian Variation, Exchange Variation."
+                              },
+                              "meta": {
+                                "games": 129,
+                                "share": 34.5,
+                                "opening": "Nimzowitsch Defense: Scandinavian Variation, Exchange Variation",
+                                "positionGames": 374,
+                                "score": 18
+                              },
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 221 master games (83%).",
+                                    "es": "Respuesta común: Nf3, 221 partidas de maestros (83%)."
+                                  },
+                                  "meta": {
+                                    "games": 221,
+                                    "share": 83.4,
+                                    "positionGames": 265,
+                                    "score": 44
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer-1-Nc3",
+      "title": "Scandinavian Defence 2",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "d5",
+              "children": [
+                {
+                  "san": "Nc3",
+                  "children": [
+                    {
+                      "san": "d4",
+                      "comment": {
+                        "en": "Repertoire move: d4, 720 master games (41%).",
+                        "es": "Jugada del repertorio: d4, 720 partidas de maestros (41%)."
+                      },
+                      "meta": {
+                        "games": 720,
+                        "share": 40.8,
+                        "positionGames": 1765,
+                        "score": 23
+                      },
+                      "children": [
+                        {
+                          "san": "Nce2",
+                          "comment": {
+                            "en": "Common reply: Nce2, 711 master games (99%).",
+                            "es": "Respuesta común: Nce2, 711 partidas de maestros (99%)."
+                          },
+                          "meta": {
+                            "games": 711,
+                            "share": 98.8,
+                            "positionGames": 720,
+                            "score": 44
+                          },
+                          "children": [
+                            {
+                              "san": "e5",
+                              "comment": {
+                                "en": "Repertoire move: e5, 458 master games (64%).",
+                                "es": "Jugada del repertorio: e5, 458 partidas de maestros (64%)."
+                              },
+                              "meta": {
+                                "games": 458,
+                                "share": 64.4,
+                                "positionGames": 711,
+                                "score": 36
+                              },
+                              "children": [
+                                {
+                                  "san": "Ng3",
+                                  "comment": {
+                                    "en": "Common reply: Ng3, 291 master games (64%).",
+                                    "es": "Respuesta común: Ng3, 291 partidas de maestros (64%)."
+                                  },
+                                  "meta": {
+                                    "games": 291,
+                                    "share": 63.5,
+                                    "positionGames": 458,
+                                    "score": 29
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Be6",
+                                      "comment": {
+                                        "en": "Repertoire move: Be6, 249 master games (86%).",
+                                        "es": "Jugada del repertorio: Be6, 249 partidas de maestros (86%)."
+                                      },
+                                      "meta": {
+                                        "games": 249,
+                                        "share": 85.6,
+                                        "positionGames": 291,
+                                        "score": 49
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "comment": {
+                                            "en": "Common reply: Nf3, 147 master games (59%).",
+                                            "es": "Respuesta común: Nf3, 147 partidas de maestros (59%)."
+                                          },
+                                          "meta": {
+                                            "games": 147,
+                                            "share": 59,
+                                            "positionGames": 249,
+                                            "score": 23
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "f6",
+                                              "comment": {
+                                                "en": "Repertoire move: f6, 123 master games (84%).",
+                                                "es": "Jugada del repertorio: f6, 123 partidas de maestros (84%)."
+                                              },
+                                              "meta": {
+                                                "games": 123,
+                                                "share": 83.7,
+                                                "positionGames": 147,
+                                                "score": 54
+                                              },
+                                              "children": []
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "c3",
+                                          "comment": {
+                                            "en": "Common reply: c3, 81 master games (33%).",
+                                            "es": "Respuesta común: c3, 81 partidas de maestros (33%)."
+                                          },
+                                          "meta": {
+                                            "games": 81,
+                                            "share": 32.5,
+                                            "positionGames": 249,
+                                            "score": 16
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 75 master games (16%).",
+                                    "es": "Respuesta común: Nf3, 75 partidas de maestros (16%)."
+                                  },
+                                  "meta": {
+                                    "games": 75,
+                                    "share": 16.4,
+                                    "positionGames": 458,
+                                    "score": 6
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "f6",
+                                      "comment": {
+                                        "en": "Repertoire move: f6, 31 master games (39%).",
+                                        "es": "Jugada del repertorio: f6, 31 partidas de maestros (39%)."
+                                      },
+                                      "meta": {
+                                        "games": 31,
+                                        "share": 39.2,
+                                        "positionGames": 79,
+                                        "score": 27
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d3",
+                                  "comment": {
+                                    "en": "Common reply: d3, 47 master games (10%).",
+                                    "es": "Respuesta común: d3, 47 partidas de maestros (10%)."
+                                  },
+                                  "meta": {
+                                    "games": 47,
+                                    "share": 10.3,
+                                    "positionGames": 458,
+                                    "score": 4
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "c5",
+                                      "comment": {
+                                        "en": "Repertoire move: c5, 21 master games (45%).",
+                                        "es": "Jugada del repertorio: c5, 21 partidas de maestros (45%)."
+                                      },
+                                      "meta": {
+                                        "games": 21,
+                                        "share": 44.7,
+                                        "positionGames": 47,
+                                        "score": 26
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nb1",
+                          "comment": {
+                            "en": "Common reply: Nb1, 9 master games (1%).",
+                            "es": "Respuesta común: Nb1, 9 partidas de maestros (1%)."
+                          },
+                          "meta": {
+                            "games": 9,
+                            "share": 1.3,
+                            "positionGames": 720,
+                            "score": 0
+                          },
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer-2-e5",
+      "title": "Scandinavian Defence 3",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "d5",
+              "children": [
+                {
+                  "san": "e5",
+                  "children": [
+                    {
+                      "san": "c5",
+                      "comment": {
+                        "en": "Repertoire move: c5, 72 master games (81%).",
+                        "es": "Jugada del repertorio: c5, 72 partidas de maestros (81%)."
+                      },
+                      "meta": {
+                        "games": 72,
+                        "share": 80.9,
+                        "positionGames": 89,
+                        "score": 52
+                      },
+                      "children": [
+                        {
+                          "san": "f4",
+                          "comment": {
+                            "en": "Common reply: f4, 26 master games (36%).",
+                            "es": "Respuesta común: f4, 26 partidas de maestros (36%)."
+                          },
+                          "meta": {
+                            "games": 26,
+                            "share": 36.1,
+                            "positionGames": 72,
+                            "score": 13
+                          },
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Repertoire move: Nc6, 43 master games (90%).",
+                                "es": "Jugada del repertorio: Nc6, 43 partidas de maestros (90%)."
+                              },
+                              "meta": {
+                                "games": 43,
+                                "share": 89.6,
+                                "positionGames": 48,
+                                "score": 59
+                              },
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "comment": {
+                                    "en": "Common reply: Nf3, 34 master games (79%).",
+                                    "es": "Respuesta común: Nf3, 34 partidas de maestros (79%)."
+                                  },
+                                  "meta": {
+                                    "games": 34,
+                                    "share": 79.1,
+                                    "positionGames": 43,
+                                    "score": 26
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Bg4",
+                                      "comment": {
+                                        "en": "Repertoire move: Bg4, 25 master games (71%).",
+                                        "es": "Jugada del repertorio: Bg4, 25 partidas de maestros (71%)."
+                                      },
+                                      "meta": {
+                                        "games": 25,
+                                        "share": 71.4,
+                                        "positionGames": 35,
+                                        "score": 50
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Be2",
+                                          "comment": {
+                                            "en": "Common reply: Be2, 12 master games (48%).",
+                                            "es": "Respuesta común: Be2, 12 partidas de maestros (48%)."
+                                          },
+                                          "meta": {
+                                            "games": 12,
+                                            "share": 48,
+                                            "positionGames": 25,
+                                            "score": 14
+                                          },
+                                          "children": []
+                                        },
+                                        {
+                                          "san": "c3",
+                                          "comment": {
+                                            "en": "Common reply: c3, 5 master games (20%).",
+                                            "es": "Respuesta común: c3, 5 partidas de maestros (20%)."
+                                          },
+                                          "meta": {
+                                            "games": 5,
+                                            "share": 20,
+                                            "positionGames": 25,
+                                            "score": 2
+                                          },
+                                          "children": []
+                                        },
+                                        {
+                                          "san": "h3",
+                                          "comment": {
+                                            "en": "Common reply: h3, 5 master games (20%).",
+                                            "es": "Respuesta común: h3, 5 partidas de maestros (20%)."
+                                          },
+                                          "meta": {
+                                            "games": 5,
+                                            "share": 20,
+                                            "positionGames": 25,
+                                            "score": 8
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "c3",
+                          "comment": {
+                            "en": "Common reply: c3, 13 master games (18%).",
+                            "es": "Respuesta común: c3, 13 partidas de maestros (18%)."
+                          },
+                          "meta": {
+                            "games": 13,
+                            "share": 18.1,
+                            "positionGames": 72,
+                            "score": 7
+                          },
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Repertoire move: Nc6, 23 master games (70%).",
+                                "es": "Jugada del repertorio: Nc6, 23 partidas de maestros (70%)."
+                              },
+                              "meta": {
+                                "games": 23,
+                                "share": 69.7,
+                                "positionGames": 33,
+                                "score": 56
+                              },
+                              "children": [
+                                {
+                                  "san": "d4",
+                                  "comment": {
+                                    "en": "Common reply: d4, 14 master games (61%).",
+                                    "es": "Respuesta común: d4, 14 partidas de maestros (61%)."
+                                  },
+                                  "meta": {
+                                    "games": 14,
+                                    "share": 60.9,
+                                    "positionGames": 23,
+                                    "score": 11
+                                  },
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nf3",
+                          "comment": {
+                            "en": "Common reply: Nf3, 10 master games (14%).",
+                            "es": "Respuesta común: Nf3, 10 partidas de maestros (14%)."
+                          },
+                          "meta": {
+                            "games": 10,
+                            "share": 13.9,
+                            "positionGames": 72,
+                            "score": 4
+                          },
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer-3-d4",
+      "title": "Blackmar-Diemer Gambit",
+      "tree": [
+        {
+          "san": "e4",
+          "children": [
+            {
+              "san": "d5",
+              "children": [
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "dxe4",
+                      "comment": {
+                        "en": "Repertoire move: dxe4, 235 master games (75%).",
+                        "es": "Jugada del repertorio: dxe4, 235 partidas de maestros (75%)."
+                      },
+                      "meta": {
+                        "games": 235,
+                        "share": 74.8,
+                        "positionGames": 314,
+                        "score": 46
+                      },
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "comment": {
+                            "en": "Common reply: Nc3, 229 master games (97%).",
+                            "es": "Respuesta común: Nc3, 229 partidas de maestros (97%)."
+                          },
+                          "meta": {
+                            "games": 229,
+                            "share": 97.4,
+                            "positionGames": 235,
+                            "score": 37
+                          },
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "comment": {
+                                "en": "Repertoire move: Nf6, 179 master games (78%). It reaches Blackmar-Diemer Gambit.",
+                                "es": "Jugada del repertorio: Nf6, 179 partidas de maestros (78%). Llega a Blackmar-Diemer Gambit."
+                              },
+                              "meta": {
+                                "games": 179,
+                                "share": 78.2,
+                                "opening": "Blackmar-Diemer Gambit",
+                                "positionGames": 229,
+                                "score": 50
+                              },
+                              "children": [
+                                {
+                                  "san": "f3",
+                                  "comment": {
+                                    "en": "Common reply: f3, 248 master games (92%).",
+                                    "es": "Respuesta común: f3, 248 partidas de maestros (92%)."
+                                  },
+                                  "meta": {
+                                    "games": 248,
+                                    "share": 91.5,
+                                    "positionGames": 271,
+                                    "score": 36
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "exf3",
+                                      "comment": {
+                                        "en": "Repertoire move: exf3, 248 master games (79%). It reaches Blackmar-Diemer Gambit Accepted.",
+                                        "es": "Jugada del repertorio: exf3, 248 partidas de maestros (79%). Llega a Blackmar-Diemer Gambit Accepted."
+                                      },
+                                      "meta": {
+                                        "games": 248,
+                                        "share": 78.7,
+                                        "opening": "Blackmar-Diemer Gambit Accepted",
+                                        "positionGames": 315,
+                                        "score": 48
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nxf3",
+                                          "comment": {
+                                            "en": "Common reply: Nxf3, 244 master games (98%).",
+                                            "es": "Respuesta común: Nxf3, 244 partidas de maestros (98%)."
+                                          },
+                                          "meta": {
+                                            "games": 244,
+                                            "share": 98.4,
+                                            "positionGames": 248,
+                                            "score": 38
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "g6",
+                                              "comment": {
+                                                "en": "Repertoire move: g6, 84 master games (34%). It reaches Blackmar-Diemer Gambit Accepted: Bogoljubow Defense.",
+                                                "es": "Jugada del repertorio: g6, 84 partidas de maestros (34%). Llega a Blackmar-Diemer Gambit Accepted: Bogoljubow Defense."
+                                              },
+                                              "meta": {
+                                                "games": 84,
+                                                "share": 34.3,
+                                                "opening": "Blackmar-Diemer Gambit Accepted: Bogoljubow Defense",
+                                                "positionGames": 245,
+                                                "score": 25
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Bc4",
+                                                  "comment": {
+                                                    "en": "Common reply: Bc4, 54 master games (64%).",
+                                                    "es": "Respuesta común: Bc4, 54 partidas de maestros (64%)."
+                                                  },
+                                                  "meta": {
+                                                    "games": 54,
+                                                    "share": 64.3,
+                                                    "positionGames": 84,
+                                                    "score": 17
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Bg7",
+                                                      "comment": {
+                                                        "en": "Repertoire move: Bg7, 54 master games (100%).",
+                                                        "es": "Jugada del repertorio: Bg7, 54 partidas de maestros (100%)."
+                                                      },
+                                                      "meta": {
+                                                        "games": 54,
+                                                        "share": 100,
+                                                        "positionGames": 54,
+                                                        "score": 74
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "comment": {
+                                                            "en": "Common reply: O-O, 48 master games (89%).",
+                                                            "es": "Respuesta común: O-O, 48 partidas de maestros (89%)."
+                                                          },
+                                                          "meta": {
+                                                            "games": 48,
+                                                            "share": 88.9,
+                                                            "positionGames": 54,
+                                                            "score": 23
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "O-O",
+                                                              "comment": {
+                                                                "en": "Repertoire move: O-O, 47 master games (98%).",
+                                                                "es": "Jugada del repertorio: O-O, 47 partidas de maestros (98%)."
+                                                              },
+                                                              "meta": {
+                                                                "games": 47,
+                                                                "share": 97.9,
+                                                                "positionGames": 48,
+                                                                "score": 73
+                                                              },
+                                                              "children": []
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Bf4",
+                                                  "comment": {
+                                                    "en": "Common reply: Bf4, 17 master games (20%).",
+                                                    "es": "Respuesta común: Bf4, 17 partidas de maestros (20%)."
+                                                  },
+                                                  "meta": {
+                                                    "games": 17,
+                                                    "share": 20.2,
+                                                    "positionGames": 84,
+                                                    "score": 7
+                                                  },
+                                                  "children": []
+                                                },
+                                                {
+                                                  "san": "Bg5",
+                                                  "comment": {
+                                                    "en": "Common reply: Bg5, 11 master games (13%).",
+                                                    "es": "Respuesta común: Bg5, 11 partidas de maestros (13%)."
+                                                  },
+                                                  "meta": {
+                                                    "games": 11,
+                                                    "share": 13.1,
+                                                    "positionGames": 84,
+                                                    "score": 3
+                                                  },
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Bg5",
+                                  "comment": {
+                                    "en": "Common reply: Bg5, 21 master games (8%). It reaches Blackmar-Diemer Gambit: von Popiel Gambit.",
+                                    "es": "Respuesta común: Bg5, 21 partidas de maestros (8%). Llega a Blackmar-Diemer Gambit: von Popiel Gambit."
+                                  },
+                                  "meta": {
+                                    "games": 21,
+                                    "share": 7.7,
+                                    "opening": "Blackmar-Diemer Gambit: von Popiel Gambit",
+                                    "positionGames": 271,
+                                    "score": 1
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Bf5",
+                                      "comment": {
+                                        "en": "Repertoire move: Bf5, 11 master games (52%).",
+                                        "es": "Jugada del repertorio: Bf5, 11 partidas de maestros (52%)."
+                                      },
+                                      "meta": {
+                                        "games": 11,
+                                        "share": 52.4,
+                                        "positionGames": 21,
+                                        "score": 43
+                                      },
+                                      "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ratingIndex": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -": {
+      "1000": [
+        {
+          "san": "e4",
+          "games": 1849,
+          "share": 63,
+          "white": 916,
+          "draws": 63,
+          "black": 870
+        },
+        {
+          "san": "d4",
+          "games": 675,
+          "share": 23,
+          "white": 349,
+          "draws": 18,
+          "black": 308
+        },
+        {
+          "san": "Nf3",
+          "games": 90,
+          "share": 3,
+          "white": 38,
+          "draws": 4,
+          "black": 48
+        },
+        {
+          "san": "e3",
+          "games": 64,
+          "share": 2,
+          "white": 32,
+          "draws": 3,
+          "black": 29
+        },
+        {
+          "san": "c4",
+          "games": 51,
+          "share": 2,
+          "white": 26,
+          "draws": 4,
+          "black": 21
+        }
+      ],
+      "1200": [
+        {
+          "san": "e4",
+          "games": 1559,
+          "share": 61,
+          "white": 750,
+          "draws": 36,
+          "black": 773
+        },
+        {
+          "san": "d4",
+          "games": 628,
+          "share": 25,
+          "white": 329,
+          "draws": 25,
+          "black": 274
+        },
+        {
+          "san": "e3",
+          "games": 73,
+          "share": 3,
+          "white": 40,
+          "draws": 0,
+          "black": 33
+        },
+        {
+          "san": "Nf3",
+          "games": 69,
+          "share": 3,
+          "white": 32,
+          "draws": 2,
+          "black": 35
+        },
+        {
+          "san": "c4",
+          "games": 63,
+          "share": 2,
+          "white": 25,
+          "draws": 1,
+          "black": 37
+        }
+      ],
+      "1400": [
+        {
+          "san": "e4",
+          "games": 1925,
+          "share": 58,
+          "white": 967,
+          "draws": 74,
+          "black": 884
+        },
+        {
+          "san": "d4",
+          "games": 904,
+          "share": 27,
+          "white": 470,
+          "draws": 36,
+          "black": 398
+        },
+        {
+          "san": "Nf3",
+          "games": 95,
+          "share": 3,
+          "white": 45,
+          "draws": 4,
+          "black": 46
+        },
+        {
+          "san": "c4",
+          "games": 87,
+          "share": 3,
+          "white": 50,
+          "draws": 5,
+          "black": 32
+        },
+        {
+          "san": "e3",
+          "games": 62,
+          "share": 2,
+          "white": 35,
+          "draws": 3,
+          "black": 24
+        }
+      ],
+      "1600": [
+        {
+          "san": "e4",
+          "games": 2142,
+          "share": 57,
+          "white": 1101,
+          "draws": 55,
+          "black": 986
+        },
+        {
+          "san": "d4",
+          "games": 1015,
+          "share": 27,
+          "white": 497,
+          "draws": 38,
+          "black": 480
+        },
+        {
+          "san": "c4",
+          "games": 125,
+          "share": 3,
+          "white": 66,
+          "draws": 2,
+          "black": 57
+        },
+        {
+          "san": "Nf3",
+          "games": 112,
+          "share": 3,
+          "white": 51,
+          "draws": 0,
+          "black": 61
+        },
+        {
+          "san": "g3",
+          "games": 68,
+          "share": 2,
+          "white": 40,
+          "draws": 1,
+          "black": 27
+        }
+      ],
+      "1800": [
+        {
+          "san": "e4",
+          "games": 1967,
+          "share": 56,
+          "white": 970,
+          "draws": 66,
+          "black": 931
+        },
+        {
+          "san": "d4",
+          "games": 942,
+          "share": 27,
+          "white": 452,
+          "draws": 44,
+          "black": 446
+        },
+        {
+          "san": "c4",
+          "games": 133,
+          "share": 4,
+          "white": 62,
+          "draws": 6,
+          "black": 65
+        },
+        {
+          "san": "Nf3",
+          "games": 125,
+          "share": 4,
+          "white": 57,
+          "draws": 5,
+          "black": 63
+        },
+        {
+          "san": "b3",
+          "games": 71,
+          "share": 2,
+          "white": 35,
+          "draws": 5,
+          "black": 31
+        }
+      ],
+      "2000": [
+        {
+          "san": "e4",
+          "games": 1255,
+          "share": 51,
+          "white": 672,
+          "draws": 53,
+          "black": 530
+        },
+        {
+          "san": "d4",
+          "games": 682,
+          "share": 28,
+          "white": 359,
+          "draws": 33,
+          "black": 290
+        },
+        {
+          "san": "Nf3",
+          "games": 158,
+          "share": 6,
+          "white": 86,
+          "draws": 8,
+          "black": 64
+        },
+        {
+          "san": "c4",
+          "games": 99,
+          "share": 4,
+          "white": 54,
+          "draws": 5,
+          "black": 40
+        },
+        {
+          "san": "g3",
+          "games": 59,
+          "share": 2,
+          "white": 34,
+          "draws": 3,
+          "black": 22
+        }
+      ],
+      "2200": [
+        {
+          "san": "e4",
+          "games": 604,
+          "share": 40,
+          "white": 297,
+          "draws": 41,
+          "black": 266
+        },
+        {
+          "san": "d4",
+          "games": 485,
+          "share": 32,
+          "white": 260,
+          "draws": 26,
+          "black": 199
+        },
+        {
+          "san": "Nf3",
+          "games": 134,
+          "share": 9,
+          "white": 80,
+          "draws": 10,
+          "black": 44
+        },
+        {
+          "san": "c4",
+          "games": 58,
+          "share": 4,
+          "white": 32,
+          "draws": 1,
+          "black": 25
+        },
+        {
+          "san": "b3",
+          "games": 49,
+          "share": 3,
+          "white": 23,
+          "draws": 4,
+          "black": 22
+        }
+      ]
+    },
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "1000": [
+        {
+          "san": "e5",
+          "games": 981,
+          "share": 53,
+          "white": 489,
+          "draws": 34,
+          "black": 458
+        },
+        {
+          "san": "d5",
+          "games": 241,
+          "share": 13,
+          "white": 113,
+          "draws": 7,
+          "black": 121
+        },
+        {
+          "san": "c5",
+          "games": 151,
+          "share": 8,
+          "white": 70,
+          "draws": 7,
+          "black": 74
+        },
+        {
+          "san": "c6",
+          "games": 116,
+          "share": 6,
+          "white": 63,
+          "draws": 3,
+          "black": 50
+        },
+        {
+          "san": "e6",
+          "games": 113,
+          "share": 6,
+          "white": 62,
+          "draws": 4,
+          "black": 47
+        }
+      ],
+      "1200": [
+        {
+          "san": "e5",
+          "games": 685,
+          "share": 44,
+          "white": 350,
+          "draws": 19,
+          "black": 316
+        },
+        {
+          "san": "c5",
+          "games": 208,
+          "share": 13,
+          "white": 103,
+          "draws": 7,
+          "black": 98
+        },
+        {
+          "san": "d5",
+          "games": 179,
+          "share": 12,
+          "white": 100,
+          "draws": 6,
+          "black": 73
+        },
+        {
+          "san": "e6",
+          "games": 129,
+          "share": 8,
+          "white": 56,
+          "draws": 2,
+          "black": 71
+        },
+        {
+          "san": "c6",
+          "games": 126,
+          "share": 8,
+          "white": 61,
+          "draws": 3,
+          "black": 62
+        }
+      ],
+      "1400": [
+        {
+          "san": "e5",
+          "games": 781,
+          "share": 40,
+          "white": 423,
+          "draws": 32,
+          "black": 326
+        },
+        {
+          "san": "c5",
+          "games": 273,
+          "share": 14,
+          "white": 134,
+          "draws": 8,
+          "black": 131
+        },
+        {
+          "san": "e6",
+          "games": 208,
+          "share": 11,
+          "white": 109,
+          "draws": 7,
+          "black": 92
+        },
+        {
+          "san": "d5",
+          "games": 207,
+          "share": 11,
+          "white": 92,
+          "draws": 3,
+          "black": 112
+        },
+        {
+          "san": "c6",
+          "games": 180,
+          "share": 9,
+          "white": 82,
+          "draws": 6,
+          "black": 92
+        }
+      ],
+      "1600": [
+        {
+          "san": "e5",
+          "games": 721,
+          "share": 33,
+          "white": 396,
+          "draws": 19,
+          "black": 306
+        },
+        {
+          "san": "c5",
+          "games": 432,
+          "share": 20,
+          "white": 226,
+          "draws": 13,
+          "black": 193
+        },
+        {
+          "san": "d5",
+          "games": 276,
+          "share": 13,
+          "white": 127,
+          "draws": 10,
+          "black": 139
+        },
+        {
+          "san": "c6",
+          "games": 219,
+          "share": 10,
+          "white": 114,
+          "draws": 9,
+          "black": 96
+        },
+        {
+          "san": "e6",
+          "games": 199,
+          "share": 9,
+          "white": 98,
+          "draws": 4,
+          "black": 97
+        }
+      ],
+      "1800": [
+        {
+          "san": "e5",
+          "games": 532,
+          "share": 27,
+          "white": 254,
+          "draws": 13,
+          "black": 265
+        },
+        {
+          "san": "c5",
+          "games": 410,
+          "share": 21,
+          "white": 202,
+          "draws": 15,
+          "black": 193
+        },
+        {
+          "san": "d5",
+          "games": 235,
+          "share": 12,
+          "white": 119,
+          "draws": 11,
+          "black": 105
+        },
+        {
+          "san": "c6",
+          "games": 221,
+          "share": 11,
+          "white": 87,
+          "draws": 8,
+          "black": 126
+        },
+        {
+          "san": "e6",
+          "games": 215,
+          "share": 11,
+          "white": 109,
+          "draws": 9,
+          "black": 97
+        }
+      ],
+      "2000": [
+        {
+          "san": "c5",
+          "games": 300,
+          "share": 24,
+          "white": 148,
+          "draws": 12,
+          "black": 140
+        },
+        {
+          "san": "e5",
+          "games": 245,
+          "share": 20,
+          "white": 128,
+          "draws": 14,
+          "black": 103
+        },
+        {
+          "san": "d5",
+          "games": 154,
+          "share": 13,
+          "white": 75,
+          "draws": 7,
+          "black": 72
+        },
+        {
+          "san": "c6",
+          "games": 149,
+          "share": 12,
+          "white": 86,
+          "draws": 3,
+          "black": 60
+        },
+        {
+          "san": "e6",
+          "games": 138,
+          "share": 11,
+          "white": 68,
+          "draws": 7,
+          "black": 63
+        }
+      ],
+      "2200": [
+        {
+          "san": "c5",
+          "games": 165,
+          "share": 26,
+          "white": 80,
+          "draws": 10,
+          "black": 75
+        },
+        {
+          "san": "e5",
+          "games": 105,
+          "share": 17,
+          "white": 44,
+          "draws": 11,
+          "black": 50
+        },
+        {
+          "san": "e6",
+          "games": 88,
+          "share": 14,
+          "white": 37,
+          "draws": 3,
+          "black": 48
+        },
+        {
+          "san": "c6",
+          "games": 77,
+          "share": 12,
+          "white": 40,
+          "draws": 5,
+          "black": 32
+        },
+        {
+          "san": "d6",
+          "games": 51,
+          "share": 8,
+          "white": 25,
+          "draws": 3,
+          "black": 23
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "1000": [
+        {
+          "san": "exd5",
+          "games": 108,
+          "share": 45,
+          "white": 49,
+          "draws": 4,
+          "black": 55
+        },
+        {
+          "san": "e5",
+          "games": 46,
+          "share": 19,
+          "white": 25,
+          "draws": 1,
+          "black": 20
+        },
+        {
+          "san": "Nc3",
+          "games": 24,
+          "share": 10,
+          "white": 10,
+          "draws": 0,
+          "black": 14
+        },
+        {
+          "san": "Nf3",
+          "games": 23,
+          "share": 10,
+          "white": 9,
+          "draws": 0,
+          "black": 14
+        },
+        {
+          "san": "d3",
+          "games": 10,
+          "share": 4,
+          "white": 3,
+          "draws": 1,
+          "black": 6
+        }
+      ],
+      "1200": [
+        {
+          "san": "exd5",
+          "games": 115,
+          "share": 66,
+          "white": 65,
+          "draws": 2,
+          "black": 48
+        },
+        {
+          "san": "e5",
+          "games": 33,
+          "share": 19,
+          "white": 15,
+          "draws": 0,
+          "black": 18
+        },
+        {
+          "san": "Nf3",
+          "games": 9,
+          "share": 5,
+          "white": 5,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "Nc3",
+          "games": 6,
+          "share": 3,
+          "white": 1,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "d4",
+          "games": 4,
+          "share": 2,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        }
+      ],
+      "1400": [
+        {
+          "san": "exd5",
+          "games": 152,
+          "share": 66,
+          "white": 74,
+          "draws": 3,
+          "black": 75
+        },
+        {
+          "san": "e5",
+          "games": 32,
+          "share": 14,
+          "white": 16,
+          "draws": 0,
+          "black": 16
+        },
+        {
+          "san": "Nf3",
+          "games": 17,
+          "share": 7,
+          "white": 9,
+          "draws": 0,
+          "black": 8
+        },
+        {
+          "san": "Nc3",
+          "games": 14,
+          "share": 6,
+          "white": 8,
+          "draws": 1,
+          "black": 5
+        },
+        {
+          "san": "d3",
+          "games": 8,
+          "share": 3,
+          "white": 3,
+          "draws": 0,
+          "black": 5
+        }
+      ],
+      "1600": [
+        {
+          "san": "exd5",
+          "games": 192,
+          "share": 75,
+          "white": 81,
+          "draws": 8,
+          "black": 103
+        },
+        {
+          "san": "e5",
+          "games": 17,
+          "share": 7,
+          "white": 10,
+          "draws": 1,
+          "black": 6
+        },
+        {
+          "san": "Nf3",
+          "games": 17,
+          "share": 7,
+          "white": 5,
+          "draws": 0,
+          "black": 12
+        },
+        {
+          "san": "Nc3",
+          "games": 11,
+          "share": 4,
+          "white": 5,
+          "draws": 1,
+          "black": 5
+        },
+        {
+          "san": "d4",
+          "games": 8,
+          "share": 3,
+          "white": 7,
+          "draws": 0,
+          "black": 1
+        }
+      ],
+      "1800": [
+        {
+          "san": "exd5",
+          "games": 169,
+          "share": 69,
+          "white": 84,
+          "draws": 9,
+          "black": 76
+        },
+        {
+          "san": "Nc3",
+          "games": 28,
+          "share": 11,
+          "white": 14,
+          "draws": 1,
+          "black": 13
+        },
+        {
+          "san": "Nf3",
+          "games": 12,
+          "share": 5,
+          "white": 8,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "e5",
+          "games": 12,
+          "share": 5,
+          "white": 8,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "d4",
+          "games": 12,
+          "share": 5,
+          "white": 7,
+          "draws": 0,
+          "black": 5
+        }
+      ],
+      "2000": [
+        {
+          "san": "exd5",
+          "games": 106,
+          "share": 71,
+          "white": 62,
+          "draws": 5,
+          "black": 39
+        },
+        {
+          "san": "e5",
+          "games": 12,
+          "share": 8,
+          "white": 5,
+          "draws": 1,
+          "black": 6
+        },
+        {
+          "san": "Nf3",
+          "games": 11,
+          "share": 7,
+          "white": 6,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "Nc3",
+          "games": 9,
+          "share": 6,
+          "white": 4,
+          "draws": 1,
+          "black": 4
+        },
+        {
+          "san": "d4",
+          "games": 7,
+          "share": 5,
+          "white": 4,
+          "draws": 0,
+          "black": 3
+        }
+      ],
+      "2200": [
+        {
+          "san": "exd5",
+          "games": 32,
+          "share": 70,
+          "white": 15,
+          "draws": 2,
+          "black": 15
+        },
+        {
+          "san": "Nc3",
+          "games": 6,
+          "share": 13,
+          "white": 4,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "d4",
+          "games": 5,
+          "share": 11,
+          "white": 2,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "d3",
+          "games": 2,
+          "share": 4,
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "e5",
+          "games": 1,
+          "share": 2,
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "1000": [
+        {
+          "san": "Qxd5",
+          "games": 95,
+          "share": 79,
+          "white": 43,
+          "draws": 3,
+          "black": 49
+        },
+        {
+          "san": "Nf6",
+          "games": 14,
+          "share": 12,
+          "white": 9,
+          "draws": 1,
+          "black": 4
+        },
+        {
+          "san": "e6",
+          "games": 5,
+          "share": 4,
+          "white": 2,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "c6",
+          "games": 3,
+          "share": 2,
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Nc6",
+          "games": 1,
+          "share": 1,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ],
+      "1200": [
+        {
+          "san": "Qxd5",
+          "games": 74,
+          "share": 69,
+          "white": 44,
+          "draws": 2,
+          "black": 28
+        },
+        {
+          "san": "Nf6",
+          "games": 20,
+          "share": 19,
+          "white": 13,
+          "draws": 2,
+          "black": 5
+        },
+        {
+          "san": "e6",
+          "games": 8,
+          "share": 7,
+          "white": 4,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "c6",
+          "games": 4,
+          "share": 4,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "Bf5",
+          "games": 1,
+          "share": 1,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ],
+      "1400": [
+        {
+          "san": "Qxd5",
+          "games": 102,
+          "share": 72,
+          "white": 43,
+          "draws": 0,
+          "black": 59
+        },
+        {
+          "san": "Nf6",
+          "games": 28,
+          "share": 20,
+          "white": 13,
+          "draws": 2,
+          "black": 13
+        },
+        {
+          "san": "c6",
+          "games": 4,
+          "share": 3,
+          "white": 3,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "e6",
+          "games": 4,
+          "share": 3,
+          "white": 0,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "e5",
+          "games": 3,
+          "share": 2,
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        }
+      ],
+      "1600": [
+        {
+          "san": "Qxd5",
+          "games": 132,
+          "share": 65,
+          "white": 62,
+          "draws": 6,
+          "black": 64
+        },
+        {
+          "san": "Nf6",
+          "games": 45,
+          "share": 22,
+          "white": 16,
+          "draws": 1,
+          "black": 28
+        },
+        {
+          "san": "c6",
+          "games": 11,
+          "share": 5,
+          "white": 7,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "e6",
+          "games": 11,
+          "share": 5,
+          "white": 7,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "Bg4",
+          "games": 3,
+          "share": 1,
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        }
+      ],
+      "1800": [
+        {
+          "san": "Qxd5",
+          "games": 114,
+          "share": 69,
+          "white": 63,
+          "draws": 6,
+          "black": 45
+        },
+        {
+          "san": "Nf6",
+          "games": 40,
+          "share": 24,
+          "white": 15,
+          "draws": 2,
+          "black": 23
+        },
+        {
+          "san": "c6",
+          "games": 5,
+          "share": 3,
+          "white": 4,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "e6",
+          "games": 4,
+          "share": 2,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "Bg4",
+          "games": 2,
+          "share": 1,
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        }
+      ],
+      "2000": [
+        {
+          "san": "Qxd5",
+          "games": 62,
+          "share": 60,
+          "white": 33,
+          "draws": 2,
+          "black": 27
+        },
+        {
+          "san": "Nf6",
+          "games": 22,
+          "share": 21,
+          "white": 10,
+          "draws": 3,
+          "black": 9
+        },
+        {
+          "san": "c6",
+          "games": 7,
+          "share": 7,
+          "white": 3,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "e6",
+          "games": 6,
+          "share": 6,
+          "white": 2,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "Bg4",
+          "games": 3,
+          "share": 3,
+          "white": 1,
+          "draws": 0,
+          "black": 2
+        }
+      ],
+      "2200": [
+        {
+          "san": "Qxd5",
+          "games": 20,
+          "share": 63,
+          "white": 10,
+          "draws": 2,
+          "black": 8
+        },
+        {
+          "san": "c6",
+          "games": 8,
+          "share": 25,
+          "white": 4,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "Nf6",
+          "games": 4,
+          "share": 13,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        }
+      ]
+    },
+    "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "1000": [
+        {
+          "san": "Nc3",
+          "games": 63,
+          "share": 76,
+          "white": 29,
+          "draws": 2,
+          "black": 32
+        },
+        {
+          "san": "Nf3",
+          "games": 6,
+          "share": 7,
+          "white": 1,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "Qf3",
+          "games": 6,
+          "share": 7,
+          "white": 4,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "d3",
+          "games": 3,
+          "share": 4,
+          "white": 1,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "san": "d4",
+          "games": 2,
+          "share": 2,
+          "white": 0,
+          "draws": 0,
+          "black": 2
+        }
+      ],
+      "1200": [
+        {
+          "san": "Nc3",
+          "games": 72,
+          "share": 85,
+          "white": 39,
+          "draws": 1,
+          "black": 32
+        },
+        {
+          "san": "d4",
+          "games": 5,
+          "share": 6,
+          "white": 2,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Nf3",
+          "games": 5,
+          "share": 6,
+          "white": 3,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "c4",
+          "games": 2,
+          "share": 2,
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "h3",
+          "games": 1,
+          "share": 1,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ],
+      "1400": [
+        {
+          "san": "Nc3",
+          "games": 75,
+          "share": 71,
+          "white": 36,
+          "draws": 0,
+          "black": 39
+        },
+        {
+          "san": "Nf3",
+          "games": 13,
+          "share": 12,
+          "white": 6,
+          "draws": 0,
+          "black": 7
+        },
+        {
+          "san": "d4",
+          "games": 12,
+          "share": 11,
+          "white": 6,
+          "draws": 0,
+          "black": 6
+        },
+        {
+          "san": "c4",
+          "games": 2,
+          "share": 2,
+          "white": 0,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "Qe2",
+          "games": 1,
+          "share": 1,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ],
+      "1600": [
+        {
+          "san": "Nc3",
+          "games": 91,
+          "share": 73,
+          "white": 40,
+          "draws": 3,
+          "black": 48
+        },
+        {
+          "san": "Nf3",
+          "games": 17,
+          "share": 14,
+          "white": 7,
+          "draws": 1,
+          "black": 9
+        },
+        {
+          "san": "d4",
+          "games": 14,
+          "share": 11,
+          "white": 7,
+          "draws": 1,
+          "black": 6
+        },
+        {
+          "san": "c4",
+          "games": 2,
+          "share": 2,
+          "white": 0,
+          "draws": 0,
+          "black": 2
+        }
+      ],
+      "1800": [
+        {
+          "san": "Nc3",
+          "games": 81,
+          "share": 71,
+          "white": 45,
+          "draws": 5,
+          "black": 31
+        },
+        {
+          "san": "Nf3",
+          "games": 14,
+          "share": 12,
+          "white": 8,
+          "draws": 1,
+          "black": 5
+        },
+        {
+          "san": "d4",
+          "games": 12,
+          "share": 11,
+          "white": 5,
+          "draws": 0,
+          "black": 7
+        },
+        {
+          "san": "c4",
+          "games": 5,
+          "share": 4,
+          "white": 0,
+          "draws": 1,
+          "black": 4
+        },
+        {
+          "san": "d3",
+          "games": 1,
+          "share": 1,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ],
+      "2000": [
+        {
+          "san": "Nc3",
+          "games": 43,
+          "share": 65,
+          "white": 25,
+          "draws": 1,
+          "black": 17
+        },
+        {
+          "san": "d4",
+          "games": 11,
+          "share": 17,
+          "white": 7,
+          "draws": 1,
+          "black": 3
+        },
+        {
+          "san": "Nf3",
+          "games": 9,
+          "share": 14,
+          "white": 5,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "Qe2",
+          "games": 2,
+          "share": 3,
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "h3",
+          "games": 1,
+          "share": 2,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ],
+      "2200": [
+        {
+          "san": "Nc3",
+          "games": 19,
+          "share": 90,
+          "white": 9,
+          "draws": 2,
+          "black": 8
+        },
+        {
+          "san": "Nf3",
+          "games": 1,
+          "share": 5,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "c4",
+          "games": 1,
+          "share": 5,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq -": {
+      "1000": [
+        {
+          "san": "Qd8",
+          "games": 23,
+          "share": 32,
+          "white": 10,
+          "draws": 1,
+          "black": 12
+        },
+        {
+          "san": "Qe6+",
+          "games": 18,
+          "share": 25,
+          "white": 7,
+          "draws": 1,
+          "black": 10
+        },
+        {
+          "san": "Qa5",
+          "games": 17,
+          "share": 24,
+          "white": 9,
+          "draws": 0,
+          "black": 8
+        },
+        {
+          "san": "Qe5+",
+          "games": 8,
+          "share": 11,
+          "white": 6,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "Qc6",
+          "games": 1,
+          "share": 1,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ],
+      "1200": [
+        {
+          "san": "Qd8",
+          "games": 23,
+          "share": 37,
+          "white": 14,
+          "draws": 0,
+          "black": 9
+        },
+        {
+          "san": "Qe6+",
+          "games": 17,
+          "share": 27,
+          "white": 11,
+          "draws": 0,
+          "black": 6
+        },
+        {
+          "san": "Qa5",
+          "games": 14,
+          "share": 22,
+          "white": 10,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "Qe5+",
+          "games": 5,
+          "share": 8,
+          "white": 2,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Qd6",
+          "games": 3,
+          "share": 5,
+          "white": 1,
+          "draws": 1,
+          "black": 1
+        }
+      ],
+      "1400": [
+        {
+          "san": "Qd8",
+          "games": 30,
+          "share": 40,
+          "white": 18,
+          "draws": 0,
+          "black": 12
+        },
+        {
+          "san": "Qa5",
+          "games": 28,
+          "share": 37,
+          "white": 11,
+          "draws": 0,
+          "black": 17
+        },
+        {
+          "san": "Qe5+",
+          "games": 8,
+          "share": 11,
+          "white": 1,
+          "draws": 0,
+          "black": 7
+        },
+        {
+          "san": "Qe6+",
+          "games": 5,
+          "share": 7,
+          "white": 0,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "Qd6",
+          "games": 1,
+          "share": 1,
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ],
+      "1600": [
+        {
+          "san": "Qd8",
+          "games": 53,
+          "share": 52,
+          "white": 26,
+          "draws": 3,
+          "black": 24
+        },
+        {
+          "san": "Qa5",
+          "games": 24,
+          "share": 24,
+          "white": 13,
+          "draws": 0,
+          "black": 11
+        },
+        {
+          "san": "Qe6+",
+          "games": 12,
+          "share": 12,
+          "white": 7,
+          "draws": 1,
+          "black": 4
+        },
+        {
+          "san": "Qe5+",
+          "games": 6,
+          "share": 6,
+          "white": 3,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Qd6",
+          "games": 4,
+          "share": 4,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        }
+      ],
+      "1800": [
+        {
+          "san": "Qd8",
+          "games": 35,
+          "share": 45,
+          "white": 16,
+          "draws": 2,
+          "black": 17
+        },
+        {
+          "san": "Qa5",
+          "games": 23,
+          "share": 30,
+          "white": 14,
+          "draws": 1,
+          "black": 8
+        },
+        {
+          "san": "Qe6+",
+          "games": 7,
+          "share": 9,
+          "white": 3,
+          "draws": 1,
+          "black": 3
+        },
+        {
+          "san": "Qd6",
+          "games": 6,
+          "share": 8,
+          "white": 5,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Qe5+",
+          "games": 5,
+          "share": 6,
+          "white": 5,
+          "draws": 0,
+          "black": 0
+        }
+      ],
+      "2000": [
+        {
+          "san": "Qa5",
+          "games": 17,
+          "share": 41,
+          "white": 9,
+          "draws": 1,
+          "black": 7
+        },
+        {
+          "san": "Qd8",
+          "games": 11,
+          "share": 27,
+          "white": 6,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "Qd6",
+          "games": 6,
+          "share": 15,
+          "white": 2,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "Qe6+",
+          "games": 4,
+          "share": 10,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "Qxg2",
+          "games": 1,
+          "share": 2,
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq -": {
+      "1200": [
+        {
+          "san": "Nf3",
+          "games": 9,
+          "share": 45,
+          "white": 8,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "d4",
+          "games": 7,
+          "share": 35,
+          "white": 3,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "d3",
+          "games": 2,
+          "share": 10,
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Qf3",
+          "games": 1,
+          "share": 5,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "Bc4",
+          "games": 1,
+          "share": 5,
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ],
+      "1400": [
+        {
+          "san": "Nf3",
+          "games": 8,
+          "share": 32,
+          "white": 2,
+          "draws": 0,
+          "black": 6
+        },
+        {
+          "san": "d4",
+          "games": 7,
+          "share": 28,
+          "white": 4,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "d3",
+          "games": 6,
+          "share": 24,
+          "white": 5,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Bc4",
+          "games": 2,
+          "share": 8,
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "b4",
+          "games": 1,
+          "share": 4,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ],
+      "1600": [
+        {
+          "san": "d4",
+          "games": 13,
+          "share": 52,
+          "white": 5,
+          "draws": 0,
+          "black": 8
+        },
+        {
+          "san": "Nf3",
+          "games": 8,
+          "share": 32,
+          "white": 3,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "Bc4",
+          "games": 3,
+          "share": 12,
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "f4",
+          "games": 1,
+          "share": 4,
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ],
+      "1800": [
+        {
+          "san": "Nf3",
+          "games": 9,
+          "share": 43,
+          "white": 6,
+          "draws": 1,
+          "black": 2
+        },
+        {
+          "san": "d4",
+          "games": 6,
+          "share": 29,
+          "white": 3,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "b4",
+          "games": 2,
+          "share": 10,
+          "white": 2,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "d3",
+          "games": 2,
+          "share": 10,
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Bc4",
+          "games": 1,
+          "share": 5,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq -": {
+      "1800": [
+        {
+          "san": "d4",
+          "games": 12,
+          "share": 48,
+          "white": 6,
+          "draws": 0,
+          "black": 6
+        },
+        {
+          "san": "dxe4",
+          "games": 12,
+          "share": 48,
+          "white": 4,
+          "draws": 1,
+          "black": 7
+        },
+        {
+          "san": "Kd7",
+          "games": 1,
+          "share": 4,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "1000": [
+        {
+          "san": "Nc6",
+          "games": 17,
+          "share": 39,
+          "white": 9,
+          "draws": 0,
+          "black": 8
+        },
+        {
+          "san": "d4",
+          "games": 7,
+          "share": 16,
+          "white": 3,
+          "draws": 1,
+          "black": 3
+        },
+        {
+          "san": "f6",
+          "games": 6,
+          "share": 14,
+          "white": 5,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "c5",
+          "games": 4,
+          "share": 9,
+          "white": 1,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Bf5",
+          "games": 3,
+          "share": 7,
+          "white": 1,
+          "draws": 0,
+          "black": 2
+        }
+      ],
+      "1200": [
+        {
+          "san": "c5",
+          "games": 8,
+          "share": 21,
+          "white": 5,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "e6",
+          "games": 7,
+          "share": 18,
+          "white": 2,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "d4",
+          "games": 7,
+          "share": 18,
+          "white": 4,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Nc6",
+          "games": 6,
+          "share": 15,
+          "white": 2,
+          "draws": 0,
+          "black": 4
+        },
+        {
+          "san": "f6",
+          "games": 5,
+          "share": 13,
+          "white": 5,
+          "draws": 0,
+          "black": 0
+        }
+      ],
+      "1400": [
+        {
+          "san": "d4",
+          "games": 7,
+          "share": 27,
+          "white": 4,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Bf5",
+          "games": 5,
+          "share": 19,
+          "white": 2,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Nc6",
+          "games": 4,
+          "share": 15,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "e6",
+          "games": 4,
+          "share": 15,
+          "white": 2,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "c5",
+          "games": 4,
+          "share": 15,
+          "white": 1,
+          "draws": 0,
+          "black": 3
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/3PP3/8/PPP2PPP/RNBQKBNR b KQkq -": {
+      "1800": [
+        {
+          "san": "dxe4",
+          "games": 21,
+          "share": 81,
+          "white": 11,
+          "draws": 0,
+          "black": 10
+        },
+        {
+          "san": "c6",
+          "games": 3,
+          "share": 12,
+          "white": 2,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "san": "Nc6",
+          "games": 1,
+          "share": 4,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "san": "c5",
+          "games": 1,
+          "share": 4,
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq -": {
+      "1800": [
+        {
+          "san": "Nc3",
+          "games": 10,
+          "share": 50,
+          "white": 5,
+          "draws": 0,
+          "black": 5
+        },
+        {
+          "san": "f3",
+          "games": 6,
+          "share": 30,
+          "white": 4,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "san": "Bc4",
+          "games": 3,
+          "share": 15,
+          "white": 0,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "san": "Be3",
+          "games": 1,
+          "share": 5,
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    }
+  },
+  "traps": [
+    {
+      "id": "scandinavian-d4fe4b4b67",
+      "move": "Nf3",
+      "line": [
+        "e4",
+        "d5",
+        "Nc3",
+        "d4",
+        "Nce2",
+        "e5",
+        "Nf3",
+        "f6"
+      ],
+      "punish": [
+        "f6"
+      ],
+      "games": 75,
+      "share": 16.4,
+      "score": 6,
+      "bestScore": 29
+    },
+    {
+      "id": "scandinavian-254063e767",
+      "move": "Bc4",
+      "line": [
+        "e4",
+        "d5",
+        "exd5",
+        "Qxd5",
+        "Nc3",
+        "Qa5",
+        "Bc4",
+        "Nf6"
+      ],
+      "punish": [
+        "Nf6"
+      ],
+      "games": 696,
+      "share": 8.7,
+      "score": 5,
+      "bestScore": 45
+    },
+    {
+      "id": "scandinavian-4ed6e07700",
+      "move": "Nf3",
+      "line": [
+        "e4",
+        "d5",
+        "exd5",
+        "Qxd5",
+        "Nf3",
+        "Bg4",
+        "Be2"
+      ],
+      "punish": [
+        "Bg4",
+        "Be2"
+      ],
+      "games": 1219,
+      "share": 7.2,
+      "score": 4,
+      "bestScore": 52
+    },
+    {
+      "id": "scandinavian-164ceb53eb",
+      "move": "Nf3",
+      "line": [
+        "e4",
+        "d5",
+        "exd5",
+        "Qxd5",
+        "Nc3",
+        "Qa5",
+        "Nf3"
+      ],
+      "punish": [],
+      "games": 675,
+      "share": 8.5,
+      "score": 5,
+      "bestScore": 45
+    }
+  ]
+}

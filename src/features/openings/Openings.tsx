@@ -19,9 +19,11 @@ import { db, type RepertoireRow } from '../../db/db'
 import { stamp } from '../../db/stamp'
 import { fmtCompact } from '../../i18n/format'
 import { MoveNav } from '../analysis/MoveNav'
+import OpeningLibrary from './OpeningLibrary'
+import type { PackColor } from './packCatalog'
 
-type Tab = 'explorer' | 'repertoire'
-const TABS: readonly Tab[] = ['explorer', 'repertoire']
+type Tab = 'explorer' | 'repertoire' | 'library'
+const TABS: readonly Tab[] = ['explorer', 'repertoire', 'library']
 
 export default function Openings() {
   const { t } = useTranslation()
@@ -129,6 +131,7 @@ export default function Openings() {
                 options={[
                   { value: 'explorer', label: t('openings.explorer') },
                   { value: 'repertoire', label: t('openings.trainer') },
+                  { value: 'library', label: t('openingLib.tab') },
                 ]}
               />
             </div>
@@ -220,6 +223,13 @@ export default function Openings() {
                 </div>
                 <MoveList sans={game.sans} ply={game.ply} onSelect={game.goto} className="max-h-28 border-t border-line py-1" />
               </>
+            ) : tab === 'library' ? (
+              <OpeningLibrary
+                onShow={(sans: string[], color: PackColor) => {
+                  game.replay(sans)
+                  setOrientation(color)
+                }}
+              />
             ) : (
               <RepertoirePanel
                 onShow={(line, color) => {
