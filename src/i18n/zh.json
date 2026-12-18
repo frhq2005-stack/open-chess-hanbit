@@ -1177,5 +1177,22 @@
       "games": "找到了账号，但无法读取最近的对局。"
     },
     "lichessToken": "导入 Lichess 对局需要在设置中填写个人 token。"
+  },
+  "endgames": {
+    "title": "残局",
+    "intro": "必备残局技巧，包含课程与练习关卡。",
+    "lesson": "课程",
+    "level": "第 {{n}} 关",
+    "done": "完成",
+    "completed": "已完成！",
+    "backToAll": "全部残局",
+    "notFound": "未找到残局",
+    "goal": {
+      "mate": "将死",
+      "win": "取胜",
+      "draw": "守和",
+      "promote": "升变",
+      "pawn": "赢兵"
+    }
   }
 }

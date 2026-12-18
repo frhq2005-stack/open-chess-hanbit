@@ -1177,5 +1177,22 @@
       "games": "Hesap bulundu ama son oyunları okunamadı."
     },
     "lichessToken": "Lichess oyunları için Ayarlar’da kişisel bir token gerekir."
+  },
+  "endgames": {
+    "title": "Oyun sonları",
+    "intro": "Temel oyun sonu teknikleri, dersler ve pratik seviyeleriyle.",
+    "lesson": "Ders",
+    "level": "Seviye {{n}}",
+    "done": "Bitti",
+    "completed": "Tamamlandı!",
+    "backToAll": "Tüm oyun sonları",
+    "notFound": "Oyun sonu bulunamadı",
+    "goal": {
+      "mate": "Şah mat",
+      "win": "Kazan",
+      "draw": "Berabere tut",
+      "promote": "Terfi",
+      "pawn": "Piyonu kazan"
+    }
   }
 }

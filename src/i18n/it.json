@@ -1177,5 +1177,22 @@
       "games": "L’account è stato trovato, ma non è stato possibile leggere le partite recenti."
     },
     "lichessToken": "Le partite Lichess richiedono un token personale nelle Impostazioni."
+  },
+  "endgames": {
+    "title": "Finali",
+    "intro": "Le tecniche essenziali dei finali, con lezioni e livelli di pratica.",
+    "lesson": "Lezione",
+    "level": "Livello {{n}}",
+    "done": "Fatto",
+    "completed": "Completato!",
+    "backToAll": "Tutti i finali",
+    "notFound": "Finale non trovato",
+    "goal": {
+      "mate": "Scacco matto",
+      "win": "Vincere",
+      "draw": "Pattare",
+      "promote": "Promozione",
+      "pawn": "Vincere il pedone"
+    }
   }
 }

@@ -22,6 +22,8 @@ const PuzzleMistakes = lazy(() => import('../features/puzzles/PuzzleMistakes'))
 const Openings = lazy(() => import('../features/openings/Openings'))
 const OpeningTrainer = lazy(() => import('../features/openings/OpeningTrainer'))
 const Lessons = lazy(() => import('../features/lessons/Lessons'))
+const Endgames = lazy(() => import('../features/endgames/Endgames'))
+const EndgamePlayer = lazy(() => import('../features/endgames/EndgamePlayer'))
 const LessonPlayer = lazy(() => import('../features/lessons/LessonPlayer'))
 const Analysis = lazy(() => import('../features/analysis/Analysis'))
 const Games = lazy(() => import('../features/profile/Games'))
@@ -75,6 +77,7 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'puzzles', element: page(PuzzlesHub), title: 'nav.puzzles', skeleton: 'hub', nav: { label: 'nav.puzzles', icon: 'puzzles', group: 'progress', mobile: 'bar' } },
   { path: 'lessons', element: page(Lessons), title: 'nav.learn', skeleton: 'hub', nav: { label: 'nav.learn', icon: 'learn', group: 'learn', mobile: 'bar' } },
   { path: 'openings', element: page(Openings), title: 'nav.openings', skeleton: 'board', nav: { label: 'nav.openings', icon: 'openings', group: 'learn', mobile: 'more' } },
+  { path: 'endgames', element: page(Endgames), title: 'endgames.title', skeleton: 'hub', nav: { label: 'endgames.title', icon: 'trophy', group: 'learn', mobile: 'more' } },
   { path: 'analysis', element: page(Analysis), title: 'nav.analysis', skeleton: 'board', nav: { label: 'nav.analysis', icon: 'analysis', group: 'play', mobile: 'more' } },
   { path: 'games', element: page(Games), title: 'nav.games', skeleton: 'hub', nav: { label: 'nav.games', icon: 'games', group: 'progress', mobile: 'more' } },
   { path: 'import', element: page(Import), title: 'nav.import', skeleton: 'hub', nav: { label: 'nav.import', icon: 'import', group: 'progress', mobile: 'more' } },
@@ -110,6 +113,7 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'openings/trainer/:color', element: page(OpeningTrainer), title: 'openings.trainer', section: '/openings', skeleton: 'board' },
   // the lesson's name is in lessonData, which stays in the lesson chunk: the shell reads it from the h1
   { path: 'lessons/:id', element: page(LessonRoute), title: 'nav.learn', titleFromHeading: true, section: '/lessons', skeleton: 'board' },
+  { path: 'endgames/:id', element: page(EndgamePlayer), title: 'endgames.title', titleFromHeading: true, section: '/endgames', skeleton: 'board' },
   { path: '*', element: page(NotFound), skeleton: 'hub' },
 ]
 

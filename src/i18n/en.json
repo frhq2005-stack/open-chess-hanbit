@@ -1177,5 +1177,22 @@
       "games": "The account was found, but its recent games could not be read."
     },
     "lichessToken": "Lichess games need a personal token from Settings."
+  },
+  "endgames": {
+    "title": "Endgames",
+    "intro": "The essential endgame techniques, with lessons and practice levels.",
+    "lesson": "Lesson",
+    "level": "Level {{n}}",
+    "done": "Done",
+    "completed": "Completed!",
+    "backToAll": "All endgames",
+    "notFound": "Endgame not found",
+    "goal": {
+      "mate": "Checkmate",
+      "win": "Win",
+      "draw": "Hold the draw",
+      "promote": "Promotion",
+      "pawn": "Win the pawn"
+    }
   }
 }
