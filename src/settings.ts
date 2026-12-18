@@ -75,7 +75,7 @@ export const useSettings = create<Settings>()(
     (set) => ({
       lang: detectLang(),
       theme: 'system',
-      board: 'green',
+      board: 'purple',
       pieces: 'staunty',
       sound: true,
       soundSet: 'wood',

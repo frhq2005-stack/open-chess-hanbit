@@ -13,7 +13,7 @@ export function NotFound({ title, body, action }: { title?: string; body?: React
   const heading = title ?? t('common.notFoundTitle')
   // a passive effect runs after Layout's layout-effect title, so this one wins
   useEffect(() => {
-    document.title = `${heading} · Open Chess`
+    document.title = `${heading} · Hanbit Chess`
   }, [heading, pathname])
   return (
     <div className="mx-auto max-w-2xl pb-8">

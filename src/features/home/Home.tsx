@@ -5,7 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { DownloadSimple, GithubLogo } from '@phosphor-icons/react'
 import { PieceIcon } from '../../board/PieceIcon'
 import { Board } from '../../board/Board'
-import { EmptyState, ErrorNotice, LinkCard, LinkRow, Panel, RowChevron, SectionTitle, Skeleton, SkeletonRows, SkeletonText, useNow } from '../../ui/kit'
+import { EmptyState, ErrorNotice, ExternalLink, LinkCard, LinkRow, Panel, RowChevron, SectionTitle, Skeleton, SkeletonRows, SkeletonText, useNow } from '../../ui/kit'
 import { Logo } from '../../ui/Logo'
 import { db, kvGet } from '../../db/db'
 import { gamesSince, useRecentGames } from '../../db/games'
@@ -157,9 +157,9 @@ export function Home() {
           )}
           <p className="px-1 text-sm text-fg-3">
             {t('home.openSource')}{' '}
-            <a href={REPO_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-fg-2 underline underline-offset-2 hover:text-fg">
+            <ExternalLink href={REPO_URL} className="inline-flex items-center gap-1 font-semibold text-fg-2 underline underline-offset-2 hover:text-fg">
               <GithubLogo size={15} weight="fill" /> {t('home.star')}
-            </a>
+            </ExternalLink>
           </p>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DownloadSimple, Eye, EyeSlash } from '@phosphor-icons/react'
-import { LinkRow, PageHeader, Panel, Segmented, Toggle } from '../../ui/kit'
+import { ExternalLink, LinkRow, PageHeader, Panel, Segmented, Toggle } from '../../ui/kit'
 import { useSettings, BOARD_THEMES, PIECE_SETS, SOUND_SETS, LANGS, LANG_NAMES } from '../../settings'
 import { play, preloadSounds } from '../../chess/sounds'
 import { REPO_URL } from '../../ui/links'
@@ -175,9 +175,9 @@ export default function SettingsPage() {
             </div>
             <p className="mt-1 text-sm text-fg-3">
               {t('settings.lichessTokenHelp')}{' '}
-              <a href="https://lichess.org/account/oauth/token" target="_blank" rel="noreferrer" className="font-semibold text-accent underline underline-offset-2">
+              <ExternalLink href="https://lichess.org/account/oauth/token" className="font-semibold text-accent underline underline-offset-2">
                 lichess.org/account/oauth/token
-              </a>
+              </ExternalLink>
             </p>
           </div>
         </Panel>
@@ -193,9 +193,9 @@ export default function SettingsPage() {
 
         <p className="px-1 text-sm text-fg-3">
           {t('settings.about')}{' '}
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="font-semibold text-accent underline underline-offset-2">
+          <ExternalLink href={REPO_URL} className="font-semibold text-accent underline underline-offset-2">
             {t('settings.source')}
-          </a>
+          </ExternalLink>
         </p>
       </div>
     </div>

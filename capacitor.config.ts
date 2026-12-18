@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   appId: 'com.openchess.app',
-  appName: 'Open Chess',
+  appName: 'Hanbit Chess',
   webDir: 'dist',
   backgroundColor: '#302e2b',
   plugins: {

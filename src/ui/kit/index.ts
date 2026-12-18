@@ -2,6 +2,7 @@
 // share only among themselves (the toast layer, the confirm host) stays out of this list.
 
 export { overlayOpen, closeTopOverlay, useDismiss, focusPageHeading } from './overlay'
+export { ExternalLink } from './links'
 export { previousIsInApp, PageHeader, Panel, SectionTitle, RowChevron, ShowMore, ErrorNotice, LinkCard, LinkRow, ProgressBar, Segmented, Toggle, EmptyState } from './layout'
 export { Sheet, ConfirmSheet, confirmSheet } from './sheet'
 export { useToasts, toast, Toaster } from './toast'
