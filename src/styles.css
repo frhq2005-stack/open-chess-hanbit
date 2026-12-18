@@ -7,75 +7,75 @@
 /* Tokens. Dark is the default; light follows the same hierarchy. */
 :root {
   color-scheme: dark;
-  --bg: #302e2b;
-  --bg-rail: #262421;
-  --panel: #262522;
-  --panel-2: #21201d;
-  --raise: #3c3a37;
-  --raise-2: #4b4847;
-  --line: #3f3d3a;
+  --bg: #0b0910;
+  --bg-rail: #100d17;
+  --panel: #15111f;
+  --panel-2: #1b1627;
+  --raise: #241c33;
+  --raise-2: #302441;
+  --line: #352a45;
   /* borders of fields and the off switch track: at least 3:1 against --panel-2, --panel and --bg */
-  --line-strong: #7d7973;
-  --text: #f1f0ef;
-  --text-2: #c3c2c1;
-  --text-3: #989795;
-  --accent: #81b64c;
-  --accent-hi: #95c75e;
-  --accent-lo: #45753c;
+  --line-strong: #75648d;
+  --text: #f0edf5;
+  --text-2: #c0b8cc;
+  --text-3: #a39aaf;
+  --accent: #8b5cf6;
+  --accent-hi: #a078ff;
+  --accent-lo: #7042d8;
   --on-accent: #ffffff;
-  --danger: #e35d4b;
+  --danger: #e47783;
   /* backgrounds behind white text that must stay readable (toasts): >= 4.5:1 */
-  --success-strong: #4e8228;
-  --danger-strong: #c8432f;
-  --warn: #f2b43c;
+  --success-strong: #3e8f67;
+  --danger-strong: #b94b5a;
+  --warn: #e6b86c;
   /* result labels on a tinted background: >= 4.5:1 */
-  --win-text: #9fd46a;
-  --loss-text: #f08a7c;
+  --win-text: #86d7aa;
+  --loss-text: #f09aa4;
   /* marks that carry meaning (chart lines, progress fills): >= 3:1 on the panels */
-  --accent-mark: var(--accent);
+  --accent-mark: #a078ff;
   /* text that names a move quality: >= 4.5:1 on the panels */
-  --q-brilliant-text: #caa9fa;
-  --q-great-text: #8fbaf5;
-  --q-best-text: #77c89f;
-  --q-excellent-text: #81c975;
-  --q-good-text: #a9bcad;
-  --q-book-text: #cbb39c;
-  --q-inaccuracy-text: #e8ae23;
-  --q-mistake-text: #f2a773;
-  --q-miss-text: #efa1ba;
-  --q-blunder-text: #e7a7a5;
-  --q-forced-text: #afb8c4;
+  --q-brilliant-text: #d0b8ff;
+  --q-great-text: #9cc0ff;
+  --q-best-text: #86d7aa;
+  --q-excellent-text: #9dd98a;
+  --q-good-text: #b8c9bc;
+  --q-book-text: #d6c2a6;
+  --q-inaccuracy-text: #f0c97a;
+  --q-mistake-text: #f2b48a;
+  --q-miss-text: #f0afc3;
+  --q-blunder-text: #f0a8ae;
+  --q-forced-text: #b9c2cf;
   /* light text on dark reads heavier: the heaviest weight drops a little in the dark theme */
   --w-heavy: 760;
 
   /* Move-quality vocabulary */
   --q-brilliant: #9b5cf6;
-  --q-great: #2f80ed;
-  --q-best: #14a05a;
-  --q-excellent: #4db33d;
-  --q-good: #7c9a82;
-  --q-book: #a9825c;
-  --q-inaccuracy: #e5a50a;
-  --q-mistake: #ea6c15;
-  --q-miss: #db2a62;
-  --q-blunder: #c4231e;
+  --q-great: #4a8fe7;
+  --q-best: #4fa77a;
+  --q-excellent: #70c99a;
+  --q-good: #8fa79a;
+  --q-book: #b89a78;
+  --q-inaccuracy: #e6b86c;
+  --q-mistake: #e89a63;
+  --q-miss: #d86c8a;
+  --q-blunder: #e47783;
   --q-forced: #8a96a8;
 
   /* Board: the square colours are set per theme via data-board, below */
-  --sq-last: rgba(255, 255, 51, 0.42);
-  --sq-check: rgba(235, 60, 50, 0.85);
+  --sq-last: #a78bfa6b;
+  --sq-check: #d65b70d9;
 
   /* The two sides, as chess shows them whatever the theme: clocks, eval bars and chips, accuracy */
-  --side-white: #f1f1f1;
-  --side-white-fg: #262421;
-  --side-black: #1b1a18;
-  --eval-track: #403d39;
+  --side-white: #f0edf5;
+  --side-white-fg: #1b1627;
+  --side-black: #1b1627;
+  --eval-track: #302441;
   /* a drawn result: the draw segment of result bars */
-  --side-draw: #8b8987;
+  --side-draw: #898095;
   /* old name, still read by a few components */
   /* the promotion picker sits on the board, so it keeps a light ground in both themes */
-  --promo-bg: #f2f1ee;
-  --promo-hover: #dddddd;
+  --promo-bg: #f0edf5;
+  --promo-hover: #ddd6ea;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -100,53 +100,63 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f1f0ee;
+  --bg: #f6f4fa;
   --bg-rail: #ffffff;
   --panel: #ffffff;
-  --panel-2: #f7f6f4;
-  --raise: #e8e6e3;
-  --raise-2: #dcdad6;
-  --line: #e0ddd9;
-  --line-strong: #858179;
-  --win-text: #3d6b1f;
-  --loss-text: #a8321f;
-  --accent-mark: #4e8228;
-  --q-brilliant-text: #7e4bc7;
-  --q-great-text: #2666be;
-  --q-best-text: #0f7643;
-  --q-excellent-text: #327428;
-  --q-good-text: #576c5b;
+  --panel-2: #f2eff7;
+  --raise: #e8e2f2;
+  --raise-2: #ddd4ea;
+  --line: #d8d0e4;
+  --line-strong: #7a6a90;
+  --win-text: #2f7a57;
+  --loss-text: #b94b5a;
+  --accent-mark: #7042d8;
+  --q-brilliant-text: #6d42c2;
+  --q-great-text: #2f66b8;
+  --q-best-text: #2f7a57;
+  --q-excellent-text: #4a8a3f;
+  --q-good-text: #5f6f66;
   --q-book-text: #7f6245;
-  --q-inaccuracy-text: #876106;
-  --q-mistake-text: #a64d0f;
-  --q-miss-text: #c32557;
-  --q-blunder-text: #c4231e;
+  --q-inaccuracy-text: #9a7000;
+  --q-mistake-text: #b85f2a;
+  --q-miss-text: #c04a70;
+  --q-blunder-text: #c24a59;
   --q-forced-text: #5f6874;
   --w-heavy: 800;
-  --text: #22201d;
-  --text-2: #4c4a47;
-  --text-3: #6f6c68;
+  --text: #1e1828;
+  --text-2: #4a4258;
+  --text-3: #6e657c;
+  --side-white: #f7f5fb;
+  --side-white-fg: #1e1828;
+  --side-black: #2a2236;
+  --eval-track: #ddd4ea;
+  --side-draw: #8a8296;
 }
 
-/* Opt-in: chess.com's green with white text is 2.4:1; these tones reach WCAG AA */
+/* Opt-in: stronger tones for the accent and the muted text, reaching WCAG AA */
 :root[data-contrast='high'] {
-  --accent: #4e8228;
-  --accent-hi: #5a8f2e;
-  --accent-lo: #33561a;
-  --danger: #c8432f;
-  --text-3: #b0afad;
+  --accent: #a078ff;
+  --accent-hi: #b69aff;
+  --accent-lo: #7c5cdb;
+  --danger: #f08a96;
+  --text-3: #c0b8cc;
+  --line: #4c3b61;
 }
 :root[data-theme='light'][data-contrast='high'] {
-  --text-3: #55524e;
+  --accent: #6a3dd6;
+  --accent-hi: #7c54e0;
+  --accent-lo: #5830b8;
+  --text-3: #4a4258;
+  --line: #beb0d2;
 }
 
 /* Board themes (BOARD_THEMES in settings.ts). Any element may carry data-board, e.g. a swatch in Settings;
-   green is also the default. */
-:root, [data-board='green'] { --sq-light: #ebecd0; --sq-dark: #739552; }
+   purple is also the default. */
+:root, [data-board='purple'] { --sq-light: #c4b8d5; --sq-dark: #55416f; }
+[data-board='green'] { --sq-light: #ebecd0; --sq-dark: #739552; }
 [data-board='brown'] { --sq-light: #f0d9b5; --sq-dark: #b58863; }
 [data-board='blue'] { --sq-light: #dee3e6; --sq-dark: #8ca2ad; }
 [data-board='gray'] { --sq-light: #d9d9d9; --sq-dark: #a1a1a1; }
-[data-board='purple'] { --sq-light: #e8e1ef; --sq-dark: #9a7fb3; }
 
 @theme inline {
   --color-bg: var(--bg);

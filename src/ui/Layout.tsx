@@ -7,12 +7,15 @@ import { AppIcon } from './AppIcon'
 import { BoardScreenSkeleton, HubSkeleton, SetupSkeleton, useDismiss } from './kit'
 import { ErrorBoundary } from './ErrorBoundary'
 import { useRouteChange } from './useRouteChange'
-import { NAV_ROUTES, navItemFor, skeletonFor, type NavItem } from './routes'
+import { NAV_GROUPS, NAV_ROUTES, navItemFor, skeletonFor, type NavItem } from './routes'
 
-const railTop = NAV_ROUTES.filter((i) => i.rail === 'top')
-const railBottom = NAV_ROUTES.filter((i) => i.rail === 'bottom')
+const railHome = NAV_ROUTES.filter((i) => !i.group)
+const groups = NAV_GROUPS.map((group) => ({ group, items: NAV_ROUTES.filter((i) => i.group === group) }))
 const mobileMain = NAV_ROUTES.filter((i) => i.mobile === 'bar')
 const mobileMore = NAV_ROUTES.filter((i) => i.mobile === 'more')
+const moreGroups = groups
+  .map(({ group, items }) => ({ group, items: items.filter((i) => i.mobile === 'more') }))
+  .filter(({ items }) => items.length)
 
 /** The placeholder shown while a screen's code loads: the shape of the screen it stands in for. */
 function Fallback({ kind }: { kind: ReturnType<typeof skeletonFor> }) {
@@ -76,16 +79,19 @@ export function Layout() {
       <nav className="hidden w-[168px] shrink-0 flex-col overflow-y-auto bg-rail py-3 lg:flex" aria-label={t('nav.main')}>
         <Link to="/" className="mb-2 flex items-center gap-2 px-3 py-2">
           <Logo size={30} />
-          <span className="whitespace-nowrap text-lg font-extrabold">Open Chess</span>
+          <span className="whitespace-nowrap text-lg font-extrabold">Hanbit Chess</span>
         </Link>
-        {railTop.map((i) => (
+        {railHome.map((i) => (
           <RailLink key={i.to} item={i} current={i.to === current} />
         ))}
-        <div className="mt-auto pt-3">
-          {railBottom.map((i) => (
-            <RailLink key={i.to} item={i} current={i.to === current} />
-          ))}
-        </div>
+        {groups.map(({ group, items }) => (
+          <div key={group} className={group === 'settings' ? 'mt-auto pt-4' : 'mt-4'}>
+            <p className="px-5 pb-1 text-xs font-bold uppercase tracking-wide text-fg-3">{t(`nav.${group}`)}</p>
+            {items.map((i) => (
+              <RailLink key={i.to} item={i} current={i.to === current} />
+            ))}
+          </div>
+        ))}
       </nav>
 
       <main ref={main} id="main" tabIndex={-1} className="app-main min-w-0 flex-1 overflow-y-auto">
@@ -150,25 +156,32 @@ export function Layout() {
         }}
       >
         <ul className="flex flex-col gap-1 p-2 pb-[calc(8px+var(--inset-bottom))]">
-          {mobileMore.map((i) => {
-            const active = i.to === current
-            return (
-              <li key={i.to}>
-                <Link
-                  to={i.to}
-                  // close at once: focus goes back to More, then the new page moves it to its heading
-                  onClick={() => more.close({ now: true })}
-                  aria-current={active ? 'page' : undefined}
-                  className={`nav-bar-mark rail-item flex min-h-12 items-center gap-4 rounded-ui px-4 text-base hover:bg-raise/60 ${
-                    active ? 'bg-raise font-bold text-fg' : 'font-semibold text-fg-2'
-                  }`}
-                >
-                  <AppIcon name={i.icon} size={22} weight={active ? 'fill' : 'bold'} />
-                  {t(i.label)}
-                </Link>
-              </li>
-            )
-          })}
+          {moreGroups.map(({ group, items }) => (
+            <li key={group}>
+              <p className="px-4 pb-1 pt-2 text-xs font-bold uppercase tracking-wide text-fg-3">{t(`nav.${group}`)}</p>
+              <ul className="flex flex-col gap-1">
+                {items.map((i) => {
+                  const active = i.to === current
+                  return (
+                    <li key={i.to}>
+                      <Link
+                        to={i.to}
+                        // close at once: focus goes back to More, then the new page moves it to its heading
+                        onClick={() => more.close({ now: true })}
+                        aria-current={active ? 'page' : undefined}
+                        className={`nav-bar-mark rail-item flex min-h-12 items-center gap-4 rounded-ui px-4 text-base hover:bg-raise/60 ${
+                          active ? 'bg-raise font-bold text-fg' : 'font-semibold text-fg-2'
+                        }`}
+                      >
+                        <AppIcon name={i.icon} size={22} weight={active ? 'fill' : 'bold'} />
+                        {t(i.label)}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </li>
+          ))}
         </ul>
       </dialog>
     </div>

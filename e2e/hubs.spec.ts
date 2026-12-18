@@ -107,3 +107,24 @@ test('the opening explorer offers Retry when its stats cannot be loaded', async 
   await expect(page.getByRole('alert').filter({ hasText: /Couldn't load Lichess stats/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: /c4/ }).first()).toBeVisible()
 })
+
+test('the navigation is grouped as Play, Learn, Progress and Settings', async ({ page }) => {
+  await page.goto('/#/')
+  const more = page.getByRole('button', { name: 'More' })
+  if (await more.isVisible()) {
+    // the phone layout: the More sheet carries the groups
+    await more.click()
+    const sheet = page.locator('#more-menu')
+    for (const name of ['Play', 'Learn', 'Progress', 'Settings']) {
+      await expect(sheet.getByText(name, { exact: true }).first()).toBeVisible()
+    }
+    await expect(sheet.getByRole('link', { name: 'Settings' })).toBeVisible()
+    await page.keyboard.press('Escape')
+  } else {
+    // the desktop rail carries them, with Settings kept at the bottom
+    const rail = page.locator('nav:visible').first()
+    for (const name of ['Play', 'Learn', 'Progress', 'Settings']) {
+      await expect(rail.getByText(name, { exact: true }).first()).toBeVisible()
+    }
+  }
+})

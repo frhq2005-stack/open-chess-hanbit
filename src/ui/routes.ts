@@ -35,13 +35,17 @@ function LessonRoute() {
   return createElement(LessonPlayer, { key: id })
 }
 
-/** Where a route appears in the navigation: the desktop rail (top list or bottom list) and the mobile bar or its More menu. */
+/** Where a route appears in the navigation: the group it belongs to and whether it has a slot in the mobile bar or its More menu. */
 export interface NavPlace {
   label: string
   icon: AppIconName
-  rail: 'top' | 'bottom'
+  group?: NavGroup
   mobile: 'bar' | 'more'
 }
+
+/** The navigation groups, in the order the APK's app showed them: Play, Learn, Progress and Settings. */
+export const NAV_GROUPS = ['play', 'learn', 'progress', 'settings'] as const
+export type NavGroup = (typeof NAV_GROUPS)[number]
 
 export interface AppRoute {
   /** path under the layout, without the leading slash; '' is the home page */
@@ -64,18 +68,18 @@ const page = (C: ComponentType) => () => createElement(C)
 
 /** Every screen of the app: App builds the routes, Layout the navigation and placeholders, useRouteChange the tab titles. */
 export const APP_ROUTES: AppRoute[] = [
-  { path: '', element: page(Home), skeleton: 'hub', nav: { label: 'nav.home', icon: 'home', rail: 'top', mobile: 'bar' } },
-  { path: 'play', element: page(PlayHub), title: 'nav.play', skeleton: 'setup', nav: { label: 'nav.play', icon: 'play', rail: 'top', mobile: 'bar' } },
-  { path: 'league', element: page(League), title: 'league.title', skeleton: 'hub', nav: { label: 'league.title', icon: 'league', rail: 'top', mobile: 'more' } },
-  { path: 'variants', element: page(VariantsHub), title: 'variants.title', skeleton: 'hub', nav: { label: 'variants.title', icon: 'variants', rail: 'top', mobile: 'more' } },
-  { path: 'puzzles', element: page(PuzzlesHub), title: 'nav.puzzles', skeleton: 'hub', nav: { label: 'nav.puzzles', icon: 'puzzles', rail: 'top', mobile: 'bar' } },
-  { path: 'lessons', element: page(Lessons), title: 'nav.learn', skeleton: 'hub', nav: { label: 'nav.learn', icon: 'learn', rail: 'top', mobile: 'bar' } },
-  { path: 'openings', element: page(Openings), title: 'nav.openings', skeleton: 'board', nav: { label: 'nav.openings', icon: 'openings', rail: 'top', mobile: 'more' } },
-  { path: 'analysis', element: page(Analysis), title: 'nav.analysis', skeleton: 'board', nav: { label: 'nav.analysis', icon: 'analysis', rail: 'top', mobile: 'more' } },
-  { path: 'games', element: page(Games), title: 'nav.games', skeleton: 'hub', nav: { label: 'nav.games', icon: 'games', rail: 'top', mobile: 'more' } },
-  { path: 'import', element: page(Import), title: 'nav.import', skeleton: 'hub', nav: { label: 'nav.import', icon: 'import', rail: 'top', mobile: 'more' } },
-  { path: 'profile', element: page(Profile), title: 'nav.profile', skeleton: 'hub', nav: { label: 'nav.profile', icon: 'profile', rail: 'bottom', mobile: 'more' } },
-  { path: 'settings', element: page(SettingsPage), title: 'nav.settings', skeleton: 'hub', nav: { label: 'nav.settings', icon: 'settings', rail: 'bottom', mobile: 'more' } },
+  { path: '', element: page(Home), skeleton: 'hub', nav: { label: 'nav.home', icon: 'home', mobile: 'bar' } },
+  { path: 'play', element: page(PlayHub), title: 'nav.play', skeleton: 'setup', nav: { label: 'nav.play', icon: 'play', group: 'play', mobile: 'bar' } },
+  { path: 'league', element: page(League), title: 'league.title', skeleton: 'hub', nav: { label: 'league.title', icon: 'league', group: 'play', mobile: 'more' } },
+  { path: 'variants', element: page(VariantsHub), title: 'variants.title', skeleton: 'hub', nav: { label: 'variants.title', icon: 'variants', group: 'play', mobile: 'more' } },
+  { path: 'puzzles', element: page(PuzzlesHub), title: 'nav.puzzles', skeleton: 'hub', nav: { label: 'nav.puzzles', icon: 'puzzles', group: 'progress', mobile: 'bar' } },
+  { path: 'lessons', element: page(Lessons), title: 'nav.learn', skeleton: 'hub', nav: { label: 'nav.learn', icon: 'learn', group: 'learn', mobile: 'bar' } },
+  { path: 'openings', element: page(Openings), title: 'nav.openings', skeleton: 'board', nav: { label: 'nav.openings', icon: 'openings', group: 'learn', mobile: 'more' } },
+  { path: 'analysis', element: page(Analysis), title: 'nav.analysis', skeleton: 'board', nav: { label: 'nav.analysis', icon: 'analysis', group: 'play', mobile: 'more' } },
+  { path: 'games', element: page(Games), title: 'nav.games', skeleton: 'hub', nav: { label: 'nav.games', icon: 'games', group: 'progress', mobile: 'more' } },
+  { path: 'import', element: page(Import), title: 'nav.import', skeleton: 'hub', nav: { label: 'nav.import', icon: 'import', group: 'progress', mobile: 'more' } },
+  { path: 'profile', element: page(Profile), title: 'nav.profile', skeleton: 'hub', nav: { label: 'nav.profile', icon: 'profile', group: 'settings', mobile: 'more' } },
+  { path: 'settings', element: page(SettingsPage), title: 'nav.settings', skeleton: 'hub', nav: { label: 'nav.settings', icon: 'settings', group: 'settings', mobile: 'more' } },
 
   // league rivals are bots whose id starts with "league-" (rivalId in league.ts): their games belong to the League
   {
