@@ -1,6 +1,7 @@
 import { kvGet, kvSet } from '../../db/db'
 import { NotFoundError, RateLimitError } from '../import/sources'
 import { ACCOUNT_SITES, RATING_KINDS, fetchRatings, type AccountRating, type AccountSite } from './accountsApi'
+import { importRecentGames } from './recentGames'
 
 export const ACCOUNTS_KEY = 'linked-accounts'
 /** The APK checked at most every six hours on startup; no background timers are needed. */
@@ -14,7 +15,7 @@ export interface LinkedAccounts {
   ratings?: Partial<Record<AccountSite, AccountRating>>
 }
 
-export type AccountError = 'notFound' | 'rateLimited' | 'failed' | 'offline'
+export type AccountError = 'notFound' | 'rateLimited' | 'failed' | 'offline' | 'games'
 
 /** Old or hand-edited values must not be able to put arbitrary shapes into the UI or the sync engine. */
 export function normalizeAccounts(raw: unknown): LinkedAccounts {
@@ -79,12 +80,16 @@ export function autoSyncDue(accounts: LinkedAccounts, now = Date.now()): boolean
 export interface SyncResult {
   accounts: LinkedAccounts
   error?: AccountError
+  /** games added to the games list by this check */
+  imported: number
 }
 
 export interface SyncOptions {
   online?: boolean
   now?: () => number
   fetchers?: Partial<Record<AccountSite, (username: string) => Promise<AccountRating>>>
+  /** downloads a public account's recent games; injected by the tests */
+  importGames?: (site: AccountSite, username: string) => Promise<number>
 }
 
 function errorOf(error: unknown, online: boolean): AccountError {
@@ -94,18 +99,22 @@ function errorOf(error: unknown, online: boolean): AccountError {
   return 'failed'
 }
 
-/** Refreshes public ratings and the check timestamp only; no game rows are created or rewritten here. */
+/**
+ * Refreshes public ratings, the check timestamp and the recent games of the linked accounts.
+ * Games are only added (by external id, never rewritten); unlinked accounts are never touched.
+ */
 export async function syncAccounts(
   current: LinkedAccounts,
   target: AccountSite | 'all' = 'all',
   options: SyncOptions = {},
 ): Promise<SyncResult> {
   const online = options.online ?? (typeof navigator === 'undefined' ? true : navigator.onLine !== false)
-  if (!online) return { accounts: current, error: 'offline' }
+  if (!online) return { accounts: current, error: 'offline', imported: 0 }
   const sites = target === 'all' ? ACCOUNT_SITES : [target]
   const ratings = { ...current.ratings }
   let error: AccountError | undefined
   let refreshed = false
+  let imported = 0
   for (const site of sites) {
     const username = current[site]
     if (!username) continue
@@ -115,10 +124,17 @@ export async function syncAccounts(
       refreshed = true
     } catch (cause) {
       error = errorOf(cause, online)
+      continue
+    }
+    // a rating is the sign the account exists; its games failing is its own, softer error
+    try {
+      imported += await (options.importGames ?? importRecentGames)(site, username)
+    } catch {
+      error = 'games'
     }
   }
-  if (!refreshed) return { accounts: current, error }
+  if (!refreshed) return { accounts: current, error, imported: 0 }
   const next = normalizeAccounts({ ...current, ratings, lastSync: (options.now ?? Date.now)() })
   await saveAccounts(next)
-  return { accounts: next, error }
+  return { accounts: next, error, imported }
 }
