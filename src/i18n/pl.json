@@ -1177,5 +1177,22 @@
       "games": "Konto znaleziono, ale nie udało się odczytać ostatnich partii."
     },
     "lichessToken": "Partie z Lichess wymagają osobistego tokena w Ustawieniach."
+  },
+  "endgames": {
+    "title": "Końcówki",
+    "intro": "Najważniejsze techniki końcówek, z lekcjami i poziomami ćwiczeń.",
+    "lesson": "Lekcja",
+    "level": "Poziom {{n}}",
+    "done": "Gotowe",
+    "completed": "Ukończone!",
+    "backToAll": "Wszystkie końcówki",
+    "notFound": "Nie znaleziono końcówki",
+    "goal": {
+      "mate": "Mat",
+      "win": "Wygrana",
+      "draw": "Utrzymaj remis",
+      "promote": "Promocja",
+      "pawn": "Wygraj piona"
+    }
   }
 }

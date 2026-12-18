@@ -1177,5 +1177,22 @@
       "games": "Le compte a été trouvé, mais ses parties récentes n’ont pas pu être lues."
     },
     "lichessToken": "Les parties Lichess demandent un jeton personnel dans les Réglages."
+  },
+  "endgames": {
+    "title": "Finales",
+    "intro": "Les techniques essentielles de finale, avec leçons et niveaux d'entraînement.",
+    "lesson": "Leçon",
+    "level": "Niveau {{n}}",
+    "done": "Terminé",
+    "completed": "Terminé !",
+    "backToAll": "Toutes les finales",
+    "notFound": "Finale introuvable",
+    "goal": {
+      "mate": "Échec et mat",
+      "win": "Gagner",
+      "draw": "Tenir la nulle",
+      "promote": "Promotion",
+      "pawn": "Gagner le pion"
+    }
   }
 }

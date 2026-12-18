@@ -1177,5 +1177,22 @@
       "games": "La cuenta se encontró, pero no se pudieron leer sus partidas recientes."
     },
     "lichessToken": "Las partidas de Lichess necesitan un token personal en Ajustes."
+  },
+  "endgames": {
+    "title": "Finales",
+    "intro": "Las técnicas esenciales de finales, con lecciones y niveles de práctica.",
+    "lesson": "Lección",
+    "level": "Nivel {{n}}",
+    "done": "Listo",
+    "completed": "¡Completado!",
+    "backToAll": "Todos los finales",
+    "notFound": "Final no encontrado",
+    "goal": {
+      "mate": "Jaque mate",
+      "win": "Ganar",
+      "draw": "Aguantar tablas",
+      "promote": "Coronación",
+      "pawn": "Ganar el peón"
+    }
   }
 }
