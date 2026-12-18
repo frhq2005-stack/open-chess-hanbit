@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.17.0](https://github.com/frhq2005-stack/open-chess-hanbit/compare/v0.16.0...v0.17.0) (2026-12-18)
+
+
+### Features
+
+* **accounts:** import recent games from linked accounts ([#5](https://github.com/frhq2005-stack/open-chess-hanbit/issues/5)) ([f865338](https://github.com/frhq2005-stack/open-chess-hanbit/commit/f8653389443d6cf413cda6883fcecee436958581))
+* **board:** draw arrows in Hanbit's high-visibility colours ([#7](https://github.com/frhq2005-stack/open-chess-hanbit/issues/7)) ([4f3b2cf](https://github.com/frhq2005-stack/open-chess-hanbit/commit/4f3b2cf2c83cc5073177927fa4684fd4145d3b06))
+* **endgames:** add the endgame lesson catalogue ([#8](https://github.com/frhq2005-stack/open-chess-hanbit/issues/8)) ([a4b3fc1](https://github.com/frhq2005-stack/open-chess-hanbit/commit/a4b3fc12a28891fef6db0f76b3ccbef1404b2f82))
+
 ## [0.16.0](https://github.com/frhq2005-stack/open-chess-hanbit/compare/v0.15.1...v0.16.0) (2026-12-18)
 
 
