@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { ArrowsClockwise, CheckCircle } from '@phosphor-icons/react'
-import { ErrorNotice, Panel, SectionTitle, SkeletonText, Toggle, absoluteDate, useOnline } from '../../ui/kit'
+import { ErrorNotice, Panel, SectionTitle, SkeletonText, Toggle, absoluteDate, toast, useOnline } from '../../ui/kit'
 import { useSettings } from '../../settings'
 import { ACCOUNT_SITES, RATING_KINDS, type AccountSite } from './accountsApi'
 import { autoSyncDue, linkAccount, loadAccounts, setAutoSync, syncAccounts, type AccountError } from './accounts'
@@ -30,13 +30,14 @@ export default function AccountsPanel() {
       try {
         const result = await syncAccounts(accounts, target, { online })
         setError(result.error)
+        if (result.imported > 0) toast(t('import.imported', { count: result.imported }), 'success')
       } catch {
         setError('failed')
       } finally {
         setBusy(null)
       }
     },
-    [accounts, busy, online],
+    [accounts, busy, online, t],
   )
 
   useEffect(() => {

@@ -9,6 +9,8 @@ vi.mock('../../db/db', () => ({
   },
 }))
 
+vi.mock('./recentGames', () => ({ importRecentGames: vi.fn(async () => 0) }))
+
 import {
   ACCOUNTS_KEY,
   autoSyncDue,
@@ -122,6 +124,31 @@ describe('linked accounts', () => {
     expect(result.error).toBe('offline')
     expect(fetchers.chesscom).not.toHaveBeenCalled()
     expect(kv.size).toBe(0)
+  })
+
+  it('imports recent games and reports a games-only failure', async () => {
+    const importGames = vi.fn(async () => 3)
+    const result = await syncAccounts(normalizeAccounts({ chesscom: 'Ana' }), 'chesscom', {
+      now: () => now,
+      fetchers: { chesscom: async () => ({ username: 'Ana', rapid: 1600 }) },
+      importGames,
+    })
+    expect(result.imported).toBe(3)
+    expect(result.error).toBeUndefined()
+    expect(importGames).toHaveBeenCalledWith('chesscom', 'Ana')
+
+    const failing = await syncAccounts(normalizeAccounts({ chesscom: 'Ana' }), 'chesscom', {
+      now: () => now,
+      fetchers: { chesscom: async () => ({ username: 'Ana', rapid: 1600 }) },
+      importGames: async () => {
+        throw new Error('boom')
+      },
+    })
+    expect(failing.error).toBe('games')
+    expect(failing.imported).toBe(0)
+    // the rating still arrived, so it is kept
+    expect(failing.accounts.ratings?.chesscom?.rapid).toBe(1600)
+    expect(failing.accounts.lastSync).toBe(now)
   })
 
   it('persists the automatic-check choice', async () => {
