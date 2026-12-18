@@ -7,6 +7,7 @@ import { db } from '../../db/db'
 import { botGameDays } from '../../db/games'
 import { useSettings } from '../../settings'
 import { GOALS, GOAL_IDS, goalProgress, type GoalId } from './progress'
+import AccountsPanel from '../accounts/AccountsPanel'
 
 /** Where each goal is worked on. */
 const WHERE: Record<GoalId, string> = { puzzles: '/puzzles/rated', mistakes: '/puzzles/mistakes', games: '/play' }
@@ -30,6 +31,7 @@ export default function Goals() {
       <PageHeader title={t('goals.title')} back="/" />
       <div className="grid gap-5 px-4 lg:px-6">
         <p className="text-fg-2">{t('goals.intro')}</p>
+        <AccountsPanel />
         {!progress ? (
           <Panel className="space-y-3 p-4">
             <SkeletonText width="60%" />

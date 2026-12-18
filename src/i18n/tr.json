@@ -1145,5 +1145,36 @@
     "trapsIntro": "Learn common traps, then practice avoiding them.",
     "catalogueCount": "{{count}} items",
     "playedBy": "{{pct}}% play this"
+  },
+  "accounts": {
+    "title": "Hesapların",
+    "intro": "Herkese açık Chess.com ve Lichess hesaplarını takip et. Ratingleri ve son oyunları bu planı besler.",
+    "chesscom": "Chess.com",
+    "lichess": "Lichess",
+    "username": "Kullanıcı adı",
+    "sync": "Eşitle",
+    "syncAll": "İkisini eşitle",
+    "syncing": "Eşitleniyor…",
+    "auto": "Otomatik kontrol et",
+    "autoHint": "Uygulama açılınca, en fazla altı saatte bir.",
+    "lastSync": "Son kontrol: {{date}}",
+    "neverSynced": "Henüz kontrol edilmedi.",
+    "offline": "Çevrimdışısın. Hesaplar bağlantı gelince kontrol edilecek.",
+    "note": "Yalnızca herkese açık hesap verileri okunur. Kullanıcı adları profilin gibi bu cihazda kalır. Open Chess, chess.com veya Lichess ile bağlantılı değildir.",
+    "rating": {
+      "rapid": "Rapid",
+      "classical": "Classical",
+      "blitz": "Blitz",
+      "bullet": "Bullet",
+      "puzzle": "Bulmacalar"
+    },
+    "error": {
+      "notFound": "Hesap bulunamadı.",
+      "rateLimited": "Site yavaşlamamızı istiyor. Bir dakika sonra dene.",
+      "failed": "Hesap okunamadı.",
+      "offline": "Bağlantı yok.",
+      "games": "Hesap bulundu ama son oyunları okunamadı."
+    },
+    "lichessToken": "Lichess oyunları için Ayarlar’da kişisel bir token gerekir."
   }
 }

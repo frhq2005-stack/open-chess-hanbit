@@ -1145,5 +1145,36 @@
     "trapsIntro": "Learn common traps, then practice avoiding them.",
     "catalogueCount": "{{count}} items",
     "playedBy": "{{pct}}% play this"
+  },
+  "accounts": {
+    "title": "Twoje konta",
+    "intro": "Śledź swoje publiczne konta Chess.com i Lichess. Ich rankingi i ostatnie partie zasilają ten plan.",
+    "chesscom": "Chess.com",
+    "lichess": "Lichess",
+    "username": "Nazwa użytkownika",
+    "sync": "Synchronizuj",
+    "syncAll": "Synchronizuj oba",
+    "syncing": "Synchronizacja…",
+    "auto": "Sprawdzaj automatycznie",
+    "autoHint": "Przy otwarciu aplikacji, najwyżej co sześć godzin.",
+    "lastSync": "Ostatnie sprawdzenie: {{date}}",
+    "neverSynced": "Jeszcze nie sprawdzono.",
+    "offline": "Jesteś offline. Konta zostaną sprawdzone po powrocie do sieci.",
+    "note": "Czytane są tylko publiczne dane kont. Nazwy użytkowników zostają na tym urządzeniu, jak reszta profilu. Open Chess nie jest powiązane z chess.com ani Lichess.",
+    "rating": {
+      "rapid": "Rapid",
+      "classical": "Classical",
+      "blitz": "Blitz",
+      "bullet": "Bullet",
+      "puzzle": "Zadania"
+    },
+    "error": {
+      "notFound": "Nie znaleziono tego konta.",
+      "rateLimited": "Serwis prosi o zwolnienie. Spróbuj za minutę.",
+      "failed": "Nie udało się odczytać konta.",
+      "offline": "Brak połączenia.",
+      "games": "Konto znaleziono, ale nie udało się odczytać ostatnich partii."
+    },
+    "lichessToken": "Partie z Lichess wymagają osobistego tokena w Ustawieniach."
   }
 }
