@@ -1145,5 +1145,36 @@
     "trapsIntro": "Learn common traps, then practice avoiding them.",
     "catalogueCount": "{{count}} items",
     "playedBy": "{{pct}}% play this"
+  },
+  "accounts": {
+    "title": "あなたのアカウント",
+    "intro": "公開されている Chess.com と Lichess のアカウントを追跡します。レーティングと最近の対局が計画に使われます。",
+    "chesscom": "Chess.com",
+    "lichess": "Lichess",
+    "username": "ユーザー名",
+    "sync": "同期",
+    "syncAll": "両方を同期",
+    "syncing": "同期中…",
+    "auto": "自動で確認",
+    "autoHint": "アプリを開いたとき、最大6時間に1回。",
+    "lastSync": "最終確認：{{date}}",
+    "neverSynced": "まだ確認していません。",
+    "offline": "オフラインです。接続が戻るとアカウントを確認します。",
+    "note": "公開アカウントのデータだけを読みます。ユーザー名はプロフィールと同じくこの端末に残ります。Open Chess は chess.com とも Lichess とも提携していません。",
+    "rating": {
+      "rapid": "ラピッド",
+      "classical": "クラシカル",
+      "blitz": "ブリッツ",
+      "bullet": "バレット",
+      "puzzle": "パズル"
+    },
+    "error": {
+      "notFound": "アカウントが見つかりません。",
+      "rateLimited": "サイトが速度を落とすよう求めています。1分後に試してください。",
+      "failed": "アカウントを読めませんでした。",
+      "offline": "接続がありません。",
+      "games": "アカウントは見つかりましたが、最近の対局を読めませんでした。"
+    },
+    "lichessToken": "Lichess の対局には設定の個人トークンが必要です。"
   }
 }

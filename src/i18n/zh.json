@@ -1145,5 +1145,36 @@
     "trapsIntro": "Learn common traps, then practice avoiding them.",
     "catalogueCount": "{{count}} items",
     "playedBy": "{{pct}}% play this"
+  },
+  "accounts": {
+    "title": "你的账号",
+    "intro": "关注你在 Chess.com 和 Lichess 的公开账号。它们的等级分和最近对局会用于这个计划。",
+    "chesscom": "Chess.com",
+    "lichess": "Lichess",
+    "username": "用户名",
+    "sync": "同步",
+    "syncAll": "同步两个账号",
+    "syncing": "正在同步…",
+    "auto": "自动检查",
+    "autoHint": "打开应用时检查，最多每六小时一次。",
+    "lastSync": "上次检查：{{date}}",
+    "neverSynced": "还没检查过。",
+    "offline": "你处于离线状态。联网后会检查账号。",
+    "note": "只读取公开账号数据。用户名和你的其他资料一样保留在本设备。Open Chess 与 chess.com 和 Lichess 均无关联。",
+    "rating": {
+      "rapid": "快棋",
+      "classical": "慢棋",
+      "blitz": "闪电战",
+      "bullet": "超快棋",
+      "puzzle": "战术题"
+    },
+    "error": {
+      "notFound": "找不到这个账号。",
+      "rateLimited": "网站要求我们放慢速度。请一分钟后再试。",
+      "failed": "无法读取账号。",
+      "offline": "没有网络连接。",
+      "games": "找到了账号，但无法读取最近的对局。"
+    },
+    "lichessToken": "导入 Lichess 对局需要在设置中填写个人 token。"
   }
 }

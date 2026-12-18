@@ -1145,5 +1145,36 @@
     "trapsIntro": "Learn common traps, then practice avoiding them.",
     "catalogueCount": "{{count}} items",
     "playedBy": "{{pct}}% play this"
+  },
+  "accounts": {
+    "title": "Tes comptes",
+    "intro": "Suis tes comptes publics Chess.com et Lichess. Leurs classements et parties récentes nourrissent ce plan.",
+    "chesscom": "Chess.com",
+    "lichess": "Lichess",
+    "username": "Pseudo",
+    "sync": "Synchroniser",
+    "syncAll": "Synchroniser les deux",
+    "syncing": "Synchronisation…",
+    "auto": "Vérifier automatiquement",
+    "autoHint": "À l’ouverture de l’app, au plus toutes les six heures.",
+    "lastSync": "Dernière vérification : {{date}}",
+    "neverSynced": "Pas encore vérifié.",
+    "offline": "Tu es hors ligne. Les comptes seront vérifiés à ton retour.",
+    "note": "Seules les données publiques des comptes sont lues. Les pseudos restent sur cet appareil, comme le reste de ton profil. Open Chess n’est affilié ni à chess.com ni à Lichess.",
+    "rating": {
+      "rapid": "Rapide",
+      "classical": "Classique",
+      "blitz": "Blitz",
+      "bullet": "Bullet",
+      "puzzle": "Puzzles"
+    },
+    "error": {
+      "notFound": "Ce compte est introuvable.",
+      "rateLimited": "Le site nous demande de ralentir. Réessaie dans une minute.",
+      "failed": "Impossible de lire le compte.",
+      "offline": "Pas de connexion.",
+      "games": "Le compte a été trouvé, mais ses parties récentes n’ont pas pu être lues."
+    },
+    "lichessToken": "Les parties Lichess demandent un jeton personnel dans les Réglages."
   }
 }

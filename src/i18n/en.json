@@ -1145,5 +1145,36 @@
     "trapsIntro": "Pick an opening. Learn the trap, then practice the safe move.",
     "catalogueCount": "{{count}} items across openings",
     "playedBy": "{{pct}}% play this"
+  },
+  "accounts": {
+    "title": "Your accounts",
+    "intro": "Follow your public chess.com and Lichess accounts. Their ratings and recent games feed this plan.",
+    "chesscom": "Chess.com",
+    "lichess": "Lichess",
+    "username": "Username",
+    "sync": "Sync",
+    "syncAll": "Sync both",
+    "syncing": "Syncing…",
+    "auto": "Check automatically",
+    "autoHint": "When the app opens, and at most every six hours.",
+    "lastSync": "Last checked: {{date}}",
+    "neverSynced": "Not checked yet.",
+    "offline": "You are offline. The accounts will be checked when you are back online.",
+    "note": "Only public account data is read. Usernames stay on this device, like the rest of your profile. Open Chess is not affiliated with chess.com or Lichess.",
+    "rating": {
+      "rapid": "Rapid",
+      "classical": "Classical",
+      "blitz": "Blitz",
+      "bullet": "Bullet",
+      "puzzle": "Puzzles"
+    },
+    "error": {
+      "notFound": "That account was not found.",
+      "rateLimited": "The site asked us to slow down. Try again in a minute.",
+      "failed": "Could not read the account.",
+      "offline": "No connection.",
+      "games": "The account was found, but its recent games could not be read."
+    },
+    "lichessToken": "Lichess games need a personal token from Settings."
   }
 }
