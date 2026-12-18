@@ -18,6 +18,7 @@ import { cornerPercent, squareCell, toSide, type BoardSide } from './geometry'
 import { useBoardPrefs } from './useBoardPrefs'
 import { addPremove, plyOf, premoveLegal, virtualPlacement, type Premove } from './premoves'
 import { PromotionPicker } from './PromotionPicker'
+import { BRUSHES } from './brushes'
 
 export interface BoardProps {
   fen: string
@@ -118,7 +119,7 @@ function BoardView({
       },
       premovable: { enabled: queueOn },
       draggable: { enabled: true, showGhost: true },
-      drawable: { enabled: true, autoShapes: shapes ?? [] },
+      drawable: { enabled: true, autoShapes: shapes ?? [], brushes: BRUSHES },
     }
   }, [boardFen, orientation, movable, lastMove, settings.coords, settings.animation, settings.showDests, shapes, queued, chess, queueOn])
 
