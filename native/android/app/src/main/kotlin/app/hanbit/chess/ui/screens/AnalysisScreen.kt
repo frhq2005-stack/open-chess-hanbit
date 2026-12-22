@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -132,9 +133,9 @@ fun AnalysisScreen(
         verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Analysis", color = c.text, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
+            Text("Analysis", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
             opening?.let {
-                Text("${it.eco} · ${it.name}", color = c.accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text("${it.eco} · ${it.name}", color = c.accent, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
             }
         }
 
@@ -147,16 +148,16 @@ fun AnalysisScreen(
                 val selected = prefState.engineMode == mode
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(MaterialTheme.shapes.medium)
                         .background(if (selected) c.accent else c.panel)
                         .clickable { prefs.update { it.copy(engineMode = mode) } }
                         .padding(horizontal = 12.dp, vertical = 7.dp),
                 ) {
                     Text(
                         mode.label,
-                        color = if (selected) Color(0xFF141E0B) else c.text2,
+                        color = if (selected) Color.White else c.text2,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                        fontSize = 12.sp,
+                        style = MaterialTheme.typography.bodySmall,
                     )
                 }
             }
@@ -196,7 +197,7 @@ fun AnalysisScreen(
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { flipped = !flipped }, modifier = Modifier.weight(0.7f)) {
-                Text("Flip", color = c.text, fontSize = 12.sp)
+                Text("Flip", color = c.text, style = MaterialTheme.typography.bodySmall)
             }
             OutlinedButton(
                 onClick = {
@@ -210,7 +211,7 @@ fun AnalysisScreen(
                     consensus = null
                 },
                 modifier = Modifier.weight(0.7f),
-            ) { Text("Reset", color = c.text, fontSize = 12.sp) }
+            ) { Text("Reset", color = c.text, style = MaterialTheme.typography.bodySmall) }
             Button(
                 onClick = {
                     isRunning = true
@@ -233,23 +234,23 @@ fun AnalysisScreen(
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color(0xFF141E0B)),
+                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
                 modifier = Modifier.weight(1.4f),
             ) {
-                Text(if (isRunning) "Analyzing..." else "Analyze (${prefState.engineMode.label})", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+                Text(if (isRunning) "Analyzing..." else "Analyze (${prefState.engineMode.label})", fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.bodySmall)
             }
         }
 
         consensus?.let { dc ->
             Column(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.panel).padding(13.dp),
+                modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).padding(13.dp),
                 verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
                 Text(
                     "Dual Consensus: ${dc.consensusText}",
                     color = c.text,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
+                    style = MaterialTheme.typography.titleSmall,
                     fontFamily = FontFamily.Monospace,
                 )
                 Text(
@@ -259,23 +260,23 @@ fun AnalysisScreen(
                         else -> "Slight split (Δ ${"%.1f".format(dc.winDelta)}% win)"
                     },
                     color = if (dc.criticalDisagreement) c.warn else c.winText,
-                    fontSize = 12.sp,
+                    style = MaterialTheme.typography.bodySmall,
                 )
-                dc.stockfishLine?.let { Text("Stockfish: ${it.score.display()} · ${it.pv.take(5).joinToString(" ")}", color = c.text2, fontFamily = FontFamily.Monospace, fontSize = 12.sp) }
-                dc.recklessLine?.let { Text("Reckless:  ${it.score.display()} · ${it.pv.take(5).joinToString(" ")}", color = c.text2, fontFamily = FontFamily.Monospace, fontSize = 12.sp) }
+                dc.stockfishLine?.let { Text("Stockfish: ${it.score.display()} · ${it.pv.take(5).joinToString(" ")}", color = c.text2, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall) }
+                dc.recklessLine?.let { Text("Reckless:  ${it.score.display()} · ${it.pv.take(5).joinToString(" ")}", color = c.text2, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall) }
             }
         }
 
         if (lines.isNotEmpty()) {
             Column(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.panel).padding(12.dp),
+                modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 lines.forEach { pv ->
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(pv.score.display(), color = c.accent, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                        Text("d${pv.depth}", color = c.text3, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
-                        Text(pv.pv.take(6).joinToString(" "), color = c.text, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
+                        Text(pv.score.display(), color = c.accent, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall)
+                        Text("d${pv.depth}", color = c.text3, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+                        Text(pv.pv.take(6).joinToString(" "), color = c.text, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
@@ -283,7 +284,7 @@ fun AnalysisScreen(
             Text(
                 "Green arrow = Stockfish 19 · Teal arrow = Reckless NNUE. Play moves directly on the board to explore lines.",
                 color = c.text3,
-                fontSize = 12.sp,
+                style = MaterialTheme.typography.bodySmall,
             )
         }
     }

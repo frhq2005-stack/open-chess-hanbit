@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
@@ -215,28 +216,28 @@ fun ReviewScreen(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("Game Review", color = c.text, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
+        Text("Game Review", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
 
         Row(
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.panel).padding(12.dp),
+            modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).padding(12.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(target?.white?.uppercase() ?: "WHITE", color = c.text3, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(target?.white?.uppercase() ?: "WHITE", color = c.text3, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                 Text(
                     whiteAcc?.let { "%.1f%%".format(it) } ?: "—",
                     color = c.text,
-                    fontSize = 26.sp,
+                    style = MaterialTheme.typography.headlineLarge,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.ExtraBold,
                 )
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(target?.black?.uppercase() ?: "BLACK", color = c.text3, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(target?.black?.uppercase() ?: "BLACK", color = c.text3, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                 Text(
                     blackAcc?.let { "%.1f%%".format(it) } ?: "—",
                     color = c.text,
-                    fontSize = 26.sp,
+                    style = MaterialTheme.typography.headlineLarge,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.ExtraBold,
                 )
@@ -269,7 +270,7 @@ fun ReviewScreen(
 
         activeGrade?.let { g ->
             Row(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.panel).padding(12.dp),
+                modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
@@ -279,9 +280,9 @@ fun ReviewScreen(
                         if (g.bestSan.isNotBlank()) "Best: ${g.bestSan}" else "Accuracy ${"%.1f".format(g.accuracy)}%",
                         color = c.text,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp,
+                        style = MaterialTheme.typography.bodySmall,
                     )
-                    Text("Loss: ${"%.1f".format(g.loss)}% win", color = c.text3, fontSize = 11.sp)
+                    Text("Loss: ${"%.1f".format(g.loss)}% win", color = c.text3, style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
@@ -292,15 +293,15 @@ fun ReviewScreen(
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { if (currentPly > 0) currentPly-- }, modifier = Modifier.weight(0.6f)) {
-                Text("‹", color = c.text, fontSize = 18.sp)
+                Text("‹", color = c.text, style = MaterialTheme.typography.titleMedium)
             }
             OutlinedButton(onClick = { if (currentPly < fens.lastIndex) currentPly++ }, modifier = Modifier.weight(0.6f)) {
-                Text("›", color = c.text, fontSize = 18.sp)
+                Text("›", color = c.text, style = MaterialTheme.typography.titleMedium)
             }
             Button(
                 onClick = { runFullReview() },
                 enabled = !isReviewing,
-                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color(0xFF141E0B)),
+                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
                 modifier = Modifier.weight(1.6f),
             ) {
                 Text(if (isReviewing) "Reviewing $progress%" else "Analyze Full Game", fontWeight = FontWeight.ExtraBold)
@@ -309,10 +310,10 @@ fun ReviewScreen(
 
         if (moveGrades.isNotEmpty()) {
             Column(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.panel).padding(12.dp),
+                modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text("Summary Breakdown", color = c.text, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("Summary Breakdown", color = c.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
                 MoveQuality.entries.forEach { q ->
                     val count = moveGrades.count { it.quality == q }
                     if (count > 0) {
@@ -326,6 +327,6 @@ fun ReviewScreen(
         }
 
         Spacer(Modifier.height(4.dp))
-        Text(statusText, color = c.text3, fontSize = 12.sp)
+        Text(statusText, color = c.text3, style = MaterialTheme.typography.bodySmall)
     }
 }
