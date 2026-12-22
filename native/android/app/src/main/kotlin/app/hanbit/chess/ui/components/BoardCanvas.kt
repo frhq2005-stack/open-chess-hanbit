@@ -138,7 +138,7 @@ fun BoardCanvas(
 
                 if (lastMove != null && (sqName == lastMove.first || sqName == lastMove.second)) {
                     drawRect(
-                        color = Color(0x66F6F669),
+                        color = Color(0x66A78BFA),
                         topLeft = Offset(drawX, drawY),
                         size = Size(sqW, sqH),
                     )
@@ -146,7 +146,7 @@ fun BoardCanvas(
 
                 if (sqName == selectedSquare) {
                     drawRect(
-                        color = Color(0x7081B64C),
+                        color = Color(0x708B5CF6),
                         topLeft = Offset(drawX, drawY),
                         size = Size(sqW, sqH),
                     )
