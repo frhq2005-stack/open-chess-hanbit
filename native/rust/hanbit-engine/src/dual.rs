@@ -92,6 +92,7 @@ impl DualEngineAnalyzer {
             Ok::<_, EngineError>((r1, r2))
         })?;
         Ok(DualAnalysisResult::combine(sf_res, rk_res))
+    }
 }
 
 #[cfg(test)]
