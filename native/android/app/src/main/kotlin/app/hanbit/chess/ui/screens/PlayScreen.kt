@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -353,8 +354,8 @@ fun PlayScreen(
     ) {
         if (variant != null) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("Variant: ${variant.name} (${variant.files}×${variant.ranks})", color = c.accent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                Text("Standard", color = c.text3, fontSize = 12.sp, modifier = Modifier.clickable { onClearVariant() })
+                Text("Variant: ${variant.name} (${variant.files}×${variant.ranks})", color = c.accent, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
+                Text("Standard", color = c.text3, style = MaterialTheme.typography.bodySmall, modifier = Modifier.clickable { onClearVariant() })
             }
         } else {
             Row(
@@ -363,15 +364,15 @@ fun PlayScreen(
             ) {
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(MaterialTheme.shapes.medium)
                         .background(if (twoPlayer) c.accent else c.panel)
                         .clickable { twoPlayer = !twoPlayer }
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                 ) {
                     Text(
                         "2-Player",
-                        color = if (twoPlayer) Color(0xFF141E0B) else c.text2,
-                        fontSize = 12.sp,
+                        color = if (twoPlayer) Color.White else c.text2,
+                        style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Bold,
                     )
                 }
@@ -379,7 +380,7 @@ fun PlayScreen(
                     val active = !twoPlayer && bot.id == activeBot.id
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(MaterialTheme.shapes.medium)
                             .background(if (active) c.accent else c.panel)
                             .clickable {
                                 twoPlayer = false
@@ -389,8 +390,8 @@ fun PlayScreen(
                     ) {
                         Text(
                             "${bot.name} (${bot.elo})",
-                            color = if (active) Color(0xFF141E0B) else c.text2,
-                            fontSize = 12.sp,
+                            color = if (active) Color.White else c.text2,
+                            style = MaterialTheme.typography.bodySmall,
                             fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
                         )
                     }
@@ -404,11 +405,11 @@ fun PlayScreen(
                 val on = tp == timePreset
                 Text(
                     tp.label,
-                    color = if (on) Color(0xFF141E0B) else c.text3,
-                    fontSize = 11.sp,
+                    color = if (on) Color.White else c.text3,
+                    style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(MaterialTheme.shapes.medium)
                         .background(if (on) c.accent else c.panel2)
                         .clickable {
                             timePreset = tp
@@ -474,7 +475,7 @@ fun PlayScreen(
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             OutlinedButton(onClick = { flipped = !flipped }, modifier = Modifier.weight(1f)) {
-                Text("Flip", color = c.text, fontSize = 12.sp)
+                Text("Flip", color = c.text, style = MaterialTheme.typography.bodySmall)
             }
             OutlinedButton(
                 onClick = {
@@ -495,7 +496,7 @@ fun PlayScreen(
                 },
                 modifier = Modifier.weight(1f),
             ) {
-                Text("Undo", color = c.text, fontSize = 12.sp)
+                Text("Undo", color = c.text, style = MaterialTheme.typography.bodySmall)
             }
             OutlinedButton(
                 onClick = {
@@ -510,7 +511,7 @@ fun PlayScreen(
                 },
                 modifier = Modifier.weight(1f),
             ) {
-                Text(if (gameResult == null) "Resign" else "New", color = c.text, fontSize = 12.sp)
+                Text(if (gameResult == null) "Resign" else "New", color = c.text, style = MaterialTheme.typography.bodySmall)
             }
             Button(
                 onClick = {
@@ -519,10 +520,10 @@ fun PlayScreen(
                     }
                     onOpenReview()
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color(0xFF141E0B)),
+                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
                 modifier = Modifier.weight(1f),
             ) {
-                Text("Review", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Text("Review", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall)
             }
         }
         Spacer(Modifier.height(6.dp))
@@ -562,7 +563,7 @@ fun PlayScreen(
                         gameResult = null
                         onOpenReview()
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color(0xFF141E0B)),
+                    colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
                 ) { Text("Review Game", fontWeight = FontWeight.Bold) }
             },
             dismissButton = {
