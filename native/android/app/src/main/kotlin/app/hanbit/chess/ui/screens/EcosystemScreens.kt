@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -102,10 +103,10 @@ fun LearnScreen(
 
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text(lesson.title, color = c.text, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+                Text(lesson.title, color = c.text, fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.bodyMedium)
                 Text("← All", color = c.accent, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { activeLesson = null })
             }
-            Text("Step ${stepIdx + 1} / ${lesson.steps.size} · ${step.prompt}", color = c.text2, fontSize = 14.sp)
+            Text("Step ${stepIdx + 1} / ${lesson.steps.size} · ${step.prompt}", color = c.text2, style = MaterialTheme.typography.bodyMedium)
             BoardCanvas(
                 fen = step.fen,
                 pieceCache = pieceCache,
@@ -122,7 +123,7 @@ fun LearnScreen(
                 },
                 onDragMove = { f, t -> attempt(f, t) },
             )
-            if (feedback.isNotBlank()) Text(feedback, color = c.accent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            if (feedback.isNotBlank()) Text(feedback, color = c.accent, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = {
@@ -142,14 +143,14 @@ fun LearnScreen(
     }
 
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Learn & Endgames", color = c.text, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
-        Text("${completed.size} / ${assetsRepo.lessons.size} completed offline", color = c.text3, fontSize = 13.sp)
+        Text("Learn & Endgames", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
+        Text("${completed.size} / ${assetsRepo.lessons.size} completed offline", color = c.text3, style = MaterialTheme.typography.bodySmall)
         assetsRepo.lessons.forEach { item ->
             val isDone = item.id in completed
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(MaterialTheme.shapes.medium)
                     .background(c.panel)
                     .clickable {
                         activeLesson = item
@@ -163,10 +164,10 @@ fun LearnScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(item.title, color = c.text, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                    Text("${item.category} · ${item.intro}", color = c.text3, fontSize = 12.sp)
+                    Text(item.title, color = c.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                    Text("${item.category} · ${item.intro}", color = c.text3, style = MaterialTheme.typography.bodySmall)
                 }
-                Text(if (isDone) "✓" else "Start →", color = if (isDone) c.winText else c.accent, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                Text(if (isDone) "✓" else "Start →", color = if (isDone) c.winText else c.accent, fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -183,7 +184,7 @@ fun OpeningsScreen(assetsRepo: AssetRepository) {
     LaunchedEffect(query) { results = assetsRepo.searchOpenings(query, limit = 30) }
 
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Openings", color = c.text, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
+        Text("Openings", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
@@ -192,22 +193,22 @@ fun OpeningsScreen(assetsRepo: AssetRepository) {
             modifier = Modifier.fillMaxWidth(),
         )
         if (query.isBlank() && catalog.isNotEmpty()) {
-            Text("Repertoire Packs (${catalog.size})", color = c.text2, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            Text("Repertoire Packs (${catalog.size})", color = c.text2, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
             catalog.forEach { pack ->
-                Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.panel).padding(12.dp)) {
+                Column(modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).padding(12.dp)) {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("${pack.eco} · ${pack.name}", color = c.text, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                        Text("${pack.chapters} ch · ${pack.positions} pos", color = c.accent, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                        Text("${pack.eco} · ${pack.name}", color = c.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
+                        Text("${pack.chapters} ch · ${pack.positions} pos", color = c.accent, style = MaterialTheme.typography.labelSmall, fontFamily = FontFamily.Monospace)
                     }
-                    if (pack.summary.isNotBlank()) Text(pack.summary, color = c.text3, fontSize = 12.sp)
+                    if (pack.summary.isNotBlank()) Text(pack.summary, color = c.text3, style = MaterialTheme.typography.bodySmall)
                 }
             }
         } else {
-            Text("Matching Lines (${results.size})", color = c.text2, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            Text("Matching Lines (${results.size})", color = c.text2, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
             results.forEach { op ->
-                Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(c.panel).padding(12.dp)) {
-                    Text("${op.eco} · ${op.name}", color = c.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                    Text(op.movesSan, color = c.text3, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
+                Column(modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).padding(12.dp)) {
+                    Text("${op.eco} · ${op.name}", color = c.text, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
+                    Text(op.movesSan, color = c.text3, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
@@ -218,18 +219,18 @@ fun OpeningsScreen(assetsRepo: AssetRepository) {
 fun VariantsScreen(onPickVariant: (VariantSpec) -> Unit) {
     val c = LocalHanbitColors.current
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Variants (18)", color = c.text, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
-        Text("Automatically routed to native ARM64 Fairy-Stockfish with proper UCI stop.", color = c.text3, fontSize = 13.sp)
+        Text("Variants (18)", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
+        Text("Automatically routed to native ARM64 Fairy-Stockfish with proper UCI stop.", color = c.text3, style = MaterialTheme.typography.bodySmall)
         HANBIT_VARIANTS.forEach { v ->
             Row(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.panel).clickable { onPickVariant(v) }.padding(14.dp),
+                modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).clickable { onPickVariant(v) }.padding(14.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Column {
-                    Text(v.name, color = c.text, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                    Text("${v.family} · ${v.files}×${v.ranks}", color = c.text3, fontSize = 12.sp)
+                    Text(v.name, color = c.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                    Text("${v.family} · ${v.files}×${v.ranks}", color = c.text3, style = MaterialTheme.typography.bodySmall)
                 }
-                Text("Play →", color = c.accent, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                Text("Play →", color = c.accent, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -240,13 +241,13 @@ fun GamesHistoryScreen(appState: HanbitAppState, onOpenReview: () -> Unit) {
     val c = LocalHanbitColors.current
     val games by appState.savedGames.collectAsState()
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Saved Games (${games.size})", color = c.text, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
+        Text("Saved Games (${games.size})", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
         if (games.isEmpty()) {
-            Text("Finish a game or import a PGN to see it saved offline in SQLite.", color = c.text3, fontSize = 14.sp)
+            Text("Finish a game or import a PGN to see it saved offline in SQLite.", color = c.text3, style = MaterialTheme.typography.bodyMedium)
         }
         games.forEach { g ->
             Column(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.panel).clickable {
+                modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).clickable {
                     val fens = if (g.pgn.isNotBlank() && HanbitNative.isLoaded) {
                         runCatching {
                             val obj = JSONObject(HanbitNative.parsePgnJson(g.pgn))
@@ -272,13 +273,13 @@ fun GamesHistoryScreen(appState: HanbitAppState, onOpenReview: () -> Unit) {
                 }.padding(14.dp),
             ) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("${g.white} vs ${g.black}", color = c.text, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Text("${g.white} vs ${g.black}", color = c.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
                     Text(g.result, color = c.accent, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
                 }
                 val acc = if (g.whiteAccuracy != null && g.blackAccuracy != null) {
                     "W ${"%.1f".format(g.whiteAccuracy)}% · B ${"%.1f".format(g.blackAccuracy)}%"
                 } else "Tap to review"
-                Text("$acc · ${g.engineUsed}${if (g.variant.isNotBlank()) " · ${g.variant}" else ""}", color = c.text3, fontSize = 12.sp)
+                Text("$acc · ${g.engineUsed}${if (g.variant.isNotBlank()) " · ${g.variant}" else ""}", color = c.text3, style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -293,29 +294,29 @@ fun WeaknessesScreen(database: GameDatabase, appState: HanbitAppState) {
     val weaknesses = remember { database.listWeaknesses() }
 
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("League & Insights", color = c.text, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
+        Text("League & Insights", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column(modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(c.panel).padding(14.dp)) {
-                Text("LEAGUE ELO", color = c.text3, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                Text("$league", color = c.accent, fontSize = 28.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.ExtraBold)
+            Column(modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.medium).background(c.panel).padding(14.dp)) {
+                Text("LEAGUE ELO", color = c.text3, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                Text("$league", color = c.accent, style = MaterialTheme.typography.headlineMedium, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.ExtraBold)
             }
-            Column(modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(c.panel).padding(14.dp)) {
-                Text("PUZZLES", color = c.text3, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                Text("$puzzle", color = c.text, fontSize = 28.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.ExtraBold)
-                Text("Sprint best: $sprint", color = c.text3, fontSize = 11.sp)
+            Column(modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.medium).background(c.panel).padding(14.dp)) {
+                Text("PUZZLES", color = c.text3, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                Text("$puzzle", color = c.text, style = MaterialTheme.typography.headlineMedium, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.ExtraBold)
+                Text("Sprint best: $sprint", color = c.text3, style = MaterialTheme.typography.labelSmall)
             }
         }
-        Text("Weak Spots by Phase", color = c.text, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        Text("Weak Spots by Phase", color = c.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
         if (weaknesses.isEmpty()) {
-            Text("Review your games to automatically pinpoint Opening, Middlegame, and Endgame weak spots.", color = c.text3, fontSize = 13.sp)
+            Text("Review your games to automatically pinpoint Opening, Middlegame, and Endgame weak spots.", color = c.text3, style = MaterialTheme.typography.bodySmall)
         }
         weaknesses.forEach { w ->
             Row(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.panel).padding(14.dp),
+                modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).padding(14.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(w.category, color = c.text, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                Text("? ${w.mistakes}  × ${w.misses}  ?? ${w.blunders}", color = c.lossText, fontFamily = FontFamily.Monospace, fontSize = 12.sp)
+                Text(w.category, color = c.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                Text("? ${w.mistakes}  × ${w.misses}  ?? ${w.blunders}", color = c.lossText, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -328,7 +329,7 @@ fun ImportScreen(database: GameDatabase, appState: HanbitAppState, onReviewed: (
     var status by remember { mutableStateOf("Paste PGN from Lichess or chess.com") }
 
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Import Game", color = c.text, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
+        Text("Import Game", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
         OutlinedTextField(
             value = pgn,
             onValueChange = { pgn = it },
@@ -383,6 +384,6 @@ fun ImportScreen(database: GameDatabase, appState: HanbitAppState, onReviewed: (
             Text("Parse, Save & Review", fontWeight = FontWeight.ExtraBold)
         }
         Spacer(Modifier.height(4.dp))
-        Text(status, color = c.text3, fontSize = 13.sp)
+        Text(status, color = c.text3, style = MaterialTheme.typography.bodySmall)
     }
 }
