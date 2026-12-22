@@ -36,14 +36,14 @@ inside `EcosystemScreens.kt` and need a read before being built.
 
 | Item | Status | How it would be implemented |
 |---|---|---|
-| Catalogue browse (families, search, levels) | *verify* | `EcosystemScreens`: a `LazyColumn` of family cards from the catalog JSON (the same grouping as the web) |
-| Opening hub (line tree, repertoire status, related traps/lessons) | missing | a hub screen keyed by opening id: tree as a `LazyColumn` of plies, side pre-filled, links to the sub-features; this is the `docs/ecosystem-matrix.md` hub node |
-| Explorer (live tree, W/D/L, branch, side switch) | missing | the Rust `openings` crate loads `openings.json` once into an EPD map; the UI asks it for continuations; the stats table is a LazyColumn with proportional bars |
-| Trainer (SM-2 sessions, flipped board, scripted replies) | missing | the Rust `repertoire` crate (SM-2 is already ported with goldens); a `TrainerView` with the board orientation forced to the card's side |
+| Catalogue browse (families, search, levels) | partial | `OpeningsScreen` lists the packs and searches the opening book by name/ECO; no family grouping, level picker or filters yet. Needs the grouped list of the web library | `EcosystemScreens`: a `LazyColumn` of family cards from the catalog JSON (the same grouping as the web) |
+| Opening hub (line tree, repertoire status, related traps/lessons) | missing | confirmed: no hub screen exists | a hub screen keyed by opening id: tree as a `LazyColumn` of plies, side pre-filled, links to the sub-features; this is the `docs/ecosystem-matrix.md` hub node |
+| Explorer (live tree, W/D/L, branch, side switch) | missing | confirmed: only a static search list | the Rust `openings` crate loads `openings.json` once into an EPD map; the UI asks it for continuations; the stats table is a LazyColumn with proportional bars |
+| Trainer (SM-2 sessions, flipped board, scripted replies) | missing | confirmed: no trainer screen | the Rust `repertoire` crate (SM-2 is already ported with goldens); a `TrainerView` with the board orientation forced to the card's side |
 | Add to repertoire with the correct side | missing | write to the `repertoire` table through `store`; the side is the pack colour, not the board's turn |
 | Opening lesson / practice (guided + recall) | missing | the `lessons` crate drives the step state; the composable mirrors the web `CourseSession` |
-| Traps catalogue + trap lessons | *verify* | `EcosystemScreens` may list traps; the lesson is the lesson engine over a trap course |
-| Endgame catalogue + player + puzzles | *verify* | endgame data is in assets; the player is the lesson engine with a board
+| Traps catalogue + trap lessons | missing | confirmed: no traps screen (the web's Traps tab in Openings has no native counterpart) | `EcosystemScreens` may list traps; the lesson is the lesson engine over a trap course |
+| Endgame catalogue + player + puzzles | missing | confirmed: `LearnScreen` says "Learn & Endgames" but only lists the generic lessons | endgame data is in assets; the player is the lesson engine with a board
 
 ## 4. Puzzles
 
@@ -78,8 +78,8 @@ inside `EcosystemScreens.kt` and need a read before being built.
 
 | Item | Status | How it would be implemented |
 |---|---|---|
-| Games list with filters and export | *verify* | `GameDatabase` + a LazyColumn with the filter chips, a PGN share intent
-| Import: chess.com archives, Lichess, PGN paste/file | missing | the Rust HTTP client (or the existing JS-style client in Kotlin) + `store` writes; the web's `sources.ts` is the spec
+| Games list with filters and export | partial | `GamesHistoryScreen` lists saved games and opens a review; no filters or PGN export | `GameDatabase` + a LazyColumn with the filter chips, a PGN share intent
+| Import: chess.com archives, Lichess, PGN paste/file | partial | `ImportScreen` parses a pasted PGN, saves and opens it; no archive/Lichess import, no file picker | the Rust HTTP client (or the existing JS-style client in Kotlin) + `store` writes; the web's `sources.ts` is the spec
 | Accounts panel (usernames, ratings, auto-sync) | missing | kv `linked-accounts` in the store; the public API clients; the same six-hour guard
 | Backup export / import | missing | `exportAll` in the store (JSON envelope, the same shape as the web) + a file picker
 | Supabase sync | missing (optional) | the `sync` crate; off unless configured
@@ -88,9 +88,9 @@ inside `EcosystemScreens.kt` and need a read before being built.
 
 | Item | Status | How it would be implemented |
 |---|---|---|
-| Profile stats (results, by opening, vs bots) | *verify* | aggregate queries over the games table
-| Goals (daily, streak, badges) | *verify* | the `goalProgress` logic in Rust with TS goldens
-| Training / weak spots + lesson recommendations | *verify* | the `buildProfile` logic in Rust (the review explanations are already there) + the recommend table
+| Profile stats (results, by opening, vs bots) | missing | `WeaknessesScreen` shows league/puzzle/sprint ratings and weak-spot counts; no profile page | aggregate queries over the games table
+| Goals (daily, streak, badges) | missing | confirmed: no goals screen | the `goalProgress` logic in Rust with TS goldens
+| Training / weak spots + lesson recommendations | partial | weak spots by phase are listed; no plan, drills or lesson recommendations | the `buildProfile` logic in Rust (the review explanations are already there) + the recommend table
 | Clones / League | missing | both exist in the web; the native needs the UI + the clone book storage
 | Coach (AI commentary) | missing | a Rust HTTP client (OpenAI-compatible) behind `hanbit-ffi`; the panel shows the comment and `TextToSpeech` speaks it; a key stored in EncryptedSharedPreferences, never in the DB
 
@@ -98,8 +98,8 @@ inside `EcosystemScreens.kt` and need a read before being built.
 
 | Item | Status | How it would be implemented |
 |---|---|---|
-| Learn path (tracks, levels, progress) | missing | the `curriculum` builder in Rust over the catalog + traps + endgames; progress in kv
-| Lessons hub + lesson player | missing | the `lessons` crate + the step composables
+| Learn path (tracks, levels, progress) | missing | confirmed: no curriculum screen | the `curriculum` builder in Rust over the catalog + traps + endgames; progress in kv
+| Lessons hub + lesson player | present | `LearnScreen`: list with completion, a step player (puzzle steps, hint, correct/wrong sounds, progress) | the `lessons` crate + the step composables
 | Endgame lessons | *verify* | the endgame data is in assets
 
 ## 10. Settings

@@ -133,7 +133,7 @@ fun LearnScreen(
                 ) { Text("Show Hint", color = c.text) }
                 Button(
                     onClick = { activeLesson = null },
-                    colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color(0xFF141E0B)),
+                    colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
                     modifier = Modifier.weight(1f),
                 ) { Text("Done", fontWeight = FontWeight.Bold) }
             }
@@ -377,7 +377,7 @@ fun ImportScreen(database: GameDatabase, appState: HanbitAppState, onReviewed: (
                     status = "Could not parse PGN: ${parsed?.optString("error") ?: "invalid input"}"
                 }
             },
-            colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color(0xFF141E0B)),
+            colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text("Parse, Save & Review", fontWeight = FontWeight.ExtraBold)
