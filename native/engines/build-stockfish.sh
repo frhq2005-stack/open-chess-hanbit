@@ -29,6 +29,8 @@ if [ ! -d "${WORK_DIR}/Stockfish" ]; then
 fi
 
 cd "${WORK_DIR}/Stockfish/src"
+# Android's pthreads live in libc: the NDK has no libpthread, so the link would fail
+sed -i 's/-lpthread//g' Makefile
 make clean || true
 
 if [ "${EMBED_NNUE}" = "yes" ]; then
