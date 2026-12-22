@@ -18,7 +18,7 @@ import app.hanbit.chess.ui.theme.LocalHanbitColors
  * White on the violet accent when selected - never the old green theme's dark text.
  */
 @Composable
-fun HanbitChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun HanbitChip(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val c = LocalHanbitColors.current
     Text(
         label,
