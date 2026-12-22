@@ -48,7 +48,7 @@ pub fn parse_info(line: &str, white_to_move: bool) -> Option<PvLine> {
         Some((w, d, l))
     });
 
-    let pv = tok
+    let pv: Vec<String> = tok
         .iter()
         .position(|&t| t == "pv")
         .map(|i| tok[i + 1..].iter().map(|s| (*s).to_string()).collect())

@@ -340,6 +340,7 @@ impl EngineBackend for SubprocessUciEngine {
 
         let caps = self.config.kind.capabilities();
         let kind = self.config.kind;
+        let gen_flag = Arc::clone(&self.gen);
         let rp = self.ensure_started()?;
 
         // Drain stale lines from prior stopped searches.
@@ -400,7 +401,7 @@ impl EngineBackend for SubprocessUciEngine {
         let mut stopped = false;
 
         while let Ok(line) = rp.stdout_rx.recv() {
-            if self.gen.load(Ordering::SeqCst) != my_gen && !stopped {
+            if gen_flag.load(Ordering::SeqCst) != my_gen && !stopped {
                 stopped = true;
                 let _ = Self::send_raw(rp, "stop");
             }

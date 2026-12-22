@@ -84,21 +84,14 @@ impl DualEngineAnalyzer {
         fen: &str,
         opts: &SearchOptions,
     ) -> Result<DualAnalysisResult, EngineError> {
-        let sf_res;
-        let rk_res;
-        thread::scope(|s| {
+        let (sf_res, rk_res) = thread::scope(|s| {
             let h1 = s.spawn(|| stockfish.search(fen, opts, &mut |_, _| {}));
             let h2 = s.spawn(|| reckless.search(fen, opts, &mut |_, _| {}));
-            let r1 = h1.join().map_err(|_| EngineError::Terminated)?;
-            let r2 = h2.join().map_err(|_| EngineError::Terminated)?;
-            Ok::<_, EngineError>((r1?, r2?))
-        })
-        .map(|(a, b)| {
-            sf_res = a;
-            rk_res = b;
-            DualAnalysisResult::combine(sf_res, rk_res)
-        })
-    }
+            let r1 = h1.join().map_err(|_| EngineError::Terminated)??;
+            let r2 = h2.join().map_err(|_| EngineError::Terminated)??;
+            Ok::<_, EngineError>((r1, r2))
+        })?;
+        Ok(DualAnalysisResult::combine(sf_res, rk_res))
 }
 
 #[cfg(test)]
