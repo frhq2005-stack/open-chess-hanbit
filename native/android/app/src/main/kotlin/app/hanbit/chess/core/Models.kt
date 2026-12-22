@@ -41,17 +41,17 @@ enum class MoveQuality(
     val symbol: String,
     val colorHex: Long,
 ) {
-    BRILLIANT("brilliant", "Brilliant", "!!", 0xFF1BADA6),
-    GREAT("great", "Great", "!", 0xFF5C8BB0),
-    BEST("best", "Best", "★", 0xFF81B64C),
-    EXCELLENT("excellent", "Excellent", "●", 0xFF96BC4B),
-    GOOD("good", "Good", "○", 0xFF96AF8B),
-    BOOK("book", "Book", "📖", 0xFFA88865),
-    INACCURACY("inaccuracy", "Inaccuracy", "?!", 0xFFF7C631),
-    MISTAKE("mistake", "Mistake", "?", 0xFFE58F2A),
-    MISS("miss", "Miss", "×", 0xFFFF6B6B),
-    BLUNDER("blunder", "Blunder", "??", 0xFFCA3431),
-    FORCED("forced", "Forced", "→", 0xFF989795),
+    BRILLIANT("brilliant", "Brilliant", "!!", 0xFF9B5CF6),
+    GREAT("great", "Great", "!", 0xFF4A8FE7),
+    BEST("best", "Best", "★", 0xFF4FA77A),
+    EXCELLENT("excellent", "Excellent", "●", 0xFF70C99A),
+    GOOD("good", "Good", "○", 0xFF8FA79A),
+    BOOK("book", "Book", "📖", 0xFFB89A78),
+    INACCURACY("inaccuracy", "Inaccuracy", "?!", 0xFFE6B86C),
+    MISTAKE("mistake", "Mistake", "?", 0xFFE89A63),
+    MISS("miss", "Miss", "×", 0xFFD86C8A),
+    BLUNDER("blunder", "Blunder", "??", 0xFFE47783),
+    FORCED("forced", "Forced", "→", 0xFF8A96A8),
     ;
 
     companion object {
@@ -138,7 +138,7 @@ data class MoveReviewResult(
 data class BoardArrow(
     val from: String,
     val to: String,
-    val colorHex: Long = 0xCC81B64C,
+    val colorHex: Long = 0xCC39FF88,
 )
 
 data class SquareBadge(
