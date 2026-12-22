@@ -43,6 +43,7 @@ import app.hanbit.chess.core.PieceCache
 import app.hanbit.chess.core.SoundEvent
 import app.hanbit.chess.core.SoundManager
 import app.hanbit.chess.ui.components.BoardCanvas
+import app.hanbit.chess.ui.components.HanbitChip
 import app.hanbit.chess.ui.theme.LocalHanbitColors
 
 @Composable
@@ -182,21 +183,4 @@ private fun SettingSwitchRow(label: String, checked: Boolean, onChange: (Boolean
         Text(label, color = c.text, style = MaterialTheme.typography.bodyMedium)
         Switch(checked = checked, onCheckedChange = onChange)
     }
-}
-
-/** A selectable chip: the one look for every option row in Settings. */
-@Composable
-private fun HanbitChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    val c = LocalHanbitColors.current
-    Text(
-        label,
-        color = if (selected) Color.White else c.text2,
-        fontWeight = FontWeight.Bold,
-        style = MaterialTheme.typography.labelMedium,
-        modifier = Modifier
-            .clip(MaterialTheme.shapes.small)
-            .background(if (selected) c.accent else c.raise)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-    )
 }

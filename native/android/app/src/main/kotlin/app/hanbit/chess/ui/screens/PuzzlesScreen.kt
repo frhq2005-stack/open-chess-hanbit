@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -44,6 +45,7 @@ import app.hanbit.chess.core.PuzzleItem
 import app.hanbit.chess.core.SoundEvent
 import app.hanbit.chess.core.SoundManager
 import app.hanbit.chess.ui.components.BoardCanvas
+import app.hanbit.chess.ui.components.HanbitChip
 import app.hanbit.chess.ui.theme.LocalHanbitColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -173,31 +175,20 @@ fun PuzzlesScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Puzzles", color = c.text, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
+            Text("Puzzles", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
             Text(
                 if (sprintMode) "Score $sprintScore · ${"✗".repeat(sprintStrikes)}" else "Elo $rating",
                 color = c.accent,
                 fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.ExtraBold,
-                fontSize = 18.sp,
+                style = MaterialTheme.typography.titleMedium,
             )
         }
 
         // Mode toggle
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(false to "Rated", true to "Sprint (Best $sprintBest)").forEach { (isSprint, label) ->
-                val on = sprintMode == isSprint
-                Text(
-                    label,
-                    color = if (on) Color(0xFF141E0B) else c.text2,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (on) c.accent else c.panel)
-                        .clickable { sprintMode = isSprint }
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                )
+                HanbitChip(label, sprintMode == isSprint) { sprintMode = isSprint }
             }
         }
 
@@ -207,16 +198,7 @@ fun PuzzlesScreen(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             PUZZLE_THEMES.forEach { (id, label) ->
-                val on = selectedTheme == id
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (on) c.accent else c.panel)
-                        .clickable { selectedTheme = id }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                ) {
-                    Text(label, color = if (on) Color(0xFF141E0B) else c.text2, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                }
+                HanbitChip(label, selectedTheme == id) { selectedTheme = id }
             }
         }
 
@@ -241,10 +223,10 @@ fun PuzzlesScreen(
             )
         }
 
-        Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(c.panel).padding(12.dp)) {
-            Text(status, color = c.text, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Column(modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.panel).padding(12.dp)) {
+            Text(status, color = c.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
             puzzle?.let {
-                Text("Puzzle #${it.id} · Rating ${it.rating} · ${it.themes.take(3).joinToString(", ")}", color = c.text3, fontSize = 11.sp)
+                Text("Puzzle #${it.id} · Rating ${it.rating} · ${it.themes.take(3).joinToString(", ")}", color = c.text3, style = MaterialTheme.typography.labelSmall)
             }
         }
 
@@ -270,7 +252,7 @@ fun PuzzlesScreen(
                         loadNext()
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color(0xFF141E0B)),
+                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
                 modifier = Modifier.weight(1f),
             ) { Text("Next Puzzle", fontWeight = FontWeight.ExtraBold) }
         }
