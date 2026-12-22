@@ -37,6 +37,14 @@ cat > "${SHIM_DIR}/clang" <<SHIM
 exec "${CC}" "\$@"
 SHIM
 chmod +x "${SHIM_DIR}/clang"
+# cc-rs derives the tool names from the compiler: the NDK's archiver is llvm-ar
+for tool in ar ranlib; do
+  cat > "${SHIM_DIR}/aarch64-linux-android-${tool}" <<SHIM
+#!/bin/sh
+exec "${TOOLCHAIN}/bin/llvm-${tool}" "\$@"
+SHIM
+  chmod +x "${SHIM_DIR}/aarch64-linux-android-${tool}"
+done
 PATH="${SHIM_DIR}:${PATH}" \
 env CC="${CC}" TARGET_CC="${CC}" CC_aarch64_linux_android="${CC}" "CC_aarch64-linux-android=${CC}" \
   CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="${CC}" \
