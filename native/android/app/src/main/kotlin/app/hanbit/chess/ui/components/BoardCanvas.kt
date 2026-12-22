@@ -2,8 +2,12 @@ package app.hanbit.chess.ui.components
 
 import android.graphics.Paint
 import android.graphics.Typeface
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -74,6 +78,24 @@ fun BoardCanvas(
 
     var draggingFrom by remember { mutableStateOf<String?>(null) }
     var dragPos by remember { mutableStateOf<Offset?>(null) }
+    // the user's own arrows, made with a long press and drag (a long press alone clears them)
+    val marks = remember(fen) { mutableStateListOf<BoardArrow>() }
+    var markFrom by remember { mutableStateOf<String?>(null) }
+    var markTo by remember { mutableStateOf<String?>(null) }
+    // the piece that just moved slides from its old square (180 ms, DESIGN.md's board motion)
+    val moveAnim = remember { Animatable(1f) }
+    var slidingFrom by remember { mutableStateOf<String?>(null) }
+    var slidingTo by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(lastMove, fen) {
+        val moved = lastMove
+        if (moved == null || moved.first == moved.second) return@LaunchedEffect
+        slidingFrom = moved.first
+        slidingTo = moved.second
+        moveAnim.snapTo(0f)
+        moveAnim.animateTo(1f, tween(180))
+        slidingFrom = null
+        slidingTo = null
+    }
 
     val aspect = files.toFloat() / ranks.toFloat()
 
@@ -86,6 +108,33 @@ fun BoardCanvas(
                     val sq = offsetToSquare(offset, size.width.toFloat(), size.height.toFloat(), files, ranks, flipped)
                     if (sq != null) onSquareTap(sq)
                 }
+            }
+            .pointerInput(flipped, files, ranks, fen) {
+                detectDragGesturesAfterLongPress(
+                    onDragStart = { offset ->
+                        markFrom = offsetToSquare(offset, size.width.toFloat(), size.height.toFloat(), files, ranks, flipped)
+                        markTo = markFrom
+                    },
+                    onDrag = { change, _ ->
+                        change.consume()
+                        markTo = offsetToSquare(change.position, size.width.toFloat(), size.height.toFloat(), files, ranks, flipped)
+                    },
+                    onDragEnd = {
+                        val from = markFrom
+                        val to = markTo
+                        when {
+                            from != null && to != null && from != to -> marks.add(BoardArrow(from, to, 0xCC8B5CF6))
+                            // a long press alone takes the marks away
+                            from != null && from == to -> marks.clear()
+                        }
+                        markFrom = null
+                        markTo = null
+                    },
+                    onDragCancel = {
+                        markFrom = null
+                        markTo = null
+                    },
+                )
             }
             .pointerInput(flipped, files, ranks, pieces) {
                 detectDragGestures(
@@ -229,9 +278,39 @@ fun BoardCanvas(
         val spriteSize = sqW.coerceAtMost(sqH).roundToInt().coerceAtLeast(24)
 
         for ((sq, ch) in pieces) {
-            if (sq == draggingFrom) continue
+            if (sq == draggingFrom || sq == slidingTo) continue
             val center = squareCenter(sq, sqW, sqH, files, ranks, flipped) ?: continue
             drawPiece(pieceCache, pieceSet, ch, center, spriteSize, piecePaint, outlinePaint, sqH)
+        }
+
+        // the sliding piece, between its two squares
+        val from = slidingFrom
+        val to = slidingTo
+        if (from != null && to != null) {
+            val fromCenter = squareCenter(from, sqW, sqH, files, ranks, flipped)
+            val toCenter = squareCenter(to, sqW, sqH, files, ranks, flipped)
+            val moving = pieces[to] ?: pieces[from]
+            if (fromCenter != null && toCenter != null && moving != null) {
+                val progress = moveAnim.value
+                val position = Offset(
+                    fromCenter.x + (toCenter.x - fromCenter.x) * progress,
+                    fromCenter.y + (toCenter.y - fromCenter.y) * progress,
+                )
+                drawPiece(pieceCache, pieceSet, moving, position, spriteSize, piecePaint, outlinePaint, sqH)
+            }
+        }
+
+        // the user's marks, under the engine's arrows
+        val allMarks = buildList {
+            addAll(marks)
+            if (markFrom != null && markTo != null && markFrom != markTo) add(BoardArrow(markFrom!!, markTo!!, 0xCC8B5CF6))
+        }
+        for (mark in allMarks) {
+            val fromC = squareCenter(mark.from, sqW, sqH, files, ranks, flipped) ?: continue
+            val toC = squareCenter(mark.to, sqW, sqH, files, ranks, flipped) ?: continue
+            val color = Color(mark.colorHex)
+            drawLine(color = color, start = fromC, end = toC, strokeWidth = sqW * 0.12f, cap = StrokeCap.Round)
+            drawArrowHead(fromC, toC, sqW * 0.24f, color)
         }
 
         // 4. Arrows (including L-shaped bent knight arrows per DESIGN.md)
