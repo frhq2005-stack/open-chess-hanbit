@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -31,14 +32,14 @@ fun MoveStrip(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(MaterialTheme.shapes.small)
             .background(c.panel2)
             .horizontalScroll(rememberScrollState())
             .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         if (movesSan.isEmpty()) {
-            Text("Start position", color = c.text3, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp))
+            Text("Start position", color = c.text3, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp))
             return@Row
         }
         movesSan.forEachIndexed { idx, san ->
@@ -47,16 +48,16 @@ fun MoveStrip(
             val prefix = if (idx % 2 == 0) "${idx / 2 + 1}. " else ""
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(MaterialTheme.shapes.small)
                     .background(if (isCurrent) c.accent else c.panel)
                     .clickable { onSelectPly(ply) }
                     .padding(horizontal = 8.dp, vertical = 4.dp),
             ) {
                 Text(
                     text = "$prefix$san",
-                    color = if (isCurrent) androidx.compose.ui.graphics.Color(0xFF141E0B) else c.text2,
+                    color = if (isCurrent) androidx.compose.ui.graphics.Color.White else c.text2,
                     fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
-                    fontSize = 13.sp,
+                    style = MaterialTheme.typography.bodySmall,
                 )
             }
         }

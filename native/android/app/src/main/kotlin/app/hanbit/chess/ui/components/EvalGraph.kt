@@ -42,8 +42,8 @@ fun EvalGraph(
         modifier = modifier
             .fillMaxWidth()
             .height(92.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xFF21201D))
+            .clip(MaterialTheme.shapes.medium)
+            .background(Color(0xFF15111F))
             .pointerInput(points) {
                 detectTapGestures { offset ->
                     if (points.size > 1) {
@@ -72,7 +72,7 @@ fun EvalGraph(
 
         // Centerline (0.0 equal position)
         drawLine(
-            color = Color(0xFF4B4847),
+            color = Color(0xFF352A45),
             start = Offset(0f, midY),
             end = Offset(w, midY),
             strokeWidth = 1.5f,
@@ -91,7 +91,7 @@ fun EvalGraph(
             lineTo(w, h)
             close()
         }
-        drawPath(area, color = Color(0xE8F1F1F1))
+        drawPath(area, color = Color(0xE8F0EDF5))
 
         val stroke = Path().apply {
             points.forEachIndexed { i, p ->
@@ -100,7 +100,7 @@ fun EvalGraph(
                 if (i == 0) moveTo(x, y) else lineTo(x, y)
             }
         }
-        drawPath(stroke, color = Color(0xFF81B64C), style = Stroke(width = 2.5f))
+        drawPath(stroke, color = Color(0xFF8B5CF6), style = Stroke(width = 2.5f))
 
         // Key-move dots
         points.forEachIndexed { i, p ->
@@ -108,7 +108,7 @@ fun EvalGraph(
             if (q in listOf(MoveQuality.BRILLIANT, MoveQuality.GREAT, MoveQuality.MISS, MoveQuality.MISTAKE, MoveQuality.BLUNDER)) {
                 val center = Offset(xAt(i), yAt(p.whiteWinPercent))
                 drawCircle(color = Color(q.colorHex), radius = 6f, center = center)
-                drawCircle(color = Color(0xFF21201D), radius = 6f, center = center, style = Stroke(width = 1.5f))
+                drawCircle(color = Color(0xFF15111F), radius = 6f, center = center, style = Stroke(width = 1.5f))
             }
         }
 
@@ -116,9 +116,9 @@ fun EvalGraph(
         val activeIdx = points.indexOfFirst { it.ply == currentPly }
         if (activeIdx >= 0) {
             val cx = xAt(activeIdx)
-            drawLine(color = Color(0xFF81B64C), start = Offset(cx, 0f), end = Offset(cx, h), strokeWidth = 2.5f)
+            drawLine(color = Color(0xFF8B5CF6), start = Offset(cx, 0f), end = Offset(cx, h), strokeWidth = 2.5f)
             drawCircle(
-                color = Color(0xFF81B64C),
+                color = Color(0xFF8B5CF6),
                 radius = 7f,
                 center = Offset(cx, yAt(points[activeIdx].whiteWinPercent)),
             )

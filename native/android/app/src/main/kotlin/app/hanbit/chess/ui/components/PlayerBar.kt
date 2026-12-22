@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -46,25 +47,25 @@ fun PlayerBar(
             Box(
                 modifier = Modifier
                     .size(34.dp)
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(MaterialTheme.shapes.small)
                     .background(avatarColor),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(avatarLetter, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                Text(avatarLetter, color = Color.White, fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleSmall)
             }
             Spacer(Modifier.width(10.dp))
             Column {
-                Text(name, color = c.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                Text(subtitle, color = c.text3, fontSize = 12.sp)
+                Text(name, color = c.text, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
+                Text(subtitle, color = c.text3, style = MaterialTheme.typography.bodySmall)
             }
         }
         if (clockText != null) {
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(MaterialTheme.shapes.small)
                     .background(if (isClockActive) c.raise2 else c.panel2)
                     .then(
-                        if (isClockActive) Modifier.border(2.dp, c.accent, RoundedCornerShape(6.dp))
+                        if (isClockActive) Modifier.border(2.dp, c.accent, MaterialTheme.shapes.small)
                         else Modifier
                     )
                     .padding(horizontal = 10.dp, vertical = 5.dp),
@@ -74,7 +75,7 @@ fun PlayerBar(
                     color = if (isClockActive) c.text else c.text3,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
             }
         }

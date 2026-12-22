@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,24 +40,24 @@ fun EvalStrip(
         modifier = modifier
             .fillMaxWidth()
             .height(22.dp)
-            .clip(RoundedCornerShape(6.dp))
-            .background(Color(0xFF403D39)),
+            .clip(MaterialTheme.shapes.small)
+            .background(Color(0xFF302441)),
     ) {
         Row(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
                     .fillMaxWidth(frac)
-                    .background(Color(0xFFF1F1F1)),
+                    .background(Color(0xFFF0EDF5)),
             )
         }
         val text = score?.display() ?: "0.0"
         val align = if (frac >= 0.5f) Alignment.CenterStart else Alignment.CenterEnd
-        val textColor = if (frac >= 0.5f) Color(0xFF22201D) else Color(0xFFF1F0EF)
+        val textColor = if (frac >= 0.5f) Color(0xFF1B1627) else Color(0xFFF0EDF5)
         Text(
             text = text,
             color = textColor,
-            fontSize = 11.sp,
+            style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             fontFamily = FontFamily.Monospace,
             modifier = Modifier.align(align).padding(horizontal = 8.dp),
