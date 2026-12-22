@@ -158,8 +158,14 @@ mod tests {
     fn routes_variants_and_crowded_positions_to_fairy() {
         let router = EngineRouter::new(EngineMode::DualConsensus, true, true, true);
         assert_eq!(router.route(START_FEN, Some("atomic"), None), vec![EngineKind::FairyStockfish]);
+        // 9 queens (one plus eight promotions) is material the standard engines take
         assert_eq!(
             router.route("QQQQQQQQ/Q7/8/8/8/8/8/4k2K w - - 0 1", None, None),
+            vec![EngineKind::Stockfish, EngineKind::Reckless]
+        );
+        // one pawn beyond the promotions is not
+        assert_eq!(
+            router.route("QQQQQQQQ/Q7/8/8/8/8/P7/4k2K w - - 0 1", None, None),
             vec![EngineKind::FairyStockfish]
         );
     }

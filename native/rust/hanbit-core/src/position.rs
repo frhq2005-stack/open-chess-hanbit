@@ -924,7 +924,9 @@ mod tests {
     #[test]
     fn crowded_position_routes_away_from_standard_engine() {
         assert!(standard_engine_takes(START_FEN));
-        // 9 white queens cannot exist in a real chess game
-        assert!(!standard_engine_takes("QQQQQQQQ/Q7/8/8/8/8/8/4k2K w - - 0 1"));
+        // 9 queens is reachable: one queen plus eight promotions (stockfishTakes in material.ts says so)
+        assert!(standard_engine_takes("QQQQQQQQ/Q7/8/8/8/8/8/4k2K w - - 0 1"));
+        // ...but a pawn more than the promotions allow is not
+        assert!(!standard_engine_takes("QQQQQQQQ/Q7/8/8/8/8/P7/4k2K w - - 0 1"));
     }
 }
