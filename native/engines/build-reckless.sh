@@ -29,10 +29,10 @@ rustup target add aarch64-linux-android
 cd "${WORK_DIR}/Reckless"
 # the C dependencies (Fathom) must use the NDK compiler too, not the host clang:
 # cc-rs looks these names up in several spellings, so all of them are given
-CC="${CC}" TARGET_CC="${CC}" CC_aarch64_linux_android="${CC}" \
-CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="${CC}" \
-RUSTFLAGS="-C target-cpu=generic -C target-feature=+neon" \
-cargo build --release --target aarch64-linux-android
+env CC="${CC}" TARGET_CC="${CC}" CC_aarch64_linux_android="${CC}" "CC_aarch64-linux-android=${CC}" \
+  CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="${CC}" \
+  RUSTFLAGS="-C target-cpu=generic -C target-feature=+neon" \
+  cargo build --release --target aarch64-linux-android
 
 BIN="$(find target/aarch64-linux-android/release -maxdepth 1 -type f -executable \( -name 'reckless*' -o -name 'Reckless*' \) | head -n 1)"
 if [ -z "${BIN}" ]; then
