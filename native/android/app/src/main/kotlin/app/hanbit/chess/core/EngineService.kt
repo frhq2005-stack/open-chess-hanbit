@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import java.io.BufferedReader
 import java.io.BufferedWriter
@@ -181,7 +182,8 @@ class EngineService(
         session.search(fen, depth, multipv, eloLimit, variant) { line ->
             trySend(line)
         }
-    }
+        // the UCI read loop blocks: it must never run on the thread that collects the lines
+    }.flowOn(Dispatchers.IO)
 
     /**
      * Run Stockfish & Reckless concurrently for Dual-Engine Consensus analysis.
