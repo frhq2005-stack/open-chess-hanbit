@@ -20,9 +20,9 @@ inside `EcosystemScreens.kt` and need a read before being built.
 
 | Item | Status | How it would be implemented |
 |---|---|---|
-| Bot game with the engine | present | `EngineService` + the FFI UCI host |
+| Bot game with the engine | present | `EngineService` + the FFI UCI host; 10 bot personas, clocks, promotion, game-over dialog with review/rematch, sounds and haptics (PlayScreen, read in full) |
 | Bot selection UI (13+ bots, groups, avatars) | partial (*verify*) | `BotPicker` composable fed by the `Models.Bot` list from assets; avatars from `PieceCache`/svg assets |
-| Two-player mode | *verify* | same game loop with `movable = side to move` and no engine call |
+| Two-player mode | present | PlayScreen's 2-Player toggle; the engine is skipped for it |
 | Clocks (base + increment, flag detection) | *verify* | a `ClockViewModel` with `System.currentTimeMillis` ticks, `LaunchedEffect` per side; the Rust side already has the pure rules for golden tests |
 | Sounds (wood/piano/nes/futuristic/sfx) | partial | `SoundManager` exists; needs the four pack assets wired to `SoundPool` and the move/correct/wrong/end events |
 | Haptics | missing | `HapticFeedback` from `LocalView.current.performHapticFeedback(...)` on move, correct, game end |
@@ -69,7 +69,7 @@ inside `EcosystemScreens.kt` and need a read before being built.
 
 | Item | Status | How it would be implemented |
 |---|---|---|
-| Eval bar, MultiPV, engine toggle | partial | `EvalBar` present; the toggle is `EngineService`'s mode; MultiPV from the UCI host
+| Eval bar, MultiPV, engine toggle | present | AnalysisScreen: engine-mode switcher (Auto/Stockfish/Reckless/Dual/Fairy), MultiPV streaming, dual-consensus panel, opening lookup (read in full) |
 | Threats overlay, hint arrows | missing | the `hangingThreats` equivalent in `hanbit-core`, arrows in `BoardCanvas`
 | Board editor | missing | a piece palette + drag on `BoardCanvas`, then a FEN to the game state
 | Game review hand-off | missing | as in Review
@@ -122,3 +122,12 @@ inside `EcosystemScreens.kt` and need a read before being built.
 | Reduced motion | missing | read `Settings.Global.ANIMATOR_DURATION_SCALE` and skip animations
 | i18n key parity check | missing | a Gradle task comparing the 8 language JSONs (the web's test as a build check)
 | Error boundaries / offline states | missing | a `Compose` error boundary equivalent (a `rememberSaveable` state + a fallback composable) and offline banners
+
+## Read-through findings (all files read in full)
+- **i18n**: the mechanism exists (`AssetRepository.i18nString`, 8 language JSONs in assets) but the screens pass hardcoded English. The work is mechanical: replace each literal with an i18n key.
+- **Engine threading (fixed)**: `EngineService.analyzeStream` ran the blocking UCI read loop on the collector's thread - the UI thread in every screen. It now uses `flowOn(Dispatchers.IO)`.
+- **Design tokens (fixed)**: the theme was the old green Open Chess palette; it is now the Hanbit violet set with a light theme, three radii, type roles instead of raw sizes, and white on the accent.
+- **Back navigation (fixed)**: `HanbitApp` had none; Android back now closes the sheet and returns from sub-screens.
+- **Board (fixed)**: selection/last-move used the old green; now Hanbit violet. Still missing: user-drawn arrows and piece-move animation.
+- **Shared chip**: duplicated in Settings and Puzzles; now one `HanbitChip`.
+- **Storage**: `GameDatabase` (SQLite WAL) has games, progress, ratings, weaknesses and a sync outbox, but no importer for the old app's JSON backup.
