@@ -26,7 +26,7 @@ enum class BoardTheme(val id: String, val label: String, val lightHex: Long, val
     BROWN("brown", "Brown", 0xFFF0D9B5, 0xFFB58863),
     BLUE("blue", "Blue", 0xFFDEE3E6, 0xFF8CA2AD),
     GRAY("gray", "Gray", 0xFFDADADA, 0xFF888888),
-    PURPLE("purple", "Purple", 0xFFE8E2F4, 0xFF8A72B2),
+    PURPLE("purple", "Purple", 0xFFC4B8D5, 0xFF55416F),
 }
 
 enum class AppThemeMode(val id: String, val label: String) {
