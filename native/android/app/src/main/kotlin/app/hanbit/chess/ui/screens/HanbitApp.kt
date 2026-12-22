@@ -1,5 +1,6 @@
 package app.hanbit.chess.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ import androidx.compose.material.icons.rounded.TrendingUp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -84,6 +86,9 @@ fun HanbitApp(
     var route by remember { mutableStateOf(HanbitRoute.HOME) }
     var activeVariant by remember { mutableStateOf<VariantSpec?>(null) }
     var showMore by remember { mutableStateOf(false) }
+    // Android's back: the sheet first, then the last screen, never the whole app from a sub-screen
+    BackHandler(enabled = showMore) { showMore = false }
+    BackHandler(enabled = !showMore && route != HanbitRoute.HOME) { route = HanbitRoute.HOME }
 
     Column(
         modifier = Modifier
@@ -185,7 +190,7 @@ fun HanbitApp(
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(MaterialTheme.shapes.small)
                         .clickable {
                             if (tab == HanbitRoute.PLAY) activeVariant = null
                             route = tab
@@ -209,7 +214,7 @@ fun HanbitApp(
                     Text(
                         text = tab.label,
                         color = if (selected) c.text else c.text3,
-                        fontSize = 11.sp,
+                        style = MaterialTheme.typography.labelSmall,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                     )
                 }
@@ -218,7 +223,7 @@ fun HanbitApp(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(MaterialTheme.shapes.small)
                     .clickable { showMore = true }
                     .padding(vertical = 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -226,7 +231,7 @@ fun HanbitApp(
                 Box(modifier = Modifier.height(3.dp))
                 Spacer(Modifier.height(4.dp))
                 Icon(Icons.Rounded.Menu, contentDescription = "More", tint = c.text3, modifier = Modifier.size(22.dp))
-                Text("More", color = c.text3, fontSize = 11.sp)
+                Text("More", color = c.text3, style = MaterialTheme.typography.labelSmall)
             }
         }
     }
@@ -240,7 +245,7 @@ fun HanbitApp(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text("More in Hanbit", color = c.text, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+                Text("More in Hanbit", color = c.text, fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(2.dp))
                 val extras = listOf(
                     HanbitRoute.ANALYSIS to "Stockfish, Reckless & Dual Consensus",
@@ -256,7 +261,7 @@ fun HanbitApp(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(MaterialTheme.shapes.medium)
                             .background(c.panel2)
                             .clickable {
                                 route = r
@@ -268,8 +273,8 @@ fun HanbitApp(
                         Icon(r.icon, contentDescription = null, tint = c.accent, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.size(12.dp))
                         Column {
-                            Text(r.label, color = c.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                            Text(desc, color = c.text3, fontSize = 12.sp)
+                            Text(r.label, color = c.text, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleSmall)
+                            Text(desc, color = c.text3, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }

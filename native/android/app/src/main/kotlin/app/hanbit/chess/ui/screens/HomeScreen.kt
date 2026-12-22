@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -71,36 +72,36 @@ fun HomeScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Hanbit Chess", color = c.text, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+        Text("Hanbit Chess", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
         Text(
             "Pure native Android · Rust core · Free forever · 100% offline",
             color = c.text3,
-            fontSize = 13.sp,
+            style = MaterialTheme.typography.bodySmall,
         )
 
         // Hero card: Play
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
+                .clip(MaterialTheme.shapes.large)
                 .background(c.panel)
                 .padding(16.dp),
         ) {
-            Text("Play a game", color = c.text, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+            Text("Play a game", color = c.text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
             Text(
                 "Stockfish 19, pure-Rust Reckless NNUE, club bots, 18 variants, or pass-and-play.",
                 color = c.text2,
-                fontSize = 13.sp,
+                style = MaterialTheme.typography.bodySmall,
             )
             Spacer(Modifier.height(12.dp))
             Button(
                 onClick = { onNavigate(HanbitRoute.PLAY) },
-                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color(0xFF141E0B)),
-                shape = RoundedCornerShape(10.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
+                shape = MaterialTheme.shapes.medium,
                 modifier = Modifier.fillMaxWidth().height(46.dp),
             ) {
-                Text("Start Playing", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+                Text("Start Playing", fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleSmall)
             }
         }
 
@@ -116,7 +117,7 @@ fun HomeScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(10.dp))
+                .clip(MaterialTheme.shapes.medium)
                 .background(c.panel2)
                 .clickable { onNavigate(HanbitRoute.SETTINGS) }
                 .padding(13.dp),
@@ -127,15 +128,15 @@ fun HomeScreen(
                     "Native Engines: $installedCount / ${availability.size} ready",
                     color = c.text,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
                     "Rust FFI: ${if (HanbitNative.isLoaded) "Active" else "CI build needed"} · 104K puzzles · 9 piece sets",
                     color = c.text3,
-                    fontSize = 11.sp,
+                    style = MaterialTheme.typography.labelSmall,
                 )
             }
-            Text("Manage →", color = c.accent, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            Text("Manage →", color = c.accent, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall)
         }
 
         // Mode tiles
@@ -156,14 +157,14 @@ fun HomeScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(MaterialTheme.shapes.large)
                     .background(c.panel)
                     .clickable { onNavigate(HanbitRoute.PUZZLES) }
                     .padding(14.dp),
             ) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Daily Puzzle", color = c.text, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                    Text("Rating ${dp.rating}", color = c.accent, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, fontSize = 13.sp)
+                    Text("Daily Puzzle", color = c.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                    Text("Rating ${dp.rating}", color = c.accent, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
                 }
                 Spacer(Modifier.height(8.dp))
                 BoardCanvas(
@@ -183,13 +184,13 @@ private fun StatTile(label: String, value: String, modifier: Modifier = Modifier
     val c = LocalHanbitColors.current
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(MaterialTheme.shapes.medium)
             .background(c.panel)
             .clickable(onClick = onClick)
             .padding(10.dp),
     ) {
-        Text(value, color = c.text, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
-        Text(label, color = c.text3, fontSize = 11.sp)
+        Text(value, color = c.text, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.ExtraBold, style = MaterialTheme.typography.titleMedium)
+        Text(label, color = c.text3, style = MaterialTheme.typography.labelSmall)
     }
 }
 
@@ -198,13 +199,13 @@ private fun HomeTile(title: String, subtitle: String, bg: Color, modifier: Modif
     val c = LocalHanbitColors.current
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(MaterialTheme.shapes.medium)
             .background(bg)
             .clickable(onClick = onClick)
             .padding(12.dp),
     ) {
-        Text(title, color = c.text, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Text(title, color = c.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(2.dp))
-        Text(subtitle, color = c.text3, fontSize = 11.sp)
+        Text(subtitle, color = c.text3, style = MaterialTheme.typography.labelSmall)
     }
 }
