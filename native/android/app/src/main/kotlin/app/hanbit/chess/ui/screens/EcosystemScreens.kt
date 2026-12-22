@@ -327,6 +327,9 @@ fun ImportScreen(database: GameDatabase, appState: HanbitAppState, onReviewed: (
     val c = LocalHanbitColors.current
     var pgn by remember { mutableStateOf("") }
     var status by remember { mutableStateOf("Paste PGN from Lichess or chess.com") }
+    // the old app's backup, imported one-way
+    var backupJson by remember { mutableStateOf("") }
+    var backupStatus by remember { mutableStateOf("") }
 
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Import Game", color = c.text, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
@@ -385,5 +388,28 @@ fun ImportScreen(database: GameDatabase, appState: HanbitAppState, onReviewed: (
         }
         Spacer(Modifier.height(4.dp))
         Text(status, color = c.text3, style = MaterialTheme.typography.bodySmall)
+
+        OutlinedTextField(
+            value = backupJson,
+            onValueChange = { backupJson = it },
+            label = { Text("Backup JSON (old app: Profile → Backup)") },
+            modifier = Modifier.fillMaxWidth().height(140.dp),
+        )
+        Button(
+            onClick = {
+                runCatching { app.hanbit.chess.core.parseBackup(backupJson) }
+                    .onSuccess { backup ->
+                        val report = database.importBackup(backup)
+                        appState.refreshGames()
+                        backupStatus = "Imported ${report.games} games · ${report.rows.values.sum()} rows · ${report.lessons} lessons" + if (report.settings) " · settings" else ""
+                    }
+                    .onFailure { backupStatus = "Not a valid backup: ${it.message}" }
+            },
+            colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text("Import Backup", fontWeight = FontWeight.ExtraBold)
+        }
+        Text(backupStatus, color = c.text3, style = MaterialTheme.typography.bodySmall)
     }
 }

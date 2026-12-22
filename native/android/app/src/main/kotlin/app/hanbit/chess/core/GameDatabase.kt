@@ -35,7 +35,7 @@ data class WeaknessRecord(
  * aggregated weakness stats, and a Supabase LWW sync outbox compatible with
  * `supabase/migrations/0001..0003`.
  */
-class GameDatabase(context: Context) : SQLiteOpenHelper(context, "hanbit_chess.db", null, 1) {
+class GameDatabase(context: Context) : SQLiteOpenHelper(context, "hanbit_chess.db", null, 2) {
 
     override fun onConfigure(db: SQLiteDatabase) {
         super.onConfigure(db)
@@ -93,6 +93,16 @@ class GameDatabase(context: Context) : SQLiteOpenHelper(context, "hanbit_chess.d
         )
         db.execSQL(
             """
+            CREATE TABLE backup_rows (
+                tbl TEXT NOT NULL,
+                id TEXT NOT NULL,
+                json TEXT NOT NULL,
+                PRIMARY KEY(tbl, id)
+            )
+            """.trimIndent()
+        )
+        db.execSQL(
+            """
             CREATE TABLE sync_outbox (
                 id TEXT PRIMARY KEY,
                 kind TEXT NOT NULL,
@@ -106,7 +116,10 @@ class GameDatabase(context: Context) : SQLiteOpenHelper(context, "hanbit_chess.d
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // Version 1 schema baseline; future migrations go here cleanly.
+        // v2: the old app's backup, kept row for row (additive only)
+        if (oldVersion < 2) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS backup_rows (tbl TEXT NOT NULL, id TEXT NOT NULL, json TEXT NOT NULL, PRIMARY KEY(tbl, id))")
+        }
     }
 
     fun saveGame(game: SavedGameRecord): Long {
@@ -229,6 +242,86 @@ class GameDatabase(context: Context) : SQLiteOpenHelper(context, "hanbit_chess.d
             while (c.moveToNext()) {
                 out.add(WeaknessRecord(c.getString(0), c.getInt(1), c.getInt(2), c.getInt(3)))
             }
+        }
+        return out
+    }
+
+    /** What one backup import wrote, for the screen to report. */
+    data class BackupReport(val rows: Map<String, Int>, val games: Int, val lessons: Int, val settings: Boolean)
+
+    /**
+     * Imports the old app's backup: every row is kept verbatim in backup_rows (so nothing is
+     * lost and the counts can be checked), its games appear in the games list, and its
+     * progress reaches the app's own tables. One-way: the backup is only read.
+     */
+    fun importBackup(backup: ImportedBackup): BackupReport {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            val rows = mutableMapOf<String, Int>()
+            for ((table, list) in backup.tables) {
+                for (row in list) {
+                    val id = row.optString("id")
+                    if (id.isBlank()) continue
+                    val cv = ContentValues().apply {
+                        put("tbl", table)
+                        put("id", id)
+                        put("json", row.toString())
+                    }
+                    db.insertWithOnConflict("backup_rows", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+                    rows[table] = (rows[table] ?: 0) + 1
+                }
+            }
+            var games = 0
+            for (row in backup.rows("games")) {
+                if (row.optBoolean("deleted", false)) continue
+                val pgn = row.optString("pgn")
+                if (pgn.isBlank()) continue
+                val parsed = if (HanbitNative.isLoaded) runCatching { org.json.JSONObject(HanbitNative.parsePgnJson(pgn)) }.getOrNull() else null
+                val ok = parsed?.optBoolean("ok") == true
+                val list = { name: String -> parsed?.optJSONArray(name)?.let { a -> List(a.length()) { a.getString(it) } }?.joinToString(" ") ?: "" }
+                saveGame(
+                    SavedGameRecord(
+                        white = row.optString("white", "White"),
+                        black = row.optString("black", "Black"),
+                        result = row.optString("result", "*"),
+                        pgn = pgn,
+                        startFen = if (ok) parsed!!.optString("startFen", START_FEN) else START_FEN,
+                        movesUci = list("ucis"),
+                        movesSan = list("sans"),
+                        variant = row.optString("variant", ""),
+                        engineUsed = "imported",
+                        whiteAccuracy = null,
+                        blackAccuracy = null,
+                        timestampMs = row.optLong("date", System.currentTimeMillis()),
+                    )
+                )
+                games++
+            }
+            for (row in backup.rows("kv")) {
+                val id = row.optString("id")
+                if (id.isNotBlank()) setProgress(id, row.opt("value")?.toString() ?: "")
+            }
+            var lessons = 0
+            for (row in backup.rows("lessonProgress")) {
+                if (row.optBoolean("completed", false)) {
+                    markLessonDone(row.optString("lessonId"))
+                    lessons++
+                }
+            }
+            backup.settings?.let { setProgress("backup:settings", it) }
+            db.setTransactionSuccessful()
+            return BackupReport(rows, games, lessons, backup.settings != null)
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    /** The rows of one table as they were imported, for the round-trip check. */
+    fun importedRows(table: String): List<String> {
+        val out = mutableListOf<String>()
+        readableDatabase.rawQuery("SELECT json FROM backup_rows WHERE tbl = ? ORDER BY id", arrayOf(table)).use { c ->
+            while (c.moveToNext()) out.add(c.getString(0))
         }
         return out
     }

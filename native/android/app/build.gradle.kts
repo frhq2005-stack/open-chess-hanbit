@@ -62,6 +62,9 @@ android {
 }
 
 dependencies {
+    // the pure core logic is tested on the JVM
+    testImplementation(libs.junit)
+    testImplementation(libs.org.json)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
