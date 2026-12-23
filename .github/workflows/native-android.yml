@@ -1,0 +1,113 @@
+name: Native Android (Rust + Stockfish + Reckless + Fairy)
+
+# Reproducible ARM64 build for Hanbit Native (zero WebView, zero WASM):
+# 1. Tests the pure-Rust workspace (hanbit-core, hanbit-engine, hanbit-ffi)
+# 2. Cross-compiles libhanbit_ffi.so for aarch64-linux-android
+# 3. Cross-compiles native ARM64 engines:
+#    - libstockfish.so      (Stockfish, hybrid NNUE optional)
+#    - libreckless.so       (Reckless, pure Rust NNUE UCI)
+#    - libfairy_stockfish.so (Fairy-Stockfish, 18 variants + crowded positions)
+# 4. Packages & uploads the native arm64-v8a APK artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      embed_stockfish_nnue:
+        description: "Bake full Stockfish NNUE into libstockfish.so (yes = offline ~97MB, no = slim hybrid ~2MB)"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
+      build_engines:
+        description: "Build Stockfish + Reckless + Fairy-Stockfish from source"
+        type: boolean
+        default: true
+  push:
+    branches: [main, master]
+    paths:
+      - "native/**"
+      - ".github/workflows/native-android.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "native/**"
+      - ".github/workflows/native-android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-native-apk:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_API: "26"
+      EMBED_NNUE: ${{ inputs.embed_stockfish_nnue || 'no' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+
+      - name: Install Android NDK & build tools
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Test Rust workspace (host)
+        working-directory: native/rust
+        run: cargo test --workspace
+
+      - name: Build libhanbit_ffi.so (arm64-v8a)
+        working-directory: native/rust
+        run: |
+          TOOLCHAIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64"
+          CC="$TOOLCHAIN/bin/aarch64-linux-android${ANDROID_API}-clang"
+          CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CC" \
+            cargo build --release --package hanbit-ffi --target aarch64-linux-android
+          mkdir -p ../android/app/src/main/jniLibs/arm64-v8a
+          "$TOOLCHAIN/bin/llvm-strip" target/aarch64-linux-android/release/libhanbit_ffi.so
+          cp target/aarch64-linux-android/release/libhanbit_ffi.so ../android/app/src/main/jniLibs/arm64-v8a/
+
+      - name: Cache native engine binaries
+        if: ${{ inputs.build_engines != false }}
+        id: cache-engines
+        uses: actions/cache@v4
+        with:
+          path: native/android/app/src/main/jniLibs/arm64-v8a/
+          key: engines-arm64-${{ env.EMBED_NNUE }}-v1
+
+      - name: Build native ARM64 Stockfish
+        if: ${{ inputs.build_engines != false && steps.cache-engines.outputs.cache-hit != 'true' }}
+        run: |
+          chmod +x native/engines/*.sh
+          native/engines/build-stockfish.sh
+
+      - name: Build native ARM64 Reckless (Rust NNUE)
+        if: ${{ inputs.build_engines != false && steps.cache-engines.outputs.cache-hit != 'true' }}
+        run: native/engines/build-reckless.sh
+
+      - name: Build native ARM64 Fairy-Stockfish (18 variants)
+        if: ${{ inputs.build_engines != false && steps.cache-engines.outputs.cache-hit != 'true' }}
+        run: native/engines/build-fairy.sh
+
+      - name: Verify jniLibs layout
+        run: ls -lh native/android/app/src/main/jniLibs/arm64-v8a/
+
+      - name: Build Native Debug APK
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - working-directory: native/android
+        run: gradle :app:assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hanbit-Native-arm64-debug
+          path: native/android/app/build/outputs/apk/debug/app-debug.apk

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "description": "Hybrid on-device NNUE neural network manifest for Hanbit Native. Compact engine binaries live in jniLibs/arm64-v8a/ (Android 10+ W^X compliant). Large NNUE nets download once to app-private storage, are verified by SHA-256, and run 100% offline thereafter.",
+  "assets": [
+    {
+      "id": "stockfish-19-big",
+      "engineId": "stockfish",
+      "displayName": "Stockfish 19 Full NNUE",
+      "filename": "nn-1a298aa575a0.nnue",
+      "downloadUrl": "https://tests.stockfishchess.org/api/nn/nn-1a298aa575a0.nnue",
+      "sha256": "",
+      "sizeBytes": 0,
+      "isDefault": true,
+      "notes": "Matches the embedded EvalFile reported by Stockfish 19. Note: a pre-baked 97 MB libstockfish.so already includes this net if copied directly."
+    },
+    {
+      "id": "reckless-main-nnue",
+      "engineId": "reckless",
+      "displayName": "Reckless Official NNUE",
+      "filename": "reckless-latest.nnue",
+      "downloadUrl": "https://github.com/codedeliveryservice/RecklessNetworks/releases/latest",
+      "sha256": "",
+      "sizeBytes": 0,
+      "isDefault": true,
+      "notes": "Update filename, downloadUrl, sha256, and sizeBytes to pin a specific RecklessNetworks release matching the compiled Reckless commit in build-reckless.sh."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[package]
+name = "hanbit-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+name = "hanbit_ffi"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hanbit-core = { path = "../hanbit-core" }
+hanbit-engine = { path = "../hanbit-engine" }

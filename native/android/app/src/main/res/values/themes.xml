@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.HanbitNative" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#302E2B</item>
+        <item name="android:statusBarColor">#262421</item>
+        <item name="android:navigationBarColor">#262421</item>
+    </style>
+</resources>

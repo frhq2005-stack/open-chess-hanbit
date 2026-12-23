@@ -17,3 +17,8 @@ playwright-report
 *.tsbuildinfo
 dev-dist
 todo.md
+native/android/.gradle/
+native/android/app/build/
+native/android/build/
+native/target/
+native/android/app/src/main/jniLibs/
