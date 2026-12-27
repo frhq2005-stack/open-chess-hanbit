@@ -1,2 +1,6 @@
 | requirement or ticket | test or manual check | device | result | date |
 |---|---|---|---|---|
+| T-001 ROUTEMAP | route table complete (27 real routes + home + catch-all) | repo | ROUTEMAP.md lists all routes | 2026-12-28 |
+| T-001 FEATURE-LEDGER | FL-01..FL-14 rows with data | repo | FEATURE-LEDGER.md complete | 2026-12-28 |
+| R-PAR-2 content inventory | src/content-inventory.test.ts | repo | 2 tests pass (counts ≥ verified minimums) | 2026-12-28 |
+| T-002 PERF.md | build measurements recorded; device budgets listed as pending | this environment | PERF.md has method + build numbers; device measurements pending | 2026-12-28 |

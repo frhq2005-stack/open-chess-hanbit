@@ -1,6 +1,6 @@
-Ticket: T-002
-Step: Baseline: start, tap, frames, engine time, sizes
+Ticket: T-003
+Step: content validator report
 Branch: web/best
 Last green: (content-inventory test green; full suite pending)
-Resume by: (npm test, npm run build; then capture route screenshots at 360x640 per ROUTEMAP method)
+Resume by: (npm test, npm run build; then produce the content validator report per MASTER.md section 2)
 Waiting for owner: (none)

@@ -1,7 +1,7 @@
 | date | ticket | status (DONE/NOT DONE/BLOCKED) | commit | evidence | notes |
 |---|---|---|---|---|---|
 | 2026-12-28 | T-001 | DONE | 7c8aeff (+ next commit) | ROUTEMAP.md and FEATURE-LEDGER.md created; content-inventory.test.ts created and passing | Audit complete: 27 routes, 7 Dexie tables, content counts verified (55 packs, 52 catalog entries, 3865 opening names, ~104000 puzzles, 18 variants, 15 bots, 19 challenge kinds, 9 brushes, 10 languages) |
-| 2026-12-28 | T-002 | NOT DONE | - | - | Baseline: performance measurements pending |
+| 2026-12-28 | T-002 | DONE | (this commit) | PERF.md created: build ~57s, dist ~34MB, largest JS ~914KB, 325 precache entries; device budgets pending; content-inventory test green | Baseline numbers recorded in environment; physical device measurements pending |
 | 2026-12-28 | T-003 | NOT DONE | - | - | Content validator report pending |
 | 2026-12-28 | GATE A | NOT DONE | - | - | Owner gate for screenshots, numbers, flags |
 | 2026-12-28 | T-010 | NOT DONE | - | - | Data safety: snapshots pending |
