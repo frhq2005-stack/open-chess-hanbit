@@ -15,6 +15,7 @@ import { QualityBadge } from './QualityIcon'
 import { PieceSprite } from './PieceIcon'
 import { OutcomeMarks } from './OutcomeMarks'
 import { cornerPercent, squareCell, toSide, type BoardSide } from './geometry'
+import { knightArrowPath } from './arrowPath'
 import { useBoardPrefs } from './useBoardPrefs'
 import { addPremove, plyOf, premoveLegal, virtualPlacement, type Premove } from './premoves'
 import { PromotionPicker } from './PromotionPicker'
@@ -259,23 +260,13 @@ function bendKnightArrows(root: HTMLElement): () => void {
       const y1 = Number(line.getAttribute('y1'))
       const x2 = Number(line.getAttribute('x2'))
       const y2 = Number(line.getAttribute('y2'))
-      const tx = Math.round(x2 - x1)
-      const ty = Math.round(y2 - y1)
-      const ax = Math.abs(tx)
-      const ay = Math.abs(ty)
-      if (!((ax === 1 && ay === 2) || (ax === 2 && ay === 1))) continue
-      // chessground stops the line short of the target centre by this margin
-      const margin = Math.hypot(x1 + tx - x2, y1 + ty - y2)
-      const horizontalFirst = ax > ay
-      const cx = horizontalFirst ? x1 + tx : x1
-      const cy = horizontalFirst ? y1 : y1 + ty
-      const ex = horizontalFirst ? x1 + tx : x1 + tx - Math.sign(tx) * margin
-      const ey = horizontalFirst ? y1 + ty - Math.sign(ty) * margin : y1 + ty
+      const d = knightArrowPath(x1, y1, x2, y2)
+      if (!d) continue
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
       for (const attr of line.getAttributeNames()) {
         if (!['x1', 'y1', 'x2', 'y2'].includes(attr)) path.setAttribute(attr, line.getAttribute(attr)!)
       }
-      path.setAttribute('d', `M${x1},${y1} L${cx},${cy} L${ex},${ey}`)
+      path.setAttribute('d', d)
       path.setAttribute('fill', 'none')
       path.setAttribute('stroke-linejoin', 'round')
       line.replaceWith(path)
