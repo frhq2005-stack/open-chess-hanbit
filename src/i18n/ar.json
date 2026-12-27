@@ -9,5 +9,13 @@
   "puzzles": "الألغاز",
   "review": "مراجعة",
   "variants": "التغييرات",
-  "home": "الرئيسية"
+  "home": "الرئيسية",
+  "traps": {
+    "title": "Traps",
+    "intro": "Opening traps: learn the pattern, then learn the refutation.",
+    "search": "Search traps...",
+    "count": "{{count}} traps",
+    "notFound": "Trap not found",
+    "refutation": "Refutation"
+  }
 }

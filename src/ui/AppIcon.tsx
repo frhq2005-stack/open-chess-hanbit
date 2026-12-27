@@ -1,13 +1,15 @@
 import {
   Archive,
+  BookOpen,
   CalendarDots,
+  Crosshair,
   GearSix,
   GraduationCap,
   Horse,
   House,
   Lightning,
   MagnifyingGlass,
-  BookOpen,
+  Path,
   PuzzlePiece,
   Ranking,
   SquaresFour,
@@ -35,6 +37,8 @@ const ICONS = {
   rush: Lightning,
   daily: CalendarDots,
   trophy: Trophy,
+  traps: Crosshair,
+  curriculum: Path,
 } satisfies Record<string, Icon>
 
 export type AppIconName = keyof typeof ICONS

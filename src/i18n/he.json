@@ -8,5 +8,13 @@
   "profile": "פרופיל",
   "puzzles": "חידות",
   "review": "סקירה",
-  "home": "בית"
+  "home": "בית",
+  "traps": {
+    "title": "Traps",
+    "intro": "Opening traps: learn the pattern, then learn the refutation.",
+    "search": "Search traps...",
+    "count": "{{count}} traps",
+    "notFound": "Trap not found",
+    "refutation": "Refutation"
+  }
 }

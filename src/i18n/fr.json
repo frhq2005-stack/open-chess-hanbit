@@ -1281,5 +1281,13 @@
   "variants.family": "Ailesi",
   "bug_report": "Bug Raporu",
   "feature_request": "Özellik İsteği",
-  " dependabot.update": "Güncelleme"
+  " dependabot.update": "Güncelleme",
+  "traps": {
+    "title": "Traps",
+    "intro": "Opening traps: learn the pattern, then learn the refutation.",
+    "search": "Search traps...",
+    "count": "{{count}} traps",
+    "notFound": "Trap not found",
+    "refutation": "Refutation"
+  }
 }
