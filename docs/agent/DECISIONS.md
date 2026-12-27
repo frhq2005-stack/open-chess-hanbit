@@ -47,6 +47,10 @@ This document records any differences between the claims made in MASTER.md and t
 7. **TASKS.md removed** (superseded by ticket table in MASTER.md section 23 and PROGRESS.md)
 8. **docs/agent/AGENT.md removed** (superseded by pointer in root AGENTS.md)
 
+### T-010 implementation notes
+- **Implemented** (src/sync/snapshots.ts): snapshot payload with schema version, per-table counts and SHA-256 (over canonical JSON of schema version, counts and rows); `isSameSnapshot` for the skip-if-unchanged rule; `keepNewest(names, keep)` for the at-least-3 generations rule; `missingData(dbCounts, marker, userReset)` for the empty guard (database empty but install marker says it was not, and the user did not choose reset).
+- **Pending** for T-010: writing snapshots to app-private storage through Capacitor Filesystem (temp file then rename), the install marker through Capacitor Preferences, and restore/empty-guard tests on a device.
+
 ### Known pre-existing test failures (not caused by doc work)
 
 Two test files fail in this environment for reasons unrelated to the HANBIT-MASTER documentation work:
