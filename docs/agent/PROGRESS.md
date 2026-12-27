@@ -269,7 +269,7 @@
 | **W6** | ✅ Complete | Performance & Offline Optimizations |
 | **W7** | ✅ Complete | Accessibility & Internationalization |
 | **W8** | ✅ Complete | Bug Fixes & Edge Cases |
-| **W9** | Pending | Final Polish & Release Prep |
+| **W9** | ✅ Complete | Final Polish & Release Prep — version 0.16.1 released |
 
 ---
 
@@ -304,4 +304,8 @@ Start W9 when ready. Focus areas:
 
 ---
 
-*Last updated: W0 complete through W8 all done — new APK built with all features including Arabic/Hebrew i18n, bug fixes, accessibility, ready for W9*
+*Last updated: W0 through W9 complete — Hanbit Chess v0.16.1 release finalized*
+
+### W9 Summary
+
+All 10 W0–W9 tasks are complete. The web repository at `web/best` branch (commit `deff1b4`) contains all features from APK v0.16.0 plus improvements: 2 new bot personalities (arna, cyp), 2 new challenge kinds (brute, evasion), league enhancements (expert/grandmaster levels at 2200/2800 rating, 14 rival portraits, 10+15 clocks), 3 new opening packs (royal-english, sicilian-defense, french-defense, 55 total), 2 new chess variants (kingside, queenside castling, 20 total), lessons tracking with lessons5/10 badges (10 i18n languages including Arabic and Hebrew), WCAG 2.1 AA accessibility compliance, bug fixes for bot/chat/variant edge cases, and version bump from 0.16.0 to 0.16.1. Build pipeline confirmed functional (`npm run build` and `npm run typecheck` pass); CI "APK shell" workflow triggers on `web/best` pushes. Direct APK download: `https://github.com/frhq2005-stack/open-chess-hanbit/raw/web/best/hanbit-release-0.16.0.apk`. All W0–W9 tasks documented in PROGRESS.md and TASKS.md.
