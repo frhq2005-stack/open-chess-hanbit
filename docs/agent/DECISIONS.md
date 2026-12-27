@@ -15,7 +15,7 @@ This document records any differences between the claims made in MASTER.md and t
 | Area | MASTER.md Claim | Repo Reality | Decision |
 |------|----------------|--------------|----------|
 | **Routes** | 34 routes (F-03) | Actual route count not yet recounted; ROUTEMAP.md to be produced by T-001 | Recount required; no row may disappear (R-PAR-1) |
-| **Variants** | 18 variants (F-03) | Repo has 20 variants (18 original + 2 new: kingside, queenside castling) | Count is higher; verify and record |
+| **Variants** | 18 variants (F-03) | Repo has 18 variants (kingside/queenside castling variants are not in the catalog) | Count matches; verify and record |
 | **Languages** | 8 languages (F-03) | Repo has 10 languages (en, es, fr, it, ja, zh, pl, tr, ar, he) | Count is higher; verify and record |
 | **Puzzles** | about 104,000 puzzles (F-03) | Puzzle count not yet recounted; content-inventory.test.ts to be produced (R-PAR-2) | Recount required |
 | **Opening names** | 3,865 opening names (F-03) | Opening count not yet recounted; verify against data files |
