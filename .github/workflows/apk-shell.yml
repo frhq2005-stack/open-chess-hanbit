@@ -1,0 +1,30 @@
+# Builds the APK shell that scripts/make-apk.sh reuses. No tests here, so a failing test cannot block it.
+name: APK shell
+on:
+  push:
+    branches: ["web/**"]
+    paths: ["android/**", "capacitor.config.ts", "package.json", "package-lock.json", ".github/workflows/apk-shell.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: sed -i 's/applicationId "com.openchess.app"/applicationId "com.openchess.app.dev"/' android/app/build.gradle
+      - run: npm run android
+      - run: cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hanbit-shell
+          path: android/app/build/outputs/apk/debug/app-debug.apk
