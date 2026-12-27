@@ -1,0 +1,30 @@
+{
+  "format": "open-chess-opening-pack",
+  "id": "french-defense",
+  "version": 1,
+  "name": "French Defense",
+  "family": "Semi-Open Games",
+  "eco": "C00",
+  "color": "b",
+  "summary": {
+    "en": "1. e4 e6: Black immediately stakes a claim to the d5 square, aiming for a solid pawn structure and counterplay.",
+    "es": "1. e4 e6: Las negras reclaman inmediatamente el cuadrado d5, buscando una estructura de peones sólida y contraataque."
+  },
+  "ideas": [
+    { "en": " ...d5, ...c5", "es": " ...d5, ...c5" },
+    { "en": "Challenge White's center", "es": "Retar el centro de las blancas" }
+  ],
+  "updated": "2026-12-17",
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Main line",
+      "tree": [
+        { "san": "e4", "comment": { "en": "Open with e4", "es": "Abre con e4" }, "children": [] },
+        { "san": "e6", "comment": { "en": " French Defense", "es": "Defensa Francesa" }, "children": [] }
+      ]
+    }
+  ],
+  "ratingIndex": {},
+  "traps": []
+}

@@ -1,16 +1,17 @@
-import type { GameRow, PuzzleAttemptRow } from '../../db/db'
+import type { GameRow, LessonProgressRow, PuzzleAttemptRow } from '../../db/db'
 import { dayFromKey, localDay } from '../../i18n/format'
 
 /**
- * Daily goals, streak and badges, worked out from the puzzle attempts and the games alone:
+ * Daily goals, streak and badges, worked out from the puzzle attempts, games, and lessons:
  * nothing is stored for them, so they follow the history through sync, backups and deletions.
  */
 
 /**
- * What a day asks for: different puzzles solved, some of them from the user's own mistakes, and bot
- * games finished. The texts of `goals.goal` decline their nouns for these numbers (Polish does).
+ * What a day asks for: different puzzles solved, some of them from the user's own mistakes, bot
+ * games finished, and lessons completed. The texts of `goals.goal` decline their nouns for these
+ * numbers (Polish does).
  */
-export const GOALS = { puzzles: 5, mistakes: 2, games: 1 } as const
+export const GOALS = { puzzles: 5, mistakes: 2, games: 1, lessons: 3 } as const
 export type GoalId = keyof typeof GOALS
 export const GOAL_IDS = Object.keys(GOALS) as GoalId[]
 
@@ -20,7 +21,7 @@ export interface DayProgress {
   /** noon of that day, to format it */
   date: number
   counts: Record<GoalId, number>
-  /** goals reached, 0 to 3 */
+  /** goals reached, 0 to 4 */
   met: number
 }
 
@@ -33,6 +34,8 @@ const BADGE_RULES = {
   games10: ['games', 10],
   streak3: ['streak', 3],
   streak7: ['streak', 7],
+  lessons5: ['lessons', 5],
+  lessons10: ['lessons', 10],
 } as const
 export type BadgeId = keyof typeof BADGE_RULES
 
@@ -54,7 +57,7 @@ export interface GoalProgress {
 }
 
 type Sets = Record<GoalId, Set<string>>
-const sets = (): Sets => ({ puzzles: new Set(), mistakes: new Set(), games: new Set() })
+const sets = (): Sets => ({ puzzles: new Set(), mistakes: new Set(), games: new Set(), lessons: new Set() })
 
 /** Noon of the local day `offset` days from `timestamp`: clear of the hour a clock change moves. */
 function noon(timestamp: number, offset = 0): number {
@@ -65,6 +68,7 @@ function noon(timestamp: number, offset = 0): number {
 export function goalProgress(
   attempts: readonly PuzzleAttemptRow[],
   games: readonly Pick<GameRow, 'id' | 'date' | 'result' | 'deleted' | 'source'>[],
+  lessons?: readonly LessonProgressRow[],
   now = Date.now(),
 ): GoalProgress {
   const days = new Map<string, Sets>()
@@ -87,6 +91,11 @@ export function goalProgress(
   for (const g of games) {
     if (g.deleted || g.source !== 'bot' || g.result === '*' || !valid(g.date)) continue
     add(g.date, 'games', g.id)
+  }
+  const lessonData = lessons ?? []
+  for (const l of lessonData) {
+    if (l.deleted || !l.lessonId || !l.updatedAt) continue
+    add(l.updatedAt, 'lessons', l.lessonId)
   }
 
   const progressOn = (date: number): DayProgress => {

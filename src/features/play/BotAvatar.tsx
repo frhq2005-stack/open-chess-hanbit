@@ -6,12 +6,14 @@ import {
   Crosshair,
   DiceThree,
   Equals,
+  Eye,
   Feather,
   FlipHorizontal,
   ForkKnife,
   Scales,
   SmileyAngry,
   Star,
+  TShirt,
   ThumbsDown,
   TrendDown,
   TrendUp,
@@ -50,6 +52,8 @@ const CHALLENGE_MARK: Record<ChallengeKind, Icon> = {
   symmetry: FlipHorizontal,
   panic: Alarm,
   grudge: SmileyAngry,
+  brute: TShirt,
+  evasion: Eye,
 }
 
 /** Bot portrait on the bot's colour; the expression follows the game through `mood`. */
