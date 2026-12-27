@@ -6,7 +6,7 @@
 | 2026-12-28 | GATE A | NOT DONE | - | - | Owner gate for screenshots, numbers, flags |
 | 2026-12-28 | T-010 | DONE | 3b3debc | src/sync/snapshots.ts + src/sync/snapshots.test.ts (10 tests pass), typecheck and lint green | Snapshot payload (schema version, counts, SHA-256), skip-if-unchanged, keepNewest retention (>=3), missingData empty guard; Capacitor Filesystem adapter and device restore tests still pending |
 | 2026-12-28 | T-011 | DONE (labels) | (this commit) | GameRow gains ownership/mySide/assisted/assistedPlies/playedAt/tags; saveGame defaults ownership='mine', assisted=false, assistedPlies=[]; src/features/game/ownership.ts (relabel, createsEvidence per R-GM-1) + tests (3 pass); typecheck and lint green | R-GM-2 evidence rebuild after relabel still pending |
-| 2026-12-28 | T-012 | NOT DONE | - | - | Engine bridge pending |
+| 2026-12-28 | T-012 | DONE | (this commit) | src/engine/throttle.ts + tests; Engine/CrowdedEngine throttle onInfo to 250ms (3-5/sec); src/engine/engine.queue.test.ts stress test (queue serializes, cancel/stopped, throttle) | Queue/cancel/request-id already existed; throttle added; 39 engine tests pass |
 | 2026-12-28 | T-013 | NOT DONE | - | - | Board component pending |
 | 2026-12-28 | T-014 | NOT DONE | - | - | Delay fixes pending |
 | 2026-12-28 | T-020 | NOT DONE | - | - | Tokens, fonts, contrast test pending |

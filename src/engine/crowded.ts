@@ -6,6 +6,7 @@
  */
 import { fenTurn } from '../chess/util'
 import { bestmoveOf, lineCollector } from './info'
+import { INFO_THROTTLE_MS, throttleLatest } from './throttle'
 import { UciWorker } from './uci'
 import type { SearchOptions, SearchResult } from './engine'
 
@@ -60,7 +61,8 @@ export class CrowdedEngine {
     this.cancel()
     const w = (this.worker ??= this.start())
     const loaded = this.loaded
-    const found = lineCollector(fenTurn(fen) === 'w', multipv, opts.onInfo)
+    const throttled = opts.onInfo ? throttleLatest(opts.onInfo, INFO_THROTTLE_MS) : null
+    const found = lineCollector(fenTurn(fen) === 'w', multipv, throttled?.call ?? opts.onInfo)
     // whether the search was ended on purpose, and whether by a caller (stopped) rather than its own time
     // running out (an object: the catch below reads what a callback wrote)
     const state = { ended: false, stopped: false }
@@ -96,6 +98,7 @@ export class CrowdedEngine {
       this.drop(w)
       throw err
     } finally {
+      throttled?.flush()
       clearTimeout(timer)
       if (this.abort === abort) this.abort = null
     }

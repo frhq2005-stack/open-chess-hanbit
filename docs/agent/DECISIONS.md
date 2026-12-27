@@ -55,6 +55,10 @@ This document records any differences between the claims made in MASTER.md and t
 - **Implemented** (src/db/db.ts, src/db/games.ts, src/features/game/ownership.ts): GameRow gains the additive R-GM labels (`ownership?: GameOwnership`, `mySide?: 'w'|'b'`, `assisted?: boolean`, `assistedPlies?: number[]`, `playedAt?: number`, `tags?: string[]`); `saveGame` defaults app games to `ownership: 'mine'`, `assisted: false`, `assistedPlies: []`; `relabel(row, ownership, mySide?)` applies one relabel; `createsEvidence(row)` implements R-GM-1 (only mine + known side + unassisted plies).
 - **Pending** for T-011: relabel or side change deletes the game's derived evidence and rebuilds it (no competency evidence code exists yet), and import relabeling ("whose games are these?") is not wired.
 
+### T-012 implementation notes
+- **Implemented** (src/engine/throttle.ts, engine.ts, crowded.ts): `throttleLatest` + `INFO_THROTTLE_MS=250` (3-5/sec per 19.2) wraps `onInfo` in both Stockfish `Engine` and `CrowdedEngine`; trailing pending callback is flushed on completion.
+- **Verified existing behavior**: queue serialization, stop-then-wait-for-bestmove, request-id (`gen`) cancel, and CrowdedEngine fallback were already present; stress test added (`src/engine/engine.queue.test.ts`).
+
 ### Known pre-existing test failures (not caused by doc work)
 
 Two test files fail in this environment for reasons unrelated to the HANBIT-MASTER documentation work:
