@@ -51,6 +51,10 @@ This document records any differences between the claims made in MASTER.md and t
 - **Implemented** (src/sync/snapshots.ts): snapshot payload with schema version, per-table counts and SHA-256 (over canonical JSON of schema version, counts and rows); `isSameSnapshot` for the skip-if-unchanged rule; `keepNewest(names, keep)` for the at-least-3 generations rule; `missingData(dbCounts, marker, userReset)` for the empty guard (database empty but install marker says it was not, and the user did not choose reset).
 - **Pending** for T-010: writing snapshots to app-private storage through Capacitor Filesystem (temp file then rename), the install marker through Capacitor Preferences, and restore/empty-guard tests on a device.
 
+### T-011 implementation notes
+- **Implemented** (src/db/db.ts, src/db/games.ts, src/features/game/ownership.ts): GameRow gains the additive R-GM labels (`ownership?: GameOwnership`, `mySide?: 'w'|'b'`, `assisted?: boolean`, `assistedPlies?: number[]`, `playedAt?: number`, `tags?: string[]`); `saveGame` defaults app games to `ownership: 'mine'`, `assisted: false`, `assistedPlies: []`; `relabel(row, ownership, mySide?)` applies one relabel; `createsEvidence(row)` implements R-GM-1 (only mine + known side + unassisted plies).
+- **Pending** for T-011: relabel or side change deletes the game's derived evidence and rebuilds it (no competency evidence code exists yet), and import relabeling ("whose games are these?") is not wired.
+
 ### Known pre-existing test failures (not caused by doc work)
 
 Two test files fail in this environment for reasons unrelated to the HANBIT-MASTER documentation work:

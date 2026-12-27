@@ -6,3 +6,4 @@
 | T-002 PERF.md | build measurements recorded; device budgets listed as pending | this environment | PERF.md has method + build numbers; device measurements pending | 2026-12-28 |
 | T-003 Content validator | node scripts/content-validator.mjs; src/content-validator.test.ts (bad fixtures) | repo | all content legal: 52 catalog, 55 packs, 104000 puzzles, 3865 names; bad catalog/puzzle/JSON fixtures flagged | 2026-12-28 |
 | T-010 snapshots | src/sync/snapshots.test.ts; npm run typecheck; npm run lint | repo | 10 tests pass; typecheck and lint green | 2026-12-28 |
+| T-011 ownership labels | src/features/game/ownership.test.ts; npm run typecheck; npm run lint | repo | 3 tests pass; typecheck and lint green | 2026-12-28 |

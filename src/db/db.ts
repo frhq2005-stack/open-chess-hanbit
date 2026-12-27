@@ -13,6 +13,9 @@ export interface SyncRow {
 
 export type GameSource = 'bot' | 'local' | 'chesscom' | 'lichess' | 'pgn'
 
+/** The personal game pipeline labels (R-GM). */
+export type GameOwnership = 'mine' | 'study' | 'other' | 'unsorted'
+
 export interface GameRow extends SyncRow {
   source: GameSource
   pgn: string
@@ -46,6 +49,17 @@ export interface GameRow extends SyncRow {
     /** engine lines per position, PVs shortened; missing on older reviews */
     lines?: PvLine[][]
   }
+  /** personal game pipeline labels (R-GM) */
+  ownership?: GameOwnership
+  /** which side the user played, when known (R-GM) */
+  mySide?: 'w' | 'b'
+  /** plies after a hint, takeback or engine view are assisted (R-GM) */
+  assisted?: boolean
+  /** the plies that are assisted, by index */
+  assistedPlies?: number[]
+  /** when the game was last played/considered for the pipeline (R-GM) */
+  playedAt?: number
+  tags?: string[]
 }
 
 export interface PuzzleAttemptRow extends SyncRow {
