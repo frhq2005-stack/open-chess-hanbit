@@ -103,3 +103,5 @@ Merging the release PR is a public step (tag, release and APK): an agent confirm
 - `.promo/`: video material and promotional screenshots, excluded in `.git/info/exclude`.
 - `.claude/worktrees/`: worktrees of agents. They are deleted when the work is done (`git worktree remove`), because each one brings its own `node_modules`.
 - `dist/`, `test-results/`, `public/stockfish/`, `*.tsbuildinfo`, `android/keystore.properties`: generated or secret.
+
+Read docs/agent/MASTER.md by section, then NEXT.md.
