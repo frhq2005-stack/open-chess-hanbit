@@ -4,3 +4,4 @@
 | T-001 FEATURE-LEDGER | FL-01..FL-14 rows with data | repo | FEATURE-LEDGER.md complete | 2026-12-28 |
 | R-PAR-2 content inventory | src/content-inventory.test.ts | repo | 2 tests pass (counts ≥ verified minimums) | 2026-12-28 |
 | T-002 PERF.md | build measurements recorded; device budgets listed as pending | this environment | PERF.md has method + build numbers; device measurements pending | 2026-12-28 |
+| T-003 Content validator | node scripts/content-validator.mjs; src/content-validator.test.ts (bad fixtures) | repo | all content legal: 52 catalog, 55 packs, 104000 puzzles, 3865 names; bad catalog/puzzle/JSON fixtures flagged | 2026-12-28 |

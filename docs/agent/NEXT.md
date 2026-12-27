@@ -1,6 +1,6 @@
-Ticket: T-003
-Step: content validator report
+Ticket: T-010
+Step: Data safety: snapshots, checksum, empty guard
 Branch: web/best
-Last green: (content-inventory test green; full suite pending)
-Resume by: (npm test, npm run build; then produce the content validator report per MASTER.md section 2)
+Last green: (content-inventory test, content-validator test green; full suite has 2 pre-existing failing files)
+Resume by: (npm test; then implement per MASTER.md section 19 storage/backup)
 Waiting for owner: (none)

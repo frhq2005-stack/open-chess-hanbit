@@ -47,6 +47,14 @@ This document records any differences between the claims made in MASTER.md and t
 7. **TASKS.md removed** (superseded by ticket table in MASTER.md section 23 and PROGRESS.md)
 8. **docs/agent/AGENT.md removed** (superseded by pointer in root AGENTS.md)
 
+### Known pre-existing test failures (not caused by doc work)
+
+Two test files fail in this environment for reasons unrelated to the HANBIT-MASTER documentation work:
+- `src/features/goals/progress.test.ts` (7 failures): tests hardcode March 2026 dates (e.g. `at(0)` = 2026-03-30), so they break after that date.
+- `src/i18n/i18n.test.ts` (5 failures): "content translations" checks for fr/it/zh/ja/pl missing lesson and bot line translations.
+
+These are pre-existing; do not weaken or skip those tests while doing ticket work.
+
 ### Update Policy
 
 - This DECISIONS.md file is updated whenever a MASTER.md claim is verified against the repository and a difference is found
