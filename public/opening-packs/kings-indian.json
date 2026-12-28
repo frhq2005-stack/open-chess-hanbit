@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "kings-indian",
-  "version": 5,
+  "version": 6,
   "name": "King's Indian Defence",
   "eco": "E60",
   "color": "b",
@@ -845,6 +845,137 @@
                                               "children": []
                                             }
                                           ]
+                                        },
+                                        {
+                                          "san": "e3",
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "Be2",
+                                                  "children": [
+                                                    {
+                                                      "san": "c6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E60 King's Indian Defense: Semi-Classical Variation, Benoni Variation",
+                                                        "es": "E60 King's Indian Defense: Semi-Classical Variation, Benoni Variation"
+                                                      }
+                                                    },
+                                                    {
+                                                      "san": "Nbd7",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "e5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "dxe5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "dxe5",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "E61 King's Indian Defense: Semi-Classical Variation, Exchange Variation",
+                                                                        "es": "E61 King's Indian Defense: Semi-Classical Variation, Exchange Variation"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "san": "b4",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "E61 King's Indian Defense: Semi-Classical Variation, Queenside Storm Line",
+                                                                    "es": "E61 King's Indian Defense: Semi-Classical Variation, Queenside Storm Line"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "d6",
+                                      "children": [
+                                        {
+                                          "san": "g3",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "Bg2",
+                                                  "children": [
+                                                    {
+                                                      "san": "c6",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qb6",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "E61 King's Indian Defense: Fianchetto Variation, Benjamin Defense",
+                                                                "es": "E61 King's Indian Defense: Fianchetto Variation, Benjamin Defense"
+                                                              }
+                                                            },
+                                                            {
+                                                              "san": "Bf5",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "E62 King's Indian Defense: Fianchetto Variation, Larsen Defense",
+                                                                "es": "E62 King's Indian Defense: Fianchetto Variation, Larsen Defense"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "san": "Nc6",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "Bg4",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "E62 King's Indian Defense: Fianchetto Variation, Simagin Variation",
+                                                                "es": "E62 King's Indian Defense: Fianchetto Variation, Simagin Variation"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Bg5",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "E61 King's Indian Defense: Smyslov Variation",
+                                            "es": "E61 King's Indian Defense: Smyslov Variation"
+                                          }
                                         }
                                       ]
                                     }
@@ -930,6 +1061,280 @@
                           "comment": {
                             "en": "White develops the knight to c3, improving piece activity and preparing castling.",
                             "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                          }
+                        },
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "Bg7",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "d5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "E60 Grünfeld Defense: Counterthrust Variation",
+                                        "es": "E60 Grünfeld Defense: Counterthrust Variation"
+                                      }
+                                    },
+                                    {
+                                      "san": "O-O",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nc6",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "Bf5",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "E62 King's Indian Defense: Fianchetto Variation, Lesser Simagin (Spassky)",
+                                                                "es": "E62 King's Indian Defense: Fianchetto Variation, Lesser Simagin (Spassky)"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "comment": {
+                                                        "en": "E62 King's Indian Defense: Fianchetto Variation, Carlsbad Variation",
+                                                        "es": "E62 King's Indian Defense: Fianchetto Variation, Carlsbad Variation"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "d5",
+                          "children": [
+                            {
+                              "san": "b5",
+                              "children": [],
+                              "comment": {
+                                "en": "E60 Indian Defense: Anti-Grünfeld, Adorjan Gambit",
+                                "es": "E60 Indian Defense: Anti-Grünfeld, Adorjan Gambit"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "san": "f3",
+                          "children": [
+                            {
+                              "san": "e5",
+                              "children": [],
+                              "comment": {
+                                "en": "E60 Indian Defense: Anti-Grünfeld, Alekhine Variation, Leko Gambit",
+                                "es": "E60 Indian Defense: Anti-Grünfeld, Alekhine Variation, Leko Gambit"
+                              }
+                            }
+                          ],
+                          "comment": {
+                            "en": "E60 Indian Defense: Anti-Grünfeld, Alekhine Variation",
+                            "es": "E60 Indian Defense: Anti-Grünfeld, Alekhine Variation"
+                          }
+                        },
+                        {
+                          "san": "h4",
+                          "children": [],
+                          "comment": {
+                            "en": "E60 Indian Defense: Anti-Grünfeld, Basman-Williams Attack",
+                            "es": "E60 Indian Defense: Anti-Grünfeld, Basman-Williams Attack"
+                          }
+                        },
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "Bg7",
+                              "children": [
+                                {
+                                  "san": "g3",
+                                  "children": [
+                                    {
+                                      "san": "O-O",
+                                      "children": [
+                                        {
+                                          "san": "Bg2",
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "c6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qa5",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "E62 King's Indian Defense: Fianchetto Variation, Kavalek Defense",
+                                                                "es": "E62 King's Indian Defense: Fianchetto Variation, Kavalek Defense"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "san": "Nc6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "e5",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "E62 King's Indian Defense: Fianchetto Variation, Uhlmann-Szabo System",
+                                                                "es": "E62 King's Indian Defense: Fianchetto Variation, Uhlmann-Szabo System"
+                                                              }
+                                                            },
+                                                            {
+                                                              "san": "a6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "d5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Na5",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nd2",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "c5",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Qc2",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "e5",
+                                                                                      "children": [],
+                                                                                      "comment": {
+                                                                                        "en": "E63 King's Indian Defense: Fianchetto Variation, Panno Variation, Blockade Line",
+                                                                                        "es": "E63 King's Indian Defense: Fianchetto Variation, Panno Variation, Blockade Line"
+                                                                                      }
+                                                                                    },
+                                                                                    {
+                                                                                      "san": "Rb8",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "b3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "b5",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Bb2",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "bxc4",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "bxc4",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Bh6",
+                                                                                                              "children": [],
+                                                                                                              "comment": {
+                                                                                                                "en": "E63 King's Indian Defense: Fianchetto Variation, Panno Variation, Donner Line",
+                                                                                                                "es": "E63 King's Indian Defense: Fianchetto Variation, Panno Variation, Donner Line"
+                                                                                                              }
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ],
+                                                              "comment": {
+                                                                "en": "E63 King's Indian Defense: Fianchetto Variation, Panno Variation",
+                                                                "es": "E63 King's Indian Defense: Fianchetto Variation, Panno Variation"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "E60 King's Indian Defense: Fianchetto Variation",
+                                    "es": "E60 King's Indian Defense: Fianchetto Variation"
+                                  }
+                                },
+                                {
+                                  "san": "b4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "E60 King's Indian Defense: Santasiere Variation",
+                                    "es": "E60 King's Indian Defense: Santasiere Variation"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Qc2",
+                          "children": [],
+                          "comment": {
+                            "en": "E60 Queen's Pawn, Mengarini Attack",
+                            "es": "E60 Queen's Pawn, Mengarini Attack"
                           }
                         }
                       ],
@@ -1157,6 +1562,63 @@
                     "en": "White plays c4, supporting the center and shaping the pawn structure.",
                     "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
                   }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "g6",
+                      "children": [
+                        {
+                          "san": "c4",
+                          "children": [
+                            {
+                              "san": "Bg7",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "O-O",
+                                      "children": [
+                                        {
+                                          "san": "e3",
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "Be2",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nc6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E60 King's Indian Defense: Semi-Classical Variation, Hollywood Variation",
+                                                        "es": "E60 King's Indian Defense: Semi-Classical Variation, Hollywood Variation"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "comment": {
+                            "en": "E60 King's Indian Defense: Normal Variation, King's Knight Variation",
+                            "es": "E60 King's Indian Defense: Normal Variation, King's Knight Variation"
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "comment": {
@@ -4434,5 +4896,6 @@
       "score": 12,
       "bestScore": 46
     }
-  ]
+  ],
+  "ecoName": "Grünfeld Defense: Counterthrust Variation"
 }

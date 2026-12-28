@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "vienna",
-  "version": 6,
+  "version": 7,
   "name": "Vienna Game",
   "eco": "C25",
   "color": "w",
@@ -1863,12 +1863,460 @@
                         "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
                         "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
                       }
+                    },
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "f4",
+                          "children": [
+                            {
+                              "san": "exf4",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Be7",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C25 Vienna Gambit, with Max Lange Defense: Cunningham Defense",
+                                        "es": "C25 Vienna Gambit, with Max Lange Defense: Cunningham Defense"
+                                      }
+                                    },
+                                    {
+                                      "san": "g5",
+                                      "children": [
+                                        {
+                                          "san": "h4",
+                                          "children": [
+                                            {
+                                              "san": "g4",
+                                              "children": [
+                                                {
+                                                  "san": "Ng5",
+                                                  "children": [
+                                                    {
+                                                      "san": "d6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit, Alapin Variation",
+                                                        "es": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit, Alapin Variation"
+                                                      }
+                                                    }
+                                                  ],
+                                                  "comment": {
+                                                    "en": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit",
+                                                    "es": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Bc4",
+                                          "children": [
+                                            {
+                                              "san": "g4",
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "gxf3",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qxf3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Ne5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qxf4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Qf6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "C25 Vienna Game: Hamppe-Muzio, Dubois Variation",
+                                                                        "es": "C25 Vienna Game: Hamppe-Muzio, Dubois Variation"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "comment": {
+                                                        "en": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Muzio Gambit",
+                                                        "es": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Muzio Gambit"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "d4",
+                                          "children": [
+                                            {
+                                              "san": "g4",
+                                              "children": [
+                                                {
+                                                  "san": "Bc4",
+                                                  "children": [
+                                                    {
+                                                      "san": "gxf3",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "d5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "exd5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bg4",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "dxc6",
+                                                                          "children": [],
+                                                                          "comment": {
+                                                                            "en": "C25 Vienna Game: Pierce Gambit, Rushmere Attack",
+                                                                            "es": "C25 Vienna Game: Pierce Gambit, Rushmere Attack"
+                                                                          }
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "comment": {
+                                            "en": "C25 Vienna Gambit, with Max Lange Defense: Pierce Gambit",
+                                            "es": "C25 Vienna Gambit, with Max Lange Defense: Pierce Gambit"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d4",
+                                  "children": [
+                                    {
+                                      "san": "Qh4+",
+                                      "children": [
+                                        {
+                                          "san": "Ke2",
+                                          "children": [
+                                            {
+                                              "san": "b6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Fraser-Minckwitz Defense",
+                                                "es": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Fraser-Minckwitz Defense"
+                                              }
+                                            },
+                                            {
+                                              "san": "d6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Paulsen Defense",
+                                                "es": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Paulsen Defense"
+                                              }
+                                            },
+                                            {
+                                              "san": "g5",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Sörensen Defense",
+                                                "es": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Sörensen Defense"
+                                              }
+                                            },
+                                            {
+                                              "san": "d5",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Zukertort Defense",
+                                                "es": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Zukertort Defense"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit",
+                                    "es": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bc5",
+                              "children": [
+                                {
+                                  "san": "fxe5",
+                                  "children": [
+                                    {
+                                      "san": "d6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C25 Vienna Gambit, with Max Lange Defense: Quelle Gambit",
+                                        "es": "C25 Vienna Gambit, with Max Lange Defense: Quelle Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "comment": {
+                            "en": "C25 Vienna Gambit, with Max Lange Defense",
+                            "es": "C25 Vienna Gambit, with Max Lange Defense"
+                          }
+                        },
+                        {
+                          "san": "d4",
+                          "children": [
+                            {
+                              "san": "f5",
+                              "children": [],
+                              "comment": {
+                                "en": "C25 Vienna Game: Philidor Countergambit",
+                                "es": "C25 Vienna Game: Philidor Countergambit"
+                              }
+                            }
+                          ],
+                          "comment": {
+                            "en": "C25 Vienna Game: Fyfe Gambit",
+                            "es": "C25 Vienna Game: Fyfe Gambit"
+                          }
+                        },
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "Bc5",
+                                      "children": [
+                                        {
+                                          "san": "Nge2",
+                                          "children": [
+                                            {
+                                              "san": "d5",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Game: Paulsen Variation",
+                                                "es": "C25 Vienna Game: Paulsen Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bc5",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "h5",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "h4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Game: Paulsen Variation, Mariotti Gambit",
+                                                "es": "C25 Vienna Game: Paulsen Variation, Mariotti Gambit"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "comment": {
+                            "en": "C25 Vienna Game: Paulsen Variation",
+                            "es": "C25 Vienna Game: Paulsen Variation"
+                          }
+                        },
+                        {
+                          "san": "Bc4",
+                          "children": [
+                            {
+                              "san": "Bc5",
+                              "children": [
+                                {
+                                  "san": "Qg4",
+                                  "children": [
+                                    {
+                                      "san": "Qf6",
+                                      "children": [
+                                        {
+                                          "san": "Nd5",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C25 Vienna Game: Stanley Variation, Meitner-Mieses Gambit",
+                                            "es": "C25 Vienna Game: Stanley Variation, Meitner-Mieses Gambit"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Bc5",
+                      "children": [
+                        {
+                          "san": "Qg4",
+                          "children": [],
+                          "comment": {
+                            "en": "C25 Vienna Game: Giraffe Attack",
+                            "es": "C25 Vienna Game: Giraffe Attack"
+                          }
+                        },
+                        {
+                          "san": "Na4",
+                          "children": [],
+                          "comment": {
+                            "en": "C25 Vienna Game: Hamppe-Meitner Variation",
+                            "es": "C25 Vienna Game: Hamppe-Meitner Variation"
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "C25 Vienna Game: Anderssen Defense",
+                        "es": "C25 Vienna Game: Anderssen Defense"
+                      }
+                    },
+                    {
+                      "san": "d6",
+                      "children": [
+                        {
+                          "san": "f4",
+                          "children": [],
+                          "comment": {
+                            "en": "C25 Vienna Game: Omaha Gambit",
+                            "es": "C25 Vienna Game: Omaha Gambit"
+                          }
+                        }
+                      ]
                     }
                   ],
                   "comment": {
                     "en": "White develops the knight to c3, improving piece activity and preparing castling.",
                     "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
                   }
+                },
+                {
+                  "san": "f4",
+                  "children": [
+                    {
+                      "san": "exf4",
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "g5",
+                                      "children": [
+                                        {
+                                          "san": "h4",
+                                          "children": [
+                                            {
+                                              "san": "g4",
+                                              "children": [
+                                                {
+                                                  "san": "Ng5",
+                                                  "children": [
+                                                    {
+                                                      "san": "h6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nxf7",
+                                                          "children": [
+                                                            {
+                                                              "san": "Kxf7",
+                                                              "children": [
+                                                                {
+                                                                  "san": "d4",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit, Thorold Variation",
+                                                                    "es": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit, Thorold Variation"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "comment": {
@@ -4106,5 +4554,6 @@
       "score": 8,
       "bestScore": 26
     }
-  ]
+  ],
+  "ecoName": "Vienna Game"
 }

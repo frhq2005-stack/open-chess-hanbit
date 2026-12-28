@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "slav",
-  "version": 3,
+  "version": 4,
   "name": "Slav Defence",
   "eco": "D10",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-Nf3",
@@ -395,6 +395,57 @@
                                           ]
                                         }
                                       ]
+                                    },
+                                    {
+                                      "san": "dxc4",
+                                      "children": [
+                                        {
+                                          "san": "e3",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "D15 Slav Defense: Alekhine Variation",
+                                            "es": "D15 Slav Defense: Alekhine Variation"
+                                          }
+                                        },
+                                        {
+                                          "san": "e4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "D15 Slav Defense: Geller Gambit",
+                                            "es": "D15 Slav Defense: Geller Gambit"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "a6",
+                                      "children": [
+                                        {
+                                          "san": "e3",
+                                          "children": [
+                                            {
+                                              "san": "Bf5",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D15 Slav Defense: Chebanenko Variation",
+                                                "es": "D15 Slav Defense: Chebanenko Variation"
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "c5",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "D15 Slav Defense: Chebanenko Variation, Advance System",
+                                            "es": "D15 Slav Defense: Chebanenko Variation, Advance System"
+                                          }
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "D15 Slav Defense: Chebanenko Variation",
+                                        "es": "D15 Slav Defense: Chebanenko Variation"
+                                      }
                                     }
                                   ]
                                 },
@@ -496,11 +547,71 @@
                                                 "positionGames": 824,
                                                 "score": 45
                                               },
-                                              "children": []
+                                              "children": [
+                                                {
+                                                  "san": "Nc3",
+                                                  "children": [
+                                                    {
+                                                      "san": "e6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Ne5",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nfd7",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "D12 Slav Defense: Quiet Variation, Amsterdam Variation",
+                                                                "es": "D12 Slav Defense: Quiet Variation, Amsterdam Variation"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Qb3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Qc8",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bd2",
+                                                          "children": [
+                                                            {
+                                                              "san": "e6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Na3",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "D12 Slav Defense: Quiet Variation, Landau Variation",
+                                                                    "es": "D12 Slav Defense: Quiet Variation, Landau Variation"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
                                             }
                                           ]
                                         }
                                       ]
+                                    },
+                                    {
+                                      "san": "Bg4",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "D11 Slav Defense: Quiet Variation, Pin Defense",
+                                        "es": "D11 Slav Defense: Quiet Variation, Pin Defense"
+                                      }
                                     }
                                   ]
                                 },
@@ -607,6 +718,125 @@
                                       ]
                                     }
                                   ]
+                                },
+                                {
+                                  "san": "Bg5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D11 Slav Defense: Bonet Gambit",
+                                    "es": "D11 Slav Defense: Bonet Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "Nbd2",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D11 Slav Defense: Breyer Variation",
+                                    "es": "D11 Slav Defense: Breyer Variation"
+                                  }
+                                },
+                                {
+                                  "san": "g3",
+                                  "children": [
+                                    {
+                                      "san": "dxc4",
+                                      "children": [
+                                        {
+                                          "san": "Bg2",
+                                          "children": [
+                                            {
+                                              "san": "g6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D11 Slav Defense: Modern Line",
+                                                "es": "D11 Slav Defense: Modern Line"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Bg4",
+                                      "children": [
+                                        {
+                                          "san": "Bg2",
+                                          "children": [
+                                            {
+                                              "san": "e6",
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "D11 Slav Defense: Modern Line",
+                                                    "es": "D11 Slav Defense: Modern Line"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "cxd5",
+                                  "children": [
+                                    {
+                                      "san": "cxd5",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [
+                                            {
+                                              "san": "Nc6",
+                                              "children": [
+                                                {
+                                                  "san": "Bf4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bf5",
+                                                      "children": [
+                                                        {
+                                                          "san": "e3",
+                                                          "children": [
+                                                            {
+                                                              "san": "e6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qb3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bb4",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "D14 Slav Defense: Exchange Variation, Trifunovic Variation",
+                                                                        "es": "D14 Slav Defense: Exchange Variation, Trifunovic Variation"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "D13 Slav Defense: Exchange Variation",
+                                        "es": "D13 Slav Defense: Exchange Variation"
+                                      }
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -614,6 +844,112 @@
                           "comment": {
                             "en": "White develops the knight to f3, improving piece activity and preparing castling.",
                             "es": "Las blancas desarrollan el pieza a f3, mejorando la actividad y preparando el enroque."
+                          }
+                        },
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "dxc4",
+                              "children": [
+                                {
+                                  "san": "e4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D10 Slav Defense: Slav Gambit, Alekhine Attack",
+                                    "es": "D10 Slav Defense: Slav Gambit, Alekhine Attack"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "D10 Slav Defense",
+                                "es": "D10 Slav Defense"
+                              }
+                            },
+                            {
+                              "san": "e5",
+                              "children": [
+                                {
+                                  "san": "e4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D10 Slav Defense: Winawer Countergambit, Anti-Winawer Gambit",
+                                    "es": "D10 Slav Defense: Winawer Countergambit, Anti-Winawer Gambit"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "D10 Slav Defense: Winawer Countergambit",
+                                "es": "D10 Slav Defense: Winawer Countergambit"
+                              }
+                            }
+                          ],
+                          "comment": {
+                            "en": "D10 Slav Defense",
+                            "es": "D10 Slav Defense"
+                          }
+                        },
+                        {
+                          "san": "e4",
+                          "children": [],
+                          "comment": {
+                            "en": "D10 Slav Defense: Diemer Gambit",
+                            "es": "D10 Slav Defense: Diemer Gambit"
+                          }
+                        },
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "cxd5",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "f3",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "D10 Slav Defense: Exchange Variation, Boor Attack",
+                                            "es": "D10 Slav Defense: Exchange Variation, Boor Attack"
+                                          }
+                                        },
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "Nc6",
+                                              "children": [
+                                                {
+                                                  "san": "Bf4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bf5",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "D14 Slav Defense: Exchange Variation, Symmetrical Line",
+                                                        "es": "D14 Slav Defense: Exchange Variation, Symmetrical Line"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "comment": {
+                            "en": "D10 Slav Defense: Exchange Variation",
+                            "es": "D10 Slav Defense: Exchange Variation"
                           }
                         }
                       ],
@@ -627,6 +963,54 @@
                     "en": "White plays c4, supporting the center and shaping the pawn structure.",
                     "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
                   }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "c6",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "Bg4",
+                                      "children": [
+                                        {
+                                          "san": "O-O",
+                                          "children": [
+                                            {
+                                              "san": "Nbd7",
+                                              "children": [
+                                                {
+                                                  "san": "c4",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "D11 Slav Defense: Modern Line",
+                                                    "es": "D11 Slav Defense: Modern Line"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "comment": {
@@ -4619,5 +5003,6 @@
       "score": 17,
       "bestScore": 34
     }
-  ]
+  ],
+  "ecoName": "Slav Defense"
 }

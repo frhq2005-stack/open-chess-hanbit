@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "ruy-lopez",
-  "version": 4,
+  "version": 5,
   "name": "Ruy Lopez",
   "eco": "C60",
   "color": "w",
@@ -987,6 +987,384 @@
                               "comment": {
                                 "en": "Black plays a6, improving the position and keeping the plan flexible.",
                                 "es": "Las negras juegan a6, mejorando la posición y manteniendo el plan flexible."
+                              }
+                            },
+                            {
+                              "san": "Bb4",
+                              "children": [
+                                {
+                                  "san": "c3",
+                                  "children": [
+                                    {
+                                      "san": "Ba5",
+                                      "children": [
+                                        {
+                                          "san": "Bxc6",
+                                          "children": [
+                                            {
+                                              "san": "dxc6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C60 Ruy Lopez: Alapin Defense, Alapin Gambit",
+                                                "es": "C60 Ruy Lopez: Alapin Defense, Alapin Gambit"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Alapin Defense",
+                                "es": "C60 Ruy Lopez: Alapin Defense"
+                              }
+                            },
+                            {
+                              "san": "g5",
+                              "children": [],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Brentano Gambit",
+                                "es": "C60 Ruy Lopez: Brentano Gambit"
+                              }
+                            },
+                            {
+                              "san": "a5",
+                              "children": [],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Bulgarian Variation",
+                                "es": "C60 Ruy Lopez: Bulgarian Variation"
+                              }
+                            },
+                            {
+                              "san": "Nge7",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "g6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C60 Ruy Lopez: Cozio Defense, Paulsen Variation",
+                                        "es": "C60 Ruy Lopez: Cozio Defense, Paulsen Variation"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Cozio Defense",
+                                "es": "C60 Ruy Lopez: Cozio Defense"
+                              }
+                            },
+                            {
+                              "san": "g6",
+                              "children": [
+                                {
+                                  "san": "d4",
+                                  "children": [
+                                    {
+                                      "san": "exd4",
+                                      "children": [
+                                        {
+                                          "san": "Nxd4",
+                                          "children": [
+                                            {
+                                              "san": "Bg7",
+                                              "children": [
+                                                {
+                                                  "san": "Be3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nge7",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "O-O",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qd2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "d5",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "C60 Ruy Lopez: Cozio Defense, Tartakower Gambit",
+                                                                        "es": "C60 Ruy Lopez: Cozio Defense, Tartakower Gambit"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "c3",
+                                  "children": [
+                                    {
+                                      "san": "f5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C60 Ruy Lopez: Fianchetto Defense, Kevitz Gambit",
+                                        "es": "C60 Ruy Lopez: Fianchetto Defense, Kevitz Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Be7",
+                              "children": [],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Lucena Variation",
+                                "es": "C60 Ruy Lopez: Lucena Variation"
+                              }
+                            },
+                            {
+                              "san": "f6",
+                              "children": [],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Nürnberg Variation",
+                                "es": "C60 Ruy Lopez: Nürnberg Variation"
+                              }
+                            },
+                            {
+                              "san": "Na5",
+                              "children": [],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Pollock Defense",
+                                "es": "C60 Ruy Lopez: Pollock Defense"
+                              }
+                            },
+                            {
+                              "san": "Nb8",
+                              "children": [],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Retreat Variation",
+                                "es": "C60 Ruy Lopez: Retreat Variation"
+                              }
+                            },
+                            {
+                              "san": "b6",
+                              "children": [],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Rotary-Albany Gambit",
+                                "es": "C60 Ruy Lopez: Rotary-Albany Gambit"
+                              }
+                            },
+                            {
+                              "san": "d5",
+                              "children": [
+                                {
+                                  "san": "Nxe5",
+                                  "children": [
+                                    {
+                                      "san": "Qg5",
+                                      "children": [
+                                        {
+                                          "san": "O-O",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C60 Ruy Lopez: Spanish Countergambit, Harding Countergambit, Fricke Gambit",
+                                            "es": "C60 Ruy Lopez: Spanish Countergambit, Harding Countergambit, Fricke Gambit"
+                                          }
+                                        },
+                                        {
+                                          "san": "Nxc6",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C60 Ruy Lopez: Spanish Countergambit, Harding Gambit",
+                                            "es": "C60 Ruy Lopez: Spanish Countergambit, Harding Gambit"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Spanish Countergambit",
+                                "es": "C60 Ruy Lopez: Spanish Countergambit"
+                              }
+                            },
+                            {
+                              "san": "Qe7",
+                              "children": [],
+                              "comment": {
+                                "en": "C60 Ruy Lopez: Vinogradov Variation",
+                                "es": "C60 Ruy Lopez: Vinogradov Variation"
+                              }
+                            },
+                            {
+                              "san": "Nd4",
+                              "children": [
+                                {
+                                  "san": "Nxd4",
+                                  "children": [
+                                    {
+                                      "san": "exd4",
+                                      "children": [
+                                        {
+                                          "san": "O-O",
+                                          "children": [
+                                            {
+                                              "san": "Ne7",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C61 Ruy Lopez: Bird Variation, Paulsen Variation",
+                                                "es": "C61 Ruy Lopez: Bird Variation, Paulsen Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "C61 Ruy Lopez: Bird Variation",
+                                "es": "C61 Ruy Lopez: Bird Variation"
+                              }
+                            },
+                            {
+                              "san": "d6",
+                              "children": [
+                                {
+                                  "san": "d4",
+                                  "children": [
+                                    {
+                                      "san": "exd4",
+                                      "children": [
+                                        {
+                                          "san": "O-O",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C62 Ruy Lopez: Steinitz Defense, Center Gambit",
+                                            "es": "C62 Ruy Lopez: Steinitz Defense, Center Gambit"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Bd7",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [
+                                            {
+                                              "san": "Nf6",
+                                              "children": [
+                                                {
+                                                  "san": "Bxc6",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C62 Ruy Lopez: Steinitz Defense, Nimzowitsch Attack",
+                                                    "es": "C62 Ruy Lopez: Steinitz Defense, Nimzowitsch Attack"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "c4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C62 Ruy Lopez: Steinitz Defense, Semi-Duras Variation",
+                                            "es": "C62 Ruy Lopez: Steinitz Defense, Semi-Duras Variation"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "C62 Ruy Lopez: Steinitz Defense",
+                                    "es": "C62 Ruy Lopez: Steinitz Defense"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "C62 Ruy Lopez: Steinitz Defense",
+                                "es": "C62 Ruy Lopez: Steinitz Defense"
+                              }
+                            },
+                            {
+                              "san": "f5",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "fxe4",
+                                      "children": [
+                                        {
+                                          "san": "Nxe4",
+                                          "children": [
+                                            {
+                                              "san": "d5",
+                                              "children": [
+                                                {
+                                                  "san": "Nxe5",
+                                                  "children": [
+                                                    {
+                                                      "san": "dxe4",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nxc6",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qg5",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "C63 Ruy Lopez: Schliemann Defense, Classical Variation",
+                                                                "es": "C63 Ruy Lopez: Schliemann Defense, Classical Variation"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Bxc6",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C63 Ruy Lopez: Schliemann Defense, Exchange Variation",
+                                    "es": "C63 Ruy Lopez: Schliemann Defense, Exchange Variation"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "C63 Ruy Lopez: Schliemann Defense",
+                                "es": "C63 Ruy Lopez: Schliemann Defense"
                               }
                             }
                           ],
@@ -5215,5 +5593,6 @@
       "score": 6,
       "bestScore": 32
     }
-  ]
+  ],
+  "ecoName": "Ruy Lopez"
 }

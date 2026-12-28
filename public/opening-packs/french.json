@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "french",
-  "version": 6,
+  "version": 7,
   "name": "French Defence",
   "eco": "C00",
   "color": "b",
@@ -1917,14 +1917,296 @@
                               ]
                             }
                           ]
+                        },
+                        {
+                          "san": "Be3",
+                          "children": [],
+                          "comment": {
+                            "en": "C00 French Defense: Alapin Gambit",
+                            "es": "C00 French Defense: Alapin Gambit"
+                          }
+                        },
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "dxe4",
+                              "children": [
+                                {
+                                  "san": "Ne5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C00 French Defense: Carlson Gambit",
+                                    "es": "C00 French Defense: Carlson Gambit"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "c4",
+                          "children": [
+                            {
+                              "san": "dxe4",
+                              "children": [],
+                              "comment": {
+                                "en": "C00 French Defense: Diemer-Duhm Gambit Accepted",
+                                "es": "C00 French Defense: Diemer-Duhm Gambit Accepted"
+                              }
+                            }
+                          ],
+                          "comment": {
+                            "en": "C00 French Defense: Diemer-Duhm Gambit",
+                            "es": "C00 French Defense: Diemer-Duhm Gambit"
+                          }
+                        },
+                        {
+                          "san": "Qe2",
+                          "children": [
+                            {
+                              "san": "e5",
+                              "children": [
+                                {
+                                  "san": "f4",
+                                  "children": [
+                                    {
+                                      "san": "exf4",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C00 French Defense: Hoffmann Gambit",
+                                        "es": "C00 French Defense: Hoffmann Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nh3",
+                          "children": [],
+                          "comment": {
+                            "en": "C00 French Defense: Morphy Gambit",
+                            "es": "C00 French Defense: Morphy Gambit"
+                          }
                         }
                       ]
+                    },
+                    {
+                      "san": "b5",
+                      "children": [],
+                      "comment": {
+                        "en": "C00 French Defense: Baeuerle Gambit",
+                        "es": "C00 French Defense: Baeuerle Gambit"
+                      }
+                    },
+                    {
+                      "san": "f5",
+                      "children": [
+                        {
+                          "san": "exf5",
+                          "children": [],
+                          "comment": {
+                            "en": "C00 French Defense: Franco-Hiva Gambit Accepted",
+                            "es": "C00 French Defense: Franco-Hiva Gambit Accepted"
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "C00 French Defense: Franco-Hiva Gambit",
+                        "es": "C00 French Defense: Franco-Hiva Gambit"
+                      }
+                    },
+                    {
+                      "san": "c5",
+                      "children": [],
+                      "comment": {
+                        "en": "C00 French Defense: Franco-Sicilian Defense",
+                        "es": "C00 French Defense: Franco-Sicilian Defense"
+                      }
+                    },
+                    {
+                      "san": "Nf6",
+                      "children": [],
+                      "comment": {
+                        "en": "C00 French Defense: Mediterranean Defense",
+                        "es": "C00 French Defense: Mediterranean Defense"
+                      }
                     }
                   ],
                   "comment": {
                     "en": "White occupies the center with d4, claiming space and opening lines for development.",
                     "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
                   }
+                },
+                {
+                  "san": "b4",
+                  "children": [
+                    {
+                      "san": "Bxb4",
+                      "children": [
+                        {
+                          "san": "e5",
+                          "children": [],
+                          "comment": {
+                            "en": "C00 French Defense: Banzai-Leong Gambit, Pinova Gambit",
+                            "es": "C00 French Defense: Banzai-Leong Gambit, Pinova Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "C00 French Defense: Banzai-Leong Gambit",
+                    "es": "C00 French Defense: Banzai-Leong Gambit"
+                  }
+                },
+                {
+                  "san": "Bb5",
+                  "children": [],
+                  "comment": {
+                    "en": "C00 French Defense: Bird Invitation",
+                    "es": "C00 French Defense: Bird Invitation"
+                  }
+                },
+                {
+                  "san": "Qe2",
+                  "children": [],
+                  "comment": {
+                    "en": "C00 French Defense: Chigorin Variation",
+                    "es": "C00 French Defense: Chigorin Variation"
+                  }
+                },
+                {
+                  "san": "b3",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "Bb2",
+                          "children": [],
+                          "comment": {
+                            "en": "C00 French Defense: Horwitz Attack, Papa-Ticulat Gambit",
+                            "es": "C00 French Defense: Horwitz Attack, Papa-Ticulat Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "C00 French Defense: Horwitz Attack",
+                    "es": "C00 French Defense: Horwitz Attack"
+                  }
+                },
+                {
+                  "san": "d3",
+                  "children": [
+                    {
+                      "san": "f5",
+                      "children": [],
+                      "comment": {
+                        "en": "C00 French Defense: King's Indian Attack, Franco-Hiva Gambit",
+                        "es": "C00 French Defense: King's Indian Attack, Franco-Hiva Gambit"
+                      }
+                    }
+                  ],
+                  "comment": {
+                    "en": "C00 French Defense: King's Indian Attack",
+                    "es": "C00 French Defense: King's Indian Attack"
+                  }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "f5",
+                      "children": [],
+                      "comment": {
+                        "en": "C00 French Defense: Knight Variation, Franco-Hiva Gambit",
+                        "es": "C00 French Defense: Knight Variation, Franco-Hiva Gambit"
+                      }
+                    }
+                  ],
+                  "comment": {
+                    "en": "C00 French Defense: Knight Variation",
+                    "es": "C00 French Defense: Knight Variation"
+                  }
+                },
+                {
+                  "san": "f4",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "dxe4",
+                              "children": [],
+                              "comment": {
+                                "en": "C00 French Defense: La Bourdonnais Variation, Reuter Gambit",
+                                "es": "C00 French Defense: La Bourdonnais Variation, Reuter Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "C00 French Defense: La Bourdonnais Variation",
+                    "es": "C00 French Defense: La Bourdonnais Variation"
+                  }
+                },
+                {
+                  "san": "c4",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "exd5",
+                              "children": [
+                                {
+                                  "san": "Qb3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C00 French Defense: Orthoschnapp Gambit",
+                                    "es": "C00 French Defense: Orthoschnapp Gambit"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "Nc3",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "f4",
+                          "children": [],
+                          "comment": {
+                            "en": "C00 French Defense: Pelikan Variation",
+                            "es": "C00 French Defense: Pelikan Variation"
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "comment": {
@@ -6892,5 +7174,6 @@
       "score": 5,
       "bestScore": 45
     }
-  ]
+  ],
+  "ecoName": "French Defense"
 }

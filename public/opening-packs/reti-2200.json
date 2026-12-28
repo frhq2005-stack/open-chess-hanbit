@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "reti-2200",
-  "version": 3,
+  "version": 4,
   "name": "Réti Opening",
   "eco": "A04",
   "color": "w",
@@ -762,6 +762,427 @@
               "comment": {
                 "en": "Black occupies the center with d5, claiming space and opening lines for development.",
                 "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+              }
+            },
+            {
+              "san": "c5",
+              "children": [
+                {
+                  "san": "e3",
+                  "children": [
+                    {
+                      "san": "g6",
+                      "children": [
+                        {
+                          "san": "d4",
+                          "children": [
+                            {
+                              "san": "Bg7",
+                              "children": [
+                                {
+                                  "san": "dxc5",
+                                  "children": [
+                                    {
+                                      "san": "Qa5+",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "A04 Colle System: Rhamphorhynchus Variation",
+                                        "es": "A04 Colle System: Rhamphorhynchus Variation"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "c4",
+                  "children": [
+                    {
+                      "san": "g6",
+                      "children": [
+                        {
+                          "san": "d4",
+                          "children": [
+                            {
+                              "san": "Bg7",
+                              "children": [
+                                {
+                                  "san": "e4",
+                                  "children": [
+                                    {
+                                      "san": "Qb6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "A04 Modern Defense: Semi-Averbakh Variation, Polish Variation",
+                                        "es": "A04 Modern Defense: Semi-Averbakh Variation, Polish Variation"
+                                      }
+                                    },
+                                    {
+                                      "san": "Qa5+",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "A04 Modern Defense: Semi-Averbakh Variation, Pterodactyl Variation",
+                                        "es": "A04 Modern Defense: Semi-Averbakh Variation, Pterodactyl Variation"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "cxd4",
+                      "children": [
+                        {
+                          "san": "e3",
+                          "children": [],
+                          "comment": {
+                            "en": "A04 Zukertort Opening: Speelsmet Gambit",
+                            "es": "A04 Zukertort Opening: Speelsmet Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "g6",
+              "children": [
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "Bg7",
+                      "children": [
+                        {
+                          "san": "e4",
+                          "children": [
+                            {
+                              "san": "d6",
+                              "children": [
+                                {
+                                  "san": "c4",
+                                  "children": [
+                                    {
+                                      "san": "c5",
+                                      "children": [
+                                        {
+                                          "san": "dxc5",
+                                          "children": [
+                                            {
+                                              "san": "Qa5+",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "A04 Modern Defense: Semi-Averbakh Variation, Pterodactyl Variation Accepted",
+                                                "es": "A04 Modern Defense: Semi-Averbakh Variation, Pterodactyl Variation Accepted"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "Nh6",
+              "children": [
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "g6",
+                      "children": [],
+                      "comment": {
+                        "en": "A04 Zukertort Defense: Kingside Variation",
+                        "es": "A04 Zukertort Defense: Kingside Variation"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "Na6",
+              "children": [
+                {
+                  "san": "e4",
+                  "children": [
+                    {
+                      "san": "c5",
+                      "children": [],
+                      "comment": {
+                        "en": "A04 Zukertort Defense: Sicilian Knight Variation",
+                        "es": "A04 Zukertort Defense: Sicilian Knight Variation"
+                      }
+                    },
+                    {
+                      "san": "Nh6",
+                      "children": [],
+                      "comment": {
+                        "en": "A04 Zukertort Opening: Drunken Cavalry Variation",
+                        "es": "A04 Zukertort Opening: Drunken Cavalry Variation"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "f6",
+              "children": [
+                {
+                  "san": "e4",
+                  "children": [
+                    {
+                      "san": "Nh6",
+                      "children": [
+                        {
+                          "san": "d4",
+                          "children": [
+                            {
+                              "san": "Nf7",
+                              "children": [],
+                              "comment": {
+                                "en": "A04 Zukertort Opening: Arctic Defense, Drunken Knight Variation",
+                                "es": "A04 Zukertort Opening: Arctic Defense, Drunken Knight Variation"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "comment": {
+                "en": "A04 Zukertort Opening: Arctic Defense",
+                "es": "A04 Zukertort Opening: Arctic Defense"
+              }
+            },
+            {
+              "san": "h6",
+              "children": [],
+              "comment": {
+                "en": "A04 Zukertort Opening: Basman Defense",
+                "es": "A04 Zukertort Opening: Basman Defense"
+              }
+            },
+            {
+              "san": "Nc6",
+              "children": [],
+              "comment": {
+                "en": "A04 Zukertort Opening: Black Mustang Defense",
+                "es": "A04 Zukertort Opening: Black Mustang Defense"
+              }
+            },
+            {
+              "san": "f5",
+              "children": [
+                {
+                  "san": "e4",
+                  "children": [],
+                  "comment": {
+                    "en": "A04 Zukertort Opening: Lisitsyn Gambit",
+                    "es": "A04 Zukertort Opening: Lisitsyn Gambit"
+                  }
+                },
+                {
+                  "san": "d3",
+                  "children": [
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "e4",
+                          "children": [],
+                          "comment": {
+                            "en": "A04 Zukertort Opening: Lisitsyn Gambit Deferred",
+                            "es": "A04 Zukertort Opening: Lisitsyn Gambit Deferred"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "comment": {
+                "en": "A04 Zukertort Opening: Dutch Variation",
+                "es": "A04 Zukertort Opening: Dutch Variation"
+              }
+            },
+            {
+              "san": "g5",
+              "children": [],
+              "comment": {
+                "en": "A04 Zukertort Opening: Herrstrom Gambit",
+                "es": "A04 Zukertort Opening: Herrstrom Gambit"
+              }
+            },
+            {
+              "san": "d6",
+              "children": [
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "e5",
+                      "children": [],
+                      "comment": {
+                        "en": "A04 Zukertort Opening: Vos Gambit",
+                        "es": "A04 Zukertort Opening: Vos Gambit"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "san": "e4",
+                  "children": [
+                    {
+                      "san": "Bg4",
+                      "children": [],
+                      "comment": {
+                        "en": "A04 Zukertort Opening: Wade Defense",
+                        "es": "A04 Zukertort Opening: Wade Defense"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "comment": {
+                "en": "A04 Zukertort Opening: Pirc Invitation",
+                "es": "A04 Zukertort Opening: Pirc Invitation"
+              }
+            },
+            {
+              "san": "b5",
+              "children": [],
+              "comment": {
+                "en": "A04 Zukertort Opening: Polish Defense",
+                "es": "A04 Zukertort Opening: Polish Defense"
+              }
+            },
+            {
+              "san": "e6",
+              "children": [
+                {
+                  "san": "c4",
+                  "children": [
+                    {
+                      "san": "a6",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "c5",
+                              "children": [
+                                {
+                                  "san": "g3",
+                                  "children": [
+                                    {
+                                      "san": "b5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "A04 Zukertort Opening: Shabalov Gambit",
+                                        "es": "A04 Zukertort Opening: Shabalov Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "comment": {
+                "en": "A04 Zukertort Opening: Queen's Gambit Invitation",
+                "es": "A04 Zukertort Opening: Queen's Gambit Invitation"
+              }
+            },
+            {
+              "san": "b6",
+              "children": [],
+              "comment": {
+                "en": "A04 Zukertort Opening: Queenside Fianchetto Variation",
+                "es": "A04 Zukertort Opening: Queenside Fianchetto Variation"
+              }
+            },
+            {
+              "san": "e5",
+              "children": [
+                {
+                  "san": "Nxe5",
+                  "children": [
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "Nxc6",
+                          "children": [
+                            {
+                              "san": "dxc6",
+                              "children": [],
+                              "comment": {
+                                "en": "A04 Zukertort Opening: The Walrus",
+                                "es": "A04 Zukertort Opening: The Walrus"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "comment": {
+                "en": "A04 Zukertort Opening: Ross Gambit",
+                "es": "A04 Zukertort Opening: Ross Gambit"
+              }
+            },
+            {
+              "san": "c6",
+              "children": [],
+              "comment": {
+                "en": "A04 Zukertort Opening: Slav Invitation",
+                "es": "A04 Zukertort Opening: Slav Invitation"
+              }
+            },
+            {
+              "san": "a6",
+              "children": [],
+              "comment": {
+                "en": "A04 Zukertort Opening: St. George Defense",
+                "es": "A04 Zukertort Opening: St. George Defense"
               }
             }
           ],
@@ -2680,5 +3101,6 @@
       "bestScore": 28,
       "opening": "King's Indian Attack, with Bf5"
     }
-  ]
+  ],
+  "ecoName": "Colle System: Rhamphorhynchus Variation"
 }

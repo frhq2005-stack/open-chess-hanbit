@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "italian",
-  "version": 4,
+  "version": 5,
   "name": "Italian Game",
   "eco": "C50",
   "color": "w",
@@ -942,11 +942,399 @@
                                       ]
                                     }
                                   ]
+                                },
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "O-O",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "d3",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C50 Italian Game: Giuoco Pianissimo",
+                                                    "es": "C50 Italian Game: Giuoco Pianissimo"
+                                                  }
+                                                }
+                                              ],
+                                              "comment": {
+                                                "en": "C50 Italian Game: Giuoco Pianissimo",
+                                                "es": "C50 Italian Game: Giuoco Pianissimo"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "C50 Four Knights Game: Italian Variation",
+                                        "es": "C50 Four Knights Game: Italian Variation"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "O-O",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "c3",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C50 Italian Game: Classical Variation, Albin Gambit",
+                                            "es": "C50 Italian Game: Classical Variation, Albin Gambit"
+                                          }
+                                        },
+                                        {
+                                          "san": "d4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C50 Italian Game: Deutz Gambit",
+                                            "es": "C50 Italian Game: Deutz Gambit"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "Bg5",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C50 Italian Game: Giuoco Pianissimo, Canal Variation",
+                                                    "es": "C50 Italian Game: Giuoco Pianissimo, Canal Variation"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "f5",
+                                      "children": [
+                                        {
+                                          "san": "Ng5",
+                                          "children": [
+                                            {
+                                              "san": "f4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C50 Italian Game: Giuoco Pianissimo, Dubois Variation",
+                                                "es": "C50 Italian Game: Giuoco Pianissimo, Dubois Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "C50 Italian Game: Giuoco Pianissimo",
+                                    "es": "C50 Italian Game: Giuoco Pianissimo"
+                                  }
+                                },
+                                {
+                                  "san": "Bxf7+",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C50 Italian Game: Jerome Gambit",
+                                    "es": "C50 Italian Game: Jerome Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "d4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C50 Italian Game: Rosentreter Gambit",
+                                    "es": "C50 Italian Game: Rosentreter Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "b4",
+                                  "children": [
+                                    {
+                                      "san": "Bxb4",
+                                      "children": [
+                                        {
+                                          "san": "c3",
+                                          "children": [
+                                            {
+                                              "san": "Bc5",
+                                              "children": [
+                                                {
+                                                  "san": "d4",
+                                                  "children": [
+                                                    {
+                                                      "san": "exd4",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "d6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "cxd4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bb6",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nc3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bg4",
+                                                                              "children": [],
+                                                                              "comment": {
+                                                                                "en": "C51 Italian Game: Evans Gambit",
+                                                                                "es": "C51 Italian Game: Evans Gambit"
+                                                                              }
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Bb6",
+                                      "children": [
+                                        {
+                                          "san": "a4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C51 Italian Game: Evans Gambit Declined",
+                                            "es": "C51 Italian Game: Evans Gambit Declined"
+                                          }
+                                        },
+                                        {
+                                          "san": "Bb2",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C51 Italian Game: Evans Gambit Declined, Cordel Variation",
+                                            "es": "C51 Italian Game: Evans Gambit Declined, Cordel Variation"
+                                          }
+                                        },
+                                        {
+                                          "san": "b5",
+                                          "children": [
+                                            {
+                                              "san": "Na5",
+                                              "children": [
+                                                {
+                                                  "san": "Nxe5",
+                                                  "children": [
+                                                    {
+                                                      "san": "Qg5",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qf3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qxe5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qxf7+",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Kd8",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bb2",
+                                                                          "children": [],
+                                                                          "comment": {
+                                                                            "en": "C51 Italian Game: Evans Gambit Declined, Hicken Variation",
+                                                                            "es": "C51 Italian Game: Evans Gambit Declined, Hicken Variation"
+                                                                          }
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "C51 Italian Game: Evans Gambit Declined",
+                                        "es": "C51 Italian Game: Evans Gambit Declined"
+                                      }
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "C51 Italian Game: Evans Gambit",
+                                    "es": "C51 Italian Game: Evans Gambit"
+                                  }
                                 }
                               ],
                               "comment": {
                                 "en": "Black develops the bishop to c5, improving piece activity and preparing castling.",
                                 "es": "Las negras desarrollan el pieza a c5, mejorando la actividad y preparando el enroque."
+                              }
+                            },
+                            {
+                              "san": "h6",
+                              "children": [],
+                              "comment": {
+                                "en": "C50 Italian Game: Anti-Fried Liver Defense",
+                                "es": "C50 Italian Game: Anti-Fried Liver Defense"
+                              }
+                            },
+                            {
+                              "san": "Nd4",
+                              "children": [],
+                              "comment": {
+                                "en": "C50 Italian Game: Blackburne-Kostić Gambit",
+                                "es": "C50 Italian Game: Blackburne-Kostić Gambit"
+                              }
+                            },
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "O-O",
+                                  "children": [
+                                    {
+                                      "san": "Bc5",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "d3",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C50 Italian Game: Giuoco Pianissimo",
+                                                    "es": "C50 Italian Game: Giuoco Pianissimo"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d3",
+                                  "children": [
+                                    {
+                                      "san": "Bc5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C50 Italian Game: Giuoco Pianissimo, Normal",
+                                        "es": "C50 Italian Game: Giuoco Pianissimo, Normal"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Be7",
+                              "children": [
+                                {
+                                  "san": "d4",
+                                  "children": [
+                                    {
+                                      "san": "exd4",
+                                      "children": [
+                                        {
+                                          "san": "c3",
+                                          "children": [
+                                            {
+                                              "san": "Nf6",
+                                              "children": [
+                                                {
+                                                  "san": "e5",
+                                                  "children": [
+                                                    {
+                                                      "san": "Ne4",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "C50 Italian Game: Hungarian Defense, Tartakower Variation",
+                                                        "es": "C50 Italian Game: Hungarian Defense, Tartakower Variation"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "C50 Italian Game: Hungarian Defense",
+                                "es": "C50 Italian Game: Hungarian Defense"
+                              }
+                            },
+                            {
+                              "san": "d6",
+                              "children": [],
+                              "comment": {
+                                "en": "C50 Italian Game: Paris Defense",
+                                "es": "C50 Italian Game: Paris Defense"
+                              }
+                            },
+                            {
+                              "san": "f5",
+                              "children": [],
+                              "comment": {
+                                "en": "C50 Italian Game: Rousseau Gambit",
+                                "es": "C50 Italian Game: Rousseau Gambit"
                               }
                             }
                           ],
@@ -5323,5 +5711,6 @@
       "score": 4,
       "bestScore": 39
     }
-  ]
+  ],
+  "ecoName": "Italian Game"
 }

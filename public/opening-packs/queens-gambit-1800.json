@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "queens-gambit-1800",
-  "version": 4,
+  "version": 5,
   "name": "Queen's Gambit",
   "eco": "D06",
   "color": "w",
@@ -927,12 +927,432 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "san": "c5",
+                      "children": [
+                        {
+                          "san": "dxc5",
+                          "children": [
+                            {
+                              "san": "d4",
+                              "children": [],
+                              "comment": {
+                                "en": "D06 Queen's Gambit Declined: Austrian Attack, Salvio Countergambit",
+                                "es": "D06 Queen's Gambit Declined: Austrian Attack, Salvio Countergambit"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "e4",
+                                  "children": [
+                                    {
+                                      "san": "Nxe4",
+                                      "children": [
+                                        {
+                                          "san": "dxc5",
+                                          "children": [
+                                            {
+                                              "san": "Qa5+",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D06 Queen's Gambit Declined: Austrian Defense, Haberditz Variation",
+                                                "es": "D06 Queen's Gambit Declined: Austrian Defense, Haberditz Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "D06 Queen's Gambit Declined: Austrian Defense, Gusev Countergambit",
+                                "es": "D06 Queen's Gambit Declined: Austrian Defense, Gusev Countergambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Bf5",
+                      "children": [
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "Bxb1",
+                              "children": [
+                                {
+                                  "san": "Qa4+",
+                                  "children": [
+                                    {
+                                      "san": "c6",
+                                      "children": [
+                                        {
+                                          "san": "dxc6",
+                                          "children": [
+                                            {
+                                              "san": "Nxc6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D06 Queen's Gambit Declined: Baltic Defense, Argentinian Gambit",
+                                                "es": "D06 Queen's Gambit Declined: Baltic Defense, Argentinian Gambit"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "e6",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Nc6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "D06 Queen's Gambit Declined: Baltic Defense, Pseudo-Chigorin",
+                                        "es": "D06 Queen's Gambit Declined: Baltic Defense, Pseudo-Chigorin"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Qb3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D06 Queen's Gambit Declined: Baltic Defense, Queen Attack Deferred",
+                                    "es": "D06 Queen's Gambit Declined: Baltic Defense, Queen Attack Deferred"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Qb3",
+                          "children": [],
+                          "comment": {
+                            "en": "D06 Queen's Gambit Declined: Baltic Defense, Queen Attack",
+                            "es": "D06 Queen's Gambit Declined: Baltic Defense, Queen Attack"
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "D06 Queen's Gambit Declined: Baltic Defense",
+                        "es": "D06 Queen's Gambit Declined: Baltic Defense"
+                      }
+                    },
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "c6",
+                              "children": [],
+                              "comment": {
+                                "en": "D06 Queen's Gambit Declined: Marshall Defense, Tan Gambit",
+                                "es": "D06 Queen's Gambit Declined: Marshall Defense, Tan Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "D06 Queen's Gambit Declined: Marshall Defense",
+                        "es": "D06 Queen's Gambit Declined: Marshall Defense"
+                      }
+                    },
+                    {
+                      "san": "b5",
+                      "children": [],
+                      "comment": {
+                        "en": "D06 Queen's Gambit Declined: Zilbermints Gambit",
+                        "es": "D06 Queen's Gambit Declined: Zilbermints Gambit"
+                      }
+                    },
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "dxc4",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "D07 Queen's Gambit Declined: Chigorin Defense, Modern Gambit",
+                                        "es": "D07 Queen's Gambit Declined: Chigorin Defense, Modern Gambit"
+                                      }
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "D07 Queen's Gambit Declined: Chigorin Defense, Janowski Variation",
+                                    "es": "D07 Queen's Gambit Declined: Chigorin Defense, Janowski Variation"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "D07 Queen's Gambit Declined: Chigorin Defense",
+                                "es": "D07 Queen's Gambit Declined: Chigorin Defense"
+                              }
+                            },
+                            {
+                              "san": "e6",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "a3",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "D07 Queen's Gambit Declined: Chigorin Defense",
+                                            "es": "D07 Queen's Gambit Declined: Chigorin Defense"
+                                          }
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "D07 Queen's Gambit Declined: Chigorin Defense",
+                                        "es": "D07 Queen's Gambit Declined: Chigorin Defense"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "e5",
+                              "children": [],
+                              "comment": {
+                                "en": "D07 Queen's Gambit Declined: Chigorin Defense, Tartakower Gambit",
+                                "es": "D07 Queen's Gambit Declined: Chigorin Defense, Tartakower Gambit"
+                              }
+                            }
+                          ],
+                          "comment": {
+                            "en": "D07 Queen's Gambit Declined: Chigorin Defense",
+                            "es": "D07 Queen's Gambit Declined: Chigorin Defense"
+                          }
+                        },
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "Qxd5",
+                              "children": [
+                                {
+                                  "san": "e3",
+                                  "children": [
+                                    {
+                                      "san": "e5",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [
+                                            {
+                                              "san": "Bb4",
+                                              "children": [
+                                                {
+                                                  "san": "Bd2",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bxc3",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bxc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "exd4",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Ne2",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "D07 Queen's Gambit Declined: Chigorin Defense, Exchange Variation, Costa's Line",
+                                                                    "es": "D07 Queen's Gambit Declined: Chigorin Defense, Exchange Variation, Costa's Line"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "D07 Queen's Gambit Declined: Chigorin Defense, Exchange Variation",
+                                "es": "D07 Queen's Gambit Declined: Chigorin Defense, Exchange Variation"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "e5",
+                              "children": [],
+                              "comment": {
+                                "en": "D07 Queen's Gambit Declined: Chigorin Defense, Lazard Gambit",
+                                "es": "D07 Queen's Gambit Declined: Chigorin Defense, Lazard Gambit"
+                              }
+                            },
+                            {
+                              "san": "Bg4",
+                              "children": [
+                                {
+                                  "san": "Qa4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D07 Queen's Gambit Declined: Chigorin Defense, Main Line, Alekhine Variation",
+                                    "es": "D07 Queen's Gambit Declined: Chigorin Defense, Main Line, Alekhine Variation"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "D07 Queen's Gambit Declined: Chigorin Defense, Main Line",
+                                "es": "D07 Queen's Gambit Declined: Chigorin Defense, Main Line"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "D07 Queen's Gambit Declined: Chigorin Defense",
+                        "es": "D07 Queen's Gambit Declined: Chigorin Defense"
+                      }
+                    },
+                    {
+                      "san": "e5",
+                      "children": [
+                        {
+                          "san": "dxe5",
+                          "children": [
+                            {
+                              "san": "d4",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Nc6",
+                                      "children": [
+                                        {
+                                          "san": "Nbd2",
+                                          "children": [
+                                            {
+                                              "san": "Qe7",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D08 Queen's Gambit Declined: Albin Countergambit, Balogh Variation",
+                                                "es": "D08 Queen's Gambit Declined: Albin Countergambit, Balogh Variation"
+                                              }
+                                            },
+                                            {
+                                              "san": "f6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D08 Queen's Gambit Declined: Albin Countergambit, Janowski Variation",
+                                                "es": "D08 Queen's Gambit Declined: Albin Countergambit, Janowski Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "D08 Queen's Gambit Declined: Albin Countergambit",
+                        "es": "D08 Queen's Gambit Declined: Albin Countergambit"
+                      }
                     }
                   ],
                   "comment": {
                     "en": "White plays c4, supporting the center and shaping the pawn structure.",
                     "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
                   }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "Bf5",
+                      "children": [
+                        {
+                          "san": "c4",
+                          "children": [
+                            {
+                              "san": "e6",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "c6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "D02 Queen's Gambit Declined: Baltic Defense, Pseudo-Slav",
+                                        "es": "D02 Queen's Gambit Declined: Baltic Defense, Pseudo-Slav"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "comment": {
@@ -3036,5 +3456,6 @@
       "bestScore": 35,
       "opening": "Semi-Slav Defense: Anti-Noteboom, Stonewall Variation"
     }
-  ]
+  ],
+  "ecoName": "Queen's Gambit"
 }

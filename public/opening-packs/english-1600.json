@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "english-1600",
-  "version": 2,
+  "version": 3,
   "name": "English Opening",
   "eco": "A10",
   "color": "w",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess: masters for the repertoire, Lichess 1600 sample for the opponent",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-e5",
@@ -421,6 +421,438 @@
               "comment": {
                 "en": "Black occupies the center with e5, claiming space and opening lines for development.",
                 "es": "Las negras ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
+              }
+            },
+            {
+              "san": "Nf6",
+              "children": [
+                {
+                  "san": "e4",
+                  "children": [],
+                  "comment": {
+                    "en": "A10 English Opening: Achilles-Omega Gambit",
+                    "es": "A10 English Opening: Achilles-Omega Gambit"
+                  }
+                }
+              ]
+            },
+            {
+              "san": "g6",
+              "children": [
+                {
+                  "san": "e4",
+                  "children": [
+                    {
+                      "san": "e5",
+                      "children": [],
+                      "comment": {
+                        "en": "A10 English Opening: Adorjan Defense",
+                        "es": "A10 English Opening: Adorjan Defense"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "san": "Nc3",
+                  "children": [
+                    {
+                      "san": "Bg7",
+                      "children": [
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "O-O",
+                                      "children": [
+                                        {
+                                          "san": "e4",
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "Nge2",
+                                                  "children": [
+                                                    {
+                                                      "san": "e5",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "c6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "d3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "a6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "A10 English Opening: King's English Variation, Botvinnik System, Prickly Pawn Pass System",
+                                                                        "es": "A10 English Opening: King's English Variation, Botvinnik System, Prickly Pawn Pass System"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "f5",
+              "children": [
+                {
+                  "san": "e4",
+                  "children": [],
+                  "comment": {
+                    "en": "A10 English Opening: Anglo-Dutch Defense, Hickmann Gambit",
+                    "es": "A10 English Opening: Anglo-Dutch Defense, Hickmann Gambit"
+                  }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "d6",
+                      "children": [
+                        {
+                          "san": "e4",
+                          "children": [],
+                          "comment": {
+                            "en": "A10 English Opening: Anglo-Dutch Variation, Chabanon Gambit",
+                            "es": "A10 English Opening: Anglo-Dutch Variation, Chabanon Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "Nc3",
+                  "children": [
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "e4",
+                          "children": [
+                            {
+                              "san": "fxe4",
+                              "children": [
+                                {
+                                  "san": "g4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "A10 English Opening: Porcupine Variation",
+                                    "es": "A10 English Opening: Porcupine Variation"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "comment": {
+                            "en": "A10 English Opening: Anglo-Dutch Variation, Ferenc Gambit",
+                            "es": "A10 English Opening: Anglo-Dutch Variation, Ferenc Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "g4",
+                  "children": [],
+                  "comment": {
+                    "en": "A10 English Opening: Wade Gambit",
+                    "es": "A10 English Opening: Wade Gambit"
+                  }
+                }
+              ],
+              "comment": {
+                "en": "A10 English Opening: Anglo-Dutch Defense",
+                "es": "A10 English Opening: Anglo-Dutch Defense"
+              }
+            },
+            {
+              "san": "Nc6",
+              "children": [],
+              "comment": {
+                "en": "A10 English Opening: Anglo-Lithuanian Variation",
+                "es": "A10 English Opening: Anglo-Lithuanian Variation"
+              }
+            },
+            {
+              "san": "d5",
+              "children": [
+                {
+                  "san": "cxd5",
+                  "children": [
+                    {
+                      "san": "e6",
+                      "children": [],
+                      "comment": {
+                        "en": "A10 English Opening: Anglo-Scandinavian Defense, Löhn Gambit",
+                        "es": "A10 English Opening: Anglo-Scandinavian Defense, Löhn Gambit"
+                      }
+                    },
+                    {
+                      "san": "Qxd5",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "Qa5",
+                              "children": [],
+                              "comment": {
+                                "en": "A10 English Opening: Anglo-Scandinavian Defense, Malvinas Variation",
+                                "es": "A10 English Opening: Anglo-Scandinavian Defense, Malvinas Variation"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Nf6",
+                      "children": [],
+                      "comment": {
+                        "en": "A10 English Opening: Anglo-Scandinavian Defense, Schulz Gambit",
+                        "es": "A10 English Opening: Anglo-Scandinavian Defense, Schulz Gambit"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "comment": {
+                "en": "A10 English Opening: Anglo-Scandinavian Defense",
+                "es": "A10 English Opening: Anglo-Scandinavian Defense"
+              }
+            },
+            {
+              "san": "b5",
+              "children": [],
+              "comment": {
+                "en": "A10 English Opening: Jaenisch Gambit",
+                "es": "A10 English Opening: Jaenisch Gambit"
+              }
+            },
+            {
+              "san": "g5",
+              "children": [
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "Bg7",
+                      "children": [],
+                      "comment": {
+                        "en": "A10 English Opening: Myers Gambit",
+                        "es": "A10 English Opening: Myers Gambit"
+                      }
+                    },
+                    {
+                      "san": "e5",
+                      "children": [],
+                      "comment": {
+                        "en": "A10 English Opening: Zilbermints Gambit",
+                        "es": "A10 English Opening: Zilbermints Gambit"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "comment": {
+                "en": "A10 English Opening: Myers Defense",
+                "es": "A10 English Opening: Myers Defense"
+              }
+            },
+            {
+              "san": "c6",
+              "children": [],
+              "comment": {
+                "en": "A11 English Opening: Caro-Kann Defensive System",
+                "es": "A11 English Opening: Caro-Kann Defensive System"
+              }
+            },
+            {
+              "san": "e6",
+              "children": [
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "b3",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "Bb2",
+                                  "children": [
+                                    {
+                                      "san": "Be7",
+                                      "children": [
+                                        {
+                                          "san": "e3",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "d4",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "A13 English Opening: Agincourt Defense",
+                                                    "es": "A13 English Opening: Agincourt Defense"
+                                                  }
+                                                }
+                                              ],
+                                              "comment": {
+                                                "en": "A13 English Opening: Agincourt Defense",
+                                                "es": "A13 English Opening: Agincourt Defense"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "Bd6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "A13 English Opening: Agincourt Defense, Bogoljubow Defense",
+                                        "es": "A13 English Opening: Agincourt Defense, Bogoljubow Defense"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "b6",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "Bb7",
+                                      "children": [
+                                        {
+                                          "san": "O-O",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "A13 English Opening: Agincourt Defense, Catalan Defense",
+                                            "es": "A13 English Opening: Agincourt Defense, Catalan Defense"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "c5",
+                              "children": [],
+                              "comment": {
+                                "en": "A13 English Opening: Agincourt Defense, Catalan Defense",
+                                "es": "A13 English Opening: Agincourt Defense, Catalan Defense"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "A13 English Opening: Agincourt Defense",
+                        "es": "A13 English Opening: Agincourt Defense"
+                      }
+                    },
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "d5",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "dxc4",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "A13 English Opening: Agincourt Defense, Catalan Defense Accepted",
+                                        "es": "A13 English Opening: Agincourt Defense, Catalan Defense Accepted"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "A13 English Opening: Agincourt Defense",
+                    "es": "A13 English Opening: Agincourt Defense"
+                  }
+                }
+              ],
+              "comment": {
+                "en": "A13 English Opening: Agincourt Defense",
+                "es": "A13 English Opening: Agincourt Defense"
               }
             }
           ],
@@ -1928,5 +2360,6 @@
       "score": 9,
       "bestScore": 26
     }
-  ]
+  ],
+  "ecoName": "English Opening"
 }

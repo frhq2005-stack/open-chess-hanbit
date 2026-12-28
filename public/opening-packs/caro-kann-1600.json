@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "caro-kann-1600",
-  "version": 3,
+  "version": 4,
   "name": "Caro-Kann Defence",
   "eco": "B10",
   "color": "b",
@@ -711,6 +711,410 @@
                   "comment": {
                     "en": "White occupies the center with d4, claiming space and opening lines for development.",
                     "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+                  }
+                },
+                {
+                  "san": "Nc3",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "Qf3",
+                          "children": [],
+                          "comment": {
+                            "en": "B10 Caro-Kann Defense: Goldman Variation",
+                            "es": "B10 Caro-Kann Defense: Goldman Variation"
+                          }
+                        },
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "dxe4",
+                              "children": [
+                                {
+                                  "san": "Ng5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B10 Caro-Kann Defense: Hector Gambit",
+                                    "es": "B10 Caro-Kann Defense: Hector Gambit"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bg4",
+                              "children": [],
+                              "comment": {
+                                "en": "B11 Caro-Kann Defense: Two Knights Attack, Mindeno Variation",
+                                "es": "B11 Caro-Kann Defense: Two Knights Attack, Mindeno Variation"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "san": "d3",
+                          "children": [
+                            {
+                              "san": "dxe4",
+                              "children": [
+                                {
+                                  "san": "Bg5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B10 Caro-Kann Defense: Scorpion-Horus Gambit",
+                                    "es": "B10 Caro-Kann Defense: Scorpion-Horus Gambit"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "h3",
+                          "children": [],
+                          "comment": {
+                            "en": "B10 Caro-Kann Defense: St. Patrick's Attack",
+                            "es": "B10 Caro-Kann Defense: St. Patrick's Attack"
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "B10 Caro-Kann Defense",
+                        "es": "B10 Caro-Kann Defense"
+                      }
+                    }
+                  ],
+                  "comment": {
+                    "en": "B10 Caro-Kann Defense",
+                    "es": "B10 Caro-Kann Defense"
+                  }
+                },
+                {
+                  "san": "c4",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "exd5",
+                          "children": [
+                            {
+                              "san": "cxd5",
+                              "children": [
+                                {
+                                  "san": "cxd5",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B10 Caro-Kann Defense: Accelerated Panov Attack, Modern Variation",
+                                        "es": "B10 Caro-Kann Defense: Accelerated Panov Attack, Modern Variation"
+                                      }
+                                    },
+                                    {
+                                      "san": "Qxd5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B10 Caro-Kann Defense: Accelerated Panov Attack, Pseudo-Scandinavian",
+                                        "es": "B10 Caro-Kann Defense: Accelerated Panov Attack, Pseudo-Scandinavian"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "cxd5",
+                              "children": [
+                                {
+                                  "san": "Qb3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B10 Caro-Kann Defense: Accelerated Panov Attack, Van Weersel Attack",
+                                    "es": "B10 Caro-Kann Defense: Accelerated Panov Attack, Van Weersel Attack"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "e5",
+                          "children": [],
+                          "comment": {
+                            "en": "B10 Caro-Kann Defense: Toikkanen Gambit",
+                            "es": "B10 Caro-Kann Defense: Toikkanen Gambit"
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "B10 Caro-Kann Defense: Accelerated Panov Attack",
+                        "es": "B10 Caro-Kann Defense: Accelerated Panov Attack"
+                      }
+                    },
+                    {
+                      "san": "e5",
+                      "children": [],
+                      "comment": {
+                        "en": "B10 Caro-Kann Defense: Accelerated Panov Attack, Open Variation",
+                        "es": "B10 Caro-Kann Defense: Accelerated Panov Attack, Open Variation"
+                      }
+                    }
+                  ],
+                  "comment": {
+                    "en": "B10 Caro-Kann Defense: Accelerated Panov Attack",
+                    "es": "B10 Caro-Kann Defense: Accelerated Panov Attack"
+                  }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "exd5",
+                          "children": [
+                            {
+                              "san": "cxd5",
+                              "children": [
+                                {
+                                  "san": "Ne5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B10 Caro-Kann Defense: Apocalypse Attack",
+                                    "es": "B10 Caro-Kann Defense: Apocalypse Attack"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "d3",
+                          "children": [
+                            {
+                              "san": "dxe4",
+                              "children": [
+                                {
+                                  "san": "Ng5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B10 Caro-Kann Defense: Dinic Gambit",
+                                    "es": "B10 Caro-Kann Defense: Dinic Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "dxe4",
+                                  "children": [
+                                    {
+                                      "san": "Qxd1+",
+                                      "children": [
+                                        {
+                                          "san": "Kxd1",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B10 Caro-Kann Defense: Endgame Variation",
+                                            "es": "B10 Caro-Kann Defense: Endgame Variation"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "d3",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "Nd2",
+                          "children": [
+                            {
+                              "san": "g6",
+                              "children": [
+                                {
+                                  "san": "Ngf3",
+                                  "children": [
+                                    {
+                                      "san": "Bg7",
+                                      "children": [
+                                        {
+                                          "san": "g3",
+                                          "children": [
+                                            {
+                                              "san": "e5",
+                                              "children": [
+                                                {
+                                                  "san": "Bg2",
+                                                  "children": [
+                                                    {
+                                                      "san": "Ne7",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "O-O",
+                                                              "children": [
+                                                                {
+                                                                  "san": "b4",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "B10 Caro-Kann Defense: Breyer Variation, Stein Attack",
+                                                                    "es": "B10 Caro-Kann Defense: Breyer Variation, Stein Attack"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "B10 Caro-Kann Defense: Breyer Variation",
+                    "es": "B10 Caro-Kann Defense: Breyer Variation"
+                  }
+                },
+                {
+                  "san": "b3",
+                  "children": [],
+                  "comment": {
+                    "en": "B10 Caro-Kann Defense: Euwe Attack",
+                    "es": "B10 Caro-Kann Defense: Euwe Attack"
+                  }
+                },
+                {
+                  "san": "Bc4",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "Bb3",
+                          "children": [
+                            {
+                              "san": "dxe4",
+                              "children": [
+                                {
+                                  "san": "Qh5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B10 Caro-Kann Defense: Hillbilly Attack, Schaeffer Gambit",
+                                    "es": "B10 Caro-Kann Defense: Hillbilly Attack, Schaeffer Gambit"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "B10 Caro-Kann Defense: Hillbilly Attack",
+                    "es": "B10 Caro-Kann Defense: Hillbilly Attack"
+                  }
+                },
+                {
+                  "san": "b4",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "b5",
+                          "children": [],
+                          "comment": {
+                            "en": "B10 Caro-Kann Defense: Labahn Attack, Double Gambit",
+                            "es": "B10 Caro-Kann Defense: Labahn Attack, Double Gambit"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "san": "e5",
+                      "children": [
+                        {
+                          "san": "Bb2",
+                          "children": [],
+                          "comment": {
+                            "en": "B10 Caro-Kann Defense: Labahn Attack, Polish Variation",
+                            "es": "B10 Caro-Kann Defense: Labahn Attack, Polish Variation"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "B10 Caro-Kann Defense: Labahn Attack",
+                    "es": "B10 Caro-Kann Defense: Labahn Attack"
+                  }
+                },
+                {
+                  "san": "g4",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "dxe4",
+                              "children": [
+                                {
+                                  "san": "d3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B10 Caro-Kann Defense: Spike Variation, Scorpion-Grob Gambit",
+                                    "es": "B10 Caro-Kann Defense: Spike Variation, Scorpion-Grob Gambit"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "B10 Caro-Kann Defense: Spike Variation",
+                    "es": "B10 Caro-Kann Defense: Spike Variation"
                   }
                 }
               ],
@@ -2884,5 +3288,6 @@
       "score": 12,
       "bestScore": 22
     }
-  ]
+  ],
+  "ecoName": "Caro-Kann Defense"
 }

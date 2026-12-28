@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "pirc",
-  "version": 3,
+  "version": 4,
   "name": "Pirc Defence",
   "eco": "B07",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-g6",
@@ -274,9 +274,47 @@
                                                 "positionGames": 7148,
                                                 "score": 44
                                               },
-                                              "children": []
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nc6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "B08 Pirc Defense: Classical Variation, Quiet System, Chigorin Line",
+                                                        "es": "B08 Pirc Defense: Classical Variation, Quiet System, Chigorin Line"
+                                                      }
+                                                    },
+                                                    {
+                                                      "san": "c6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "B08 Pirc Defense: Classical Variation, Quiet System, Czech Defense",
+                                                        "es": "B08 Pirc Defense: Classical Variation, Quiet System, Czech Defense"
+                                                      }
+                                                    },
+                                                    {
+                                                      "san": "Bg4",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "B08 Pirc Defense: Classical Variation, Quiet System, Parma Defense",
+                                                        "es": "B08 Pirc Defense: Classical Variation, Quiet System, Parma Defense"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
                                             }
                                           ]
+                                        },
+                                        {
+                                          "san": "h3",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B08 Pirc Defense: Classical Variation, Schlechter Variation",
+                                            "es": "B08 Pirc Defense: Classical Variation, Schlechter Variation"
+                                          }
                                         }
                                       ]
                                     }
@@ -307,14 +345,166 @@
                                         "positionGames": 4428,
                                         "score": 22
                                       },
-                                      "children": []
+                                      "children": [
+                                        {
+                                          "san": "Qd2",
+                                          "children": [
+                                            {
+                                              "san": "Bg4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "B07 Pirc Defense: 150 Attack, Inner Doll Defense",
+                                                "es": "B07 Pirc Defense: 150 Attack, Inner Doll Defense"
+                                              }
+                                            }
+                                          ],
+                                          "comment": {
+                                            "en": "B07 Pirc Defense: 150 Attack",
+                                            "es": "B07 Pirc Defense: 150 Attack"
+                                          }
+                                        },
+                                        {
+                                          "san": "h3",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B07 Pirc Defense: 150 Attack, Sveshnikov-Jansa Attack",
+                                            "es": "B07 Pirc Defense: 150 Attack, Sveshnikov-Jansa Attack"
+                                          }
+                                        }
+                                      ]
                                     }
                                   ]
+                                },
+                                {
+                                  "san": "Be2",
+                                  "children": [
+                                    {
+                                      "san": "Bg7",
+                                      "children": [
+                                        {
+                                          "san": "h4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B07 Pirc Defense: Bayonet Attack",
+                                            "es": "B07 Pirc Defense: Bayonet Attack"
+                                          }
+                                        },
+                                        {
+                                          "san": "g4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B07 Pirc Defense: Chinese Variation",
+                                            "es": "B07 Pirc Defense: Chinese Variation"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Bg5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B07 Pirc Defense: Byrne Variation",
+                                    "es": "B07 Pirc Defense: Byrne Variation"
+                                  }
+                                },
+                                {
+                                  "san": "Bc4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B07 Pirc Defense: Kholmov System",
+                                    "es": "B07 Pirc Defense: Kholmov System"
+                                  }
+                                },
+                                {
+                                  "san": "g3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B07 Pirc Defense: Sveshnikov System",
+                                    "es": "B07 Pirc Defense: Sveshnikov System"
+                                  }
                                 }
                               ],
                               "comment": {
                                 "en": "Black plays g6, improving the position and keeping the plan flexible.",
                                 "es": "Las negras juegan g6, mejorando la posición y manteniendo el plan flexible."
+                              }
+                            },
+                            {
+                              "san": "c6",
+                              "children": [],
+                              "comment": {
+                                "en": "B07 Czech Defense",
+                                "es": "B07 Czech Defense"
+                              }
+                            },
+                            {
+                              "san": "Nbd7",
+                              "children": [
+                                {
+                                  "san": "f4",
+                                  "children": [
+                                    {
+                                      "san": "e5",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "exd4",
+                                              "children": [
+                                                {
+                                                  "san": "Qxd4",
+                                                  "children": [
+                                                    {
+                                                      "san": "c6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bc4",
+                                                          "children": [
+                                                            {
+                                                              "san": "d5",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "B07 Lion Defense: Anti-Philidor, Lion's Cave, Lion Claw Gambit",
+                                                                "es": "B07 Lion Defense: Anti-Philidor, Lion's Cave, Lion Claw Gambit"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "B07 Lion Defense: Anti-Philidor, Lion's Cave",
+                                        "es": "B07 Lion Defense: Anti-Philidor, Lion's Cave"
+                                      }
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "B07 Lion Defense: Anti-Philidor",
+                                    "es": "B07 Lion Defense: Anti-Philidor"
+                                  }
+                                },
+                                {
+                                  "san": "g4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B07 Lion Defense: Bayonet Attack",
+                                    "es": "B07 Lion Defense: Bayonet Attack"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "B07 Lion Defense",
+                                "es": "B07 Lion Defense"
                               }
                             }
                           ],
@@ -322,11 +512,27 @@
                             "en": "White develops the knight to c3, improving piece activity and preparing castling.",
                             "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
                           }
+                        },
+                        {
+                          "san": "Nf3",
+                          "children": [],
+                          "comment": {
+                            "en": "B00 Pirc Defense: Roscher Gambit",
+                            "es": "B00 Pirc Defense: Roscher Gambit"
+                          }
                         }
                       ],
                       "comment": {
                         "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
                         "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+                      }
+                    },
+                    {
+                      "san": "e5",
+                      "children": [],
+                      "comment": {
+                        "en": "B07 King's Pawn Game: Maróczy Defense",
+                        "es": "B07 King's Pawn Game: Maróczy Defense"
                       }
                     }
                   ],
@@ -340,6 +546,39 @@
                 "en": "Black plays d6, supporting the center and shaping the pawn structure.",
                 "es": "Las negras juegan d6, apoyando el centro y definiendo la estructura de peones."
               }
+            },
+            {
+              "san": "g6",
+              "children": [
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "Bg7",
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "d6",
+                              "children": [
+                                {
+                                  "san": "c3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B07 Modern Defense: Geller's System",
+                                    "es": "B07 Modern Defense: Geller's System"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "comment": {
@@ -2664,5 +2903,6 @@
       "score": 6,
       "bestScore": 49
     }
-  ]
+  ],
+  "ecoName": "Czech Defense"
 }

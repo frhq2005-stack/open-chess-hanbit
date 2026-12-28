@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "dutch",
-  "version": 3,
+  "version": 4,
   "name": "Dutch Defence",
   "eco": "A80",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-g3",
@@ -382,6 +382,19 @@
                                   ]
                                 }
                               ]
+                            },
+                            {
+                              "san": "e6",
+                              "children": [
+                                {
+                                  "san": "Nh3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "A81 Dutch Defense: Blackburne Variation",
+                                    "es": "A81 Dutch Defense: Blackburne Variation"
+                                  }
+                                }
+                              ]
                             }
                           ]
                         },
@@ -594,12 +607,323 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "san": "g6",
+                      "children": [
+                        {
+                          "san": "Bg2",
+                          "children": [
+                            {
+                              "san": "Bg7",
+                              "children": [
+                                {
+                                  "san": "Nh3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "A81 Dutch Defense: Leningrad Variation, Carlsbad Variation",
+                                    "es": "A81 Dutch Defense: Leningrad Variation, Carlsbad Variation"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "c6",
+                      "children": [
+                        {
+                          "san": "Bg2",
+                          "children": [
+                            {
+                              "san": "g6",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Bg7",
+                                      "children": [
+                                        {
+                                          "san": "O-O",
+                                          "children": [
+                                            {
+                                              "san": "Nh6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "A81 Dutch Defense: Leningrad, Basman System",
+                                                "es": "A81 Dutch Defense: Leningrad, Basman System"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ],
                   "comment": {
                     "en": "White plays g3, improving the position and keeping the plan flexible.",
                     "es": "Las blancas juegan g3, mejorando la posición y manteniendo el plan flexible."
                   }
+                },
+                {
+                  "san": "Qd3",
+                  "children": [
+                    {
+                      "san": "e6",
+                      "children": [
+                        {
+                          "san": "g4",
+                          "children": [],
+                          "comment": {
+                            "en": "A80 Dutch Defense: Manhattan Gambit, Anti-Classical Line",
+                            "es": "A80 Dutch Defense: Manhattan Gambit, Anti-Classical Line"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "san": "g6",
+                      "children": [
+                        {
+                          "san": "g4",
+                          "children": [],
+                          "comment": {
+                            "en": "A80 Dutch Defense: Manhattan Gambit, Anti-Leningrad",
+                            "es": "A80 Dutch Defense: Manhattan Gambit, Anti-Leningrad"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "san": "d6",
+                      "children": [
+                        {
+                          "san": "g4",
+                          "children": [],
+                          "comment": {
+                            "en": "A80 Dutch Defense: Manhattan Gambit, Anti-Modern",
+                            "es": "A80 Dutch Defense: Manhattan Gambit, Anti-Modern"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "g4",
+                          "children": [],
+                          "comment": {
+                            "en": "A80 Dutch Defense: Manhattan Gambit, Anti-Stonewall",
+                            "es": "A80 Dutch Defense: Manhattan Gambit, Anti-Stonewall"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "A80 Dutch Defense: Alapin Variation",
+                    "es": "A80 Dutch Defense: Alapin Variation"
+                  }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "c3",
+                          "children": [],
+                          "comment": {
+                            "en": "A80 Dutch Defense: Barcza Variation",
+                            "es": "A80 Dutch Defense: Barcza Variation"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "san": "e5",
+                      "children": [],
+                      "comment": {
+                        "en": "A80 Dutch Defense: Omega-Isis Gambit",
+                        "es": "A80 Dutch Defense: Omega-Isis Gambit"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "san": "g4",
+                  "children": [
+                    {
+                      "san": "e5",
+                      "children": [],
+                      "comment": {
+                        "en": "A80 Dutch Defense: Hevendehl Gambit",
+                        "es": "A80 Dutch Defense: Hevendehl Gambit"
+                      }
+                    },
+                    {
+                      "san": "fxg4",
+                      "children": [
+                        {
+                          "san": "e4",
+                          "children": [
+                            {
+                              "san": "d5",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "A80 Dutch Defense: Krejcik Gambit, Tate Gambit",
+                                    "es": "A80 Dutch Defense: Krejcik Gambit, Tate Gambit"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "Bg5",
+                  "children": [],
+                  "comment": {
+                    "en": "A80 Dutch Defense: Hopton Attack",
+                    "es": "A80 Dutch Defense: Hopton Attack"
+                  }
+                },
+                {
+                  "san": "h3",
+                  "children": [
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "g4",
+                          "children": [],
+                          "comment": {
+                            "en": "A80 Dutch Defense: Janzen-Korchnoi Gambit",
+                            "es": "A80 Dutch Defense: Janzen-Korchnoi Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "Nc3",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "e4",
+                          "children": [],
+                          "comment": {
+                            "en": "A80 Dutch Defense: Kingfisher Gambit",
+                            "es": "A80 Dutch Defense: Kingfisher Gambit"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "g4",
+                          "children": [],
+                          "comment": {
+                            "en": "A80 Dutch Defense: Spielmann Gambit",
+                            "es": "A80 Dutch Defense: Spielmann Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "Bf4",
+                  "children": [
+                    {
+                      "san": "e6",
+                      "children": [
+                        {
+                          "san": "g4",
+                          "children": [],
+                          "comment": {
+                            "en": "A80 Dutch Defense: Senechaud Gambit",
+                            "es": "A80 Dutch Defense: Senechaud Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "e4",
+                  "children": [
+                    {
+                      "san": "fxe4",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "f3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "A82 Dutch Defense: Blackmar's Second Gambit",
+                                    "es": "A82 Dutch Defense: Blackmar's Second Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "g4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "A82 Dutch Defense: Staunton Gambit, Tartakower Variation",
+                                    "es": "A82 Dutch Defense: Staunton Gambit, Tartakower Variation"
+                                  }
+                                },
+                                {
+                                  "san": "Bg5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "A83 Dutch Defense: Staunton Gambit",
+                                    "es": "A83 Dutch Defense: Staunton Gambit"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nd2",
+                          "children": [],
+                          "comment": {
+                            "en": "A82 Dutch Defense: Staunton Gambit, American Attack",
+                            "es": "A82 Dutch Defense: Staunton Gambit, American Attack"
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "comment": {
@@ -3515,5 +3839,6 @@
       "score": 15,
       "bestScore": 35
     }
-  ]
+  ],
+  "ecoName": "Dutch Defense"
 }

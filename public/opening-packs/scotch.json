@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "scotch",
-  "version": 4,
+  "version": 5,
   "name": "Scotch Game",
   "eco": "C45",
   "color": "w",
@@ -216,6 +216,14 @@
                                               ]
                                             }
                                           ]
+                                        },
+                                        {
+                                          "san": "e5",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C45 Scotch Game: Alekhine Gambit",
+                                            "es": "C45 Scotch Game: Alekhine Gambit"
+                                          }
                                         }
                                       ]
                                     },
@@ -258,7 +266,16 @@
                                                 "positionGames": 2779,
                                                 "score": 45
                                               },
-                                              "children": []
+                                              "children": [
+                                                {
+                                                  "san": "Nb5",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C45 Scotch Game: Blumenfeld Attack",
+                                                    "es": "C45 Scotch Game: Blumenfeld Attack"
+                                                  }
+                                                }
+                                              ]
                                             }
                                           ]
                                         }
@@ -306,6 +323,37 @@
                                               "children": []
                                             }
                                           ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Qh4",
+                                      "children": [
+                                        {
+                                          "san": "Nb5",
+                                          "children": [
+                                            {
+                                              "san": "Bb4+",
+                                              "children": [
+                                                {
+                                                  "san": "Bd2",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C45 Scotch Game",
+                                                    "es": "C45 Scotch Game"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Be3",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C45 Scotch Game: Braune Variation",
+                                            "es": "C45 Scotch Game: Braune Variation"
+                                          }
                                         }
                                       ]
                                     }
@@ -485,6 +533,14 @@
                                                               ]
                                                             }
                                                           ]
+                                                        },
+                                                        {
+                                                          "san": "e5",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "C44 Scotch Game: Cochrane Variation",
+                                                            "es": "C44 Scotch Game: Cochrane Variation"
+                                                          }
                                                         }
                                                       ]
                                                     },
@@ -558,10 +614,309 @@
                                                       ]
                                                     }
                                                   ]
+                                                },
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "cxb2",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bxb2",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nf6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Ng5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "e5",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nxe5",
+                                                                              "children": [],
+                                                                              "comment": {
+                                                                                "en": "C44 Scotch Game: Hanneken Variation",
+                                                                                "es": "C44 Scotch Game: Hanneken Variation"
+                                                                              }
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
                                                 }
                                               ]
                                             }
                                           ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Bc5",
+                                      "children": [
+                                        {
+                                          "san": "Ng5",
+                                          "children": [
+                                            {
+                                              "san": "Nh6",
+                                              "children": [
+                                                {
+                                                  "san": "Nxf7",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nxf7",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bxf7+",
+                                                          "children": [
+                                                            {
+                                                              "san": "Kxf7",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qh5+",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "g6",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Qxc5",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "d5",
+                                                                              "children": [],
+                                                                              "comment": {
+                                                                                "en": "C44 Scotch Game: Cochrane-Shumov Defense",
+                                                                                "es": "C44 Scotch Game: Cochrane-Shumov Defense"
+                                                                              }
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Qh5",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C44 Scotch Game: Vitzthum Attack",
+                                                    "es": "C44 Scotch Game: Vitzthum Attack"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "O-O",
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "c3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bg4",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "C44 Scotch Game: Scotch Gambit, Cochrane-Anderssen Variation",
+                                                        "es": "C44 Scotch Game: Scotch Gambit, Cochrane-Anderssen Variation"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "e5",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C44 Scotch Game: Scotch Gambit, Advance Variation",
+                                            "es": "C44 Scotch Game: Scotch Gambit, Advance Variation"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "c3",
+                                  "children": [
+                                    {
+                                      "san": "dxc3",
+                                      "children": [
+                                        {
+                                          "san": "Bc4",
+                                          "children": [
+                                            {
+                                              "san": "Nf6",
+                                              "children": [
+                                                {
+                                                  "san": "Nxc3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bb4",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "C44 Scotch Game: Göring Gambit, Bardeleben Variation",
+                                                        "es": "C44 Scotch Game: Göring Gambit, Bardeleben Variation"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Nxc3",
+                                          "children": [
+                                            {
+                                              "san": "Bb4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C44 Scotch Game: Göring Gambit, Main Line",
+                                                "es": "C44 Scotch Game: Göring Gambit, Main Line"
+                                              }
+                                            },
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "Bc4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bg4",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "Ne5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nxe5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bxd1",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bxf7+",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Ke7",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nd5#",
+                                                                                  "children": [],
+                                                                                  "comment": {
+                                                                                    "en": "C44 Scotch Game: Sea-Cadet Mate",
+                                                                                    "es": "C44 Scotch Game: Sea-Cadet Mate"
+                                                                                  }
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "d5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C44 Scotch Game: Scotch Gambit, Göring Gambit Declined",
+                                        "es": "C44 Scotch Game: Scotch Gambit, Göring Gambit Declined"
+                                      }
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "C44 Scotch Game: Göring Gambit",
+                                    "es": "C44 Scotch Game: Göring Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "Bb5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C44 Scotch Game: Relfsson Gambit",
+                                    "es": "C44 Scotch Game: Relfsson Gambit"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "Black captures the pawn on d4, changing the material balance and opening lines.",
+                                "es": "Las negras capturan el pieza en d4, cambiando el balance material y abriendo líneas."
+                              }
+                            },
+                            {
+                              "san": "Nxd4",
+                              "children": [
+                                {
+                                  "san": "Nxd4",
+                                  "children": [
+                                    {
+                                      "san": "exd4",
+                                      "children": [
+                                        {
+                                          "san": "Qxd4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C44 Scotch Game: Lolli Variation",
+                                            "es": "C44 Scotch Game: Lolli Variation"
+                                          }
+                                        },
+                                        {
+                                          "san": "Bc4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C44 Scotch Game: Napoleon Gambit",
+                                            "es": "C44 Scotch Game: Napoleon Gambit"
+                                          }
                                         }
                                       ]
                                     }
@@ -569,8 +924,8 @@
                                 }
                               ],
                               "comment": {
-                                "en": "Black captures the pawn on d4, changing the material balance and opening lines.",
-                                "es": "Las negras capturan el pieza en d4, cambiando el balance material y abriendo líneas."
+                                "en": "C44 Scotch Game: Lolli Variation",
+                                "es": "C44 Scotch Game: Lolli Variation"
                               }
                             }
                           ],
@@ -578,6 +933,61 @@
                             "en": "White occupies the center with d4, claiming space and opening lines for development.",
                             "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
                           }
+                        },
+                        {
+                          "san": "Bc4",
+                          "children": [
+                            {
+                              "san": "Be7",
+                              "children": [
+                                {
+                                  "san": "d4",
+                                  "children": [
+                                    {
+                                      "san": "exd4",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C44 Scotch Game: Benima Defense",
+                                        "es": "C44 Scotch Game: Benima Defense"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "d4",
+                                  "children": [
+                                    {
+                                      "san": "exd4",
+                                      "children": [
+                                        {
+                                          "san": "e5",
+                                          "children": [
+                                            {
+                                              "san": "Ng4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C44 Scotch Game: Scotch Gambit, Kingside Variation",
+                                                "es": "C44 Scotch Game: Scotch Gambit, Kingside Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "C44 Scotch Game: Scotch Gambit, Dubois Réti Defense",
+                                        "es": "C44 Scotch Game: Scotch Gambit, Dubois Réti Defense"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ],
                       "comment": {
@@ -3187,5 +3597,6 @@
       "bestScore": 23,
       "opening": "Scotch Game: Malaniuk Variation"
     }
-  ]
+  ],
+  "ecoName": "Scotch Game"
 }

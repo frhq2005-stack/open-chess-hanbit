@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "grunfeld",
-  "version": 4,
+  "version": 5,
   "name": "Grünfeld Defence",
   "eco": "D80",
   "color": "b",
@@ -217,7 +217,49 @@
                                                                                 "positionGames": 4136,
                                                                                 "score": 43
                                                                               },
-                                                                              "children": []
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "O-O",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Bg4",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "f3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Na5",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Bxf7+",
+                                                                                                  "children": [],
+                                                                                                  "comment": {
+                                                                                                    "en": "D87 Grünfeld Defense: Exchange Variation, Seville Variation",
+                                                                                                    "es": "D87 Grünfeld Defense: Exchange Variation, Seville Variation"
+                                                                                                  }
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    },
+                                                                                    {
+                                                                                      "san": "cxd4",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "cxd4",
+                                                                                          "children": [],
+                                                                                          "comment": {
+                                                                                            "en": "D88 Grünfeld Defense: Exchange Variation, Spassky Variation",
+                                                                                            "es": "D88 Grünfeld Defense: Exchange Variation, Spassky Variation"
+                                                                                          }
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
                                                                             }
                                                                           ]
                                                                         },
@@ -236,6 +278,14 @@
                                                                           "children": []
                                                                         }
                                                                       ]
+                                                                    },
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "D87 Grünfeld Defense: Exchange Variation, Spassky Variation",
+                                                                        "es": "D87 Grünfeld Defense: Exchange Variation, Spassky Variation"
+                                                                      }
                                                                     }
                                                                   ]
                                                                 },
@@ -536,6 +586,44 @@
                                                                           ]
                                                                         }
                                                                       ]
+                                                                    },
+                                                                    {
+                                                                      "san": "Qd7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "O-O",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "b6",
+                                                                              "children": [],
+                                                                              "comment": {
+                                                                                "en": "D86 Grünfeld Defense: Exchange Variation, Larsen Variation",
+                                                                                "es": "D86 Grünfeld Defense: Exchange Variation, Larsen Variation"
+                                                                              }
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ],
+                                                                      "comment": {
+                                                                        "en": "D86 Grünfeld Defense: Exchange Variation, Larsen Variation",
+                                                                        "es": "D86 Grünfeld Defense: Exchange Variation, Larsen Variation"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "san": "Nc6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "D86 Grünfeld Defense: Exchange Variation, Simagin's Improved Variation",
+                                                                        "es": "D86 Grünfeld Defense: Exchange Variation, Simagin's Improved Variation"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "D86 Grünfeld Defense: Exchange Variation, Simagin's Lesser Variation",
+                                                                        "es": "D86 Grünfeld Defense: Exchange Variation, Simagin's Lesser Variation"
+                                                                      }
                                                                     }
                                                                   ]
                                                                 }
@@ -584,7 +672,36 @@
                                                                     "positionGames": 10702,
                                                                     "score": 30
                                                                   },
-                                                                  "children": []
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Be2",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nc6",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "d5",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Bxc3+",
+                                                                                      "children": [],
+                                                                                      "comment": {
+                                                                                        "en": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation, Pawn Grab Line",
+                                                                                        "es": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation, Pawn Grab Line"
+                                                                                      }
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
                                                                 }
                                                               ]
                                                             },
@@ -910,6 +1027,14 @@
                                               ]
                                             }
                                           ]
+                                        },
+                                        {
+                                          "san": "Na4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "D85 Grünfeld Defense: Exchange Variation, Nadanian Attack",
+                                            "es": "D85 Grünfeld Defense: Exchange Variation, Nadanian Attack"
+                                          }
                                         }
                                       ]
                                     }
@@ -917,6 +1042,207 @@
                                   "comment": {
                                     "en": "White captures the pawn on d5, changing the material balance and opening lines.",
                                     "es": "Las blancas capturan el pieza en d5, cambiando el balance material y abriendo líneas."
+                                  }
+                                },
+                                {
+                                  "san": "g4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D80 Grünfeld Defense: Gibbon Gambit",
+                                    "es": "D80 Grünfeld Defense: Gibbon Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "Bg5",
+                                  "children": [
+                                    {
+                                      "san": "Ne4",
+                                      "children": [
+                                        {
+                                          "san": "Nxe4",
+                                          "children": [
+                                            {
+                                              "san": "dxe4",
+                                              "children": [
+                                                {
+                                                  "san": "Qd2",
+                                                  "children": [
+                                                    {
+                                                      "san": "c5",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "D80 Grünfeld Defense: Lundin Variation",
+                                                        "es": "D80 Grünfeld Defense: Lundin Variation"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "f3",
+                                  "children": [
+                                    {
+                                      "san": "c5",
+                                      "children": [
+                                        {
+                                          "san": "cxd5",
+                                          "children": [
+                                            {
+                                              "san": "Nxd5",
+                                              "children": [
+                                                {
+                                                  "san": "Na4",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "D80 Grünfeld Defense: Lutikov Variation, Murrey Attack",
+                                                    "es": "D80 Grünfeld Defense: Lutikov Variation, Murrey Attack"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "D80 Grünfeld Defense: Lutikov Variation",
+                                    "es": "D80 Grünfeld Defense: Lutikov Variation"
+                                  }
+                                },
+                                {
+                                  "san": "h4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D80 Grünfeld Defense: Zaitsev Gambit",
+                                    "es": "D80 Grünfeld Defense: Zaitsev Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "Qb3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D81 Grünfeld Defense: Russian Variation, Accelerated Variation",
+                                    "es": "D81 Grünfeld Defense: Russian Variation, Accelerated Variation"
+                                  }
+                                },
+                                {
+                                  "san": "Bf4",
+                                  "children": [
+                                    {
+                                      "san": "Bg7",
+                                      "children": [
+                                        {
+                                          "san": "e3",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "Rc1",
+                                                  "children": [
+                                                    {
+                                                      "san": "c5",
+                                                      "children": [
+                                                        {
+                                                          "san": "dxc5",
+                                                          "children": [
+                                                            {
+                                                              "san": "Be6",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "D83 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit, Botvinnik Variation",
+                                                                "es": "D83 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit, Botvinnik Variation"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "cxd5",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nxd5",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nxd5",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qxd5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bxc7",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "D84 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit Accepted",
+                                                                    "es": "D84 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit Accepted"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ],
+                                              "comment": {
+                                                "en": "D83 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit",
+                                                "es": "D83 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit"
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Rc1",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "e3",
+                                                  "children": [
+                                                    {
+                                                      "san": "c5",
+                                                      "children": [
+                                                        {
+                                                          "san": "dxc5",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qa5",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "D83 Grünfeld Defense: Brinckmann Attack, Reshevsky Gambit",
+                                                                "es": "D83 Grünfeld Defense: Brinckmann Attack, Reshevsky Gambit"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "D82 Grünfeld Defense: Brinckmann Attack",
+                                    "es": "D82 Grünfeld Defense: Brinckmann Attack"
                                   }
                                 }
                               ],
@@ -936,12 +1262,156 @@
                         "en": "Black plays g6, improving the position and keeping the plan flexible.",
                         "es": "Las negras juegan g6, mejorando la posición y manteniendo el plan flexible."
                       }
+                    },
+                    {
+                      "san": "c5",
+                      "children": [
+                        {
+                          "san": "e3",
+                          "children": [
+                            {
+                              "san": "g6",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "Bg7",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "Be2",
+                                                  "children": [
+                                                    {
+                                                      "san": "cxd4",
+                                                      "children": [
+                                                        {
+                                                          "san": "exd4",
+                                                          "children": [
+                                                            {
+                                                              "san": "d5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "O-O",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nc6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "A56 Grünfeld Defense: Three Knights Variation, Burille Variation, Reversed Tarrasch",
+                                                                        "es": "A56 Grünfeld Defense: Three Knights Variation, Burille Variation, Reversed Tarrasch"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ],
                   "comment": {
                     "en": "White plays c4, supporting the center and shaping the pawn structure.",
                     "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
                   }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "g6",
+                      "children": [
+                        {
+                          "san": "c4",
+                          "children": [
+                            {
+                              "san": "Bg7",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "d5",
+                                      "children": [
+                                        {
+                                          "san": "cxd5",
+                                          "children": [
+                                            {
+                                              "san": "Nxd5",
+                                              "children": [
+                                                {
+                                                  "san": "e4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nxc3",
+                                                      "children": [
+                                                        {
+                                                          "san": "bxc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "c5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Rb1",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation",
+                                                                    "es": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation"
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "san": "h3",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation, Kramnik's Line",
+                                                                    "es": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation, Kramnik's Line"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "comment": {
@@ -4459,5 +4929,6 @@
       "score": 6,
       "bestScore": 46
     }
-  ]
+  ],
+  "ecoName": "Grünfeld Defense"
 }

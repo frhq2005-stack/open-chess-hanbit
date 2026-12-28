@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "kings-gambit",
-  "version": 4,
+  "version": 5,
   "name": "King's Gambit",
   "eco": "C30",
   "color": "w",
@@ -458,18 +458,466 @@
                         "en": "Black captures the pawn on f4, changing the material balance and opening lines.",
                         "es": "Las negras capturan el pieza en f4, cambiando el balance material y abriendo líneas."
                       }
+                    },
+                    {
+                      "san": "Bc5",
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "d6",
+                              "children": [
+                                {
+                                  "san": "c3",
+                                  "children": [
+                                    {
+                                      "san": "Bg4",
+                                      "children": [
+                                        {
+                                          "san": "fxe5",
+                                          "children": [
+                                            {
+                                              "san": "dxe5",
+                                              "children": [
+                                                {
+                                                  "san": "Qa4+",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C30 King's Gambit Declined: Classical Variation, Euwe Attack",
+                                                    "es": "C30 King's Gambit Declined: Classical Variation, Euwe Attack"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "f5",
+                                      "children": [
+                                        {
+                                          "san": "fxe5",
+                                          "children": [
+                                            {
+                                              "san": "dxe5",
+                                              "children": [
+                                                {
+                                                  "san": "d4",
+                                                  "children": [
+                                                    {
+                                                      "san": "exd4",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bc4",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "C30 King's Gambit Declined: Classical, Réti Variation",
+                                                            "es": "C30 King's Gambit Declined: Classical, Réti Variation"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "C30 King's Gambit Declined: Classical Variation, Rubinstein Countergambit",
+                                        "es": "C30 King's Gambit Declined: Classical Variation, Rubinstein Countergambit"
+                                      }
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "C30 King's Gambit Declined: Classical Variation",
+                                    "es": "C30 King's Gambit Declined: Classical Variation"
+                                  }
+                                },
+                                {
+                                  "san": "b4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C30 King's Gambit Declined: Classical Variation, Rotlewi Countergambit",
+                                    "es": "C30 King's Gambit Declined: Classical Variation, Rotlewi Countergambit"
+                                  }
+                                },
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "Nd7",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C30 King's Gambit Declined: Classical, Hanham Variation",
+                                        "es": "C30 King's Gambit Declined: Classical, Hanham Variation"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "fxe5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C30 King's Gambit Declined: Classical, Soldatenkov Variation",
+                                    "es": "C30 King's Gambit Declined: Classical, Soldatenkov Variation"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "san": "g5",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Senechaud Countergambit",
+                                "es": "C30 King's Gambit Declined: Senechaud Countergambit"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Qh5",
+                          "children": [],
+                          "comment": {
+                            "en": "C30 King's Gambit Declined: Classical Variation, Walthoffen Attack",
+                            "es": "C30 King's Gambit Declined: Classical Variation, Walthoffen Attack"
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "C30 King's Gambit Declined: Classical Variation",
+                        "es": "C30 King's Gambit Declined: Classical Variation"
+                      }
+                    },
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "g5",
+                              "children": [
+                                {
+                                  "san": "fxg5",
+                                  "children": [
+                                    {
+                                      "san": "h6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C30 King's Gambit Declined: Hobbs-Zilbermints Gambit",
+                                        "es": "C30 King's Gambit Declined: Hobbs-Zilbermints Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "f5",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Miles Defense",
+                                "es": "C30 King's Gambit Declined: Miles Defense"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Qh4+",
+                      "children": [
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "Qe7",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Keene Defense",
+                                "es": "C30 King's Gambit Declined: Keene Defense"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Qf6",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "Qxf4",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Bb4",
+                                      "children": [
+                                        {
+                                          "san": "Bc4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C30 King's Gambit Declined: Norwalde Variation, Bücker Gambit",
+                                            "es": "C30 King's Gambit Declined: Norwalde Variation, Bücker Gambit"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C30 King's Gambit Declined: Norwalde Variation, Schubert Variation",
+                                    "es": "C30 King's Gambit Declined: Norwalde Variation, Schubert Variation"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "C30 King's Gambit Declined: Norwalde Variation",
+                        "es": "C30 King's Gambit Declined: Norwalde Variation"
+                      }
+                    },
+                    {
+                      "san": "f5",
+                      "children": [
+                        {
+                          "san": "exf5",
+                          "children": [
+                            {
+                              "san": "Qh4+",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Panteldakis Countergambit, Greco Variation",
+                                "es": "C30 King's Gambit Declined: Panteldakis Countergambit, Greco Variation"
+                              }
+                            },
+                            {
+                              "san": "exf4",
+                              "children": [
+                                {
+                                  "san": "Qh5+",
+                                  "children": [
+                                    {
+                                      "san": "g6",
+                                      "children": [
+                                        {
+                                          "san": "fxg6",
+                                          "children": [
+                                            {
+                                              "san": "Qe7+",
+                                              "children": [
+                                                {
+                                                  "san": "Kd1",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C30 King's Gambit Declined: Panteldakis Countergambit, Pawn Sacrifice Line",
+                                                    "es": "C30 King's Gambit Declined: Panteldakis Countergambit, Pawn Sacrifice Line"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Ke7",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C30 King's Gambit Declined: Panteldakis Countergambit, Shirazi Line",
+                                        "es": "C30 King's Gambit Declined: Panteldakis Countergambit, Shirazi Line"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "d5",
+                                      "children": [
+                                        {
+                                          "san": "d4",
+                                          "children": [
+                                            {
+                                              "san": "Bd6",
+                                              "children": [
+                                                {
+                                                  "san": "Bd3",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C30 King's Gambit Declined: Panteldakis Countergambit, Symmetrical Variation",
+                                                    "es": "C30 King's Gambit Declined: Panteldakis Countergambit, Symmetrical Variation"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bc5",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Panteldakis Countergambit, Schiller's Defense",
+                                "es": "C30 King's Gambit Declined: Panteldakis Countergambit, Schiller's Defense"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "C30 King's Gambit Declined: Panteldakis Countergambit",
+                        "es": "C30 King's Gambit Declined: Panteldakis Countergambit"
+                      }
+                    },
+                    {
+                      "san": "Nf6",
+                      "children": [],
+                      "comment": {
+                        "en": "C30 King's Gambit Declined: Petrov's Defense",
+                        "es": "C30 King's Gambit Declined: Petrov's Defense"
+                      }
+                    },
+                    {
+                      "san": "f6",
+                      "children": [
+                        {
+                          "san": "fxe5",
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Soller-Zilbermints Gambit",
+                                "es": "C30 King's Gambit Declined: Soller-Zilbermints Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ],
                   "comment": {
                     "en": "White plays f4, supporting the center and shaping the pawn structure.",
                     "es": "Las blancas juegan f4, apoyando el centro y definiendo la estructura de peones."
                   }
+                },
+                {
+                  "san": "Bc4",
+                  "children": [
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "d3",
+                                  "children": [
+                                    {
+                                      "san": "Bc5",
+                                      "children": [
+                                        {
+                                          "san": "f4",
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bg4",
+                                                      "children": [
+                                                        {
+                                                          "san": "h3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Bxf3",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qxf3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "exf4",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "C30 King's Gambit Declined: Classical, Svenonius Variation",
+                                                                        "es": "C30 King's Gambit Declined: Classical, Svenonius Variation"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ],
               "comment": {
                 "en": "Black occupies the center with e5, claiming space and opening lines for development.",
                 "es": "Las negras ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
               }
+            },
+            {
+              "san": "c5",
+              "children": [
+                {
+                  "san": "f4",
+                  "children": [
+                    {
+                      "san": "e5",
+                      "children": [],
+                      "comment": {
+                        "en": "C30 King's Gambit Declined: Mafia Defense",
+                        "es": "C30 King's Gambit Declined: Mafia Defense"
+                      }
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "comment": {
@@ -2481,5 +2929,6 @@
       "score": 14,
       "bestScore": 23
     }
-  ]
+  ],
+  "ecoName": "King's Gambit"
 }

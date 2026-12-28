@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "catalan",
-  "version": 4,
+  "version": 5,
   "name": "Catalan Opening",
   "eco": "E00",
   "color": "w",
@@ -405,7 +405,44 @@
                                                                     "positionGames": 1732,
                                                                     "score": 22
                                                                   },
-                                                                  "children": []
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bb7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "e4",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Na6",
+                                                                              "children": [],
+                                                                              "comment": {
+                                                                                "en": "E06 Catalan Opening: Closed",
+                                                                                "es": "E06 Catalan Opening: Closed"
+                                                                              }
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "san": "Rd1",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nbd7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bf4",
+                                                                          "children": [],
+                                                                          "comment": {
+                                                                            "en": "E08 Catalan Opening: Closed",
+                                                                            "es": "E08 Catalan Opening: Closed"
+                                                                          }
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
                                                                 }
                                                               ]
                                                             },
@@ -498,6 +535,69 @@
                                                                     "score": 28
                                                                   },
                                                                   "children": []
+                                                                },
+                                                                {
+                                                                  "san": "b3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "E08 Catalan Opening: Closed",
+                                                                        "es": "E08 Catalan Opening: Closed"
+                                                                      }
+                                                                    }
+                                                                  ],
+                                                                  "comment": {
+                                                                    "en": "E08 Catalan Opening: Closed",
+                                                                    "es": "E08 Catalan Opening: Closed"
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "san": "Bf4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nbd2",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bb7",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "e4",
+                                                                                  "children": [],
+                                                                                  "comment": {
+                                                                                    "en": "E08 Catalan Opening: Closed",
+                                                                                    "es": "E08 Catalan Opening: Closed"
+                                                                                  }
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "Nc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "c6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qd3",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "E07 Catalan Opening: Closed, Botvinnik Variation",
+                                                                    "es": "E07 Catalan Opening: Closed, Botvinnik Variation"
+                                                                  }
                                                                 }
                                                               ]
                                                             }
@@ -797,6 +897,100 @@
                                         "en": "Black develops the bishop to e7, improving piece activity and preparing castling.",
                                         "es": "Las negras desarrollan el pieza a e7, mejorando la actividad y preparando el enroque."
                                       }
+                                    },
+                                    {
+                                      "san": "c5",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "Nc6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E01 Catalan Opening: Tarrasch Defense",
+                                                "es": "E01 Catalan Opening: Tarrasch Defense"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "dxc4",
+                                      "children": [
+                                        {
+                                          "san": "Qa4+",
+                                          "children": [
+                                            {
+                                              "san": "Nbd7",
+                                              "children": [
+                                                {
+                                                  "san": "Qxc4",
+                                                  "children": [
+                                                    {
+                                                      "san": "a6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qc2",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "E03 Catalan Opening: Open Defense, Alekhine Variation",
+                                                            "es": "E03 Catalan Opening: Open Defense, Alekhine Variation"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "comment": {
+                                                    "en": "E03 Catalan Opening: Open Defense",
+                                                    "es": "E03 Catalan Opening: Open Defense"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "Nc6",
+                                              "children": [
+                                                {
+                                                  "san": "Qa4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bb4+",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E04 Catalan Opening: Open Defense, Modern Sharp Variation",
+                                                        "es": "E04 Catalan Opening: Open Defense, Modern Sharp Variation"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "Be7",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E05 Catalan Opening: Open Defense, Classical Line",
+                                                "es": "E05 Catalan Opening: Open Defense, Classical Line"
+                                              }
+                                            }
+                                          ],
+                                          "comment": {
+                                            "en": "E04 Catalan Opening: Open Defense",
+                                            "es": "E04 Catalan Opening: Open Defense"
+                                          }
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "E02 Catalan Opening: Open Defense",
+                                        "es": "E02 Catalan Opening: Open Defense"
+                                      }
                                     }
                                   ],
                                   "comment": {
@@ -809,12 +1003,231 @@
                                 "en": "Black occupies the center with d5, claiming space and opening lines for development.",
                                 "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
                               }
+                            },
+                            {
+                              "san": "e5",
+                              "children": [],
+                              "comment": {
+                                "en": "E00 Catalan Opening: Hungarian Gambit",
+                                "es": "E00 Catalan Opening: Hungarian Gambit"
+                              }
+                            },
+                            {
+                              "san": "Be7",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "d5",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nbd7",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qc2",
+                                                          "children": [
+                                                            {
+                                                              "san": "c6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "b3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Rd1",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bb7",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nc3",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "b5",
+                                                                                      "children": [],
+                                                                                      "comment": {
+                                                                                        "en": "E08 Catalan Opening: Closed, Spassky Gambit",
+                                                                                        "es": "E08 Catalan Opening: Closed, Spassky Gambit"
+                                                                                      }
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ],
                           "comment": {
                             "en": "White plays g3, improving the position and keeping the plan flexible.",
                             "es": "Las blancas juegan g3, mejorando la posición y manteniendo el plan flexible."
                           }
+                        },
+                        {
+                          "san": "Qb3",
+                          "children": [],
+                          "comment": {
+                            "en": "E00 Indian Defense",
+                            "es": "E00 Indian Defense"
+                          }
+                        },
+                        {
+                          "san": "g4",
+                          "children": [],
+                          "comment": {
+                            "en": "E00 Indian Defense: Devin Gambit",
+                            "es": "E00 Indian Defense: Devin Gambit"
+                          }
+                        },
+                        {
+                          "san": "Bg5",
+                          "children": [],
+                          "comment": {
+                            "en": "E00 Indian Defense: Seirawan Attack",
+                            "es": "E00 Indian Defense: Seirawan Attack"
+                          }
+                        },
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "d5",
+                              "children": [
+                                {
+                                  "san": "g3",
+                                  "children": [
+                                    {
+                                      "san": "c6",
+                                      "children": [
+                                        {
+                                          "san": "Bg2",
+                                          "children": [
+                                            {
+                                              "san": "dxc4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E04 Catalan Opening: Open Defense",
+                                                "es": "E04 Catalan Opening: Open Defense"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Be7",
+                                      "children": [
+                                        {
+                                          "san": "Bg2",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "dxc4",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E05 Catalan Opening: Open Defense, Classical Line",
+                                                        "es": "E05 Catalan Opening: Open Defense, Classical Line"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Bb4+",
+                                      "children": [
+                                        {
+                                          "san": "Bd2",
+                                          "children": [
+                                            {
+                                              "san": "Be7",
+                                              "children": [
+                                                {
+                                                  "san": "Bg2",
+                                                  "children": [
+                                                    {
+                                                      "san": "O-O",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "c6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bf4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "E06 Catalan Opening: Closed",
+                                                                        "es": "E06 Catalan Opening: Closed"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ],
                       "comment": {
@@ -1496,6 +1909,157 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "san": "c6",
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "Qc2",
+                                  "children": [
+                                    {
+                                      "san": "e6",
+                                      "children": [
+                                        {
+                                          "san": "Nbd2",
+                                          "children": [
+                                            {
+                                              "san": "Be7",
+                                              "children": [
+                                                {
+                                                  "san": "g3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nbd7",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bg2",
+                                                          "children": [
+                                                            {
+                                                              "san": "O-O",
+                                                              "children": [
+                                                                {
+                                                                  "san": "O-O",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b5",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "E09 Catalan Opening: Closed Variation, Rabinovich Variation",
+                                                                        "es": "E09 Catalan Opening: Closed Variation, Rabinovich Variation"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "e6",
+              "children": [
+                {
+                  "san": "c4",
+                  "children": [
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "d5",
+                              "children": [
+                                {
+                                  "san": "g3",
+                                  "children": [
+                                    {
+                                      "san": "Be7",
+                                      "children": [
+                                        {
+                                          "san": "Bg2",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nbd7",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qc2",
+                                                          "children": [
+                                                            {
+                                                              "san": "c6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Rd1",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "a4",
+                                                                          "children": [],
+                                                                          "comment": {
+                                                                            "en": "E08 Catalan Opening: Closed, Zagoryansky Variation",
+                                                                            "es": "E08 Catalan Opening: Closed, Zagoryansky Variation"
+                                                                          }
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -1506,6 +2070,69 @@
             "en": "White occupies the center with d4, claiming space and opening lines for development.",
             "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
           }
+        },
+        {
+          "san": "c4",
+          "children": [
+            {
+              "san": "e6",
+              "children": [
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "Be7",
+                                      "children": [
+                                        {
+                                          "san": "d4",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "c6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E06 Catalan Opening: Closed",
+                                                        "es": "E06 Catalan Opening: Closed"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "plan": {
@@ -6747,5 +7374,6 @@
       "score": 9,
       "bestScore": 38
     }
-  ]
+  ],
+  "ecoName": "Catalan Opening"
 }

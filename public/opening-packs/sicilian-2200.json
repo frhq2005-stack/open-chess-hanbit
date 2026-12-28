@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "sicilian-2200",
-  "version": 2,
+  "version": 3,
   "name": "Sicilian Defence",
   "eco": "B50",
   "color": "b",
@@ -50,7 +50,7 @@
     ]
   },
   "source": "Open Chess: masters for the repertoire, Lichess 2200 sample for the opponent",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-Nf3",
@@ -433,6 +433,380 @@
                   "comment": {
                     "en": "White develops the knight to f3, improving piece activity and preparing castling.",
                     "es": "Las blancas desarrollan el pieza a f3, mejorando la actividad y preparando el enroque."
+                  }
+                },
+                {
+                  "san": "Qg4",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Amazon Attack",
+                    "es": "B20 Sicilian Defense: Amazon Attack"
+                  }
+                },
+                {
+                  "san": "d3",
+                  "children": [
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "c3",
+                          "children": [
+                            {
+                              "san": "d6",
+                              "children": [
+                                {
+                                  "san": "f4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B20 Sicilian Defense: Big Clamp Formation",
+                                    "es": "B20 Sicilian Defense: Big Clamp Formation"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "Bc4",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Bowdler Attack",
+                    "es": "B20 Sicilian Defense: Bowdler Attack"
+                  }
+                },
+                {
+                  "san": "Nh3",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Brick Variation",
+                    "es": "B20 Sicilian Defense: Brick Variation"
+                  }
+                },
+                {
+                  "san": "b3",
+                  "children": [
+                    {
+                      "san": "b6",
+                      "children": [],
+                      "comment": {
+                        "en": "B20 Sicilian Defense: Czerniak Attack, Queen Fianchetto Variation",
+                        "es": "B20 Sicilian Defense: Czerniak Attack, Queen Fianchetto Variation"
+                      }
+                    },
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "Bb2",
+                          "children": [],
+                          "comment": {
+                            "en": "B20 Sicilian Defense: Euwe Attack, Prins Gambit",
+                            "es": "B20 Sicilian Defense: Euwe Attack, Prins Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Czerniak Attack",
+                    "es": "B20 Sicilian Defense: Czerniak Attack"
+                  }
+                },
+                {
+                  "san": "c4",
+                  "children": [
+                    {
+                      "san": "d6",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "children": [
+                                {
+                                  "san": "g3",
+                                  "children": [
+                                    {
+                                      "san": "h5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B20 Sicilian Defense: Gloria Variation",
+                                        "es": "B20 Sicilian Defense: Gloria Variation"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "g4",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Grob Variation",
+                    "es": "B20 Sicilian Defense: Grob Variation"
+                  }
+                },
+                {
+                  "san": "Ne2",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Keres Variation",
+                    "es": "B20 Sicilian Defense: Keres Variation"
+                  }
+                },
+                {
+                  "san": "Ke2",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: King David's Opening",
+                    "es": "B20 Sicilian Defense: King David's Opening"
+                  }
+                },
+                {
+                  "san": "Na3",
+                  "children": [
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "d4",
+                          "children": [
+                            {
+                              "san": "cxd4",
+                              "children": [
+                                {
+                                  "san": "Bc4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B20 Sicilian Defense: Kronberger Variation, Nemeth Gambit",
+                                    "es": "B20 Sicilian Defense: Kronberger Variation, Nemeth Gambit"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Kronberger Variation",
+                    "es": "B20 Sicilian Defense: Kronberger Variation"
+                  }
+                },
+                {
+                  "san": "g3",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Lasker-Dunne Attack",
+                    "es": "B20 Sicilian Defense: Lasker-Dunne Attack"
+                  }
+                },
+                {
+                  "san": "a3",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Mengarini Variation",
+                    "es": "B20 Sicilian Defense: Mengarini Variation"
+                  }
+                },
+                {
+                  "san": "a4",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Myers Attack, with a4",
+                    "es": "B20 Sicilian Defense: Myers Attack, with a4"
+                  }
+                },
+                {
+                  "san": "h4",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Myers Attack, with h4",
+                    "es": "B20 Sicilian Defense: Myers Attack, with h4"
+                  }
+                },
+                {
+                  "san": "b4",
+                  "children": [
+                    {
+                      "san": "cxb4",
+                      "children": [
+                        {
+                          "san": "Bb2",
+                          "children": [],
+                          "comment": {
+                            "en": "B20 Sicilian Defense: Wing Gambit, Abrahams Variation",
+                            "es": "B20 Sicilian Defense: Wing Gambit, Abrahams Variation"
+                          }
+                        },
+                        {
+                          "san": "a3",
+                          "children": [
+                            {
+                              "san": "bxa3",
+                              "children": [],
+                              "comment": {
+                                "en": "B20 Sicilian Defense: Wing Gambit, Carlsbad Variation",
+                                "es": "B20 Sicilian Defense: Wing Gambit, Carlsbad Variation"
+                              }
+                            },
+                            {
+                              "san": "d5",
+                              "children": [
+                                {
+                                  "san": "exd5",
+                                  "children": [
+                                    {
+                                      "san": "Qxd5",
+                                      "children": [
+                                        {
+                                          "san": "Bb2",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B20 Sicilian Defense: Wing Gambit, Marienbad Variation",
+                                            "es": "B20 Sicilian Defense: Wing Gambit, Marienbad Variation"
+                                          }
+                                        },
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "e5",
+                                              "children": [
+                                                {
+                                                  "san": "c4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Qe6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bd3",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "B20 Sicilian Defense: Wing Gambit, Nanu Gambit",
+                                                            "es": "B20 Sicilian Defense: Wing Gambit, Nanu Gambit"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Bb2",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nc6",
+                                                      "children": [
+                                                        {
+                                                          "san": "c4",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qe6",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "B20 Sicilian Defense: Wing Gambit, Romanian Defense",
+                                                                "es": "B20 Sicilian Defense: Wing Gambit, Romanian Defense"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "c4",
+                          "children": [],
+                          "comment": {
+                            "en": "B20 Sicilian Defense: Wing Gambit, Santasiere Variation",
+                            "es": "B20 Sicilian Defense: Wing Gambit, Santasiere Variation"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Wing Gambit",
+                    "es": "B20 Sicilian Defense: Wing Gambit"
+                  }
+                },
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "cxd4",
+                      "children": [
+                        {
+                          "san": "Qxd4",
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "children": [
+                                {
+                                  "san": "Qd1",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "Bc4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B21 Sicilian Defense: Coles Sicilian Gambit",
+                                            "es": "B21 Sicilian Defense: Coles Sicilian Gambit"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "f4",
+                          "children": [],
+                          "comment": {
+                            "en": "B21 Sicilian Defense: Halasz Gambit",
+                            "es": "B21 Sicilian Defense: Halasz Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "f4",
+                  "children": [],
+                  "comment": {
+                    "en": "B21 Sicilian Defense: McDonnell Attack",
+                    "es": "B21 Sicilian Defense: McDonnell Attack"
                   }
                 }
               ],
@@ -2431,5 +2805,6 @@
       "bestScore": 35,
       "opening": "Sicilian Defense: Morphy Gambit"
     }
-  ]
+  ],
+  "ecoName": "Sicilian Defense"
 }

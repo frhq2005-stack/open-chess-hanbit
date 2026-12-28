@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "nimzo-indian",
-  "version": 3,
+  "version": 4,
   "name": "Nimzo-Indian Defence",
   "eco": "E20",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-e3",
@@ -547,6 +547,86 @@
                                               ]
                                             }
                                           ]
+                                        },
+                                        {
+                                          "san": "a3",
+                                          "children": [
+                                            {
+                                              "san": "Bxc3+",
+                                              "children": [
+                                                {
+                                                  "san": "bxc3",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "E28 Nimzo-Indian Defense: Sämisch Variation",
+                                                    "es": "E28 Nimzo-Indian Defense: Sämisch Variation"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "c5",
+                                      "children": [
+                                        {
+                                          "san": "Bd3",
+                                          "children": [
+                                            {
+                                              "san": "Nc6",
+                                              "children": [
+                                                {
+                                                  "san": "a3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bxc3+",
+                                                      "children": [
+                                                        {
+                                                          "san": "bxc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "O-O",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Ne2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "e4",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Ne8",
+                                                                              "children": [],
+                                                                              "comment": {
+                                                                                "en": "E29 Nimzo-Indian Defense: Sämisch Variation, Capablanca Variation",
+                                                                                "es": "E29 Nimzo-Indian Defense: Sämisch Variation, Capablanca Variation"
+                                                                              }
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ],
+                                                              "comment": {
+                                                                "en": "E29 Nimzo-Indian Defense: Sämisch Variation",
+                                                                "es": "E29 Nimzo-Indian Defense: Sämisch Variation"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
                                         }
                                       ]
                                     }
@@ -554,6 +634,365 @@
                                   "comment": {
                                     "en": "White plays e3, supporting the center and shaping the pawn structure.",
                                     "es": "Las blancas juegan e3, apoyando el centro y definiendo la estructura de peones."
+                                  }
+                                },
+                                {
+                                  "san": "e4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "E20 Nimzo-Indian Defense: Dilworth Gambit",
+                                    "es": "E20 Nimzo-Indian Defense: Dilworth Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "f3",
+                                  "children": [
+                                    {
+                                      "san": "d5",
+                                      "children": [
+                                        {
+                                          "san": "a3",
+                                          "children": [
+                                            {
+                                              "san": "Bxc3+",
+                                              "children": [
+                                                {
+                                                  "san": "bxc3",
+                                                  "children": [
+                                                    {
+                                                      "san": "c5",
+                                                      "children": [
+                                                        {
+                                                          "san": "e3",
+                                                          "children": [
+                                                            {
+                                                              "san": "O-O",
+                                                              "children": [
+                                                                {
+                                                                  "san": "cxd5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nxd5",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "E24 Nimzo-Indian Defense: Sämisch Variation, Botvinnik Variation",
+                                                                        "es": "E24 Nimzo-Indian Defense: Sämisch Variation, Botvinnik Variation"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "cxd5",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nxd5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "dxc5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "f5",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "E25 Nimzo-Indian Defense: Sämisch Variation, Romanovsky Variation",
+                                                                        "es": "E25 Nimzo-Indian Defense: Sämisch Variation, Romanovsky Variation"
+                                                                      }
+                                                                    }
+                                                                  ],
+                                                                  "comment": {
+                                                                    "en": "E25 Nimzo-Indian Defense: Sämisch Variation, Keres Variation",
+                                                                    "es": "E25 Nimzo-Indian Defense: Sämisch Variation, Keres Variation"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ],
+                                                          "comment": {
+                                                            "en": "E25 Nimzo-Indian Defense: Sämisch Variation",
+                                                            "es": "E25 Nimzo-Indian Defense: Sämisch Variation"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "E20 Nimzo-Indian Defense: Kmoch Variation",
+                                    "es": "E20 Nimzo-Indian Defense: Kmoch Variation"
+                                  }
+                                },
+                                {
+                                  "san": "Qd3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "E20 Nimzo-Indian Defense: Mikenas Attack",
+                                    "es": "E20 Nimzo-Indian Defense: Mikenas Attack"
+                                  }
+                                },
+                                {
+                                  "san": "g3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "E20 Nimzo-Indian Defense: Romanishin Variation",
+                                    "es": "E20 Nimzo-Indian Defense: Romanishin Variation"
+                                  }
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "c5",
+                                      "children": [
+                                        {
+                                          "san": "g3",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "Bg2",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "E20 Nimzo-Indian Defense: Romanishin Variation",
+                                                    "es": "E20 Nimzo-Indian Defense: Romanishin Variation"
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "cxd4",
+                                              "children": [
+                                                {
+                                                  "san": "Nxd4",
+                                                  "children": [
+                                                    {
+                                                      "san": "O-O",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bg2",
+                                                          "children": [
+                                                            {
+                                                              "san": "d5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "cxd5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nxd5",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "E20 Nimzo-Indian Defense: Romanishin Variation, English Hybrid",
+                                                                        "es": "E20 Nimzo-Indian Defense: Romanishin Variation, English Hybrid"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "d5",
+                                          "children": [
+                                            {
+                                              "san": "Ne4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E21 Nimzo-Indian Defense: Three Knights Variation, Euwe Variation",
+                                                "es": "E21 Nimzo-Indian Defense: Three Knights Variation, Euwe Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Qb3",
+                                  "children": [
+                                    {
+                                      "san": "c5",
+                                      "children": [
+                                        {
+                                          "san": "dxc5",
+                                          "children": [
+                                            {
+                                              "san": "Nc6",
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Ne4",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bd2",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nxd2",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "E23 Nimzo-Indian Defense: Spielmann Variation, Carlsbad Variation",
+                                                                "es": "E23 Nimzo-Indian Defense: Spielmann Variation, Carlsbad Variation"
+                                                              }
+                                                            },
+                                                            {
+                                                              "san": "Nxc5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qc2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "f5",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "g3",
+                                                                          "children": [],
+                                                                          "comment": {
+                                                                            "en": "E23 Nimzo-Indian Defense: Spielmann Variation, Stahlberg Variation",
+                                                                            "es": "E23 Nimzo-Indian Defense: Spielmann Variation, Stahlberg Variation"
+                                                                          }
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ],
+                                                              "comment": {
+                                                                "en": "E23 Nimzo-Indian Defense: Spielmann Variation, Stahlberg Variation",
+                                                                "es": "E23 Nimzo-Indian Defense: Spielmann Variation, Stahlberg Variation"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "E22 Nimzo-Indian Defense: Spielmann Variation",
+                                    "es": "E22 Nimzo-Indian Defense: Spielmann Variation"
+                                  }
+                                },
+                                {
+                                  "san": "a3",
+                                  "children": [
+                                    {
+                                      "san": "Bxc3+",
+                                      "children": [
+                                        {
+                                          "san": "bxc3",
+                                          "children": [
+                                            {
+                                              "san": "c5",
+                                              "children": [
+                                                {
+                                                  "san": "e3",
+                                                  "children": [
+                                                    {
+                                                      "san": "b6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E26 Nimzo-Indian Defense: Sämisch Variation, O'Kelly Variation",
+                                                        "es": "E26 Nimzo-Indian Defense: Sämisch Variation, O'Kelly Variation"
+                                                      }
+                                                    }
+                                                  ],
+                                                  "comment": {
+                                                    "en": "E26 Nimzo-Indian Defense: Sämisch Variation",
+                                                    "es": "E26 Nimzo-Indian Defense: Sämisch Variation"
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "O-O",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E27 Nimzo-Indian Defense: Sämisch Variation",
+                                                "es": "E27 Nimzo-Indian Defense: Sämisch Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "E24 Nimzo-Indian Defense: Sämisch Variation",
+                                    "es": "E24 Nimzo-Indian Defense: Sämisch Variation"
+                                  }
+                                },
+                                {
+                                  "san": "Bg5",
+                                  "children": [
+                                    {
+                                      "san": "h6",
+                                      "children": [
+                                        {
+                                          "san": "Bh4",
+                                          "children": [
+                                            {
+                                              "san": "c5",
+                                              "children": [
+                                                {
+                                                  "san": "d5",
+                                                  "children": [
+                                                    {
+                                                      "san": "b5",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E30 Nimzo-Indian Defense: Leningrad Variation, Averbakh Gambit",
+                                                        "es": "E30 Nimzo-Indian Defense: Leningrad Variation, Averbakh Gambit"
+                                                      }
+                                                    },
+                                                    {
+                                                      "san": "d6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E31 Nimzo-Indian Defense: Leningrad Variation, Benoni Defense",
+                                                        "es": "E31 Nimzo-Indian Defense: Leningrad Variation, Benoni Defense"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "E30 Nimzo-Indian Defense: Leningrad Variation",
+                                    "es": "E30 Nimzo-Indian Defense: Leningrad Variation"
                                   }
                                 }
                               ],
@@ -567,6 +1006,39 @@
                             "en": "White develops the knight to c3, improving piece activity and preparing castling.",
                             "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
                           }
+                        },
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "Bb4+",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "c5",
+                                      "children": [
+                                        {
+                                          "san": "d5",
+                                          "children": [
+                                            {
+                                              "san": "b5",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E21 Nimzo-Indian Defense: Three Knights Variation, Shocron Gambit",
+                                                "es": "E21 Nimzo-Indian Defense: Three Knights Variation, Shocron Gambit"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ],
                       "comment": {
@@ -3878,5 +4350,6 @@
       "score": 6,
       "bestScore": 46
     }
-  ]
+  ],
+  "ecoName": "Nimzo-Indian Defense"
 }

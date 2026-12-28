@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "london",
-  "version": 6,
+  "version": 7,
   "name": "London System",
   "eco": "D02",
   "color": "w",
@@ -561,12 +561,161 @@
                             "en": "White develops the bishop to f4, improving piece activity and preparing castling.",
                             "es": "Las blancas desarrollan el pieza a f4, mejorando la actividad y preparando el enroque."
                           }
+                        },
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "c6",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "Bg4",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "D02 Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan",
+                                        "es": "D02 Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "comment": {
+                            "en": "D02 Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan",
+                            "es": "D02 Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan"
+                          }
+                        },
+                        {
+                          "san": "c4",
+                          "children": [
+                            {
+                              "san": "b5",
+                              "children": [],
+                              "comment": {
+                                "en": "D02 Queen's Pawn Game: Zilbermints Countergambit",
+                                "es": "D02 Queen's Pawn Game: Zilbermints Countergambit"
+                              }
+                            }
+                          ]
                         }
                       ],
                       "comment": {
                         "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
                         "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
                       }
+                    },
+                    {
+                      "san": "Bf5",
+                      "children": [
+                        {
+                          "san": "c4",
+                          "children": [
+                            {
+                              "san": "e6",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "c6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "D02 Queen's Gambit Declined: Baltic Defense, Pseudo-Slav",
+                                        "es": "D02 Queen's Gambit Declined: Baltic Defense, Pseudo-Slav"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "c5",
+                      "children": [
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "cxd4",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D02 Queen's Pawn Game: Chandler Gambit",
+                                    "es": "D02 Queen's Pawn Game: Chandler Gambit"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Nc6",
+                      "children": [],
+                      "comment": {
+                        "en": "D02 Queen's Pawn Game: Chigorin Variation",
+                        "es": "D02 Queen's Pawn Game: Chigorin Variation"
+                      }
+                    },
+                    {
+                      "san": "c6",
+                      "children": [
+                        {
+                          "san": "Bg5",
+                          "children": [
+                            {
+                              "san": "h6",
+                              "children": [
+                                {
+                                  "san": "Bh4",
+                                  "children": [
+                                    {
+                                      "san": "Qb6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "D02 Queen's Pawn Game: Levitsky Attack, Euwe Variation, Modern Line",
+                                        "es": "D02 Queen's Pawn Game: Levitsky Attack, Euwe Variation, Modern Line"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "e6",
+                      "children": [
+                        {
+                          "san": "Bf4",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [],
+                              "comment": {
+                                "en": "D02 Queen's Pawn Game: London System, with e6",
+                                "es": "D02 Queen's Pawn Game: London System, with e6"
+                              }
+                            }
+                          ],
+                          "comment": {
+                            "en": "D02 Queen's Pawn Game: London System, with e6",
+                            "es": "D02 Queen's Pawn Game: London System, with e6"
+                          }
+                        }
+                      ]
                     }
                   ],
                   "comment": {
@@ -1496,6 +1645,172 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "g6",
+                      "children": [
+                        {
+                          "san": "Bf4",
+                          "children": [
+                            {
+                              "san": "Bg7",
+                              "children": [
+                                {
+                                  "san": "e3",
+                                  "children": [
+                                    {
+                                      "san": "d6",
+                                      "children": [
+                                        {
+                                          "san": "Bd3",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "A48 London System, with Bd3",
+                                            "es": "A48 London System, with Bd3"
+                                          }
+                                        },
+                                        {
+                                          "san": "Be2",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "A48 London System, with Be2",
+                                                "es": "A48 London System, with Be2"
+                                              }
+                                            }
+                                          ],
+                                          "comment": {
+                                            "en": "A48 London System, with Be2",
+                                            "es": "A48 London System, with Be2"
+                                          }
+                                        },
+                                        {
+                                          "san": "h3",
+                                          "children": [
+                                            {
+                                              "san": "c5",
+                                              "children": [
+                                                {
+                                                  "san": "Be2",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "A48 London System, with Be2",
+                                                    "es": "A48 London System, with Be2"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "A48 London System",
+                                        "es": "A48 London System"
+                                      }
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "A48 London System",
+                                    "es": "A48 London System"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "comment": {
+                            "en": "A48 London System",
+                            "es": "A48 London System"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "Bf4",
+                          "children": [
+                            {
+                              "san": "c5",
+                              "children": [
+                                {
+                                  "san": "e3",
+                                  "children": [
+                                    {
+                                      "san": "Qb6",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "D02 London System: Poisoned Pawn Variation",
+                                            "es": "D02 London System: Poisoned Pawn Variation"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "g6",
+              "children": [
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "Bg7",
+                      "children": [
+                        {
+                          "san": "Bf4",
+                          "children": [
+                            {
+                              "san": "c5",
+                              "children": [
+                                {
+                                  "san": "c3",
+                                  "children": [
+                                    {
+                                      "san": "cxd4",
+                                      "children": [
+                                        {
+                                          "san": "cxd4",
+                                          "children": [
+                                            {
+                                              "san": "Qa5+",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D02 Queen's Pawn Game: London System, Pterodactyl Variation",
+                                                "es": "D02 Queen's Pawn Game: London System, Pterodactyl Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -1504,6 +1819,72 @@
             "en": "White occupies the center with d4, claiming space and opening lines for development.",
             "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
           }
+        },
+        {
+          "san": "Nf3",
+          "children": [
+            {
+              "san": "d5",
+              "children": [
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "Bg4",
+                      "children": [],
+                      "comment": {
+                        "en": "D02 Queen's Pawn Game: Anti-Torre",
+                        "es": "D02 Queen's Pawn Game: Anti-Torre"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "san": "g3",
+                  "children": [
+                    {
+                      "san": "c6",
+                      "children": [
+                        {
+                          "san": "Bg2",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "O-O",
+                                  "children": [
+                                    {
+                                      "san": "Bg4",
+                                      "children": [
+                                        {
+                                          "san": "d4",
+                                          "children": [
+                                            {
+                                              "san": "e6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D02 Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan",
+                                                "es": "D02 Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "plan": {
@@ -4992,5 +5373,6 @@
       "score": 11,
       "bestScore": 32
     }
-  ]
+  ],
+  "ecoName": "London System"
 }

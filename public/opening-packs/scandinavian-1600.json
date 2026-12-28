@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "scandinavian-1600",
-  "version": 3,
+  "version": 4,
   "name": "Scandinavian Defence",
   "eco": "B01",
   "color": "b",
@@ -155,6 +155,46 @@
                                                 "score": 17
                                               },
                                               "children": []
+                                            },
+                                            {
+                                              "san": "Bf5",
+                                              "children": [
+                                                {
+                                                  "san": "Ne5",
+                                                  "children": [
+                                                    {
+                                                      "san": "c6",
+                                                      "children": [
+                                                        {
+                                                          "san": "g4",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "B01 Scandinavian Defense: Grünfeld Variation",
+                                                            "es": "B01 Scandinavian Defense: Grünfeld Variation"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ],
+                                              "comment": {
+                                                "en": "B01 Scandinavian Defense: Classical Variation",
+                                                "es": "B01 Scandinavian Defense: Classical Variation"
+                                              }
+                                            },
+                                            {
+                                              "san": "Bg4",
+                                              "children": [
+                                                {
+                                                  "san": "h3",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "B01 Scandinavian Defense: Lasker Variation",
+                                                    "es": "B01 Scandinavian Defense: Lasker Variation"
+                                                  }
+                                                }
+                                              ]
                                             }
                                           ]
                                         },
@@ -173,6 +213,56 @@
                                           "children": []
                                         }
                                       ]
+                                    },
+                                    {
+                                      "san": "e5",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "Bg4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "B01 Scandinavian Defense: Anderssen Counterattack, Collijn Variation",
+                                                "es": "B01 Scandinavian Defense: Anderssen Counterattack, Collijn Variation"
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "dxe5",
+                                          "children": [
+                                            {
+                                              "san": "Nc6",
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bb4",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bd2",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "B01 Scandinavian Defense: Anderssen Counterattack, Orthodox Attack",
+                                                            "es": "B01 Scandinavian Defense: Anderssen Counterattack, Orthodox Attack"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "B01 Scandinavian Defense: Anderssen Counterattack",
+                                        "es": "B01 Scandinavian Defense: Anderssen Counterattack"
+                                      }
                                     }
                                   ]
                                 },
@@ -204,6 +294,14 @@
                                       "children": []
                                     }
                                   ]
+                                },
+                                {
+                                  "san": "b4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B01 Scandinavian Defense: Main Line, Leonhardt Gambit",
+                                    "es": "B01 Scandinavian Defense: Main Line, Leonhardt Gambit"
+                                  }
                                 }
                               ]
                             },
@@ -416,6 +514,29 @@
                                       ]
                                     }
                                   ]
+                                },
+                                {
+                                  "san": "d4",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "a6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "B01 Scandinavian Defense: Bronstein Variation",
+                                                "es": "B01 Scandinavian Defense: Bronstein Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -511,11 +632,188 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "san": "c6",
+                      "children": [
+                        {
+                          "san": "dxc6",
+                          "children": [
+                            {
+                              "san": "Nxc6",
+                              "children": [],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Blackburne Gambit",
+                                "es": "B01 Scandinavian Defense: Blackburne Gambit"
+                              }
+                            },
+                            {
+                              "san": "e5",
+                              "children": [],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Kloosterboer Gambit",
+                                "es": "B01 Scandinavian Defense: Kloosterboer Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "e5",
+                      "children": [
+                        {
+                          "san": "dxe6",
+                          "children": [
+                            {
+                              "san": "Bxe6",
+                              "children": [],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Boehnke Gambit",
+                                "es": "B01 Scandinavian Defense: Boehnke Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "c4",
+                          "children": [
+                            {
+                              "san": "e6",
+                              "children": [],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Icelandic-Palme Gambit",
+                                "es": "B01 Scandinavian Defense: Icelandic-Palme Gambit"
+                              }
+                            },
+                            {
+                              "san": "c6",
+                              "children": [],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Panov Transfer",
+                                "es": "B01 Scandinavian Defense: Panov Transfer"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "san": "d4",
+                          "children": [
+                            {
+                              "san": "Nxd5",
+                              "children": [
+                                {
+                                  "san": "c4",
+                                  "children": [
+                                    {
+                                      "san": "Nb4",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B01 Scandinavian Defense: Kiel Variation",
+                                        "es": "B01 Scandinavian Defense: Kiel Variation"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Bg4",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B01 Scandinavian Defense: Modern Variation, Gipslis Variation",
+                                        "es": "B01 Scandinavian Defense: Modern Variation, Gipslis Variation"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "c6",
+                              "children": [
+                                {
+                                  "san": "dxc6",
+                                  "children": [
+                                    {
+                                      "san": "e5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B01 Scandinavian Defense: Kádas Gambit",
+                                        "es": "B01 Scandinavian Defense: Kádas Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "g6",
+                              "children": [
+                                {
+                                  "san": "c4",
+                                  "children": [
+                                    {
+                                      "san": "b5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B01 Scandinavian Defense: Modern Variation, Wing Gambit",
+                                        "es": "B01 Scandinavian Defense: Modern Variation, Wing Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bg4",
+                              "children": [
+                                {
+                                  "san": "f3",
+                                  "children": [
+                                    {
+                                      "san": "Bf5",
+                                      "children": [
+                                        {
+                                          "san": "c4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B01 Scandinavian Defense: Portuguese Gambit, Banker Variation",
+                                            "es": "B01 Scandinavian Defense: Portuguese Gambit, Banker Variation"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Portuguese Gambit",
+                                "es": "B01 Scandinavian Defense: Portuguese Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ],
                   "comment": {
                     "en": "White captures the pawn on d5, changing the material balance and opening lines.",
                     "es": "Las blancas capturan el pieza en d5, cambiando el balance material y abriendo líneas."
+                  }
+                },
+                {
+                  "san": "b3",
+                  "children": [],
+                  "comment": {
+                    "en": "B01 Scandinavian Defense",
+                    "es": "B01 Scandinavian Defense"
                   }
                 }
               ],
@@ -1412,5 +1710,6 @@
       "score": 4,
       "bestScore": 29
     }
-  ]
+  ],
+  "ecoName": "Scandinavian Defense"
 }
