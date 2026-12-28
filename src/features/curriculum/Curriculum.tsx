@@ -12,6 +12,7 @@ import { ENDGAMES } from '../endgames/endgamesData'
 import { db } from '../../db/db'
 import { useSettings } from '../../settings'
 import { localize } from '../../i18n/content'
+import { StudyTags, type StudyDomain } from '../catalog/StudyTaxonomy'
 
 type Unit = { id: string; kind: 'opening' | 'traps' | 'middlegame' | 'endgame'; title: string; href: string; progressKeys: string[] }
 type Track = { id: string; kind: Unit['kind']; level: 1 | 2 | 3; title: string; side?: 'w' | 'b'; units: Unit[] }
@@ -58,6 +59,10 @@ function unitDone(unit: Unit, review: OpeningReviewMap, doneLessons: Set<string>
   if (unit.kind === 'endgame') return unit.progressKeys.some((k) => doneLessons.has(k.replace('endgame:', '')))
   if (unit.kind === 'opening') return unit.progressKeys.some((k) => Object.keys(review[k] ?? {}).length > 0)
   return unit.progressKeys.some((k) => Object.keys(review[k] ?? {}).length > 0)
+}
+
+function unitDomain(kind: Unit['kind']): StudyDomain {
+  return kind === 'traps' ? 'trap' : kind
 }
 
 export default function Curriculum() {
@@ -121,7 +126,10 @@ export default function Curriculum() {
                         <li key={unit.id}>
                           <Link to={unit.href} className="row-link flex min-w-0 items-center gap-3 py-2 hover:bg-raise">
                             {done ? <CheckCircle size={20} weight="fill" className="shrink-0 text-accent-mark" /> : <span className="h-5 w-5 shrink-0 rounded-full border-2 border-raise-2" />}
-                            <span className="min-w-0 flex-1 truncate text-sm font-semibold">{unit.title}</span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-sm font-semibold">{unit.title}</span>
+                              <StudyTags className="mt-1" domain={unitDomain(unit.kind)} skill={track.level === 1 ? 'foundation' : track.level === 2 ? 'club' : 'sharp'} state={done ? 'mastered' : 'new'} />
+                            </span>
                             <span className="shrink-0 text-xs text-fg-3">{t(`curriculum.kind.${unit.kind}`, unit.kind)}</span>
                           </Link>
                         </li>

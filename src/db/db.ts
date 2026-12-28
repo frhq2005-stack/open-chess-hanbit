@@ -96,7 +96,7 @@ export interface LessonProgressRow extends SyncRow {
 }
 
 /** Spaced-repetition state for any learnable item (Phase 3 / FSRS). */
-export type SrsKind = 'puzzle' | 'endgame' | 'lesson' | 'opening' | 'trap'
+export type SrsKind = 'puzzle' | 'endgame' | 'lesson' | 'opening' | 'trap' | 'review'
 export interface SrsRow extends SyncRow {
   kind: SrsKind
   /** domain id (puzzleId, lessonId, endgameId, packId:nodeKey, trapId) */

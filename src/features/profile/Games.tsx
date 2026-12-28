@@ -13,6 +13,7 @@ import { gamesPgn } from '../review/pgnExport'
 import { playerName } from '../play/playerName'
 import { localDay } from '../../i18n/format'
 import { saveTextFile } from '../../ui/files'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 
 const PAGE = 50
 
@@ -92,6 +93,7 @@ export default function Games() {
         }
       />
       <div className="px-4 lg:px-6">
+        <StudyTags className="mb-3" domain="review" state={games?.length ? 'in-progress' : 'new'} />
         <HubTabs
           ariaLabel={t('games.title')}
           tabs={[

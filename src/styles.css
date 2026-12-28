@@ -39,6 +39,8 @@
   --accent-lo: #2F56C4;
   --on-accent: #FFFFFF;
   --danger: #EF4444;
+  --warn: #F59E0B;
+  --success: #22C55E;
   /* backgrounds behind white text that must stay readable (toasts): >= 4.5:1 */
   --success-strong: #3e8f67;
   --danger-strong: #d94a2d;
@@ -320,8 +322,8 @@ h1[tabindex='-1']:focus,
    the padding keeps content above it and scroll-padding keeps focused controls out from under it. */
 .app-main {
   scrollbar-gutter: stable;
-  padding-bottom: calc(var(--bottom-nav) + var(--inset-bottom));
-  scroll-padding-bottom: calc(var(--bottom-nav) + var(--inset-bottom) + 8px);
+  padding-bottom: calc(var(--dock-height, 72px) + var(--inset-bottom) + 28px);
+  scroll-padding-bottom: calc(var(--dock-height, 72px) + var(--inset-bottom) + 28px);
 }
 .app-main:focus {
   outline: none;
@@ -463,8 +465,7 @@ h1[tabindex='-1']:focus,
   box-shadow: 4px 4px 0 0 color-mix(in srgb, var(--line-strong) 60%, transparent);
   /* hover colours change at once; only the press moves */
   transition:
-    transform 80ms var(--ease-out),
-    box-shadow 80ms var(--ease-out);
+    transform 80ms var(--ease-out);
   cursor: pointer;
   user-select: none;
 }
@@ -1154,8 +1155,8 @@ cg-board square.right {
 
 /* Sprint 1: Zero-Scroll Board Cockpit */
 .board-shell {
-  height: 100vh;
-  height: 100dvh;
+  height: calc(100vh - var(--inset-top) - var(--bottom-nav) - var(--inset-bottom));
+  height: calc(100dvh - var(--inset-top) - var(--bottom-nav) - var(--inset-bottom));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1168,8 +1169,8 @@ cg-board square.right {
 .board-shell__strip {
   flex: 0 0 auto;
   min-height: 48px;
-  max-height: 72px;
-  overflow: hidden;
+  max-height: min(35dvh, 220px);
+  overflow-y: auto;
 }
 .board-shell__board-wrap {
   flex: 0 0 auto;
@@ -1178,7 +1179,7 @@ cg-board square.right {
   padding-inline: 4px;
 }
 .board-shell__board {
-  width: min(100vw - 0.5rem, calc(100dvh - 220px));
+  width: min(100vw - 0.5rem, calc(100dvh - 400px));
   aspect-ratio: 1 / 1;
   flex: 0 0 auto;
 }
@@ -1232,6 +1233,12 @@ cg-board square.right {
   margin: 10px auto 8px;
 }
 @media (max-width: 400px) {
-  .board-shell__board { width: min(100vw - 0.25rem, calc(100dvh - 210px)); }
+  .board-shell__board { width: min(100vw - 0.25rem, calc(100dvh - 400px)); }
   .board-shell__actions { padding: 4px 6px max(8px, env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1024px) {
+  .board-shell {
+    height: calc(100vh - var(--inset-top));
+    height: calc(100dvh - var(--inset-top));
+  }
 }

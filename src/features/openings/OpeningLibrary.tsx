@@ -9,6 +9,7 @@ import { installedPacks, markPackInstalled } from '../../db/openingPacks'
 import { db } from '../../db/db'
 import { useLiveQuery } from 'dexie-react-hooks'
 import type { Lang } from '../../settings'
+import { StudyTags, TaxonomySelector, type IntentRating, type SkillBand } from '../catalog/StudyTaxonomy'
 import { addLine } from './repertoire'
 import { loadTraps, trapsForOpening } from '../traps/trapsData'
 import {
@@ -27,7 +28,15 @@ import {
 
 type ColorFilter = 'all' | PackColor
 
-export default function OpeningLibrary({ onShow, initialColor = 'all' }: { onShow: (sans: string[], color: PackColor) => void; initialColor?: ColorFilter }) {
+function intentOf(score?: number): IntentRating {
+  return score === 1 || score === 2 || score === 3 || score === 4 || score === 5 ? score : 3
+}
+
+function skillOf(rating?: number): SkillBand {
+  return !rating || rating <= 1600 ? 'foundation' : rating <= 2000 ? 'club' : 'sharp'
+}
+
+export default function OpeningLibrary({ onShow, initialColor = 'all' }: { onShow: (sans: string[], color: PackColor, packId: string) => void; initialColor?: ColorFilter }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const lang = (i18n.resolvedLanguage ?? 'en') as Lang
@@ -37,15 +46,21 @@ export default function OpeningLibrary({ onShow, initialColor = 'all' }: { onSho
   const [color, setColor] = useState<ColorFilter>(initialColor)
   useEffect(() => { setColor(initialColor) }, [initialColor])
   const [rating, setRating] = useState<'all' | number>('all')
+  const [intent, setIntent] = useState<'all' | IntentRating>('all')
+  const [skill, setSkill] = useState<'all' | SkillBand>('all')
   const [onlyInstalled, setOnlyInstalled] = useState(false)
   const [installed, setInstalled] = useState<Set<string>>(new Set())
   const [selected, setSelected] = useState<{ entry: PackEntry; pack: OpeningPack } | null>(null)
   const [busy, setBusy] = useState(false)
   const dueOpenings = useLiveQuery(async () => {
     const now = Date.now()
-    const rows = await (db as any).srs?.where?.('due').belowOrEqual(now).toArray?.()
+    const rows = await db.srs.where('kind').equals('opening').toArray()
     const set = new Set<string>()
-    for (const r of rows || []) { if (typeof r.id === 'string' && r.id.startsWith('opening:')) set.add(r.id.split(':')[1] || '') }
+    for (const r of rows) {
+      if (r.deleted || r.due > now) continue
+      const id = r.openingId ?? r.refId.split(':')[0]
+      if (id) set.add(id)
+    }
     return set
   }, []) ?? new Set<string>()
 
@@ -65,11 +80,13 @@ export default function OpeningLibrary({ onShow, initialColor = 'all' }: { onSho
     return (entries ?? []).filter((e) => {
       if (color !== 'all' && e.color !== color) return false
       if (rating !== 'all' && e.rating !== rating) return false
+      if (intent !== 'all' && intentOf(e.riskScore) !== intent) return false
+      if (skill !== 'all' && skillOf(e.rating) !== skill) return false
       if (onlyInstalled && !installed.has(e.id)) return false
       if (!needle) return true
       return [e.name, e.family, e.eco, localized(e.summary, lang)].some((v) => v.toLowerCase().includes(needle))
     })
-  }, [entries, query, color, rating, lang, onlyInstalled, installed])
+  }, [entries, query, color, rating, intent, skill, lang, onlyInstalled, installed])
 
   const groups = useMemo(() => {
     const map = new Map<string, { key: string; family: string; eco: string; color: PackColor; summary: PackEntry['summary']; entries: PackEntry[] }>()
@@ -137,7 +154,7 @@ export default function OpeningLibrary({ onShow, initialColor = 'all' }: { onSho
         lang={lang}
         busy={busy}
         onBack={() => setSelected(null)}
-        onStudy={(sans) => onShow(sans, selected.entry.color)}
+        onStudy={(sans) => onShow(sans, selected.entry.color, selected.entry.id)}
         onAdd={() => void addPack()}
         onPgn={savePgn}
       />
@@ -176,6 +193,32 @@ export default function OpeningLibrary({ onShow, initialColor = 'all' }: { onSho
             <option key={n} value={n}>{n}</option>
           ))}
         </select>
+        <div className="mt-2 grid gap-2">
+          <TaxonomySelector
+            label="Intent"
+            value={intent}
+            onChange={setIntent}
+            options={[
+              { value: 'all', label: 'Any intent' },
+              { value: 1, label: '1 · Safe' },
+              { value: 2, label: '2' },
+              { value: 3, label: '3 · Balanced' },
+              { value: 4, label: '4' },
+              { value: 5, label: '5 · Aggressive' },
+            ]}
+          />
+          <TaxonomySelector
+            label="Skill band"
+            value={skill}
+            onChange={setSkill}
+            options={[
+              { value: 'all', label: 'Any level' },
+              { value: 'foundation', label: 'Foundation' },
+              { value: 'club', label: 'Club' },
+              { value: 'sharp', label: 'Sharp' },
+            ]}
+          />
+        </div>
       </div>
       <ul className="min-h-0 flex-1 divide-y divide-line overflow-y-auto">
         {groups.map((g, idx) => {
@@ -199,6 +242,14 @@ export default function OpeningLibrary({ onShow, initialColor = 'all' }: { onSho
                     {g.entries[0].beginnerFit && <span className="inline-flex rounded-full bg-accent/15 px-2 py-0.5 font-semibold text-accent-mark">{t('openings.beginnerFit','Great for beginners')}</span>}
                     {g.entries.some(e => dueOpenings.has(e.id)) && <span className="inline-flex rounded-full bg-danger/15 px-2 py-0.5 font-semibold text-danger">{t('openings.leak','Leak')}</span>}
                   </div>
+                  <StudyTags
+                    className="mt-1.5"
+                    domain="opening"
+                    side={g.color === 'w' ? 'white' : 'black'}
+                    intent={intentOf(g.entries[0].riskScore)}
+                    skill={skillOf(g.entries[0].rating)}
+                    state={g.entries.some((entry) => dueOpenings.has(entry.id)) ? 'due' : 'new'}
+                  />
                   <div className="mt-1 text-xs text-fg-3">
                     {g.entries.length > 1 ? `${g.entries.length} levels` : t('openingLib.linesCount', { count: base.stats.lines })}
                   </div>
@@ -206,7 +257,7 @@ export default function OpeningLibrary({ onShow, initialColor = 'all' }: { onSho
                 </div>
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
-                <button className="btn btn-primary min-h-9 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${base.id}`)}>
+                <button className="btn min-h-9 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${base.id}`)}>
                   <BookOpen size={16} weight="bold" /> {t('lessons.lesson', 'Learn')}
                 </button>
                 <button className="btn min-h-9 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${base.id}?mode=practice`)}>

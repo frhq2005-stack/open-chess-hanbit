@@ -1,5 +1,8 @@
 {
   "nav": {
+    "today": "今天",
+    "reviewTab": "复习",
+    "me": "我的",
     "home": "首页",
     "play": "对局",
     "puzzles": "谜题",
@@ -511,6 +514,7 @@
     "finished": "课程完成！",
     "nextLesson": "下一课",
     "practice": "与引擎练习",
+    "practiceLabel": "练习",
     "practiceGoal": "目标：{{goal}}",
     "goal": {
       "win": "获胜",

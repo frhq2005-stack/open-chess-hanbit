@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { PageHeader, Panel, RowChevron } from '../../ui/kit'
 import { HubTabs } from '../../ui/HubTabs'
@@ -14,6 +15,7 @@ const TABS: Tab[] = ['library', 'traps', 'repertoire']
 
 export default function Openings() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const [tab, setTab] = useUrlState<Tab>('tab', 'library', TABS)
   const repertoireDue = useLiveQuery(async () => {
     const now = Date.now()
@@ -63,7 +65,7 @@ export default function Openings() {
 
       {tab === 'library' && (
         <div className="px-3 lg:px-6">
-          <OpeningLibrary onShow={(_sans, color) => window.location.assign(`/openings/trainer/${color}`)} />
+          <OpeningLibrary onShow={(sans, _color, packId) => navigate(`/openings/lesson/${packId}?line=${encodeURIComponent(sans.join(' '))}`)} />
         </div>
       )}
       {tab === 'traps' && (
@@ -74,20 +76,20 @@ export default function Openings() {
       {tab === 'repertoire' && (
         <div className="px-3 lg:px-6">
           <Panel className="overflow-hidden">
-            <a href="/openings/trainer/w" className="row-link flex items-center gap-3 px-4 py-3.5 hover:bg-raise">
+            <button type="button" onClick={() => navigate('/openings/trainer/w')} className="row-link flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-raise">
               <div className="min-w-0 flex-1">
                 <div className="font-bold">{t('openings.repertoireWhite')}</div>
                 <div className="text-sm text-fg-3">{repertoireDue + openingLeaks} due</div>
               </div>
               <RowChevron />
-            </a>
-            <a href="/openings/trainer/b" className="row-link flex items-center gap-3 border-t border-line px-4 py-3.5 hover:bg-raise">
+            </button>
+            <button type="button" onClick={() => navigate('/openings/trainer/b')} className="row-link flex w-full items-center gap-3 border-t border-line px-4 py-3.5 text-left hover:bg-raise">
               <div className="min-w-0 flex-1">
                 <div className="font-bold">{t('openings.repertoireBlack')}</div>
                 <div className="text-sm text-fg-3">{repertoireDue + openingLeaks} due</div>
               </div>
               <RowChevron />
-            </a>
+            </button>
           </Panel>
         </div>
       )}

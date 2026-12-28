@@ -8,6 +8,7 @@ import { CATEGORIES, LESSONS } from './lessonData'
 import { db } from '../../db/db'
 import { useSettings } from '../../settings'
 import { localize } from '../../i18n/content'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 
 export default function Lessons() {
   const { t } = useTranslation()
@@ -36,7 +37,7 @@ export default function Lessons() {
           tabs={[
             { to: '/lessons', label: t('nav.learn'), end: true },
             { to: '/openings', label: t('nav.openings') },
-            { to: '/traps', label: t('traps.title', 'Traps') },
+            { to: '/openings?tab=traps', label: t('traps.title', 'Traps') },
             { to: '/endgames', label: t('endgames.title', 'Endgames') },
             { to: '/curriculum', label: t('curriculum.title', 'Path') },
             { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
@@ -66,6 +67,7 @@ export default function Lessons() {
                   <div className="min-w-0 flex-1">
                     <div className="font-bold">{localize(l.title, lang, `lessons.${l.id}.title`)}</div>
                     <div className="truncate text-sm text-fg-3">{localize(l.intro, lang, `lessons.${l.id}.intro`)}</div>
+                    <StudyTags className="mt-1" domain="lesson" state={done.has(l.id) ? 'mastered' : next?.id === l.id ? 'in-progress' : 'new'} skill={CATEGORIES.indexOf(cat) === 0 ? 'foundation' : CATEGORIES.indexOf(cat) > 2 ? 'sharp' : 'club'} />
                   </div>
                   <span className="tabular text-xs text-fg-3">{l.steps.length}</span>
                   <RowChevron />

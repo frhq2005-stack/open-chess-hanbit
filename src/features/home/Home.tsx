@@ -14,10 +14,13 @@ import { playerName } from '../play/playerName'
 import { REPO_URL } from '../../ui/links'
 import { formatResult } from '../../chess/util'
 import { goalProgress } from '../goals/progress'
+import { studyResumePath } from '../../ui/studyResume'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 
 export function Home() {
   const { t } = useTranslation()
   const games = useRecentGames(1)
+  const [resumePath] = useState(studyResumePath)
   const now = Date.now()
   const due = useLiveQuery(() => db.repertoire.where('due').below(now).filter((r) => !r.deleted).count(), [now])
   const openingLeaks = useLiveQuery(async () => {
@@ -47,11 +50,14 @@ export function Home() {
   }, [])
 
   const last = games?.[0]
-  const continueTo = last ? `/review/${last.id}` : '/lessons'
-  const continueTitle = last ? t('home.review') : t('lessons.continue', 'Continue learning')
-  const continueSub = last
+  const continueTo = resumePath ?? (last ? `/review/${last.id}` : '/lessons')
+  const continueTitle = resumePath ? t('home.continue', 'Continue where you left off') : last ? t('home.review') : t('lessons.continue', 'Continue learning')
+  const continueSub = resumePath
+    ? t('home.continue', 'Continue where you left off')
+    : last
     ? `${playerName(last.white, last.source, t)} ${t('games.vs')} ${playerName(last.black, last.source, t)} · ${formatResult(last.result)}`
     : t('home.lessons', 'Pick up your next lesson')
+  const dueCount = (due ?? 0) + openingLeaks + trapLeaks
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-8 pt-4 lg:px-6">
@@ -74,22 +80,13 @@ export function Home() {
         ]}
       />
 
-      {/* Tier 1: one primary CTA */}
-      <Link to="/play" className="btn btn-primary w-full justify-center !min-h-12 text-base">
-        {t('home.playBot', 'Play')}
+      <Link to={continueTo} className="btn btn-primary flex min-h-14 w-full items-center justify-between !rounded-xl px-4 text-left">
+        <span className="min-w-0">
+          <span className="block font-bold">{continueTitle}</span>
+          <span className="block truncate text-sm font-medium opacity-80">{continueSub}</span>
+        </span>
+        <span className="ml-3 shrink-0">{dueCount > 0 ? `${dueCount} due` : <RowChevron />}</span>
       </Link>
-
-      {/* Tier 2: one compact Continue card */}
-      <div className="mt-4">
-        <SectionTitle className="mb-2">{t('home.continue', 'Continue')}</SectionTitle>
-        <Link to={continueTo} className="card-link flex items-center gap-3 p-4">
-          <div className="min-w-0 flex-1">
-            <div className="font-bold">{continueTitle}</div>
-            <div className="truncate text-sm text-fg-2">{continueSub}</div>
-          </div>
-          <RowChevron />
-        </Link>
-      </div>
 
       {/* Tier 3: short daily list */}
       <div className="mt-5">
@@ -119,10 +116,11 @@ export function Home() {
             <li>
               <Link to="/openings" className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-raise text-[11px] font-bold text-fg-2">♞</span>
-                <span className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1">
                   <span className="block text-ui font-semibold">{t('nav.openings')}</span>
-                  <span className="block text-sm text-fg-3">{((due ?? 0) + openingLeaks + trapLeaks) ? t('home.due', { count: (due ?? 0) + openingLeaks + trapLeaks }) : t('traps.title', 'Traps & openings')}</span>
-                </span>
+                  <span className="block text-sm text-fg-3">{dueCount ? t('home.due', { count: dueCount }) : t('traps.title', 'Traps & openings')}</span>
+                  <StudyTags domain="opening" state={dueCount > 0 ? 'due' : 'new'} />
+                </div>
                 <RowChevron />
               </Link>
             </li>

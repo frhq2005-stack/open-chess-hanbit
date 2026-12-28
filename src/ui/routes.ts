@@ -77,7 +77,7 @@ const page = (C: ComponentType) => () => createElement(C)
 
 /** Every screen of the app: App builds the routes, Layout the navigation and placeholders, useRouteChange the tab titles. */
 export const APP_ROUTES: AppRoute[] = [
-  { path: '', element: page(Home), skeleton: 'hub', nav: { label: 'nav.home', icon: 'home', mobile: 'bar' } },
+  { path: '', element: page(Home), skeleton: 'hub', nav: { label: 'nav.today', icon: 'home', mobile: 'bar' } },
   { path: 'play', element: page(PlayHub), title: 'nav.play', skeleton: 'setup', nav: { label: 'nav.play', icon: 'play', group: 'play', mobile: 'bar' } },
   { path: 'league', element: page(League), title: 'league.title', skeleton: 'hub', nav: { label: 'league.title', icon: 'league', group: 'play' } },
   { path: 'variants', element: page(VariantsHub), title: 'variants.title', skeleton: 'hub', nav: { label: 'variants.title', icon: 'variants', group: 'play' } },
@@ -90,9 +90,9 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'traps', element: () => createElement(Navigate, { to: '/openings?tab=traps', replace: true }), title: 'traps.title', skeleton: 'hub' },
   { path: 'traps/:trapId', element: page(TrapLesson), title: 'traps.title', section: '/traps', skeleton: 'board' },
   { path: 'analysis', element: page(Analysis), title: 'nav.analysis', skeleton: 'board', nav: { label: 'nav.analysis', icon: 'analysis', group: 'play' } },
-  { path: 'games', element: page(Games), title: 'nav.games', skeleton: 'hub', nav: { label: 'nav.games', icon: 'games', group: 'progress', mobile: 'bar' } },
+  { path: 'games', element: page(Games), title: 'nav.games', skeleton: 'hub', nav: { label: 'nav.reviewTab', icon: 'games', group: 'progress', mobile: 'bar' } },
   { path: 'import', element: page(Import), title: 'nav.import', skeleton: 'hub', nav: { label: 'nav.import', icon: 'import', group: 'progress' } },
-  { path: 'profile', element: page(Profile), title: 'nav.profile', skeleton: 'hub', nav: { label: 'nav.profile', icon: 'profile', group: 'settings', mobile: 'bar' } },
+  { path: 'profile', element: page(Profile), title: 'nav.profile', skeleton: 'hub', nav: { label: 'nav.me', icon: 'profile', group: 'settings', mobile: 'bar' } },
   { path: 'settings', element: page(SettingsPage), title: 'nav.settings', skeleton: 'hub', nav: { label: 'nav.settings', icon: 'settings', group: 'settings' } },
 
   // league rivals are bots whose id starts with "league-" (rivalId in league.ts): their games belong to the League

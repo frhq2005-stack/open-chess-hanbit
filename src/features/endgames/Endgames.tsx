@@ -5,6 +5,7 @@ import { PageHeader, Panel } from '../../ui/kit'
 import { useSettings } from '../../settings'
 import { localize } from '../../i18n/content'
 import { ENDGAMES } from './endgamesData'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 
 /** The endgame catalogue: every technique with its guided lesson and its practice levels. */
 export default function Endgames() {
@@ -19,7 +20,7 @@ export default function Endgames() {
           tabs={[
             { to: '/lessons', label: t('nav.learn'), end: true },
             { to: '/openings', label: t('nav.openings') },
-            { to: '/traps', label: t('traps.title', 'Traps') },
+            { to: '/openings?tab=traps', label: t('traps.title', 'Traps') },
             { to: '/endgames', label: t('endgames.title', 'Endgames') },
             { to: '/curriculum', label: t('curriculum.title', 'Path') },
             { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
@@ -31,6 +32,7 @@ export default function Endgames() {
             <div className="min-w-0">
               <div className="font-bold">{localize(lesson.title, lang, `endgames.${lesson.id}.title`)}</div>
               <p className="mt-0.5 text-sm text-fg-2">{localize(lesson.intro, lang, `endgames.${lesson.id}.intro`)}</p>
+              <StudyTags className="mt-2" domain="endgame" side="universal" skill="club" state="new" />
               <div className="mt-1 text-xs font-semibold text-fg-3">{t(`endgames.goal.${lesson.goal}`)}</div>
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">

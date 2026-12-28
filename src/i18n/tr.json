@@ -1,5 +1,8 @@
 {
   "nav": {
+    "today": "Bugün",
+    "reviewTab": "Tekrar",
+    "me": "Ben",
     "home": "Ana Sayfa",
     "play": "Oyna",
     "puzzles": "Bulmacalar",
@@ -511,6 +514,7 @@
     "finished": "Ders tamamlandı!",
     "nextLesson": "Sonraki ders",
     "practice": "Motora karşı pratik yap",
+    "practiceLabel": "Çalış",
     "practiceGoal": "Hedef: {{goal}}",
     "goal": {
       "win": "kazanmak",

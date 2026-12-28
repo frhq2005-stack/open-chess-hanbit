@@ -11,6 +11,7 @@ import { dayFromKey, fmtDecimal, localDay } from '../../i18n/format'
 import { useSettings } from '../../settings'
 import { FORM_MIN_GAMES, recentForm, type Form, type FormSample } from './form'
 import { PHASES, TREND_GAMES, buildPlan, buildProfile, dayProgress, planIsCurrent, weekStart, type PlanDay, type Profile, type WeeklyPlan } from './profile'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 
 /** Below this many reviewed games the profile is mostly noise. */
 const MIN_GAMES = 3
@@ -42,6 +43,7 @@ export default function Training() {
     <div className="mx-auto max-w-4xl pb-8">
       <PageHeader title={t('training.title')} back="/" />
       <div className="grid gap-4 px-4 lg:px-6">
+        <StudyTags domain="review" state={(puzzleSrs?.due ?? 0) + (lessonSrs?.due ?? 0) + (endgameSrs?.due ?? 0) + (trapSrs?.due ?? 0) + (openingSrs?.due ?? 0) > 0 ? 'due' : 'in-progress'} />
         {(puzzleSrs?.due || lessonSrs?.due || endgameSrs?.due || trapSrs?.due || openingSrs?.due) ? (
           <Panel className="p-4">
             <div className="flex items-center justify-between gap-2">

@@ -8,7 +8,7 @@ export interface HubTab {
 
 export function HubTabs({ tabs, ariaLabel }: { tabs: HubTab[]; ariaLabel: string }) {
   return (
-    <nav aria-label={ariaLabel} className="mb-4 min-w-0 overflow-x-auto">
+    <nav aria-label={ariaLabel} className="sticky top-0 z-(--z-sticky) mb-4 min-w-0 overflow-x-auto bg-bg pt-1">
       <div className="flex min-w-max gap-2 pb-1">
         {tabs.map((tab) => (
           <NavLink
@@ -16,7 +16,7 @@ export function HubTabs({ tabs, ariaLabel }: { tabs: HubTab[]; ariaLabel: string
             to={tab.to}
             end={tab.end}
             className={({ isActive }) =>
-              `btn btn-sm !min-h-9 !px-3 text-sm ${isActive ? 'btn-primary' : ''}`
+              `btn btn-sm !min-h-9 !px-3 text-sm whitespace-nowrap ${isActive ? 'border-accent ring-2 ring-accent' : ''}`
             }
           >
             {tab.label}

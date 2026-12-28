@@ -39,6 +39,7 @@ import { HubTabs } from '../../ui/HubTabs'
 import { exportBackup, importBackup, signInWithEmail, signInWithGoogle, signOut, syncConfigured, syncNow, useSync } from '../../sync/sync'
 import { saveTextFile } from '../../ui/files'
 import { fmtDecimal, localDay } from '../../i18n/format'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 import { PieceIcon } from '../../board/PieceIcon'
 import { addOutcome, emptyWdl, gameOutcome, gameSpeed, outcomeScore, SPEEDS, userAccuracy, wdlGames, type Wdl } from './gameFilter'
 
@@ -186,6 +187,7 @@ export default function Profile() {
     <div className="mx-auto max-w-4xl pb-8">
       <PageHeader title={t('profile.title')} />
       <div className="grid gap-4 px-4 lg:px-6">
+        <StudyTags domain="review" state={hasResults ? 'mastered' : 'new'} />
         <HubTabs
           ariaLabel={t('nav.profile')}
           tabs={[

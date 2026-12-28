@@ -1,5 +1,8 @@
 {
   "nav": {
+    "today": "Today",
+    "reviewTab": "Review",
+    "me": "Me",
     "home": "Home",
     "play": "Play",
     "puzzles": "Puzzles",
@@ -511,6 +514,7 @@
     "finished": "Lesson complete!",
     "nextLesson": "Next lesson",
     "practice": "Practice against the engine",
+    "practiceLabel": "Practice",
     "practiceGoal": "Goal: {{goal}}",
     "goal": {
       "win": "win",
@@ -1048,7 +1052,7 @@
     "defenseMoves": "Defense moves",
     "noTraps": "No traps or gambits found.",
     "title": "Opening library",
-    "intro": "Short repertoires with the ideas behind the moves. Study them, add them to your repertoire or practise them.",
+    "intro": "Short repertoires with the ideas behind the moves. Study them, add them to your repertoire, or practice them.",
     "level": {
       "beginner": "Beginner",
       "intermediate": "Intermediate"
@@ -1056,9 +1060,9 @@
     "idea": "Idea",
     "study": "Study",
     "add": "Add",
-    "practice": "Practise",
+    "practice": "Practice",
     "download": "Download PGN",
-    "practiceAll": "Practise all",
+    "practiceAll": "Practice all",
     "added_one": "{{count}} new position added",
     "added_other": "{{count}} new positions added",
     "variation": "Variation",

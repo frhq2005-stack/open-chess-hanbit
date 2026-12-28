@@ -6,6 +6,16 @@ import { ArrowsClockwise, Target } from '@phosphor-icons/react'
 import { db } from '../../db/db'
 import type { SrsRow } from '../../db/db'
 import { EmptyState, PageHeader, Panel, SectionTitle } from '../../ui/kit'
+import { StudyTags, type StudyDomain } from '../catalog/StudyTaxonomy'
+
+const DOMAIN: Record<SrsRow['kind'], StudyDomain> = {
+  puzzle: 'tactic',
+  lesson: 'lesson',
+  endgame: 'endgame',
+  trap: 'trap',
+  opening: 'opening',
+  review: 'review',
+}
 
 function linkFor(row: SrsRow): string {
   const [id] = row.refId.split(':')
@@ -15,6 +25,7 @@ function linkFor(row: SrsRow): string {
     case 'endgame': return `/endgames/${id}`
     case 'trap': return `/traps/${id}`
     case 'opening': return `/openings/lesson/${id}`
+    case 'review': return `/review/${id.split(':')[0]}?ply=${id.split(':')[1] ?? 0}`
   }
 }
 
@@ -33,7 +44,7 @@ export default function ReviewDue() {
   }, [])
 
   const groups = useMemo(() => {
-    const m = new Map<string, SrsRow[]>()
+    const m = new Map<SrsRow['kind'], SrsRow[]>()
     for (const r of rows ?? []) {
       const k = r.kind
       m.set(k, [...(m.get(k) ?? []), r])
@@ -63,6 +74,7 @@ export default function ReviewDue() {
             {groups.map(([kind, items]) => (
               <Panel key={kind} className="p-4">
                 <SectionTitle>{kind} ({items.length})</SectionTitle>
+                <StudyTags className="mt-2" domain={DOMAIN[kind]} state="due" />
                 <ul className="mt-2 space-y-2">
                   {items.slice(0, 12).map((r) => (
                     <li key={r.id} className="flex items-center justify-between gap-3 text-sm">

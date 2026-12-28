@@ -1,5 +1,8 @@
 {
   "nav": {
+    "today": "今日",
+    "reviewTab": "復習",
+    "me": "自分",
     "home": "ホーム",
     "play": "対局",
     "puzzles": "パズル",
@@ -511,6 +514,7 @@
     "finished": "レッスン完了！",
     "nextLesson": "次のレッスン",
     "practice": "エンジンと練習",
+    "practiceLabel": "練習",
     "practiceGoal": "目標：{{goal}}",
     "goal": {
       "win": "勝つ",

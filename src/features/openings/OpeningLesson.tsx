@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
 import { BoardShell, useSheet } from '../../ui/BoardShell'
-import { loadCatalog, loadPack, type OpeningPack, type PackEntry, type TreeNode, type LocalizedText } from './packCatalog'
+import type { CoachMode } from '../../chess/coachExplain'
+import { loadCatalog, loadPack, localized, type OpeningPack, type PackEntry, type TreeNode, type LocalizedText } from './packCatalog'
 import { useSettings } from '../../settings'
 
 import { play, playMoveSound } from '../../chess/sounds'
@@ -22,16 +23,44 @@ interface Step {
   comment?: string
 }
 
-function flattenLine(nodes: TreeNode[], lang: string): { san: string; comment?: string }[] {
-  const out: { san: string; comment?: string }[] = []
+interface TreeChoice {
+  key: string
+  path: TreeNode[]
+  trap: boolean
+}
+
+function mainPath(nodes: TreeNode[]): TreeNode[] {
+  const path: TreeNode[] = []
   let cur: TreeNode | undefined = nodes[0]
   while (cur) {
-    const raw = cur.comment as LocalizedText | undefined
-    const comment = raw ? ((raw as Record<string, string | undefined>)[lang] || raw.en || undefined) : undefined
-    out.push({ san: cur.san, comment })
+    path.push(cur)
     cur = cur.children?.[0]
   }
-  return out
+  return path
+}
+
+function treeChoices(nodes: TreeNode[], trapMoves: Set<string>): TreeChoice[] {
+  const choices = new Map<string, TreeChoice>()
+  const visit = (siblings: TreeNode[], prefix: TreeNode[]) => {
+    siblings.forEach((node, index) => {
+      const path = [...prefix, node, ...mainPath(node.children ?? [])]
+      if (index > 0) {
+        const key = path.map((move) => move.san).join(' ')
+        choices.set(key, { key, path, trap: path.some((move) => trapMoves.has(move.san)) })
+      }
+      visit(node.children ?? [], [...prefix, node])
+    })
+  }
+  visit(nodes, [])
+  return [...choices.values()]
+}
+
+function flattenLine(path: TreeNode[], lang: string): { san: string; comment?: string }[] {
+  return path.map((node) => {
+    const raw = node.comment as LocalizedText | undefined
+    const comment = raw ? ((raw as Record<string, string | undefined>)[lang] || raw.en || undefined) : undefined
+    return { san: node.san, comment }
+  })
 }
 
 function buildSteps(startFen: string, moves: { san: string; comment?: string }[]): Step[] {
@@ -58,13 +87,44 @@ function sameMove(uci: string, step: Step) {
   return uci === step.uci || uci.slice(0, 4) === step.uci.slice(0, 4)
 }
 
-function MascotBubble({ text, label }: { text: string; label: string }) {
+function VirtualTreeChoices({
+  choices,
+  selectedKey,
+  onSelect,
+}: {
+  choices: TreeChoice[]
+  selectedKey: string | null
+  onSelect: (choice: TreeChoice) => void
+}) {
+  const rowHeight = 44
+  const viewportHeight = 264
+  const [scrollTop, setScrollTop] = useState(0)
+  const first = Math.max(0, Math.floor(scrollTop / rowHeight) - 1)
+  const visible = Math.ceil(viewportHeight / rowHeight) + 2
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-line bg-panel p-3 shadow-sm">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-xl text-bg" aria-hidden>♞</div>
-      <div className="min-w-0">
-        <div className="text-[11px] font-bold uppercase tracking-wide text-accent-mark">{label}</div>
-        <p className="mt-0.5 text-[15px] font-medium leading-snug text-fg">{text}</p>
+    <div
+      className="max-h-[264px] overflow-y-auto"
+      style={{ height: viewportHeight }}
+      onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
+      role="list"
+      aria-label="Opening variations"
+    >
+      <div style={{ height: choices.length * rowHeight, position: 'relative' }}>
+        {choices.slice(first, first + visible).map((choice, offset) => {
+          const index = first + offset
+          return (
+            <button
+              key={choice.key}
+              role="listitem"
+              className={`absolute left-0 flex w-full items-center gap-2 truncate px-2 text-left text-sm ${selectedKey === choice.key ? 'text-accent-mark' : 'text-fg-2'}`}
+              style={{ height: rowHeight, top: index * rowHeight }}
+              onClick={() => onSelect(choice)}
+            >
+              {choice.trap && <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--warn)]" aria-label="Trap line" />}
+              <span className="truncate">{choice.path[0]?.san} · {choice.path.length} moves</span>
+            </button>
+          )
+        })}
       </div>
     </div>
   )
@@ -75,12 +135,14 @@ export function CourseSession({
   pack,
   mode: initialMode,
   chapter: initialChapter = 0,
+  initialLine,
   back = '/openings?tab=library',
 }: {
   entry: Pick<PackEntry, 'id' | 'name' | 'eco' | 'color' | 'family'>
   pack: Pick<OpeningPack, 'summary' | 'chapters'> & Partial<Pick<OpeningPack, 'traps'>>
   mode?: Mode
   chapter?: number
+  initialLine?: string[]
   back?: string
 }) {
   const { t } = useTranslation()
@@ -90,14 +152,21 @@ export function CourseSession({
   const [stepIdx, setStepIdx] = useState(0)
   const [wrong, setWrong] = useState<string | null>(null)
   const [done, setDone] = useState(false)
-  const [selectedNode, setSelectedNode] = useState<TreeNode | null>(null)
+  const [coachMode, setCoachMode] = useState<CoachMode>('simple')
+  const [selectedPath, setSelectedPath] = useState<TreeNode[] | null>(null)
+  const [treeSelected, setTreeSelected] = useState(false)
   const sheetApi = useSheet()
   const recorded = useRef(false)
   const timer = useRef<number | null>(null)
 
   const chapters = pack.chapters ?? []
   const chapter = chapters[chapterIdx]
-  const line = useMemo(() => flattenLine(selectedNode ? [selectedNode] : chapter?.tree ?? [], lang), [chapter, lang, selectedNode])
+  const line = useMemo(
+    () => initialLine?.length && !treeSelected
+      ? initialLine.map((san) => ({ san }))
+      : flattenLine(selectedPath ?? mainPath(chapter?.tree ?? []), lang),
+    [chapter, lang, selectedPath, initialLine, treeSelected],
+  )
   const steps = useMemo(() => buildSteps('start', line), [line])
 
   const practiceSide = entry.color ?? 'w'
@@ -107,7 +176,7 @@ export function CourseSession({
   const clearTimer = () => { if (timer.current) { window.clearTimeout(timer.current); timer.current = null } }
 
   useEffect(() => () => clearTimer(), [])
-  useEffect(() => { recorded.current=false; setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [chapterIdx, mode, selectedNode])
+  useEffect(() => { recorded.current=false; setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [chapterIdx, mode, selectedPath, treeSelected])
 
   // auto-play opponent moves at the start / after user's correct move
   useEffect(() => {
@@ -121,7 +190,7 @@ export function CourseSession({
       const g = new Chess(step.fenBefore)
       const m = g.move(step.san)
       if (m) playMoveSound(m)
-      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}`, true).catch(()=>{})} }
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}`, true, Date.now(), { openingId: entry?.id }).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
     }, delay)
     return clearTimer
@@ -153,8 +222,8 @@ export function CourseSession({
     if (sameMove(uci, step)) {
       playMoveSound(m)
       setWrong(null)
-      void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}:${stepIdx}:${step.uci}`, true).catch(() => {})
-      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}`, true).catch(()=>{})} }
+      void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}:${stepIdx}:${step.uci}`, true, Date.now(), { openingId: entry?.id }).catch(() => {})
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}`, true, Date.now(), { openingId: entry?.id }).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
       return
     }
@@ -163,7 +232,7 @@ export function CourseSession({
     play('wrong')
     if (mode === 'practice') void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}:${stepIdx}:${step.uci}`, false, Date.now(), { openingId: entry?.id }).catch(() => {})
     setWrong(mode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
-  }, [step, isUserTurn, stepIdx, steps.length, mode, t])
+  }, [entry?.id, step, isUserTurn, stepIdx, steps.length, mode, t])
 
   const restart = () => { clearTimer(); setStepIdx(0); setWrong(null); setDone(false) }
 
@@ -179,46 +248,29 @@ export function CourseSession({
             ? (step.comment || t('openings.opponentMove', 'Opponent plays...'))
             : t('openings.opponentMove', 'Opponent plays...'))
 
-  const plan = (chapter as any)?.plan
-  const planText = plan ? ((plan as Record<string, string>)[lang] || (plan as Record<string, string>).en) : null
-  const comment = (
-    <div className="grid gap-2">
-      <MascotBubble text={prompt} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
-      {planText && (
-        <div className="rounded-xl border border-line bg-panel-2 px-3 py-2">
-          <div className="text-[11px] font-bold uppercase tracking-wide text-fg-3">{t('openings.plan', 'Plan')}</div>
-          <div className="mt-1 text-sm text-fg-2">{planText}</div>
-        </div>
-      )}
-      {wrong && <p className="text-sm font-semibold text-bad">{wrong}</p>}
-    </div>
-  )
-
+  const planText = localized(chapter?.plan, lang)
   const actions = (
     <div className="grid gap-2">
       <div className="grid grid-cols-3 gap-2">
-        <button className={`btn !min-w-0 ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
-        <button className={`btn !min-w-0 ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
+        <button className={`btn !min-w-0 ${mode === 'learn' ? 'ring-2 ring-accent' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
+        <button className={`btn !min-w-0 ${mode === 'practice' ? 'ring-2 ring-accent' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practiceLabel', 'Practice')}</button>
         <button className="btn !min-w-0" onClick={restart}>{t('common.reset', 'Reset')}</button>
       </div>
       {done && chapterIdx < chapters.length - 1 && (
         <button className="btn btn-primary w-full" onClick={() => { setChapterIdx((i) => i + 1) }}>{t('review.next', 'Next')}</button>
-      )}
-      {chapters.length > 1 && (
-        <div className="flex flex-wrap gap-1.5">
-          {chapters.map((c, i) => (
-            <button key={c.id} className={`btn btn-sm ${i === chapterIdx ? 'btn-primary' : ''}`} onClick={() => setChapterIdx(i)}>{c.title}</button>
-          ))}
-        </div>
       )}
     </div>
   )
 
   const roots = chapter?.tree ?? []
   const trapSans = new Set((pack.traps ?? []).map((trap) => trap.move))
-  const sidelines = roots.slice(1)
-  const chooseNode = (node: TreeNode | null) => {
-    setSelectedNode(node)
+  const choices = treeChoices(roots, trapSans)
+  const selectedKey = selectedPath?.map((node) => node.san).join(' ') ?? null
+  const sidelines = choices.filter((choice) => !choice.trap)
+  const trapChoices = choices.filter((choice) => choice.trap)
+  const choosePath = (path: TreeNode[] | null) => {
+    setSelectedPath(path)
+    setTreeSelected(true)
     setMode('learn')
     setStepIdx(0)
     setWrong(null)
@@ -227,37 +279,30 @@ export function CourseSession({
   }
   const treeContent = (
     <div className="grid gap-4">
+      {planText && (
+        <section className="rounded-xl border border-line bg-panel-2 p-3">
+          <h3 className="text-xs font-bold uppercase tracking-wide text-fg-3">{t('openings.plan', 'Plan')}</h3>
+          <p className="mt-1 text-sm text-fg-2">{planText}</p>
+        </section>
+      )}
       <div>
         <div className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-3">Main Line</div>
-        <button className={`btn w-full justify-start ${selectedNode === null ? 'btn-primary' : ''}`} onClick={() => chooseNode(null)}>Main line</button>
+        <button className={`btn w-full justify-start ${treeSelected && selectedPath === null ? 'ring-2 ring-accent' : ''}`} onClick={() => choosePath(null)}>Main line · {mainPath(roots).length} moves</button>
       </div>
       <div>
         <div className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-3">Sidelines</div>
-        <div className="grid gap-2">
-          {sidelines.map((node) => (
-            <button key={node.san} className={`btn w-full justify-start ${selectedNode === node ? 'btn-primary' : ''}`} onClick={() => chooseNode(node)}>
-              {node.san}
-            </button>
-          ))}
-          {sidelines.length === 0 && <p className="text-sm text-fg-3">No sidelines in this chapter.</p>}
-        </div>
+        {sidelines.length ? <VirtualTreeChoices choices={sidelines} selectedKey={selectedKey} onSelect={(choice) => choosePath(choice.path)} /> : <p className="text-sm text-fg-3">No sidelines in this chapter.</p>}
       </div>
       <div>
         <div className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-3">Traps</div>
-        <div className="grid gap-2">
-          {roots.flatMap((root) => root.children ?? []).filter((node) => trapSans.has(node.san)).map((node) => (
-            <button key={node.san} className="btn w-full justify-start border-danger/50" onClick={() => chooseNode(node)}>
-              <span className="mr-2 h-2 w-2 rounded-full bg-danger" />{node.san}
-            </button>
-          ))}
-        </div>
+        {trapChoices.length ? <VirtualTreeChoices choices={trapChoices} selectedKey={selectedKey} onSelect={(choice) => choosePath(choice.path)} /> : <p className="text-sm text-fg-3">No trap branches in this chapter.</p>}
       </div>
       {chapters.length > 1 && (
         <div>
           <div className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-3">Chapters</div>
           <div className="grid grid-cols-2 gap-2">
             {chapters.map((c, i) => (
-              <button key={c.id} className={`btn ${i === chapterIdx ? 'btn-primary' : ''}`} onClick={() => { setChapterIdx(i); setSelectedNode(null); sheetApi.close() }}>{c.title}</button>
+              <button key={c.id} className={`btn ${i === chapterIdx ? 'ring-2 ring-accent' : ''}`} onClick={() => { setChapterIdx(i); setSelectedPath(null); setTreeSelected(true); sheetApi.close() }}>{c.title}</button>
             ))}
           </div>
         </div>
@@ -268,20 +313,17 @@ export function CourseSession({
   const synced = fen === (done && step ? step.fenAfter : step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen()))
     && stepIdx >= 0
     && stepIdx <= steps.length
-    && (practiceSide === 'w' || practiceSide === 'b')
+    && practiceSide === entry.color
     && (!step || typeof step.uci === 'string')
-  const strip = (
-    <div className="grid gap-1.5">
-      {comment}
-      <div className="flex items-center gap-2 text-xs text-fg-3">
-        <span className="min-w-0 flex-1">{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
-        <button className="btn btn-sm shrink-0" onClick={() => sheetApi.open('Lines / Tree', treeContent)}>Lines / Tree</button>
-      </div>
-    </div>
-  )
+    && (!showArrow || (shapes.length === 1 && shapes[0].orig === step?.uci.slice(0, 2) && shapes[0].dest === step?.uci.slice(2, 4)))
+    && (!lastMove || (!!prevStep || done) && lastMove[0].length === 2 && lastMove[1].length === 2)
   const context = (
-    <div className="h-1.5 overflow-hidden rounded-full bg-raise-2">
-      <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
+    <div className="flex items-center gap-2">
+      <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-raise-2">
+        <div className="h-full rounded-full bg-accent-mark transition-[width] duration-150" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
+      </div>
+      <span className="shrink-0 text-xs text-fg-3">{Math.min(stepIdx + 1, steps.length)}/{steps.length}</span>
+      <button className="btn btn-sm shrink-0" onClick={() => sheetApi.open('Lines / Tree', treeContent)}>Lines / Tree</button>
     </div>
   )
 
@@ -289,7 +331,12 @@ export function CourseSession({
     <BoardShell
       title={entry.name}
       back={back}
-      strip={strip}
+      coach={{
+        text: wrong ?? prompt,
+        mood: wrong ? 'alert' : done ? 'celebrate' : 'neutral',
+        mode: coachMode,
+        onModeChange: setCoachMode,
+      }}
       board={
         synced
           ? <Board
@@ -339,5 +386,6 @@ export default function OpeningLesson() {
 
   const mode = sp.get('mode') === 'practice' ? 'practice' : 'learn'
   const chapter = Math.max(0, parseInt(sp.get('chapter') || '0', 10) || 0)
-  return <CourseSession entry={entry} pack={pack} mode={mode} chapter={chapter} back="/openings?tab=library" />
+  const initialLine = sp.get('line')?.split(/\s+/).filter(Boolean)
+  return <CourseSession entry={entry} pack={pack} mode={mode} chapter={chapter} initialLine={initialLine} back="/openings?tab=library" />
 }

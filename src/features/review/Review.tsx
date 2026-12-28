@@ -27,6 +27,7 @@ import { BotAvatar } from '../play/BotAvatar'
 import { playerName } from '../play/playerName'
 import { localDay } from '../../i18n/format'
 import { put } from '../../db/db'
+import { recordSrsResult } from '../../srs/scheduler'
 import { saveTextFile } from '../../ui/files'
 import { annotatedPgn } from './pgnExport'
 import { aboutReply, bestLineAt, explainPly, positionScore } from './explain'
@@ -441,9 +442,17 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
       good = retryAccepted(evalBefore(review, parsed.fens, at), { fen: m.fen, lines: [], score: after }, uci, current.uci, rules.grade)
     }
     if (good) {
+      void recordSrsResult('review', `${game.id}:${at}:${uci}`, true, Date.now(), {
+        openingId: game.opening,
+        trapId: game.tags?.find((tag) => tag.startsWith('trap:'))?.slice(5),
+      }).catch(() => {})
       play('correct')
       dispatch({ type: 'retry', phase: 'right', variation: { fen: m.fen, lastMove } })
     } else {
+      void recordSrsResult('review', `${game.id}:${at}:${uci}`, false, Date.now(), {
+        openingId: game.opening,
+        trapId: game.tags?.find((tag) => tag.startsWith('trap:'))?.slice(5),
+      }).catch(() => {})
       play('wrong')
       dispatch({ type: 'retry', phase: 'wrong', variation: { fen: m.fen, lastMove } })
       // back to the position to try again, at the pace of the other trainers

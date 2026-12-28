@@ -1,5 +1,8 @@
 {
   "nav": {
+    "today": "Hoy",
+    "reviewTab": "Repasar",
+    "me": "Yo",
     "home": "Inicio",
     "play": "Jugar",
     "puzzles": "Puzzles",
@@ -511,6 +514,7 @@
     "finished": "¡Lección completada!",
     "nextLesson": "Siguiente lección",
     "practice": "Practica contra el motor",
+    "practiceLabel": "Practicar",
     "practiceGoal": "Objetivo: {{goal}}",
     "goal": {
       "win": "ganar",

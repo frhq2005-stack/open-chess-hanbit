@@ -97,7 +97,7 @@ export default function TrapLesson() {
       const g = new Chess(step.fenBefore)
       const m = g.move(step.san)
       if (m) playMoveSound(m)
-      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('trap', trap?.id ?? 'trap', true).catch(()=>{})} }
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('trap', trap?.id ?? 'trap', true, Date.now(), { trapId: trap?.id }).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
     }, delay)
     return clearTimer
@@ -113,8 +113,8 @@ export default function TrapLesson() {
     if (sameMove(uci, step)) {
       playMoveSound(m)
       setWrong(null)
-      void recordSrsResult('trap', `${trap?.id ?? 'trap'}:${stepIdx}:${step.uci}`, true).catch(() => {})
-      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('trap', trap?.id ?? 'trap', true).catch(()=>{})} }
+      void recordSrsResult('trap', `${trap?.id ?? 'trap'}:${stepIdx}:${step.uci}`, true, Date.now(), { trapId: trap?.id }).catch(() => {})
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('trap', trap?.id ?? 'trap', true, Date.now(), { trapId: trap?.id }).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
       return
     }
@@ -158,7 +158,12 @@ export default function TrapLesson() {
 
   // State-sync guard: fen/lastMove/arrow/stepIndex must belong to the current trap+mode.
   const expectedFen = done && step ? step.fenAfter : step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen())
-  const synced = fen === expectedFen && stepIdx >= 0 && stepIdx <= steps.length && (!lastMove || (step || prevStep))
+  const synced = fen === expectedFen
+    && stepIdx >= 0
+    && stepIdx <= steps.length
+    && orientation === userColor
+    && (!lastMove || (!!prevStep || done) && lastMove[0].length === 2 && lastMove[1].length === 2)
+    && (!showArrow || (!!step && shapes.length === 1 && shapes[0].orig === step.uci.slice(0, 2) && shapes[0].dest === step.uci.slice(2, 4)))
 
   const strip = (
     <div className="grid gap-1.5 px-2 py-1 min-h-0">
@@ -180,10 +185,10 @@ export default function TrapLesson() {
 
   const actions = (
     <div className="grid grid-cols-4 gap-2">
-      <button className="btn" onClick={restart}>{t('common.retry', 'Retry')}</button>
-      <button className={`btn ${lessonMode === 'refute' ? 'btn-primary' : ''}`} onClick={() => setLessonMode('refute')}>{t('traps.refute', 'Refute')}</button>
-      <button className={`btn ${stepMode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setStepMode((mode) => mode === 'practice' ? 'learn' : 'practice')}>{stepMode === 'practice' ? t('lessons.practice', 'Practice') : t('lessons.lesson', 'Learn')}</button>
-      <button className="btn" onClick={() => sheetApi.open(t('traps.whyTitle', 'Why this works'), <div className="space-y-3 text-sm text-fg-2"><p className="font-semibold text-fg">{trap.name}</p><p>{trap.why}</p>{trap.refutation && <><p className="font-semibold text-fg">{t('traps.refutation', 'Refutation')}</p><p>{trap.refutation}</p></>}<p className="text-xs text-fg-3">{t('traps.yourSide', 'Your side')}: {userColor === 'w' ? t('common.white') : t('common.black')} ({lessonMode === 'refute' ? t('traps.defendingSide', 'defending side') : t('traps.settingTrap', 'setting the trap')})</p></div>)}>{t('common.notes', 'Notes')}</button>
+      <button className="btn !px-1 text-[13px] whitespace-nowrap" onClick={restart}>{t('common.retry', 'Retry')}</button>
+      <button className={`btn !px-1 text-[13px] whitespace-nowrap ${lessonMode === 'refute' ? 'ring-2 ring-accent' : ''}`} onClick={() => setLessonMode('refute')}>{t('traps.refute', 'Refute')}</button>
+      <button className={`btn !px-1 text-[13px] whitespace-nowrap ${stepMode === 'practice' ? 'ring-2 ring-accent' : ''}`} onClick={() => setStepMode((mode) => mode === 'practice' ? 'learn' : 'practice')}>{stepMode === 'practice' ? t('lessons.practice', 'Practice') : t('lessons.lesson', 'Learn')}</button>
+      <button className="btn !px-1 text-[13px] whitespace-nowrap" onClick={() => sheetApi.open(t('traps.whyTitle', 'Why this works'), <div className="space-y-3 text-sm text-fg-2"><p className="font-semibold text-fg">{trap.name}</p><p>{trap.why}</p>{trap.refutation && <><p className="font-semibold text-fg">{t('traps.refutation', 'Refutation')}</p><p>{trap.refutation}</p></>}<p className="text-xs text-fg-3">{t('traps.yourSide', 'Your side')}: {userColor === 'w' ? t('common.white') : t('common.black')} ({lessonMode === 'refute' ? t('traps.defendingSide', 'defending side') : t('traps.settingTrap', 'setting the trap')})</p></div>)}>{t('common.notes', 'Notes')}</button>
     </div>
   )
 

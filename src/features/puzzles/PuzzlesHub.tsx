@@ -10,6 +10,7 @@ import { getPuzzleRating, solvedRun, THEME_GROUPS } from './puzzlesData'
 import { forToday, mistakePuzzles } from './mistakes'
 import { useSettings } from '../../settings'
 import { HubTabs } from '../../ui/HubTabs'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 
 const HISTORY_SHORT = 5
 const HISTORY_FULL = 12
@@ -103,6 +104,7 @@ export default function PuzzlesHub() {
             { to: '/puzzles/review', label: t('puzzles.review', 'Review') },
           ]}
         />
+        <StudyTags domain="tactic" skill="club" state={due ? 'due' : 'new'} />
         <ModeRow
           to="/puzzles/rated"
           icon={<AppIcon name="puzzles" size={24} />}

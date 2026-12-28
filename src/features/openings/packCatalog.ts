@@ -60,6 +60,7 @@ export interface Chapter {
   id: string
   title: string
   tree: TreeNode[]
+  plan?: LocalizedText
 }
 
 export interface PackTrap {
