@@ -107,3 +107,5 @@ Merging the release PR is a public step (tag, release and APK): an agent confirm
 - `dist/`, `test-results/`, `public/stockfish/`, `*.tsbuildinfo`, `android/keystore.properties`: generated or secret.
 
 Read docs/agent/MASTER.md by section, then NEXT.md.
+
+For the personal-coach roadmap/spec, also read docs/DREAM-COACH-BLUEPRINT.md (and docs/APP-REPORT.md for baseline).
