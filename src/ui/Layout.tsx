@@ -135,67 +135,71 @@ export function Layout() {
             </Link>
           )
         })}
-        <button
-          onClick={more.open}
-          // a page listed in the sheet marks More as the current item
-          data-current={inMore || undefined}
-          className={`nav-bar-mark bar-item flex h-14 min-w-0 flex-col items-center justify-center gap-1 px-1 text-xs ${
-            more.isOpen || inMore ? 'font-bold text-fg' : 'font-semibold text-fg-3'
-          }`}
-          aria-haspopup="dialog"
-          aria-expanded={more.isOpen}
-          aria-controls="more-menu"
-        >
-          <DotsThreeOutline size={22} weight={more.isOpen || inMore ? 'fill' : 'bold'} aria-hidden />
-          <span className="max-w-full truncate">{t('nav.more')}</span>
-        </button>
+        {mobileMore.length > 0 && (
+          <button
+            onClick={more.open}
+            // a page listed in the sheet marks More as the current item
+            data-current={inMore || undefined}
+            className={`nav-bar-mark bar-item flex h-14 min-w-0 flex-col items-center justify-center gap-1 px-1 text-xs ${
+              more.isOpen || inMore ? 'font-bold text-fg' : 'font-semibold text-fg-3'
+            }`}
+            aria-haspopup="dialog"
+            aria-expanded={more.isOpen}
+            aria-controls="more-menu"
+          >
+            <DotsThreeOutline size={22} weight={more.isOpen || inMore ? 'fill' : 'bold'} aria-hidden />
+            <span className="max-w-full truncate">{t('nav.more')}</span>
+          </button>
+        )}
       </nav>
 
       {/* More sheet (mobile): the native modal gives the focus trap, Esc and the backdrop */}
-      <dialog
-        ref={more.sheet}
-        id="more-menu"
-        aria-label={t('nav.more')}
-        className="nav-sheet lg:hidden"
-        onCancel={(e) => {
-          e.preventDefault()
-          more.close()
-        }}
-        onClose={more.closed}
-        onPointerDown={(e) => more.pressBackdrop(e.target === e.currentTarget)}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) more.close({ fromBackdrop: true })
-        }}
-      >
-        <ul className="flex flex-col gap-1 p-2 pb-[calc(8px+var(--inset-bottom))]">
-          {moreGroups.map(({ group, items }) => (
-            <li key={group}>
-              <p className="px-4 pb-1 pt-2 text-xs font-bold uppercase tracking-wide text-fg-3">{t(`nav.${group}`)}</p>
-              <ul className="flex flex-col gap-1">
-                {items.map((i) => {
-                  const active = i.to === current
-                  return (
-                    <li key={i.to}>
-                      <Link
-                        to={i.to}
-                        // close at once: focus goes back to More, then the new page moves it to its heading
-                        onClick={() => more.close({ now: true })}
-                        aria-current={active ? 'page' : undefined}
-                        className={`nav-bar-mark rail-item flex min-h-12 items-center gap-4 rounded-ui px-4 text-base hover:bg-raise/60 ${
-                          active ? 'bg-raise font-bold text-fg' : 'font-semibold text-fg-2'
-                        }`}
-                      >
-                        <AppIcon name={i.icon} size={22} weight={active ? 'fill' : 'bold'} />
-                        {t(i.label)}
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </dialog>
+      {mobileMore.length > 0 && (
+        <dialog
+          ref={more.sheet}
+          id="more-menu"
+          aria-label={t('nav.more')}
+          className="nav-sheet lg:hidden"
+          onCancel={(e) => {
+            e.preventDefault()
+            more.close()
+          }}
+          onClose={more.closed}
+          onPointerDown={(e) => more.pressBackdrop(e.target === e.currentTarget)}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) more.close({ fromBackdrop: true })
+          }}
+        >
+          <ul className="flex flex-col gap-1 p-2 pb-[calc(8px+var(--inset-bottom))]">
+            {moreGroups.map(({ group, items }) => (
+              <li key={group}>
+                <p className="px-4 pb-1 pt-2 text-xs font-bold uppercase tracking-wide text-fg-3">{t(`nav.${group}`)}</p>
+                <ul className="flex flex-col gap-1">
+                  {items.map((i) => {
+                    const active = i.to === current
+                    return (
+                      <li key={i.to}>
+                        <Link
+                          to={i.to}
+                          // close at once: focus goes back to More, then the new page moves it to its heading
+                          onClick={() => more.close({ now: true })}
+                          aria-current={active ? 'page' : undefined}
+                          className={`nav-bar-mark rail-item flex min-h-12 items-center gap-4 rounded-ui px-4 text-base hover:bg-raise/60 ${
+                            active ? 'bg-raise font-bold text-fg' : 'font-semibold text-fg-2'
+                          }`}
+                        >
+                          <AppIcon name={i.icon} size={22} weight={active ? 'fill' : 'bold'} />
+                          {t(i.label)}
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </dialog>
+      )}
     </div>
   )
 }
