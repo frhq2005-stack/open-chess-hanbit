@@ -4,15 +4,22 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import {
   ArrowsClockwise,
+  BookOpen,
   CircleNotch,
+  Crown,
   DownloadSimple,
   EnvelopeSimple,
   Fire,
   GearSix,
   GoogleLogo,
+  GraduationCap,
+  MagnifyingGlassPlus,
+  PuzzlePiece,
+  Shapes,
   SignOut,
   Trophy,
   UploadSimple,
+  Warning as WarningIcon,
   WarningCircle,
 } from '@phosphor-icons/react'
 import { EmptyState, LinkRow, PageHeader, Panel, RowChevron, SectionTitle, Skeleton, SkeletonText, TimeAgo, toast, timeAgo } from '../../ui/kit'
@@ -205,18 +212,20 @@ export default function Profile() {
         />
 
         <Panel className="overflow-hidden">
-          <SectionTitle className="px-4 pt-4">{t('nav.more', 'More')}</SectionTitle>
-          <div className="grid gap-0">
-            <LinkRow to="/settings" size="compact" icon={<GearSix size={20} weight="fill" className="shrink-0 text-fg-3" aria-hidden />} title={t('settings.title', 'Settings')} sub={t('settings.profileSub', 'Theme, board, engine, backup')} />
-            <LinkRow to="/openings" size="compact" icon={<span className="text-fg-3">♞</span>} title={t('openings.title', 'Openings')} sub={t('openings.titleSub', 'Explorer and courses')} />
-            <LinkRow to="/endgames" size="compact" icon={<span className="text-fg-3">♚</span>} title={t('endgames.title', 'Endgames')} sub={t('endgames.titleSub', 'Practice endgames')} />
-            <LinkRow to="/traps" size="compact" icon={<span className="text-fg-3">⚠</span>} title={t('traps.title', 'Traps')} sub={t('traps.titleSub', 'Opening traps')} />
-            <LinkRow to="/puzzles" size="compact" icon={<span className="text-fg-3">◈</span>} title={t('puzzles.title', 'Puzzles')} sub={t('puzzles.titleSub', 'Tactics training')} />
-            <LinkRow to="/analysis" size="compact" icon={<span className="text-fg-3">⌕</span>} title={t('analysis.title', 'Analysis')} sub={t('analysis.titleSub', 'Analyze positions')} />
-            <LinkRow to="/import" size="compact" icon={<span className="text-fg-3">⇩</span>} title={t('games.import', 'Import')} sub={t('games.importSub', 'Import PGN games')} />
-            <LinkRow to="/curriculum" size="compact" icon={<span className="text-fg-3">▦</span>} title={t('curriculum.title', 'Curriculum')} sub={t('curriculum.titleSub', 'Learning path')} />
-            <LinkRow to="/variants" size="compact" icon={<span className="text-fg-3">⬡</span>} title={t('variants.title', 'Variants')} sub={t('variants.titleSub', 'Chess variants')} />
-            <LinkRow to="/league" size="compact" icon={<span className="text-fg-3">★</span>} title={t('league.title', 'League')} sub={t('league.titleSub', 'Play league')} />
+          <div className="px-4 pt-4">
+            <SectionTitle>{t('nav.more', 'More')}</SectionTitle>
+          </div>
+          <div className="divide-y divide-line">
+            <LinkRow to="/settings" size="compact" icon={<GearSix size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('settings.title', 'Settings')} sub={t('settings.profileSub', 'Theme, board, engine, backup')} />
+            <LinkRow to="/openings" size="compact" icon={<BookOpen size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('openings.title', 'Openings')} sub={t('openings.titleSub', 'Explorer and courses')} />
+            <LinkRow to="/endgames" size="compact" icon={<Crown size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('endgames.title', 'Endgames')} sub={t('endgames.titleSub', 'Practice endgames')} />
+            <LinkRow to="/traps" size="compact" icon={<WarningIcon size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('traps.title', 'Traps')} sub={t('traps.titleSub', 'Opening traps')} />
+            <LinkRow to="/puzzles" size="compact" icon={<PuzzlePiece size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('puzzles.title', 'Puzzles')} sub={t('puzzles.titleSub', 'Tactics training')} />
+            <LinkRow to="/analysis" size="compact" icon={<MagnifyingGlassPlus size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('analysis.title', 'Analysis')} sub={t('analysis.titleSub', 'Analyze positions')} />
+            <LinkRow to="/import" size="compact" icon={<DownloadSimple size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('games.import', 'Import')} sub={t('games.importSub', 'Import PGN games')} />
+            <LinkRow to="/curriculum" size="compact" icon={<GraduationCap size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('curriculum.title', 'Curriculum')} sub={t('curriculum.titleSub', 'Learning path')} />
+            <LinkRow to="/variants" size="compact" icon={<Shapes size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('variants.title', 'Variants')} sub={t('variants.titleSub', 'Chess variants')} />
+            <LinkRow to="/league" size="compact" icon={<Trophy size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('league.title', 'League')} sub={t('league.titleSub', 'Play league')} />
           </div>
         </Panel>
 

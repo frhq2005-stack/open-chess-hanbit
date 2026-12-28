@@ -121,8 +121,8 @@ export function CourseSession({
     return clearTimer
   }, [stepIdx, mode, done, steps, step, practiceSide])
 
-  const fen = step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen())
-  const lastMove = prevStep ? [prevStep.uci.slice(0, 2), prevStep.uci.slice(2, 4)] as [string, string] : null
+  const fen = done && step ? step.fenAfter : step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen())
+  const lastMove = done && step ? [step.uci.slice(0, 2), step.uci.slice(2, 4)] as [string, string] : prevStep ? [prevStep.uci.slice(0, 2), prevStep.uci.slice(2, 4)] as [string, string] : null
 
   const isUserTurn = !!step && step.color === practiceSide && !done
   const showArrow = mode === 'learn' && !!step && !done

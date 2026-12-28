@@ -113,16 +113,17 @@ export default function TrapLesson() {
     setWrong(mode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
   }, [step, practiceSide, done, stepIdx, steps.length, mode, t])
 
+  const [spotlightOff, setSpotlightOff] = useState(false)
+  useEffect(() => { setSpotlightOff(false) }, [stepIdx, mode, showRefutation, trapId])
+
   if (!all) return <div className="p-4 text-sm text-fg-2">{t('common.loading', 'Loading...')}</div>
   if (!trap || !lesson) return <div className="p-4 text-sm text-fg-2">{t('traps.notFound')}</div>
 
-  const fen = step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen())
-  const lastMove = prevStep ? [prevStep.uci.slice(0, 2), prevStep.uci.slice(2, 4)] as [string, string] : null
+  const fen = done && step ? step.fenAfter : step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen())
+  const lastMove = done && step ? [step.uci.slice(0, 2), step.uci.slice(2, 4)] as [string, string] : prevStep ? [prevStep.uci.slice(0, 2), prevStep.uci.slice(2, 4)] as [string, string] : null
   const isUserTurn = !!step && step.color === practiceSide && !done
   const showArrow = mode === 'learn' && !!step && !done
   const shapes = showArrow && step ? [uciArrow(step.uci, 'green')] : []
-  const [spotlightOff, setSpotlightOff] = useState(false)
-  useEffect(() => { setSpotlightOff(false) }, [stepIdx, mode, showRefutation, trapId])
   const spotlightSquares = !spotlightOff && mode === 'learn' && step ? [step.uci.slice(0, 2), step.uci.slice(2, 4)] : null
 
   // explanation: use real trap data (why/refutation) at meaningful moments
