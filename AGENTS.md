@@ -1,5 +1,7 @@
 # AGENTS.md
 
+Read docs/agent/AUTOPILOT.md and docs/agent/PROGRESS.md, then continue the next task.
+
 Instructions for coding agents working on Open Chess: what the project is, how work is done in this repository and how versions work. If something here conflicts with an old habit in the git history, this file wins.
 
 `CLAUDE.md` imports this file, so there is one set of rules whichever agent reads them. How the project is built with agents is described in [docs/built-with-agents.md](docs/built-with-agents.md).
