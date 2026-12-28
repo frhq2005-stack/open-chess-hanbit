@@ -8,6 +8,7 @@ import { BoardScreenSkeleton, HubSkeleton, SetupSkeleton, useDismiss } from './k
 import { ErrorBoundary } from './ErrorBoundary'
 import { useRouteChange } from './useRouteChange'
 import { NAV_GROUPS, NAV_ROUTES, navItemFor, skeletonFor, type NavItem } from './routes'
+import { autoSyncDue, loadAccounts, syncAccounts } from '../features/accounts/accounts'
 
 const railHome = NAV_ROUTES.filter((i) => !i.group)
 const groups = NAV_GROUPS.map((group) => ({ group, items: NAV_ROUTES.filter((i) => i.group === group) }))
@@ -50,6 +51,17 @@ export function Layout() {
   const main = useRef<HTMLElement>(null)
   useRouteChange(main)
   useInstantThemeSwitch()
+
+  useEffect(() => {
+    void (async () => {
+      try {
+        const accounts = await loadAccounts()
+        if (autoSyncDue(accounts)) await syncAccounts(accounts)
+      } catch {
+        // silent: autosync is best-effort
+      }
+    })()
+  }, [])
 
   const more = useMoreSheet(location.pathname)
   const inMore = mobileMore.some((i) => i.to === current)

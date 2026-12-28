@@ -61,7 +61,9 @@
     "goHome": "Go home",
     "errorTitle": "Something went wrong",
     "errorBody": "This screen hit an error. Reloading usually fixes it; your games and progress are saved.",
-    "reload": "Reload"
+    "reload": "Reload",
+    "all": "All",
+    "noResults": "No results"
   },
   "home": {
     "greeting": "What are we training today?",
@@ -743,7 +745,9 @@
     "source": "Source code on GitHub",
     "showToken": "Show token",
     "hideToken": "Hide token",
-    "backupSub": "Export your data to a file or restore a backup, on your profile"
+    "backupSub": "Export your data to a file or restore a backup, on your profile",
+    "autoSync": "Auto-sync linked accounts",
+    "autoSyncHint": "Check Chess.com/Lichess for new games every 6 hours."
   },
   "training": {
     "title": "Your weak spots",
