@@ -27,7 +27,7 @@ export function detectLang(prefs: readonly string[] = typeof navigator === 'unde
 export type ThemeChoice = 'system' | 'dark' | 'light'
 
 /** The board colours; each one's squares are set in styles.css under [data-board]. */
-export const BOARD_THEMES = ['green', 'brown', 'blue', 'gray', 'purple'] as const
+export const BOARD_THEMES = ['green', 'brown', 'blue', 'gray', 'purple', 'hanbit', 'walnut'] as const
 export type BoardTheme = (typeof BOARD_THEMES)[number]
 
 /** In-game help against bots */

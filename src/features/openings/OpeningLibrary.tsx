@@ -224,7 +224,7 @@ function PackDetail({
   const { entry, pack } = selected
   const lines = useMemo(() => packLines(pack, lang), [pack, lang])
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto">
+    <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
       <div className="sticky top-0 z-(--z-sticky) flex items-center gap-2 border-b border-line bg-panel p-3">
         <button className="btn btn-ghost btn-icon" onClick={onBack} aria-label={t('openingLib.backToCourse')} title={t('openingLib.backToCourse')}>
           <ArrowLeft size={20} weight="bold" />
@@ -236,7 +236,7 @@ function PackDetail({
           </div>
         </div>
       </div>
-      <div className="grid gap-3 p-3">
+      <div className="grid min-w-0 gap-3 p-3">
         <p className="text-ui text-fg-2">{localized(pack.summary, lang)}</p>
         {pack.guide && (
           <div className="rounded-ui-lg bg-panel-2 p-3">
@@ -276,7 +276,7 @@ function PackDetail({
             <li key={line.id} className="py-2">
               <button className="w-full text-left" onClick={() => onStudy(line.sans)}>
                 <div className="text-sm font-semibold text-accent underline underline-offset-2">{line.chapter}</div>
-                <div className="mt-0.5 font-mono text-xs text-fg-2">{line.sans.join(' ')}</div>
+                <div className="mt-0.5 break-words font-mono text-xs text-fg-2 [overflow-wrap:anywhere]">{line.sans.join(' ')}</div>
                 {line.comments.map((c, i) => <p key={i} className="mt-1 text-xs text-fg-3">{c}</p>)}
               </button>
             </li>

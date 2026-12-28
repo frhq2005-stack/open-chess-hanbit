@@ -158,6 +158,8 @@
 [data-board='brown'] { --sq-light: #f0d9b5; --sq-dark: #b58863; }
 [data-board='blue'] { --sq-light: #dee3e6; --sq-dark: #8ca2ad; }
 [data-board='gray'] { --sq-light: #d9d9d9; --sq-dark: #a1a1a1; }
+[data-board='hanbit'] { --sq-light: #F2E8D5; --sq-dark: #5B7FA6; }
+[data-board='walnut'] { --sq-light: #E8D8C3; --sq-dark: #8A5A44; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -659,9 +661,12 @@ cg-board square.right {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  min-width: 0;
+  overflow-x: hidden;
 }
 .bl-board {
   width: 100%;
+  min-width: 0;
   margin-inline: auto;
   /* keeps the bars and board on screen on short landscape tablets */
   /* 72px of chrome plus the bottom navigation shown below lg */
@@ -670,6 +675,7 @@ cg-board square.right {
 .bl-side {
   width: 100%;
   min-width: 0;
+  overflow-x: hidden;
   padding: 0 0.5rem 1rem;
 }
 @media (min-width: 1024px) {
