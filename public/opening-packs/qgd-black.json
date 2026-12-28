@@ -6384,5 +6384,14 @@
       "bestScore": 38
     }
   ],
-  "ecoName": "Queen's Gambit Declined: Baltic Defense, Pseudo-Slav"
+  "ecoName": "Queen's Gambit Declined: Baltic Defense, Pseudo-Slav",
+  "middlegamePlan": {
+    "goal": "Black should finish development, castle, and place pieces toward the center in Queen's Gambit Declined (Black).",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push ...d5 or ...c5 to challenge the center when your pieces are ready."
+  },
+  "stats": {
+    "positions": 359,
+    "moves": 359
+  }
 }

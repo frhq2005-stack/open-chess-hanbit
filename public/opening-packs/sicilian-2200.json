@@ -715,7 +715,42 @@
                                                           "children": [
                                                             {
                                                               "san": "Qe6",
-                                                              "children": [],
+                                                              "children": [
+                                                                {
+                                                                  "san": "d4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nxd4",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nc3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "a6",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Be2",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Nb3",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "O-O",
+                                                                                          "children": []
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ],
                                                               "comment": {
                                                                 "en": "B20 Sicilian Defense: Wing Gambit, Romanian Defense",
                                                                 "es": "B20 Sicilian Defense: Wing Gambit, Romanian Defense"
@@ -2806,5 +2841,14 @@
       "opening": "Sicilian Defense: Morphy Gambit"
     }
   ],
-  "ecoName": "Sicilian Defense"
+  "ecoName": "Sicilian Defense",
+  "middlegamePlan": {
+    "goal": "Fight for the center from the side and use the open c-file for active pieces.",
+    "watchFor": "Watch for d5 breaks and tactics on the e4 pawn/king.",
+    "pawnBreak": "Push ...d5 or ...b5 to challenge White’s center and gain space."
+  },
+  "stats": {
+    "positions": 200,
+    "moves": 200
+  }
 }

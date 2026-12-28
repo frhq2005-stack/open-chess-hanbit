@@ -6,8 +6,11 @@ import { ArrowLeft, Download, Plus, BookOpen, MagnifyingGlass, Brain } from '@ph
 import { PieceIcon } from '../../board/PieceIcon'
 import { ErrorNotice, Segmented, SkeletonRows, toast } from '../../ui/kit'
 import { installedPacks, markPackInstalled } from '../../db/openingPacks'
+import { db } from '../../db/db'
+import { useLiveQuery } from 'dexie-react-hooks'
 import type { Lang } from '../../settings'
 import { addLine } from './repertoire'
+import { loadTraps, trapsForOpening } from '../traps/trapsData'
 import {
   clearCatalogCache,
   loadCatalog,
@@ -24,20 +27,27 @@ import {
 
 type ColorFilter = 'all' | PackColor
 
-export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], color: PackColor) => void }) {
+export default function OpeningLibrary({ onShow, initialColor = 'all' }: { onShow: (sans: string[], color: PackColor) => void; initialColor?: ColorFilter }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const lang = (i18n.resolvedLanguage ?? 'en') as Lang
   const [entries, setEntries] = useState<PackEntry[] | null>(null)
   const [error, setError] = useState<PackErrorKind | null>(null)
   const [query, setQuery] = useState('')
-  const [color, setColor] = useState<ColorFilter>('all')
+  const [color, setColor] = useState<ColorFilter>(initialColor)
+  useEffect(() => { setColor(initialColor) }, [initialColor])
   const [rating, setRating] = useState<'all' | number>('all')
-  const [eco, setEco] = useState<'all' | 'A' | 'B' | 'C' | 'D' | 'E'>('all')
   const [onlyInstalled, setOnlyInstalled] = useState(false)
   const [installed, setInstalled] = useState<Set<string>>(new Set())
   const [selected, setSelected] = useState<{ entry: PackEntry; pack: OpeningPack } | null>(null)
   const [busy, setBusy] = useState(false)
+  const dueOpenings = useLiveQuery(async () => {
+    const now = Date.now()
+    const rows = await (db as any).srs?.where?.('due').belowOrEqual(now).toArray?.()
+    const set = new Set<string>()
+    for (const r of rows || []) { if (typeof r.id === 'string' && r.id.startsWith('opening:')) set.add(r.id.split(':')[1] || '') }
+    return set
+  }, []) ?? new Set<string>()
 
   const refresh = () => {
     setError(null)
@@ -55,12 +65,11 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
     return (entries ?? []).filter((e) => {
       if (color !== 'all' && e.color !== color) return false
       if (rating !== 'all' && e.rating !== rating) return false
-      if (eco !== 'all' && !(e.eco || '').toUpperCase().startsWith(eco)) return false
       if (onlyInstalled && !installed.has(e.id)) return false
       if (!needle) return true
       return [e.name, e.family, e.eco, localized(e.summary, lang)].some((v) => v.toLowerCase().includes(needle))
     })
-  }, [entries, query, color, rating, lang, eco, onlyInstalled, installed])
+  }, [entries, query, color, rating, lang, onlyInstalled, installed])
 
   const groups = useMemo(() => {
     const map = new Map<string, { key: string; family: string; eco: string; color: PackColor; summary: PackEntry['summary']; entries: PackEntry[] }>()
@@ -156,12 +165,7 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
             { value: 'b', label: t('common.black') },
           ]}
         />
-        <div className="mt-2 flex flex-wrap gap-1.5" aria-label="ECO">
-          {(['all','A','B','C','D','E'] as const).map((v) => (
-            <button key={v} className={`btn btn-sm !min-h-8 !px-2.5 text-xs ${eco===v ? 'btn-primary' : ''}`} onClick={() => setEco(v)}>
-              {v === 'all' ? t('common.all', 'All') : `ECO ${v}`}
-            </button>
-          ))}
+        <div className="mt-2 flex flex-wrap gap-1.5">
           <button className={`btn btn-sm !min-h-8 !px-2.5 text-xs ${onlyInstalled ? 'btn-primary' : ''}`} onClick={() => setOnlyInstalled(v=>!v)}>
             {t('openingLib.installed', 'Installed')}
           </button>
@@ -177,18 +181,26 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
         {groups.map((g, idx) => {
           const base = g.entries.find((e) => !e.rating) ?? g.entries[0]
           const prev = groups[idx - 1]
-          const ecoLetter = (g.eco || '?')[0].toUpperCase()
-          const showEco = idx === 0 || (prev?.eco || '?')[0].toUpperCase() !== ecoLetter
+          const prevStyle = prev ? (prev.entries[0].style ?? 'balanced') : null
+          const style = g.entries[0].style ?? 'balanced'
+          const showStyle = idx === 0 || prevStyle !== style
+          const risk = g.entries[0].riskScore ?? 2
+          const riskLabel = ['','Safe & Solid','Balanced / Classical','Positional','Sharp / Tactical','Aggressive / Gambit'][risk] ?? 'Balanced'
           return (
             <li key={g.key} className="p-3">
-              {showEco && <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-fg-3">ECO {ecoLetter}</div>}
+              {showStyle && <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-fg-3">{style}</div>}
               <div className="flex items-start gap-2">
                 <PieceIcon piece="k" color={g.color} size={22} />
                 <div className="min-w-0 flex-1">
-                  <div className="font-bold"><span className="tabular text-fg-3">{g.eco}</span> {g.family}</div>
-                  <div className="text-xs text-fg-3">
+                  <div className="font-bold">{g.family}</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
+                    <span className={`inline-flex rounded-full px-2 py-0.5 font-semibold ${g.color==='w' ? 'bg-raise text-fg' : 'bg-fg text-bg'}`}>{t('common.' + (g.color === 'w' ? 'white' : 'black'))}</span>
+                    <span className="inline-flex rounded-full border border-line px-2 py-0.5 text-fg-2" title={`Risk ${risk}/5`}>{riskLabel}</span>
+                    {g.entries[0].beginnerFit && <span className="inline-flex rounded-full bg-accent/15 px-2 py-0.5 font-semibold text-accent-mark">{t('openings.beginnerFit','Great for beginners')}</span>}
+                    {g.entries.some(e => dueOpenings.has(e.id)) && <span className="inline-flex rounded-full bg-danger/15 px-2 py-0.5 font-semibold text-danger">{t('openings.leak','Leak')}</span>}
+                  </div>
+                  <div className="mt-1 text-xs text-fg-3">
                     {g.entries.length > 1 ? `${g.entries.length} levels` : t('openingLib.linesCount', { count: base.stats.lines })}
-                    {' · '}{t('common.' + (g.color === 'w' ? 'white' : 'black'))}
                   </div>
                   <p className="mt-1 text-sm text-fg-2 line-clamp-2">{localized(g.summary, lang)}</p>
                 </div>
@@ -243,6 +255,15 @@ function PackDetail({
   const navigate = useNavigate()
   const { entry, pack } = selected
   const lines = useMemo(() => packLines(pack, lang), [pack, lang])
+  const [allTraps, setAllTraps] = useState<import('../traps/trapsData').Trap[]>([])
+  useEffect(() => { void loadTraps().then(setAllTraps).catch(() => {}) }, [])
+  const linkedTraps = useMemo(() => {
+    const names = [entry.name, entry.family, pack.name].filter(Boolean)
+    const seen = new Set<string>()
+    const out: import('../traps/trapsData').Trap[] = []
+    for (const n of names) for (const tr of trapsForOpening(allTraps, n)) { if (!seen.has(tr.id)) { seen.add(tr.id); out.push(tr) } }
+    return out
+  }, [allTraps, entry.name, entry.family, pack.name])
   return (
     <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
       <div className="sticky top-0 z-(--z-sticky) flex items-center gap-2 border-b border-line bg-panel p-3">
@@ -250,14 +271,32 @@ function PackDetail({
           <ArrowLeft size={20} weight="bold" />
         </button>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-bold"><span className="tabular text-fg-3">{entry.eco}</span> {entry.name}</div>
-          <div className="text-xs text-fg-3">
-            {t('openingLib.coverage', { pct: entry.stats.responseCoverage })} · {t('openingLib.practicalCoverage', { pct: entry.stats.practicalCoverage })}
+          <div className="truncate font-bold">{entry.name}</div>
+          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
+            <span className={`inline-flex rounded-full px-2 py-0.5 font-semibold ${entry.color==='w' ? 'bg-raise text-fg border border-line' : 'bg-fg text-bg'}`}>{t('common.' + (entry.color === 'w' ? 'white' : 'black'))}</span>
+            <span className="inline-flex rounded-full border border-line px-2 py-0.5 text-fg-2">{['','Safe & Solid','Balanced / Classical','Positional','Sharp / Tactical','Aggressive / Gambit'][entry.riskScore ?? 2] ?? 'Balanced'}</span>
+            {entry.beginnerFit && <span className="inline-flex rounded-full bg-accent/15 px-2 py-0.5 font-semibold text-accent-mark">{t('openings.beginnerFit','Great for beginners')}</span>}
+            <span className="font-mono text-[10px] text-fg-4" title={`ECO ${entry.eco}`}>ECO {entry.eco}</span>
           </div>
         </div>
       </div>
       <div className="grid min-w-0 gap-3 p-3">
         <p className="text-ui text-fg-2">{localized(pack.summary, lang)}</p>
+        {(pack as any).middlegamePlan && (
+          <div className="rounded-ui-lg border border-line bg-panel-2 p-3">
+            <div className="text-xs font-bold text-fg-3">{t('openings.middlegamePlan', 'Middlegame plan')}</div>
+            <p className="mt-1 text-sm text-fg">{(pack as any).middlegamePlan.goal}</p>
+            <div className="mt-2 text-xs font-bold text-fg-3">{t('openings.watchFor', 'Watch for')}</div>
+            <p className="text-sm text-fg-2">{(pack as any).middlegamePlan.watchFor}</p>
+            <div className="mt-2 text-xs font-bold text-fg-3">{t('openings.pawnBreak', 'Pawn break')}</div>
+            <p className="text-sm text-fg-2">{(pack as any).middlegamePlan.pawnBreak}</p>
+          </div>
+        )}
+        <div className="flex flex-wrap gap-2">
+          <button className="btn btn-sm" onClick={() => navigate(`/openings/drills/${entry.id}/middlegame`)}>{t('openings.middlegameDrills', 'Middlegame drills')}</button>
+          <button className="btn btn-sm" onClick={() => navigate(`/openings/drills/${entry.id}/endgame`)}>{t('openings.endgameDrills', 'Endgame drills')}</button>
+          <button className="btn btn-sm" onClick={() => navigate('/play')}>{t('openings.practiceVsBot', 'Play vs bot')}</button>
+        </div>
         {pack.guide && (
           <div className="rounded-ui-lg bg-panel-2 p-3">
             <div className="text-xs font-bold text-fg-3">{t('openingLib.goal')}</div>
@@ -302,6 +341,22 @@ function PackDetail({
             </li>
           ))}
         </ul>
+        {linkedTraps.length > 0 && (
+          <>
+            <div className="mt-2 text-xs font-bold text-fg-3">{t('traps.commonInOpening', 'Common traps in this opening')}</div>
+            <ul className="divide-y divide-line">
+              {linkedTraps.slice(0, 8).map((trap) => (
+                <li key={trap.id} className="py-2 flex items-start gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-semibold">{trap.name}</div>
+                    <div className="mt-0.5 text-xs text-fg-3">{trap.side === 'w' ? t('common.white') : t('common.black')} · {['','Safe','Balanced','Positional','Sharp','Aggressive'][trap.riskScore ?? 4] ?? 'Sharp'}</div>
+                  </div>
+                  <button className="btn btn-sm text-xs shrink-0" onClick={() => navigate(`/traps/${trap.id}`)}>{t('common.open', 'Open')}</button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         {pack.traps.length > 0 && (
           <>
             <div className="mt-2 text-xs font-bold text-fg-3">{t('openingLib.tabTraps')}</div>

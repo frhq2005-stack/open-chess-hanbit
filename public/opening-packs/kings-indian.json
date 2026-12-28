@@ -4897,5 +4897,14 @@
       "bestScore": 46
     }
   ],
-  "ecoName": "Grünfeld Defense: Counterthrust Variation"
+  "ecoName": "Grünfeld Defense: Counterthrust Variation",
+  "middlegamePlan": {
+    "goal": "Black should finish development, castle, and place pieces toward the center in King's Indian Defence.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push ...d5 or ...c5 to challenge the center when your pieces are ready."
+  },
+  "stats": {
+    "positions": 335,
+    "moves": 335
+  }
 }

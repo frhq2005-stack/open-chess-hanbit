@@ -6,8 +6,8 @@
     "eco": "B10",
     "color": "b",
     "version": 7,
-    "size": 411032,
-    "sha256": "96cb6385b4867f3e9abab75e2e3559cb355e8d9206ee3603688d6ab2a10f18dd",
+    "size": 411369,
+    "sha256": "96ea82b4401692e3e8664f6b517047252d015396a51890c9c78edc5668e758f8",
     "file": "caro-kann.json",
     "updated": "2026-12-28",
     "summary": {
@@ -16,10 +16,10 @@
     },
     "stats": {
       "chapters": 6,
-      "positions": 260,
+      "positions": 479,
       "branches": 42,
       "lines": 65,
-      "moves": 260,
+      "moves": 479,
       "trainable": 259,
       "transpositions": 56,
       "opponentPositions": 92,
@@ -29,7 +29,11 @@
       "practicalCoverage": 89,
       "traps": 4
     },
-    "ecoName": "Caro-Kann Defense"
+    "ecoName": "Caro-Kann Defense",
+    "style": "solid",
+    "riskScore": 1,
+    "beginnerFit": true,
+    "side": "black"
   },
   {
     "id": "caro-kann-1400",
@@ -39,8 +43,8 @@
     "color": "b",
     "rating": 1400,
     "version": 4,
-    "size": 150197,
-    "sha256": "a704506ba2fd7d6be2d5d010ef47fb4237e55e7ff95d6e2f2204a6617d51c7ac",
+    "size": 150534,
+    "sha256": "f1379a33e88a59edc2e3ab8548983274d0db33b5ae17409c8f0962acdad17883",
     "file": "caro-kann-1400.json",
     "updated": "2026-12-28",
     "summary": {
@@ -49,10 +53,10 @@
     },
     "stats": {
       "chapters": 6,
-      "positions": 129,
+      "positions": 226,
       "branches": 17,
       "lines": 31,
-      "moves": 129,
+      "moves": 226,
       "trainable": 128,
       "transpositions": 3,
       "opponentPositions": 47,
@@ -62,7 +66,11 @@
       "practicalCoverage": 90,
       "traps": 4
     },
-    "ecoName": "Caro-Kann Defense"
+    "ecoName": "Caro-Kann Defense",
+    "style": "solid",
+    "riskScore": 1,
+    "beginnerFit": true,
+    "side": "black"
   },
   {
     "id": "caro-kann-1600",
@@ -72,8 +80,8 @@
     "color": "b",
     "rating": 1600,
     "version": 4,
-    "size": 154429,
-    "sha256": "5f3d4d02dd7aa1c4f76ff1b62a7bc8aed043ba0c491cf9d1bff8550c658490ca",
+    "size": 154766,
+    "sha256": "833a1807aff3eaea55e5556a96ab9c8c6d51c8e6d0d163e9f65692a77b15d43e",
     "file": "caro-kann-1600.json",
     "updated": "2026-12-28",
     "summary": {
@@ -82,10 +90,10 @@
     },
     "stats": {
       "chapters": 6,
-      "positions": 129,
+      "positions": 229,
       "branches": 16,
       "lines": 31,
-      "moves": 129,
+      "moves": 229,
       "trainable": 128,
       "transpositions": 7,
       "opponentPositions": 48,
@@ -95,7 +103,11 @@
       "practicalCoverage": 94,
       "traps": 4
     },
-    "ecoName": "Caro-Kann Defense"
+    "ecoName": "Caro-Kann Defense",
+    "style": "solid",
+    "riskScore": 1,
+    "beginnerFit": true,
+    "side": "black"
   },
   {
     "id": "caro-kann-1800",
@@ -105,8 +117,8 @@
     "color": "b",
     "rating": 1800,
     "version": 4,
-    "size": 152409,
-    "sha256": "5bd886f4adcfde43c5dacdbfbc0da28469076abd06fb4ffa782f11a48319cce4",
+    "size": 152746,
+    "sha256": "722a5ef4551fb02340df960791b03d0119242d32ce816ca20a0de3ddf444e5ae",
     "file": "caro-kann-1800.json",
     "updated": "2026-12-28",
     "summary": {
@@ -115,10 +127,10 @@
     },
     "stats": {
       "chapters": 6,
-      "positions": 129,
+      "positions": 224,
       "branches": 15,
       "lines": 29,
-      "moves": 129,
+      "moves": 224,
       "trainable": 128,
       "transpositions": 9,
       "opponentPositions": 43,
@@ -128,7 +140,11 @@
       "practicalCoverage": 93,
       "traps": 4
     },
-    "ecoName": "Caro-Kann Defense"
+    "ecoName": "Caro-Kann Defense",
+    "style": "solid",
+    "riskScore": 1,
+    "beginnerFit": true,
+    "side": "black"
   },
   {
     "id": "caro-kann-2000",
@@ -138,8 +154,8 @@
     "color": "b",
     "rating": 2000,
     "version": 4,
-    "size": 169426,
-    "sha256": "09d3f99ac1bb45e11189e4e24048f614e274b56d8043cbc1cc9dbee7148be16b",
+    "size": 169763,
+    "sha256": "1f730f6bb93efa1febf65adbed8878ffc7d17636e95bce5cd7094f1a5bdec9b9",
     "file": "caro-kann-2000.json",
     "updated": "2026-12-28",
     "summary": {
@@ -148,10 +164,10 @@
     },
     "stats": {
       "chapters": 6,
-      "positions": 129,
+      "positions": 246,
       "branches": 22,
       "lines": 37,
-      "moves": 129,
+      "moves": 246,
       "trainable": 128,
       "transpositions": 14,
       "opponentPositions": 53,
@@ -161,7 +177,11 @@
       "practicalCoverage": 89,
       "traps": 4
     },
-    "ecoName": "Caro-Kann Defense"
+    "ecoName": "Caro-Kann Defense",
+    "style": "solid",
+    "riskScore": 1,
+    "beginnerFit": true,
+    "side": "black"
   },
   {
     "id": "catalan",
@@ -170,8 +190,8 @@
     "eco": "E00",
     "color": "w",
     "version": 5,
-    "size": 486963,
-    "sha256": "a810b65cd29ca8c3e5d8624337572de168de746c34579e4549fddcaaa9b951d2",
+    "size": 487332,
+    "sha256": "0aecdf3f8832fa207896f56b467da576ac5a923d9ec75df01af66a9aa2cf45b9",
     "file": "catalan.json",
     "updated": "2026-12-28",
     "summary": {
@@ -180,10 +200,10 @@
     },
     "stats": {
       "chapters": 6,
-      "positions": 262,
+      "positions": 539,
       "branches": 49,
       "lines": 82,
-      "moves": 262,
+      "moves": 539,
       "trainable": 261,
       "transpositions": 19,
       "opponentPositions": 125,
@@ -193,7 +213,11 @@
       "practicalCoverage": 92,
       "traps": 4
     },
-    "ecoName": "Catalan Opening"
+    "ecoName": "Catalan Opening",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "dutch",
@@ -202,8 +226,8 @@
     "eco": "A80",
     "color": "b",
     "version": 4,
-    "size": 178035,
-    "sha256": "5107ffbfa275562b37c1db95b15f0455f29d5aecb78e474111a8bcf29a7a44db",
+    "size": 178413,
+    "sha256": "82dc652eb7b8fd749551ab94216605e2873d9934a5733cb14ef7ef45df1eaf71",
     "file": "dutch.json",
     "updated": "2026-12-28",
     "summary": {
@@ -212,10 +236,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 91,
+      "positions": 237,
       "branches": 28,
       "lines": 47,
-      "moves": 91,
+      "moves": 237,
       "trainable": 90,
       "transpositions": 40,
       "opponentPositions": 63,
@@ -225,7 +249,11 @@
       "practicalCoverage": 89,
       "traps": 4
     },
-    "ecoName": "Dutch Defense"
+    "ecoName": "Dutch Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "english",
@@ -234,8 +262,8 @@
     "eco": "A10",
     "color": "w",
     "version": 5,
-    "size": 248220,
-    "sha256": "7275424d2a2e6cdfda7a9fcbcb0e06de48577c56afffb8ee7891c3631a01dc15",
+    "size": 248589,
+    "sha256": "251d1fa5018c0959cf4730e796f92ae8114def25e1141865a3b642804f1a8597",
     "file": "english.json",
     "updated": "2026-12-28",
     "summary": {
@@ -244,10 +272,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 167,
+      "positions": 335,
       "branches": 36,
       "lines": 55,
-      "moves": 167,
+      "moves": 335,
       "trainable": 166,
       "transpositions": 8,
       "opponentPositions": 88,
@@ -257,7 +285,11 @@
       "practicalCoverage": 86,
       "traps": 4
     },
-    "ecoName": "English Opening"
+    "ecoName": "English Opening",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "english-1400",
@@ -267,8 +299,8 @@
     "color": "w",
     "rating": 1400,
     "version": 3,
-    "size": 108533,
-    "sha256": "4968516f4e74b3546c54088fe2a8e92f38d48eefb9038a2051fec5b9a04869bb",
+    "size": 108902,
+    "sha256": "f641be59160d7efd6479acf438c8771b83271b0c053921c77e773d9a1ee823e2",
     "file": "english-1400.json",
     "updated": "2026-12-28",
     "summary": {
@@ -277,10 +309,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 94,
+      "positions": 177,
       "branches": 17,
       "lines": 30,
-      "moves": 94,
+      "moves": 177,
       "trainable": 93,
       "transpositions": 4,
       "opponentPositions": 44,
@@ -290,7 +322,11 @@
       "practicalCoverage": 88,
       "traps": 4
     },
-    "ecoName": "English Opening"
+    "ecoName": "English Opening",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "english-1600",
@@ -300,8 +336,8 @@
     "color": "w",
     "rating": 1600,
     "version": 3,
-    "size": 108389,
-    "sha256": "beea178763d397f5c8421d784e0fd3026e40ebf26d2847f6016f2445b8ccec78",
+    "size": 108758,
+    "sha256": "6731a84008a9ed0fc0d3bafc6bfb8a20fb7187aa7a858a9d767ec69354de3c77",
     "file": "english-1600.json",
     "updated": "2026-12-28",
     "summary": {
@@ -310,10 +346,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 94,
+      "positions": 177,
       "branches": 17,
       "lines": 30,
-      "moves": 94,
+      "moves": 177,
       "trainable": 93,
       "transpositions": 4,
       "opponentPositions": 44,
@@ -323,7 +359,11 @@
       "practicalCoverage": 88,
       "traps": 4
     },
-    "ecoName": "English Opening"
+    "ecoName": "English Opening",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "english-1800",
@@ -333,8 +373,8 @@
     "color": "w",
     "rating": 1800,
     "version": 3,
-    "size": 109787,
-    "sha256": "5b95619255ab9cc61d7ea221250b10ee02768da971855e2f78fee42955e8ec92",
+    "size": 110156,
+    "sha256": "4cb436e50f1b22e68d29461c04ae1599b3b62d9d22e119287f4f912f50927681",
     "file": "english-1800.json",
     "updated": "2026-12-28",
     "summary": {
@@ -343,10 +383,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 94,
+      "positions": 177,
       "branches": 17,
       "lines": 30,
-      "moves": 94,
+      "moves": 177,
       "trainable": 93,
       "transpositions": 2,
       "opponentPositions": 45,
@@ -356,7 +396,11 @@
       "practicalCoverage": 89,
       "traps": 4
     },
-    "ecoName": "English Opening"
+    "ecoName": "English Opening",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "english-2000",
@@ -366,8 +410,8 @@
     "color": "w",
     "rating": 2000,
     "version": 3,
-    "size": 124424,
-    "sha256": "ce5a41a422ffbb4da40c34b80f7a3a2653cc20c6bb812a90c9f33101f1a170ba",
+    "size": 124793,
+    "sha256": "c8501301676130c7fbb1eb2e1066da4c66e9efb8233f2a74fd74474c7849b741",
     "file": "english-2000.json",
     "updated": "2026-12-28",
     "summary": {
@@ -376,10 +420,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 94,
+      "positions": 198,
       "branches": 20,
       "lines": 35,
-      "moves": 94,
+      "moves": 198,
       "trainable": 93,
       "transpositions": 4,
       "opponentPositions": 54,
@@ -389,7 +433,11 @@
       "practicalCoverage": 88,
       "traps": 4
     },
-    "ecoName": "English Opening"
+    "ecoName": "English Opening",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "french",
@@ -398,8 +446,8 @@
     "eco": "C00",
     "color": "b",
     "version": 7,
-    "size": 376249,
-    "sha256": "9ba1dd476007355ff9982f94c547ea4aad7a8d6aa68b9c848a489851fda243e6",
+    "size": 376608,
+    "sha256": "0fdc919703294f109301dbe4c23d2aa3f0a73480de0d4f1c3bba180eee2991b7",
     "file": "french.json",
     "updated": "2026-12-28",
     "summary": {
@@ -408,10 +456,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 267,
+      "positions": 418,
       "branches": 28,
       "lines": 48,
-      "moves": 267,
+      "moves": 418,
       "trainable": 266,
       "transpositions": 29,
       "opponentPositions": 68,
@@ -421,7 +469,11 @@
       "practicalCoverage": 93,
       "traps": 4
     },
-    "ecoName": "French Defense"
+    "ecoName": "French Defense",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "french-1400",
@@ -431,8 +483,8 @@
     "color": "b",
     "rating": 1400,
     "version": 5,
-    "size": 186318,
-    "sha256": "7a9fd806212aad3d427a0d13cadf3be80add822db930551520860cdecb0a3bd7",
+    "size": 186677,
+    "sha256": "b20130ee2752715261a7e3c973b8327a8ef9f86566068fbc0d1047e4e540b114",
     "file": "french-1400.json",
     "updated": "2026-12-28",
     "summary": {
@@ -441,10 +493,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 154,
+      "positions": 255,
       "branches": 20,
       "lines": 33,
-      "moves": 154,
+      "moves": 255,
       "trainable": 153,
       "transpositions": 0,
       "opponentPositions": 55,
@@ -454,7 +506,11 @@
       "practicalCoverage": 95,
       "traps": 4
     },
-    "ecoName": "French Defense"
+    "ecoName": "French Defense",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "french-1600",
@@ -464,8 +520,8 @@
     "color": "b",
     "rating": 1600,
     "version": 5,
-    "size": 167724,
-    "sha256": "8a7b3bd88bb775f808dfa205540fa7ecc2227c038cebc2dc1d95db20f485e99d",
+    "size": 168083,
+    "sha256": "4fd5a2a3a9d2e019b10726da4c0fc7c19f171578c55f39c261ab97b5ba26e2e7",
     "file": "french-1600.json",
     "updated": "2026-12-28",
     "summary": {
@@ -474,10 +530,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 156,
+      "positions": 233,
       "branches": 15,
       "lines": 27,
-      "moves": 156,
+      "moves": 233,
       "trainable": 155,
       "transpositions": 11,
       "opponentPositions": 38,
@@ -487,7 +543,11 @@
       "practicalCoverage": 94,
       "traps": 4
     },
-    "ecoName": "French Defense"
+    "ecoName": "French Defense",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "french-1800",
@@ -497,8 +557,8 @@
     "color": "b",
     "rating": 1800,
     "version": 5,
-    "size": 167906,
-    "sha256": "e1c63416b6abcc419001ec01a7b83a09905c4e69c4e98413da23f77118ed2b61",
+    "size": 168265,
+    "sha256": "c7f39dd02583b2117bd238b7397a2c0d075d17d1184d14fbf260acc43e69800d",
     "file": "french-1800.json",
     "updated": "2026-12-28",
     "summary": {
@@ -507,10 +567,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 156,
+      "positions": 233,
       "branches": 15,
       "lines": 28,
-      "moves": 156,
+      "moves": 233,
       "trainable": 155,
       "transpositions": 6,
       "opponentPositions": 39,
@@ -520,7 +580,11 @@
       "practicalCoverage": 91,
       "traps": 4
     },
-    "ecoName": "French Defense"
+    "ecoName": "French Defense",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "french-2000",
@@ -530,8 +594,8 @@
     "color": "b",
     "rating": 2000,
     "version": 5,
-    "size": 179269,
-    "sha256": "5f43fb4c984ae8d99caf47dd8ff7927dc15a95a4342e1d794637b8b64943850f",
+    "size": 179628,
+    "sha256": "05e1835d62f04b369023cb0d8dae6fdf7e3bae6d0daf933117b5e8885571ed9a",
     "file": "french-2000.json",
     "updated": "2026-12-28",
     "summary": {
@@ -540,10 +604,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 156,
+      "positions": 254,
       "branches": 20,
       "lines": 34,
-      "moves": 156,
+      "moves": 254,
       "trainable": 155,
       "transpositions": 2,
       "opponentPositions": 51,
@@ -553,7 +617,11 @@
       "practicalCoverage": 90,
       "traps": 4
     },
-    "ecoName": "French Defense"
+    "ecoName": "French Defense",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "french-defense",
@@ -562,8 +630,8 @@
     "eco": "C00",
     "color": "b",
     "version": 5,
-    "size": 86648,
-    "sha256": "31da1e6176ac21cbdfd536d211eb73a3e5088e57d226e3c67c514e9559cc3e56",
+    "size": 87007,
+    "sha256": "789c3286d92aa857aa0839a066f244667cc15be7752e1552c7e61f7b85dedfa5",
     "file": "french-defense.json",
     "updated": "2026-12-28",
     "summary": {
@@ -585,7 +653,11 @@
       "practicalCoverage": 0,
       "traps": 0
     },
-    "ecoName": "French Defense"
+    "ecoName": "French Defense",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "grunfeld",
@@ -594,8 +666,8 @@
     "eco": "D80",
     "color": "b",
     "version": 5,
-    "size": 298263,
-    "sha256": "96f213cc458d5480f488208a1128ea7b2fc2fc3614b1dce76c2c479d59e8d86c",
+    "size": 298645,
+    "sha256": "f2582b472bac75387add0c8a6292ad862d311d388d4029547766d51be90b543c",
     "file": "grunfeld.json",
     "updated": "2026-12-28",
     "summary": {
@@ -604,10 +676,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 170,
+      "positions": 326,
       "branches": 29,
       "lines": 45,
-      "moves": 170,
+      "moves": 326,
       "trainable": 169,
       "transpositions": 3,
       "opponentPositions": 75,
@@ -617,7 +689,11 @@
       "practicalCoverage": 88,
       "traps": 4
     },
-    "ecoName": "Grünfeld Defense"
+    "ecoName": "Grünfeld Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "italian",
@@ -626,8 +702,8 @@
     "eco": "C50",
     "color": "w",
     "version": 5,
-    "size": 284168,
-    "sha256": "06005dd494cb52a8164e9331e798d4058cfcaae5571b220c4b1550b186d8add1",
+    "size": 284491,
+    "sha256": "2dfc7c323aed1b3089df41079673941514ff2f6adf308f1d3241fe6d39221456",
     "file": "italian.json",
     "updated": "2026-12-28",
     "summary": {
@@ -636,10 +712,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 151,
+      "positions": 291,
       "branches": 25,
       "lines": 42,
-      "moves": 151,
+      "moves": 291,
       "trainable": 150,
       "transpositions": 20,
       "opponentPositions": 62,
@@ -649,7 +725,11 @@
       "practicalCoverage": 92,
       "traps": 4
     },
-    "ecoName": "Italian Game"
+    "ecoName": "Italian Game",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": true,
+    "side": "white"
   },
   {
     "id": "italian-1400",
@@ -659,8 +739,8 @@
     "color": "w",
     "rating": 1400,
     "version": 4,
-    "size": 183530,
-    "sha256": "d708e3650795267f54ba921146a1316cfa578ed5fd3560c6c9e8e4d4bef7f673",
+    "size": 183853,
+    "sha256": "d113dd93d6233e10f1219b82445161f85880965cdba1123994e4f6e4d1ad1ad0",
     "file": "italian-1400.json",
     "updated": "2026-12-28",
     "summary": {
@@ -669,10 +749,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 139,
+      "positions": 235,
       "branches": 16,
       "lines": 29,
-      "moves": 139,
+      "moves": 235,
       "trainable": 138,
       "transpositions": 13,
       "opponentPositions": 39,
@@ -682,7 +762,11 @@
       "practicalCoverage": 91,
       "traps": 4
     },
-    "ecoName": "Italian Game"
+    "ecoName": "Italian Game",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": true,
+    "side": "white"
   },
   {
     "id": "italian-1600",
@@ -692,8 +776,8 @@
     "color": "w",
     "rating": 1600,
     "version": 4,
-    "size": 159979,
-    "sha256": "f52cb0b9d95dbb007d357e534c202f0480025e723511a2bd9039f2e665608a97",
+    "size": 160302,
+    "sha256": "388291c8e6687da75c530cc3342648e448b9c0d527d1c486711bd23d8a2d73b0",
     "file": "italian-1600.json",
     "updated": "2026-12-28",
     "summary": {
@@ -702,10 +786,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 139,
+      "positions": 212,
       "branches": 11,
       "lines": 22,
-      "moves": 139,
+      "moves": 212,
       "trainable": 138,
       "transpositions": 13,
       "opponentPositions": 30,
@@ -715,7 +799,11 @@
       "practicalCoverage": 90,
       "traps": 4
     },
-    "ecoName": "Italian Game"
+    "ecoName": "Italian Game",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": true,
+    "side": "white"
   },
   {
     "id": "kings-gambit",
@@ -724,8 +812,8 @@
     "eco": "C30",
     "color": "w",
     "version": 5,
-    "size": 117485,
-    "sha256": "ccf01206a4cef2302e8d1a783b7ed7d6c5b3efd37b3f6f6e1260addd3835c6ef",
+    "size": 117852,
+    "sha256": "21626cb8dd54a893b2fb4b8fbe33335dbea3254026947da7b1d1270a88f61b81",
     "file": "kings-gambit.json",
     "updated": "2026-12-28",
     "summary": {
@@ -734,10 +822,10 @@
     },
     "stats": {
       "chapters": 4,
-      "positions": 115,
+      "positions": 164,
       "branches": 10,
       "lines": 18,
-      "moves": 115,
+      "moves": 164,
       "trainable": 114,
       "transpositions": 0,
       "opponentPositions": 24,
@@ -747,7 +835,11 @@
       "practicalCoverage": 86,
       "traps": 4
     },
-    "ecoName": "King's Gambit"
+    "ecoName": "King's Gambit",
+    "style": "aggressive",
+    "riskScore": 5,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "kings-indian",
@@ -756,8 +848,8 @@
     "eco": "E60",
     "color": "b",
     "version": 6,
-    "size": 279165,
-    "sha256": "213c3f4648ff12aeca6be0238287d59518f22a1bed3e5dda9ac1d2684f8d70cb",
+    "size": 279551,
+    "sha256": "8e44fa60c936fc1b4f3f609bd6f0db96e9ce65ad5c6873d1dfed269f087d88ec",
     "file": "kings-indian.json",
     "updated": "2026-12-28",
     "summary": {
@@ -766,10 +858,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 198,
+      "positions": 335,
       "branches": 23,
       "lines": 39,
-      "moves": 198,
+      "moves": 335,
       "trainable": 197,
       "transpositions": 31,
       "opponentPositions": 56,
@@ -779,7 +871,11 @@
       "practicalCoverage": 91,
       "traps": 4
     },
-    "ecoName": "Grünfeld Defense: Counterthrust Variation"
+    "ecoName": "Grünfeld Defense: Counterthrust Variation",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "london",
@@ -788,8 +884,8 @@
     "eco": "D02",
     "color": "w",
     "version": 7,
-    "size": 291672,
-    "sha256": "b1c3a29d413973df8a5dae255a47493ab87702e9a72a54f4f707b9d6020028ec",
+    "size": 292007,
+    "sha256": "fbc8feb4a5c7ff380b79fa77f80a7454095965f344ca6c73675bc56ce40a4708",
     "file": "london.json",
     "updated": "2026-12-28",
     "summary": {
@@ -798,10 +894,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 235,
+      "positions": 373,
       "branches": 27,
       "lines": 45,
-      "moves": 235,
+      "moves": 373,
       "trainable": 234,
       "transpositions": 13,
       "opponentPositions": 60,
@@ -811,7 +907,11 @@
       "practicalCoverage": 80,
       "traps": 4
     },
-    "ecoName": "London System"
+    "ecoName": "London System",
+    "style": "solid",
+    "riskScore": 1,
+    "beginnerFit": true,
+    "side": "white"
   },
   {
     "id": "nimzo-indian",
@@ -820,8 +920,8 @@
     "eco": "E20",
     "color": "b",
     "version": 4,
-    "size": 233127,
-    "sha256": "bae2c9041d71f1a838b2dd4cc58e2fb63857aedeedc45e75b20e0d4d3faf8c50",
+    "size": 233512,
+    "sha256": "06f19479a930278e412eaa6c2dd49ede80e888e8182cfff9392875252d2672bf",
     "file": "nimzo-indian.json",
     "updated": "2026-12-28",
     "summary": {
@@ -830,10 +930,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 116,
+      "positions": 255,
       "branches": 25,
       "lines": 42,
-      "moves": 116,
+      "moves": 255,
       "trainable": 115,
       "transpositions": 0,
       "opponentPositions": 67,
@@ -843,7 +943,11 @@
       "practicalCoverage": 95,
       "traps": 4
     },
-    "ecoName": "Nimzo-Indian Defense"
+    "ecoName": "Nimzo-Indian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "pirc",
@@ -852,8 +956,8 @@
     "eco": "B07",
     "color": "b",
     "version": 4,
-    "size": 111550,
-    "sha256": "3b629be460e1c49d98370ef5098405547ba1c081534e11199942c58763c6897a",
+    "size": 111927,
+    "sha256": "9f9e9774d5c88c76289fc8d13c246cbee7a48cd6acba552b9833f62ae4dfe686",
     "file": "pirc.json",
     "updated": "2026-12-28",
     "summary": {
@@ -862,10 +966,10 @@
     },
     "stats": {
       "chapters": 4,
-      "positions": 56,
+      "positions": 122,
       "branches": 12,
       "lines": 24,
-      "moves": 56,
+      "moves": 122,
       "trainable": 55,
       "transpositions": 3,
       "opponentPositions": 34,
@@ -875,7 +979,11 @@
       "practicalCoverage": 86,
       "traps": 4
     },
-    "ecoName": "Czech Defense"
+    "ecoName": "Czech Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "queens-gambit",
@@ -884,8 +992,8 @@
     "eco": "D06",
     "color": "w",
     "version": 6,
-    "size": 269588,
-    "sha256": "3a5da8f867f3580ef87605f0836846cd1b593b24391feff8481861df94c99ee3",
+    "size": 269934,
+    "sha256": "ff0ae1fb7829f87aff332620c4ce0845fca3b664144c1f394c0b19aeb4d97ae2",
     "file": "queens-gambit.json",
     "updated": "2026-12-28",
     "summary": {
@@ -894,10 +1002,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 170,
+      "positions": 307,
       "branches": 24,
       "lines": 41,
-      "moves": 170,
+      "moves": 307,
       "trainable": 169,
       "transpositions": 5,
       "opponentPositions": 68,
@@ -907,7 +1015,11 @@
       "practicalCoverage": 90,
       "traps": 4
     },
-    "ecoName": "Queen's Gambit"
+    "ecoName": "Queen's Gambit",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": true,
+    "side": "white"
   },
   {
     "id": "queens-gambit-1400",
@@ -917,8 +1029,8 @@
     "color": "w",
     "rating": 1400,
     "version": 5,
-    "size": 191138,
-    "sha256": "2b194e38a1a9df4278eba33c52c868015599bcd4faa68b23fe56986bd0684ce0",
+    "size": 191484,
+    "sha256": "8b43c4c1b85e05c1c9859791647dbb462855b6bef8c5416d74bca1786e71de46",
     "file": "queens-gambit-1400.json",
     "updated": "2026-12-28",
     "summary": {
@@ -927,10 +1039,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 154,
+      "positions": 261,
       "branches": 18,
       "lines": 31,
-      "moves": 154,
+      "moves": 261,
       "trainable": 153,
       "transpositions": 2,
       "opponentPositions": 52,
@@ -940,7 +1052,11 @@
       "practicalCoverage": 92,
       "traps": 4
     },
-    "ecoName": "Queen's Gambit"
+    "ecoName": "Queen's Gambit",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": true,
+    "side": "white"
   },
   {
     "id": "queens-gambit-1600",
@@ -950,8 +1066,8 @@
     "color": "w",
     "rating": 1600,
     "version": 5,
-    "size": 186058,
-    "sha256": "dd03a81bca339fc90cc6582e9046022e3a9ebdcc13c0d7358ce8d81ea4172a9b",
+    "size": 186404,
+    "sha256": "35415863a7b3aaa2e95381490e168ba23826a4a0bc3b3e34d0c6dd4e9cba07e7",
     "file": "queens-gambit-1600.json",
     "updated": "2026-12-28",
     "summary": {
@@ -960,10 +1076,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 161,
+      "positions": 262,
       "branches": 19,
       "lines": 32,
-      "moves": 161,
+      "moves": 262,
       "trainable": 160,
       "transpositions": 1,
       "opponentPositions": 50,
@@ -973,7 +1089,11 @@
       "practicalCoverage": 92,
       "traps": 4
     },
-    "ecoName": "Queen's Gambit"
+    "ecoName": "Queen's Gambit",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": true,
+    "side": "white"
   },
   {
     "id": "queens-gambit-1800",
@@ -983,8 +1103,8 @@
     "color": "w",
     "rating": 1800,
     "version": 5,
-    "size": 195201,
-    "sha256": "09336dec23b632238609f08a0e2247d81d4db52490374064bbe6ed85cd8d5b9e",
+    "size": 195547,
+    "sha256": "c3d2250738d4218b92034a2c7337cede547a3bdde05bd8dcbad52a71210ce83d",
     "file": "queens-gambit-1800.json",
     "updated": "2026-12-28",
     "summary": {
@@ -993,10 +1113,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 162,
+      "positions": 269,
       "branches": 19,
       "lines": 33,
-      "moves": 162,
+      "moves": 269,
       "trainable": 161,
       "transpositions": 2,
       "opponentPositions": 51,
@@ -1006,7 +1126,11 @@
       "practicalCoverage": 93,
       "traps": 4
     },
-    "ecoName": "Queen's Gambit"
+    "ecoName": "Queen's Gambit",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": true,
+    "side": "white"
   },
   {
     "id": "qgd-black",
@@ -1015,8 +1139,8 @@
     "eco": "D37",
     "color": "b",
     "version": 5,
-    "size": 329103,
-    "sha256": "187178e6f6fd58c1eb98f2a39f19030ae15473ed3117fe9192f174b48e1ae88c",
+    "size": 329499,
+    "sha256": "b9e59c09a9759e5a1711b4dc00e5ef8b7745014b9a6095a9b27e077edd78b568",
     "file": "qgd-black.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1025,10 +1149,10 @@
     },
     "stats": {
       "chapters": 6,
-      "positions": 153,
+      "positions": 359,
       "branches": 42,
       "lines": 69,
-      "moves": 153,
+      "moves": 359,
       "trainable": 152,
       "transpositions": 33,
       "opponentPositions": 90,
@@ -1038,7 +1162,11 @@
       "practicalCoverage": 94,
       "traps": 4
     },
-    "ecoName": "Queen's Gambit Declined: Baltic Defense, Pseudo-Slav"
+    "ecoName": "Queen's Gambit Declined: Baltic Defense, Pseudo-Slav",
+    "style": "solid",
+    "riskScore": 1,
+    "beginnerFit": true,
+    "side": "black"
   },
   {
     "id": "queens-indian",
@@ -1047,8 +1175,8 @@
     "eco": "E15",
     "color": "b",
     "version": 4,
-    "size": 139489,
-    "sha256": "0ca2489607ece29d6b0f76302136061ee69b5fbe311a5b59ef9ccd66dfd38e15",
+    "size": 139876,
+    "sha256": "3a66913a0e6fd1e25c370a1e8b795256d8d309bdea31b7461e8d91a8633d57fa",
     "file": "queens-indian.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1057,10 +1185,10 @@
     },
     "stats": {
       "chapters": 4,
-      "positions": 107,
+      "positions": 176,
       "branches": 9,
       "lines": 19,
-      "moves": 107,
+      "moves": 176,
       "trainable": 106,
       "transpositions": 8,
       "opponentPositions": 29,
@@ -1070,7 +1198,11 @@
       "practicalCoverage": 91,
       "traps": 4
     },
-    "ecoName": "Queen's Indian Defense"
+    "ecoName": "Queen's Indian Defense",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "reti",
@@ -1079,8 +1211,8 @@
     "eco": "A04",
     "color": "w",
     "version": 5,
-    "size": 244093,
-    "sha256": "4787a0401b0f25031799865807fb7a1510ce329eeaced1ce98eabf8847d43d77",
+    "size": 244460,
+    "sha256": "03ea0fa35bc5c14c83eb27b36421072a03710bf7dc78bd9769f8a62d144f8847",
     "file": "reti.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1089,10 +1221,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 169,
+      "positions": 337,
       "branches": 34,
       "lines": 53,
-      "moves": 169,
+      "moves": 337,
       "trainable": 168,
       "transpositions": 18,
       "opponentPositions": 82,
@@ -1102,7 +1234,11 @@
       "practicalCoverage": 84,
       "traps": 4
     },
-    "ecoName": "Colle System: Rhamphorhynchus Variation"
+    "ecoName": "Colle System: Rhamphorhynchus Variation",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "reti-1600",
@@ -1112,8 +1248,8 @@
     "color": "w",
     "rating": 1600,
     "version": 4,
-    "size": 152130,
-    "sha256": "a74e0590693b542ae3364431146234ba15feda9780e4f831556b15cf2397f08f",
+    "size": 152497,
+    "sha256": "26207707877a4fbee53d1b61e49beed577782b45bf8db9130078c633df417d5f",
     "file": "reti-1600.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1122,10 +1258,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 143,
+      "positions": 247,
       "branches": 20,
       "lines": 35,
-      "moves": 143,
+      "moves": 247,
       "trainable": 142,
       "transpositions": 9,
       "opponentPositions": 51,
@@ -1135,7 +1271,11 @@
       "practicalCoverage": 83,
       "traps": 4
     },
-    "ecoName": "Colle System: Rhamphorhynchus Variation"
+    "ecoName": "Colle System: Rhamphorhynchus Variation",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "reti-1800",
@@ -1145,8 +1285,8 @@
     "color": "w",
     "rating": 1800,
     "version": 4,
-    "size": 139477,
-    "sha256": "dabb19ad4bc0dba53448ffba65ae408c36a67cfa87b73300df2bfff30ca440f4",
+    "size": 139844,
+    "sha256": "255a679af3167c38bd09b75f005b0bd69eaaeba51bee9713cfc85000630dcf11",
     "file": "reti-1800.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1155,10 +1295,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 143,
+      "positions": 231,
       "branches": 18,
       "lines": 31,
-      "moves": 143,
+      "moves": 231,
       "trainable": 142,
       "transpositions": 9,
       "opponentPositions": 44,
@@ -1168,7 +1308,11 @@
       "practicalCoverage": 82,
       "traps": 4
     },
-    "ecoName": "Colle System: Rhamphorhynchus Variation"
+    "ecoName": "Colle System: Rhamphorhynchus Variation",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "reti-2000",
@@ -1178,8 +1322,8 @@
     "color": "w",
     "rating": 2000,
     "version": 4,
-    "size": 152974,
-    "sha256": "90a40042b0e2575cd69ecdf09a91c4b60b8d0705c2a11f4e04fb5213a1e11809",
+    "size": 153341,
+    "sha256": "b62f78abfe1fdd331b58233c170ffc069675c121c030639dedbaaec741e0ee18",
     "file": "reti-2000.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1188,10 +1332,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 143,
+      "positions": 247,
       "branches": 20,
       "lines": 35,
-      "moves": 143,
+      "moves": 247,
       "trainable": 142,
       "transpositions": 3,
       "opponentPositions": 54,
@@ -1201,7 +1345,11 @@
       "practicalCoverage": 83,
       "traps": 4
     },
-    "ecoName": "Colle System: Rhamphorhynchus Variation"
+    "ecoName": "Colle System: Rhamphorhynchus Variation",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "reti-2200",
@@ -1211,8 +1359,8 @@
     "color": "w",
     "rating": 2200,
     "version": 4,
-    "size": 155591,
-    "sha256": "0442bee2e642a853ba93e7270a9109b2d2916b45783d695f5cdae7a5fd9578dd",
+    "size": 155958,
+    "sha256": "d517d8eeb68f9081ad64f84b469c4cfa9e99f882ac53a77215f9db516f7cfec8",
     "file": "reti-2200.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1221,10 +1369,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 142,
+      "positions": 246,
       "branches": 20,
       "lines": 35,
-      "moves": 142,
+      "moves": 246,
       "trainable": 141,
       "transpositions": 6,
       "opponentPositions": 52,
@@ -1234,7 +1382,11 @@
       "practicalCoverage": 84,
       "traps": 4
     },
-    "ecoName": "Colle System: Rhamphorhynchus Variation"
+    "ecoName": "Colle System: Rhamphorhynchus Variation",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "royal-english",
@@ -1243,8 +1395,8 @@
     "eco": "A20",
     "color": "w",
     "version": 3,
-    "size": 31860,
-    "sha256": "ae25a932abf12571cc2ebb470255100de0d5988c54532375d050785e63f343c0",
+    "size": 32227,
+    "sha256": "ff6ea115be8e249a41f957d8c4de87bb17572261ce1e7e71dda7c30ffaaf0c0f",
     "file": "royal-english.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1266,7 +1418,11 @@
       "practicalCoverage": 0,
       "traps": 0
     },
-    "ecoName": "English Opening"
+    "ecoName": "English Opening",
+    "style": "positional",
+    "riskScore": 3,
+    "beginnerFit": false,
+    "side": "white"
   },
   {
     "id": "ruy-lopez",
@@ -1275,8 +1431,8 @@
     "eco": "C60",
     "color": "w",
     "version": 5,
-    "size": 300026,
-    "sha256": "90a6dce30255c7332a490e7fc0af37885c0c8d7807658895ea534a3dae402d3c",
+    "size": 300388,
+    "sha256": "00a918493a79e1499a42bdc4c969f832d861998df1e1f24b6f7b82797619407b",
     "file": "ruy-lopez.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1285,10 +1441,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 153,
+      "positions": 315,
       "branches": 28,
       "lines": 44,
-      "moves": 153,
+      "moves": 315,
       "trainable": 152,
       "transpositions": 4,
       "opponentPositions": 81,
@@ -1298,7 +1454,11 @@
       "practicalCoverage": 95,
       "traps": 4
     },
-    "ecoName": "Ruy Lopez"
+    "ecoName": "Ruy Lopez",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": true,
+    "side": "white"
   },
   {
     "id": "scandinavian",
@@ -1307,8 +1467,8 @@
     "eco": "B01",
     "color": "b",
     "version": 9,
-    "size": 258276,
-    "sha256": "a18c7db23b462129bf6b4e7c46f5ec654e22f6cb83adfe3b42b5711cceec87c4",
+    "size": 258661,
+    "sha256": "b3660a726f0a66dd02269c6bc6218b50f5a9975d1b68115b6d659981d0ef5cb2",
     "file": "scandinavian.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1317,10 +1477,10 @@
     },
     "stats": {
       "chapters": 4,
-      "positions": 303,
+      "positions": 352,
       "branches": 9,
       "lines": 19,
-      "moves": 303,
+      "moves": 352,
       "trainable": 302,
       "transpositions": 0,
       "opponentPositions": 26,
@@ -1330,7 +1490,11 @@
       "practicalCoverage": 94,
       "traps": 4
     },
-    "ecoName": "Scandinavian Defense"
+    "ecoName": "Scandinavian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "scandinavian-1400",
@@ -1340,8 +1504,8 @@
     "color": "b",
     "rating": 1400,
     "version": 4,
-    "size": 80400,
-    "sha256": "bb3255d0a7bf3f8e0c9acf52be2f86a3d992008edaaf5cb9e6f2047e69499115",
+    "size": 80785,
+    "sha256": "6f645de530827f7b45b46c78e68441d9c8a5e1e6e7501f2dbbd64688605fba91",
     "file": "scandinavian-1400.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1350,10 +1514,10 @@
     },
     "stats": {
       "chapters": 4,
-      "positions": 100,
+      "positions": 135,
       "branches": 7,
       "lines": 16,
-      "moves": 100,
+      "moves": 135,
       "trainable": 99,
       "transpositions": 0,
       "opponentPositions": 20,
@@ -1363,7 +1527,11 @@
       "practicalCoverage": 84,
       "traps": 2
     },
-    "ecoName": "Scandinavian Defense"
+    "ecoName": "Scandinavian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "scandinavian-1600",
@@ -1373,8 +1541,8 @@
     "color": "b",
     "rating": 1600,
     "version": 4,
-    "size": 79586,
-    "sha256": "4bdb8bedf7bcd9ec3e28059ab98d6f0a4849b4b9374b353e4ec0313854d69c92",
+    "size": 79971,
+    "sha256": "83537fe7081349e7fa0ee2711d1abfca202fcc01325f4508eb52024cef8ea007",
     "file": "scandinavian-1600.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1383,10 +1551,10 @@
     },
     "stats": {
       "chapters": 4,
-      "positions": 99,
+      "positions": 134,
       "branches": 8,
       "lines": 16,
-      "moves": 99,
+      "moves": 134,
       "trainable": 98,
       "transpositions": 0,
       "opponentPositions": 20,
@@ -1396,7 +1564,11 @@
       "practicalCoverage": 92,
       "traps": 3
     },
-    "ecoName": "Scandinavian Defense"
+    "ecoName": "Scandinavian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "scandinavian-1800",
@@ -1406,8 +1578,8 @@
     "color": "b",
     "rating": 1800,
     "version": 4,
-    "size": 80160,
-    "sha256": "0dcfb4549e290352bbf28943aff6de9611f4242306ab83655f9f3fdebb2d0cb6",
+    "size": 80545,
+    "sha256": "9cafe296313fd383759de0607b8a5afd3a8d97c606b9e229a0816a03b2703590",
     "file": "scandinavian-1800.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1416,10 +1588,10 @@
     },
     "stats": {
       "chapters": 4,
-      "positions": 100,
+      "positions": 135,
       "branches": 8,
       "lines": 16,
-      "moves": 100,
+      "moves": 135,
       "trainable": 99,
       "transpositions": 0,
       "opponentPositions": 20,
@@ -1429,7 +1601,11 @@
       "practicalCoverage": 88,
       "traps": 3
     },
-    "ecoName": "Scandinavian Defense"
+    "ecoName": "Scandinavian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "scandinavian-2000",
@@ -1439,8 +1615,8 @@
     "color": "b",
     "rating": 2000,
     "version": 4,
-    "size": 78653,
-    "sha256": "73c63b3bba28e6242758fd83b38508707e186ecaf3472af9abffaa012c90127b",
+    "size": 79038,
+    "sha256": "8dfb53bfb33fa607622d643bc27ae86d336031f28b6a53f64fd4c76ece71328e",
     "file": "scandinavian-2000.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1449,10 +1625,10 @@
     },
     "stats": {
       "chapters": 4,
-      "positions": 99,
+      "positions": 134,
       "branches": 7,
       "lines": 16,
-      "moves": 99,
+      "moves": 134,
       "trainable": 98,
       "transpositions": 0,
       "opponentPositions": 20,
@@ -1462,7 +1638,11 @@
       "practicalCoverage": 87,
       "traps": 4
     },
-    "ecoName": "Scandinavian Defense"
+    "ecoName": "Scandinavian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "scotch",
@@ -1471,8 +1651,8 @@
     "eco": "C45",
     "color": "w",
     "version": 5,
-    "size": 131294,
-    "sha256": "1d513a6984a5df72f9e9c6a54aa9b8fd0d5bd835d8219cdb2945593f66546d19",
+    "size": 131612,
+    "sha256": "a332c06ea8d70c390254f48dd0888bfc32b87b0857de6c96ca9409afad6f0ebb",
     "file": "scotch.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1481,10 +1661,10 @@
     },
     "stats": {
       "chapters": 4,
-      "positions": 127,
+      "positions": 159,
       "branches": 4,
       "lines": 11,
-      "moves": 127,
+      "moves": 159,
       "trainable": 126,
       "transpositions": 0,
       "opponentPositions": 16,
@@ -1494,7 +1674,11 @@
       "practicalCoverage": 95,
       "traps": 4
     },
-    "ecoName": "Scotch Game"
+    "ecoName": "Scotch Game",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": true,
+    "side": "white"
   },
   {
     "id": "sicilian",
@@ -1503,8 +1687,8 @@
     "eco": "B50",
     "color": "b",
     "version": 9,
-    "size": 400112,
-    "sha256": "022f5da58e4efad513c6fe39d44122da5e0bc86fca6db0f3a91bbfc99e45e3f9",
+    "size": 400446,
+    "sha256": "636c3c9546c548065d505e80a3f530b0d62edfe22fffd18fc2c4ba8beee82d77",
     "file": "sicilian.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1513,10 +1697,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 354,
+      "positions": 524,
       "branches": 35,
       "lines": 54,
-      "moves": 354,
+      "moves": 524,
       "trainable": 353,
       "transpositions": 15,
       "opponentPositions": 86,
@@ -1526,7 +1710,11 @@
       "practicalCoverage": 92,
       "traps": 4
     },
-    "ecoName": "Sicilian Defense"
+    "ecoName": "Sicilian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "sicilian-1400",
@@ -1536,8 +1724,8 @@
     "color": "b",
     "rating": 1400,
     "version": 3,
-    "size": 126861,
-    "sha256": "995dc36632cffa65f40f020f6d523e89260c4788069c886ed5b1c1c3c2701d9a",
+    "size": 129632,
+    "sha256": "ea67e2c4b942fb405077e031159ae1e572f41ea328c986e8f0fed90b0a5eb305",
     "file": "sicilian-1400.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1546,10 +1734,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 85,
+      "positions": 189,
       "branches": 20,
       "lines": 31,
-      "moves": 85,
+      "moves": 189,
       "trainable": 84,
       "transpositions": 5,
       "opponentPositions": 51,
@@ -1559,7 +1747,11 @@
       "practicalCoverage": 87,
       "traps": 4
     },
-    "ecoName": "Sicilian Defense"
+    "ecoName": "Sicilian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "sicilian-1600",
@@ -1569,8 +1761,8 @@
     "color": "b",
     "rating": 1600,
     "version": 3,
-    "size": 132089,
-    "sha256": "94ecc34a77a8eee7b6d1e38ffbfa9e76598e379da5f7963864f7e7e322e36fd6",
+    "size": 134860,
+    "sha256": "c3b9f44468e066df0ee1eab19fe6c01ea342557894ee987bdd42bd61862ace74",
     "file": "sicilian-1600.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1579,10 +1771,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 85,
+      "positions": 189,
       "branches": 19,
       "lines": 31,
-      "moves": 85,
+      "moves": 189,
       "trainable": 84,
       "transpositions": 1,
       "opponentPositions": 52,
@@ -1592,7 +1784,11 @@
       "practicalCoverage": 80,
       "traps": 4
     },
-    "ecoName": "Sicilian Defense"
+    "ecoName": "Sicilian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "sicilian-1800",
@@ -1602,8 +1798,8 @@
     "color": "b",
     "rating": 1800,
     "version": 3,
-    "size": 143138,
-    "sha256": "0406e414678818fbfc6bfdddd1212313bbe125c836bab7376cc1fd16f15d127f",
+    "size": 145014,
+    "sha256": "a4d5af2edba31a0e7cb3df392ab48c0f6950ffe95f88f864ee27f2f07bdd5afe",
     "file": "sicilian-1800.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1612,10 +1808,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 85,
+      "positions": 197,
       "branches": 19,
       "lines": 33,
-      "moves": 85,
+      "moves": 197,
       "trainable": 84,
       "transpositions": 6,
       "opponentPositions": 54,
@@ -1625,7 +1821,11 @@
       "practicalCoverage": 79,
       "traps": 4
     },
-    "ecoName": "Sicilian Defense"
+    "ecoName": "Sicilian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "sicilian-2000",
@@ -1635,8 +1835,8 @@
     "color": "b",
     "rating": 2000,
     "version": 3,
-    "size": 140669,
-    "sha256": "716d846953ae60b7ec694d7a743b4f0464da524119c11e1c01bb55f53332aebd",
+    "size": 143442,
+    "sha256": "be40c2379e2e2791bf5b23d4e11bf1e8d49be8fbe78f67a0aea5ee8f82891579",
     "file": "sicilian-2000.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1645,10 +1845,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 85,
+      "positions": 197,
       "branches": 18,
       "lines": 33,
-      "moves": 85,
+      "moves": 197,
       "trainable": 84,
       "transpositions": 3,
       "opponentPositions": 54,
@@ -1658,7 +1858,11 @@
       "practicalCoverage": 77,
       "traps": 4
     },
-    "ecoName": "Sicilian Defense"
+    "ecoName": "Sicilian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "sicilian-2200",
@@ -1668,8 +1872,8 @@
     "color": "b",
     "rating": 2200,
     "version": 3,
-    "size": 135855,
-    "sha256": "6cd442c96f39a4c1fa23cc0002b9bfd492fbff6dd86c815f7ec8dafc4804022b",
+    "size": 139100,
+    "sha256": "36304aa6599a9bf8a20c92c4e9705d2b561c48b227a1869988076edf4063528d",
     "file": "sicilian-2200.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1678,10 +1882,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 85,
+      "positions": 200,
       "branches": 20,
       "lines": 32,
-      "moves": 85,
+      "moves": 200,
       "trainable": 84,
       "transpositions": 5,
       "opponentPositions": 56,
@@ -1691,7 +1895,11 @@
       "practicalCoverage": 87,
       "traps": 4
     },
-    "ecoName": "Sicilian Defense"
+    "ecoName": "Sicilian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "sicilian-defense",
@@ -1700,8 +1908,8 @@
     "eco": "B50",
     "color": "b",
     "version": 3,
-    "size": 29734,
-    "sha256": "7ca3568cb5dd99b5da2ec1044fea73b7495aa553c374d24efeac802ca6ba661f",
+    "size": 30066,
+    "sha256": "2567503f43e31b94873672a0156e80d22d1ab544beba5bc7586197813fddfd9b",
     "file": "sicilian-defense.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1723,7 +1931,11 @@
       "practicalCoverage": 0,
       "traps": 0
     },
-    "ecoName": "Sicilian Defense"
+    "ecoName": "Sicilian Defense",
+    "style": "sharp",
+    "riskScore": 4,
+    "beginnerFit": false,
+    "side": "black"
   },
   {
     "id": "slav",
@@ -1732,8 +1944,8 @@
     "eco": "D10",
     "color": "b",
     "version": 4,
-    "size": 236340,
-    "sha256": "6bb7179f62304c848b3e21e119bbbf6d33785b7ba5ffa76441bea0e10b6ee9ab",
+    "size": 236717,
+    "sha256": "42b02eaefab6c109577706d74afec9763bce0a9a76fef29a90e53d2054e2ca30",
     "file": "slav.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1742,10 +1954,10 @@
     },
     "stats": {
       "chapters": 5,
-      "positions": 102,
+      "positions": 257,
       "branches": 28,
       "lines": 46,
-      "moves": 102,
+      "moves": 257,
       "trainable": 101,
       "transpositions": 45,
       "opponentPositions": 61,
@@ -1755,7 +1967,11 @@
       "practicalCoverage": 89,
       "traps": 4
     },
-    "ecoName": "Slav Defense"
+    "ecoName": "Slav Defense",
+    "style": "solid",
+    "riskScore": 1,
+    "beginnerFit": true,
+    "side": "black"
   },
   {
     "id": "vienna",
@@ -1764,8 +1980,8 @@
     "eco": "C25",
     "color": "w",
     "version": 7,
-    "size": 268660,
-    "sha256": "5371ba83297cdffe3730b308a85aad9511837d1be5ec5e6dab75d7dfc2616248",
+    "size": 269025,
+    "sha256": "d92b1dcb139c09b6ecd6a5db22cc3a4f3052b0bb5b2fb7086c1296344563a031",
     "file": "vienna.json",
     "updated": "2026-12-28",
     "summary": {
@@ -1774,10 +1990,10 @@
     },
     "stats": {
       "chapters": 4,
-      "positions": 317,
+      "positions": 372,
       "branches": 10,
       "lines": 20,
-      "moves": 317,
+      "moves": 372,
       "trainable": 316,
       "transpositions": 3,
       "opponentPositions": 26,
@@ -1787,6 +2003,10 @@
       "practicalCoverage": 85,
       "traps": 4
     },
-    "ecoName": "Vienna Game"
+    "ecoName": "Vienna Game",
+    "style": "balanced",
+    "riskScore": 2,
+    "beginnerFit": false,
+    "side": "white"
   }
 ]

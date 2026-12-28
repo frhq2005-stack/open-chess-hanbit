@@ -20,15 +20,16 @@ import { stamp } from '../../db/stamp'
 import { fmtCompact } from '../../i18n/format'
 import { MoveNav } from '../analysis/MoveNav'
 import OpeningLibrary from './OpeningLibrary'
+import { TrapsPanel } from '../traps/TrapsPanel'
 import type { PackColor } from './packCatalog'
 
-type Tab = 'explorer' | 'repertoire' | 'library'
-const TABS: readonly Tab[] = ['explorer', 'repertoire', 'library']
+type Tab = 'all' | 'white' | 'black' | 'traps' | 'repertoire' | 'explorer'
+const TABS: readonly Tab[] = ['all', 'white', 'black', 'traps', 'repertoire', 'explorer']
 
 export default function Openings() {
   const { t } = useTranslation()
   // the tab lives in the URL, so a reload or coming back from the trainer opens the same one (as in Play and Import)
-  const [tab, setTab] = useUrlState<Tab>('tab', 'explorer', TABS)
+  const [tab, setTab] = useUrlState<Tab>('tab', 'all', TABS)
   const game = useGame()
   const [orientation, setOrientation] = useState<'w' | 'b'>('w')
   const [source, setSource] = useState<ExplorerDb | 'local'>('local')
@@ -125,15 +126,20 @@ export default function Openings() {
           <Panel className="flex flex-col overflow-hidden lg:h-full">
             <div className="border-b border-line p-3">
               <Segmented
-                value={tab}
-                onChange={setTab}
+                value={tab === 'explorer' ? 'all' : tab}
+                onChange={(v) => setTab(v as Tab)}
                 label={t('openings.title')}
                 options={[
-                  { value: 'explorer', label: t('openings.explorer') },
-                  { value: 'repertoire', label: t('openings.trainer') },
-                  { value: 'library', label: t('openingLib.tab') },
+                  { value: 'all', label: t('common.all', 'All') },
+                  { value: 'white', label: t('common.white') },
+                  { value: 'black', label: t('common.black') },
+                  { value: 'traps', label: t('traps.title', 'Traps') },
+                  { value: 'repertoire', label: t('openings.myRepertoire', 'My repertoire') },
                 ]}
               />
+              <div className="mt-2 flex justify-end">
+                <button className={`text-xs font-semibold underline underline-offset-2 ${tab==='explorer' ? 'text-accent-mark' : 'text-fg-3'}`} onClick={() => setTab('explorer')}>{t('openings.explorer')}</button>
+              </div>
             </div>
             {tab === 'explorer' ? (
               <>
@@ -223,17 +229,20 @@ export default function Openings() {
                 </div>
                 <MoveList sans={game.sans} ply={game.ply} onSelect={game.goto} className="max-h-28 border-t border-line py-1" />
               </>
-            ) : tab === 'library' ? (
-              <OpeningLibrary
-                onShow={(sans: string[], color: PackColor) => {
-                  game.replay(sans)
-                  setOrientation(color)
-                }}
-              />
-            ) : (
+            ) : tab === 'repertoire' ? (
               <RepertoirePanel
                 onShow={(line, color) => {
                   game.replay(line.split(' '))
+                  setOrientation(color)
+                }}
+              />
+            ) : tab === 'traps' ? (
+              <div className="min-h-0 flex-1 overflow-y-auto p-3"><TrapsPanel /></div>
+            ) : (
+              <OpeningLibrary
+                initialColor={tab === 'white' ? 'w' : tab === 'black' ? 'b' : 'all'}
+                onShow={(sans: string[], color: PackColor) => {
+                  game.replay(sans)
                   setOrientation(color)
                 }}
               />

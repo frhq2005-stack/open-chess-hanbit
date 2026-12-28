@@ -613,5 +613,14 @@
     }
   ],
   "traps": [],
-  "ecoName": "Sicilian Defense"
+  "ecoName": "Sicilian Defense",
+  "middlegamePlan": {
+    "goal": "Fight for the center from the side and use the open c-file for active pieces.",
+    "watchFor": "Watch for d5 breaks and tactics on the e4 pawn/king.",
+    "pawnBreak": "Push ...d5 or ...b5 to challenge White’s center and gain space."
+  },
+  "stats": {
+    "positions": 78,
+    "moves": 78
+  }
 }

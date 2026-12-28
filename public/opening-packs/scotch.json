@@ -3598,5 +3598,14 @@
       "opening": "Scotch Game: Malaniuk Variation"
     }
   ],
-  "ecoName": "Scotch Game"
+  "ecoName": "Scotch Game",
+  "middlegamePlan": {
+    "goal": "Use open center lines for quick piece activity and target weak squares.",
+    "watchFor": "Watch for ...Qh4/Qf6 pressure and quick ...Ng4 jumps.",
+    "pawnBreak": "Push f4 or e5 to gain space when development is ahead."
+  },
+  "stats": {
+    "positions": 159,
+    "moves": 159
+  }
 }

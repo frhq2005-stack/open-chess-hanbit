@@ -2778,5 +2778,14 @@
       "bestScore": 30
     }
   ],
-  "ecoName": "Colle System: Rhamphorhynchus Variation"
+  "ecoName": "Colle System: Rhamphorhynchus Variation",
+  "middlegamePlan": {
+    "goal": "White should finish development, castle, and place pieces toward the center in Réti Opening.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push d4 or e4 when your pieces are ready to open the center."
+  },
+  "stats": {
+    "positions": 231,
+    "moves": 231
+  }
 }

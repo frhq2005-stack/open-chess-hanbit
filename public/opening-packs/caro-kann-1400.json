@@ -3144,5 +3144,14 @@
       "bestScore": 27
     }
   ],
-  "ecoName": "Caro-Kann Defense"
+  "ecoName": "Caro-Kann Defense",
+  "middlegamePlan": {
+    "goal": "Build a solid structure, develop the light-square bishop, then challenge the center.",
+    "watchFor": "Watch for White’s space gain with h4-h5 and kingside attacks.",
+    "pawnBreak": "Push ...c5 or ...e5 to hit White’s center pawns."
+  },
+  "stats": {
+    "positions": 226,
+    "moves": 226
+  }
 }

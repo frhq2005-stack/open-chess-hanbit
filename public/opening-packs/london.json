@@ -5374,5 +5374,14 @@
       "bestScore": 32
     }
   ],
-  "ecoName": "London System"
+  "ecoName": "London System",
+  "middlegamePlan": {
+    "goal": "Build a solid pyramid with pieces behind pawns and castle before attacking.",
+    "watchFor": "Watch for ...Qb6 pressure on b2 and early ...c5 breaks.",
+    "pawnBreak": "Push e4 or c4 at the right moment to open lines for your bishops."
+  },
+  "stats": {
+    "positions": 373,
+    "moves": 373
+  }
 }

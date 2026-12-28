@@ -2405,5 +2405,14 @@
       "bestScore": 26
     }
   ],
-  "ecoName": "English Opening"
+  "ecoName": "English Opening",
+  "middlegamePlan": {
+    "goal": "White should finish development, castle, and place pieces toward the center in English Opening.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push d4 or e4 when your pieces are ready to open the center."
+  },
+  "stats": {
+    "positions": 177,
+    "moves": 177
+  }
 }

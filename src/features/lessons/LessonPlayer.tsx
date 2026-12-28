@@ -2,10 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
-import { ArrowRight, CheckCircle, GraduationCap } from '@phosphor-icons/react'
+import { ArrowRight, CheckCircle } from '@phosphor-icons/react'
 import { Board } from '../../board/Board'
-import { BoardLayout } from '../../board/BoardLayout'
-import { Panel, toast } from '../../ui/kit'
+import { toast } from '../../ui/kit'
 import { NotFound } from '../../ui/NotFound'
 import { LESSONS, type LessonStep } from './lessonData'
 import { useSettings } from '../../settings'
@@ -16,8 +15,8 @@ import { db, put, type LessonProgressRow } from '../../db/db'
 import { recordSrsResult } from '../../srs/scheduler'
 import { localize } from '../../i18n/content'
 import { usePuzzle, type PuzzleStatus } from '../puzzles/usePuzzle'
-import { TrainerStatus } from '../puzzles/TrainerStatus'
-import { ActionGrid, HintButton, NextButton, RetryButton, SolutionButton } from '../puzzles/PuzzleBoard'
+import { HintButton, NextButton, RetryButton, SolutionButton } from '../puzzles/PuzzleBoard'
+import { BoardShell, useSheet } from '../../ui/BoardShell'
 
 type State = 'playing' | 'wrong' | 'stepDone' | 'failed' | 'thinking'
 /** An engine score below this (centipawns, for the attacker) means a held draw is really held. */
@@ -52,6 +51,7 @@ export default function LessonPlayer() {
   const [lastMove, setLastMove] = useState<[string, string] | null>(null)
   const [practiceState, setState] = useState<State>('playing')
   const [highlights, setHighlights] = useState<Map<string, string> | undefined>()
+  const sheetApi = useSheet()
 
   const solver = step ? fenTurn(step.fen) : 'w'
 
@@ -213,8 +213,67 @@ export default function LessonPlayer() {
   /** a puzzle step finished after a miss, a hint or the solution is done, not "well done" */
   const cleanStep = pz.status === 'solved'
 
+  const stepText = localize(step.text, lang, `lessons.${lesson.id}.steps.${stepIdx}`)
+  const introText = localize(lesson.intro, lang, `lessons.${lesson.id}.intro`)
+
+  const strip = finished ? (
+    <div className="flex items-center gap-2 px-2 py-2">
+      <CheckCircle size={24} weight="fill" className="text-accent-mark shrink-0" />
+      <p className="min-w-0 truncate text-sm font-bold">{t('lessons.finished')}</p>
+    </div>
+  ) : (
+    <button className="flex w-full items-start gap-2 rounded-lg px-2 py-2 text-left hover:bg-raise" onClick={() => sheetApi.open(t('lessons.title', 'Lesson'), <div className="space-y-3"><p className="text-base font-semibold">{stepText}</p>{stepIdx === 0 && <p className="text-sm text-fg-2">{introText}</p>}{step.kind === 'practice' && <p className="text-sm text-fg-3">{t('lessons.practice')} · {t('lessons.practiceGoal', { goal: t(`lessons.goal.${step.goal}`) })}</p>}</div>)}>
+      <div className="min-w-0 flex-1">
+        <p className="line-clamp-2 text-sm font-semibold leading-snug text-fg">{stepText}</p>
+        {step.kind === 'practice' && <p className="mt-0.5 text-xs text-fg-3">{t('lessons.practice')} · {t('lessons.practiceGoal', { goal: t(`lessons.goal.${step.goal}`) })}</p>}
+      </div>
+      <span className="shrink-0 text-xs font-semibold text-accent-mark">{t('common.more', 'More')}</span>
+    </button>
+  )
+
+  const statusLine = state === 'wrong' ? t('puzzles.incorrect') : state === 'failed' ? t('lessons.failure') : state === 'stepDone' ? (step.kind === 'practice' ? t('lessons.success') : cleanStep ? t('lessons.wellDone') : t('lessons.stepDone')) : null
+  const context = (
+    <div className="flex items-center gap-2 py-1">
+      <div className="flex min-w-0 flex-1 gap-1" aria-hidden>
+        {lesson.steps.map((_, i) => (
+          <span key={i} className={`h-1.5 flex-1 rounded-full ${i < stepIdx || (i === stepIdx && (state === 'stepDone' || finished)) ? 'bg-accent' : 'bg-raise'}`} />
+        ))}
+      </div>
+      {statusLine ? <span className={`shrink-0 text-xs font-semibold ${state === 'stepDone' ? 'text-good' : 'text-bad'}`}>{statusLine}</span> : <span className="tabular shrink-0 text-xs text-fg-3">{t('lessons.step', { n: stepIdx + 1, total: lesson.steps.length })}</span>}
+    </div>
+  )
+
+  const actions = finished ? (
+    <div className="grid gap-2">
+      {nextLesson && (
+        <button className="btn btn-primary w-full" onClick={() => { setStepIdx(0); setFinished(false); nav(`/lessons/${nextLesson.id}`) }}>
+          {t('lessons.nextLesson')} <ArrowRight size={20} weight="bold" />
+        </button>
+      )}
+      <button className="btn w-full" onClick={() => nav('/lessons')}>{t('nav.learn')}</button>
+    </div>
+  ) : (
+    <div className="grid grid-cols-4 gap-2">
+      {state === 'stepDone' ? (
+        <>
+          <NextButton onClick={next}>{t('common.next')}</NextButton>
+          {line && !cleanStep ? <RetryButton className="col-span-3" onClick={() => setAttempt((a) => a + 1)} /> : <div className="col-span-3" />}
+        </>
+      ) : (
+        <>
+          <HintButton onClick={hint} disabled={state !== 'playing'} />
+          {line ? <SolutionButton pz={pz} /> : <RetryButton onClick={() => setAttempt((a) => a + 1)}>{t('common.retry')}</RetryButton>}
+          <button className="btn col-span-2" onClick={() => sheetApi.open(t('lessons.title', 'Lesson'), <div className="space-y-3"><p className="text-base font-semibold">{stepText}</p>{stepIdx === 0 && <p className="text-sm text-fg-2">{introText}</p>}<p className="text-sm text-fg-3">{t('lessons.practiceGoal', { goal: t(`lessons.goal.${(step as any).goal ?? 'mate'}`) })}</p></div>)}>{t('common.notes', 'Notes')}</button>
+        </>
+      )}
+    </div>
+  )
+
   return (
-    <BoardLayout
+    <BoardShell
+      title={localize(lesson.title, lang, `lessons.${lesson.id}.title`)}
+      back="/lessons"
+      strip={strip}
       board={
         <Board
           key={`${stepIdx}-${attempt}`}
@@ -226,78 +285,10 @@ export default function LessonPlayer() {
           onMove={boardMove}
         />
       }
-      side={
-        <Panel className="overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-line p-4">
-            <GraduationCap size={22} weight="fill" className="text-fg-2" />
-            <h1 className="min-w-0 flex-1 truncate text-lg font-extrabold">{localize(lesson.title, lang, `lessons.${lesson.id}.title`)}</h1>
-            <span className="tabular text-sm text-fg-3">{t('lessons.step', { n: stepIdx + 1, total: lesson.steps.length })}</span>
-          </div>
-          <div className="flex gap-1 px-4 pt-3" aria-hidden>
-            {lesson.steps.map((_, i) => (
-              <span key={i} className={`h-1.5 flex-1 rounded-full ${i < stepIdx || (i === stepIdx && (state === 'stepDone' || finished)) ? 'bg-accent' : 'bg-raise'}`} />
-            ))}
-          </div>
-          <div className="p-4">
-            {finished ? (
-              <div className="pop text-center">
-                <CheckCircle size={44} weight="fill" className="mx-auto text-accent-mark" />
-                <p className="mt-2 text-xl font-extrabold">{t('lessons.finished')}</p>
-                <div className="mt-4 grid gap-2">
-                  {nextLesson && (
-                    <button
-                      className="btn btn-primary btn-lg"
-                      onClick={() => {
-                        setStepIdx(0)
-                        setFinished(false)
-                        nav(`/lessons/${nextLesson.id}`)
-                      }}
-                    >
-                      {t('lessons.nextLesson')} <ArrowRight size={20} weight="bold" />
-                    </button>
-                  )}
-                  <button className="btn" onClick={() => nav('/lessons')}>
-                    {t('nav.learn')}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <>
-                {stepIdx === 0 && <p className="mb-3 max-w-[60ch] text-ui text-fg-2">{localize(lesson.intro, lang, `lessons.${lesson.id}.intro`)}</p>}
-                <p className="text-lg font-bold">{localize(step.text, lang, `lessons.${lesson.id}.steps.${stepIdx}`)}</p>
-                {step.kind === 'practice' && (
-                  <p className="mt-1 text-sm text-fg-3">
-                    {t('lessons.practice')} · {t('lessons.practiceGoal', { goal: t(`lessons.goal.${step.goal}`) })}
-                  </p>
-                )}
-                <div className="mt-4 min-h-10" role="status">
-                  {state === 'wrong' && <TrainerStatus size="sm" tone="wrong" title={t('puzzles.incorrect')} />}
-                  {state === 'stepDone' && (
-                    <TrainerStatus size="sm" tone="right" title={step.kind === 'practice' ? t('lessons.success') : cleanStep ? t('lessons.wellDone') : t('lessons.stepDone')} />
-                  )}
-                  {state === 'failed' && <TrainerStatus size="sm" tone="wrong" title={t('lessons.failure')} />}
-                </div>
-              </>
-            )}
-          </div>
-          {!finished && (
-            <ActionGrid>
-              {state === 'stepDone' ? (
-                <>
-                  <NextButton onClick={next}>{t('common.next')}</NextButton>
-                  {line && !cleanStep && <RetryButton className="col-span-2" onClick={() => setAttempt((a) => a + 1)} />}
-                </>
-              ) : (
-                <>
-                  <HintButton onClick={hint} disabled={state !== 'playing'} />
-                  {line ? <SolutionButton pz={pz} /> : <RetryButton onClick={() => setAttempt((a) => a + 1)}>{t('common.retry')}</RetryButton>}
-                  {line && <RetryButton className="col-span-2" onClick={() => setAttempt((a) => a + 1)} />}
-                </>
-              )}
-            </ActionGrid>
-          )}
-        </Panel>
-      }
+      context={context}
+      actions={actions}
+      sheet={sheetApi.sheet}
+      onSheetClose={sheetApi.close}
     />
   )
 }

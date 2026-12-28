@@ -20,14 +20,16 @@
       "title": "Mat étouffé",
       "intro": "Quand le roi est entouré de ses propres pièces, un cavalier seul peut donner mat.",
       "steps": [
-        "Le roi n’a aucune case libre. Trouvez le saut du cavalier."
+        "Le roi n’a aucune case libre. Trouvez le saut du cavalier.",
+        "Le mat étouffé complet : échec du cavalier, double échec, sacrifiez la dame en g8, puis matez avec le cavalier."
       ]
     },
     "arabian-mate": {
       "title": "Mat arabe",
       "intro": "Tour et cavalier coopèrent : le cavalier protège la tour et couvre la fuite du roi dans le coin.",
       "steps": [
-        "Amenez la tour à côté du roi. Le cavalier la protège."
+        "Amenez la tour à côté du roi. Le cavalier la protège.",
+        "Encore : montez la tour pour donner le mat arabe. Le cavalier couvre les cases de fuite."
       ]
     },
     "forks": {
@@ -51,42 +53,50 @@
       "title": "Enfilade",
       "intro": "Attaquez une pièce de valeur pour que, lorsqu’elle s’écarte, une autre pièce derrière elle sur la même ligne soit exposée.",
       "steps": [
-        "Faites échec sur la colonne du roi et la dame restera derrière lui."
+        "Faites échec sur la colonne du roi et la dame restera derrière.",
+        "Autre exemple : faites échec au roi et récupérez la tour laissée derrière."
       ]
     },
     "discovered-attack": {
       "title": "Attaque à la découverte",
       "intro": "Déplacer une pièce ouvre la ligne d’une autre derrière elle. Si la pièce déplacée attaque aussi, l’adversaire ne peut parer les deux menaces.",
       "steps": [
-        "Déplacez le fou pour découvrir l’échec de la tour et gagner la dame."
+        "Bougez le fou pour découvrir l’attaque de la tour et gagner la dame.",
+        "Bougez le cavalier pour dévoiler l’attaque de la tour sur la dame."
       ]
     },
     "kq-vs-k": {
       "title": "Roi et dame contre roi",
       "intro": "Utilisez la dame pour enfermer le roi adverse dans une zone de plus en plus petite, rapprochez votre roi et matez sur le bord. Attention au pat.",
       "steps": [
-        "Matez le roi noir."
+        "Étape 1 : construisez la boîte. Ne donnez pas des échecs au hasard. Placez votre dame à distance de cavalier du roi ennemi pour l’enfermer.",
+        "Étape 2 : réduisez la boîte. Copiez le mouvement du roi ennemi en gardant la même distance de cavalier, jusqu’au bord.",
+        "Étape 3 : figez la dame ! Ne la rapprochez pas ou le roi n’aura plus de coups légaux — ce serait pat (nulle). Approchez maintenant votre roi.",
+        "Étape 4 : votre roi est proche. Donnez l’échec final avec la dame, protégée par votre roi — échec et mat au bord."
       ]
     },
     "kr-vs-k": {
       "title": "Roi et tour contre roi",
       "intro": "La tour coupe le roi rangée après rangée. Placez votre roi en opposition et faites échec avec la tour pour le pousser vers le bord.",
       "steps": [
-        "Matez le roi noir."
+        "Votre roi couvre déjà les cases de fuite. Donnez échec et mat avec la tour sur la dernière rangée.",
+        "Même motif dans le coin : votre roi garde les cases et la tour donne mat."
       ]
     },
     "two-rooks": {
       "title": "Mat de l’escalier",
       "intro": "Deux tours donnent échec et coupent le roi à tour de rôle, comme si l’on montait un escalier jusqu’au bord.",
       "steps": [
-        "Matez avec les deux tours."
+        "Une tour coupe la rangée ; l’autre donne l’échec final au bord.",
+        "Terminez l’escalier : la tour en b6 couvre déjà les fuites, matez avec l’autre tour."
       ]
     },
     "promote-pawn": {
       "title": "Promouvoir le pion",
       "intro": "Avec votre roi sur la sixième rangée devant le pion, la victoire est assurée. Prenez l’opposition et escortez le pion jusqu’à la promotion.",
       "steps": [
-        "Promouvez le pion et gagnez la partie."
+        "Promouvez le pion et gagnez la partie. Gardez votre roi devant le pion.",
+        "Autre position : gagnez de l’espace avec votre roi et accompagnez le pion jusqu’à la promotion."
       ]
     },
     "opposition": {
@@ -333,6 +343,43 @@
     "sf-grudge": {
       "name": "Grudgefish",
       "bio": "Prenez-lui une pièce et il s’en prendra à vos pièces du même type, tant que ça ne lui coûte pas trop."
+    },
+    "arna": {
+      "bio": "Passionnée de tactique. Surprend toujours avec un coup inattendu.",
+      "says": {
+        "greet": [
+          "Ose sacrifier. La fin en vaut la peine.",
+          "Salut ! Aujourd'hui, on joue avec le feu."
+        ],
+        "win": [
+          "Le sacrifice en valait la peine !"
+        ],
+        "lose": [
+          "La prochaine fois sera la bonne."
+        ]
+      }
+    },
+    "cyp": {
+      "bio": "Joueuse expérimentée qui punit les erreurs. Forte en finales.",
+      "says": {
+        "greet": [
+          "Bonne chance. Joue avec ta tête."
+        ],
+        "win": [
+          "La finale est à moi."
+        ],
+        "lose": [
+          "Une partie difficile. J'ai appris quelque chose."
+        ]
+      }
+    },
+    "brute": {
+      "bio": "Joue à pleine force et perd 100 Elo à chaque coup.",
+      "name": "BruteFish"
+    },
+    "evasion": {
+      "bio": "Commence à 0 Elo et gagne 80 par coup, en évitant l'échec et mat.",
+      "name": "EvasionFish"
     }
   },
   "chat": {

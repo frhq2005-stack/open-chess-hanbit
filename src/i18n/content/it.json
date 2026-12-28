@@ -20,14 +20,16 @@
       "title": "Matto affogato",
       "intro": "Quando il re è circondato dai suoi stessi pezzi, un cavallo da solo può dare matto.",
       "steps": [
-        "Il re non ha case libere. Trova il salto del cavallo."
+        "Il re non ha case libere. Trova il salto del cavallo.",
+        "Il matto affogato completo: scacco di cavallo, doppio scacco, sacrifica la donna in g8, poi matto con il cavallo."
       ]
     },
     "arabian-mate": {
       "title": "Matto arabo",
       "intro": "Torre e cavallo collaborano: il cavallo protegge la torre e copre la fuga del re nell'angolo.",
       "steps": [
-        "Porta la torre accanto al re. Il cavallo la protegge."
+        "Porta la torre accanto al re. Il cavallo la protegge.",
+        "Ancora: porta la torre su per dare il matto arabo. Il cavallo copre le case di fuga."
       ]
     },
     "forks": {
@@ -51,42 +53,50 @@
       "title": "Infilata",
       "intro": "Attacca un pezzo di valore in modo che, quando si sposta, resti esposto un altro pezzo dietro di lui sulla stessa linea.",
       "steps": [
-        "Dai scacco sulla colonna del re e la donna resterà dietro."
+        "Dai scacco sulla colonna del re e la donna resterà dietro.",
+        "Altro esempio: dai scacco al re e prendi la torre rimasta dietro."
       ]
     },
     "discovered-attack": {
       "title": "Attacco di scoperta",
       "intro": "Muovere un pezzo apre la linea di un altro dietro di lui. Se anche il pezzo mosso attacca, l'avversario non può parare entrambe le minacce.",
       "steps": [
-        "Muovi l'alfiere per scoprire lo scacco della torre e vincere la donna."
+        "Muovi l’alfiere per scoprire l’attacco della torre e vincere la donna.",
+        "Muovi il cavallo per scoprire l’attacco della torre sulla donna."
       ]
     },
     "kq-vs-k": {
       "title": "Re e donna contro re",
       "intro": "Usa la donna per chiudere il re avversario in uno spazio sempre più piccolo, avvicina il tuo re e dai matto sul bordo. Attento allo stallo.",
       "steps": [
-        "Dai scacco matto al re nero."
+        "Passo 1: costruisci la scatola. Non inseguire con scacchi a caso. Metti la donna a salto di cavallo dal re nemico per rinchiuderlo.",
+        "Passo 2: restringi la scatola. Copia la mossa del re nemico mantenendo la stessa distanza di cavallo, fino al bordo.",
+        "Passo 3: ferma la donna! Non avvicinarla o il re non avrà mosse legali — sarebbe stallo (patta). Ora avvicina il tuo re.",
+        "Passo 4: il tuo re è vicino. Dai lo scacco finale con la donna, protetta dal re — scacco matto sul bordo."
       ]
     },
     "kr-vs-k": {
       "title": "Re e torre contro re",
       "intro": "La torre taglia il re traversa dopo traversa. Metti il tuo re in opposizione e dai scacco con la torre per spingerlo verso il bordo.",
       "steps": [
-        "Dai scacco matto al re nero."
+        "Il tuo re copre già le case di fuga. Dai scacco matto con la torre sull’ultima traversa.",
+        "Stesso schema nell’angolo: il re difende le case e la torre dà matto."
       ]
     },
     "two-rooks": {
       "title": "Matto a scala",
       "intro": "Due torri danno scacco e tagliano il re a turno, come se salissero una scala fino al bordo.",
       "steps": [
-        "Dai matto con le due torri."
+        "Una torre taglia la traversa; l’altra dà lo scacco finale sul bordo.",
+        "Completa la scala: la torre in b6 copre già le fughe, dai matto con l’altra torre."
       ]
     },
     "promote-pawn": {
       "title": "Promuovi il pedone",
       "intro": "Con il tuo re sulla sesta traversa davanti al pedone, la vittoria è assicurata. Prendi l'opposizione e accompagna il pedone fino alla promozione.",
       "steps": [
-        "Promuovi il pedone e vinci la partita."
+        "Promuovi il pedone e vinci la partita. Tieni il re davanti al pedone.",
+        "Altra posizione: guadagna spazio con il re e accompagna il pedone alla promozione."
       ]
     },
     "opposition": {
@@ -333,6 +343,43 @@
     "sf-grudge": {
       "name": "Grudgefish",
       "bio": "Se gli catturi un pezzo, punterà ai tuoi pezzi dello stesso tipo, purché non gli costi troppo."
+    },
+    "arna": {
+      "bio": "Appassionata di tattica. Sorprende sempre con la mossa inattesa.",
+      "says": {
+        "greet": [
+          "Osa sacrificare. Ne vale la pena.",
+          "Ciao! Oggi giochiamo col fuoco."
+        ],
+        "win": [
+          "Il sacrificio è valso la pena!"
+        ],
+        "lose": [
+          "Andrà meglio la prossima volta."
+        ]
+      }
+    },
+    "cyp": {
+      "bio": "Giocatrice esperta che punisce gli errori. Forte nei finali.",
+      "says": {
+        "greet": [
+          "Buona fortuna. Gioca con la testa."
+        ],
+        "win": [
+          "Il finale è mio."
+        ],
+        "lose": [
+          "Partita difficile. Ho imparato qualcosa."
+        ]
+      }
+    },
+    "brute": {
+      "bio": "Gioca alla massima forza e perde 100 Elo a ogni mossa.",
+      "name": "BruteFish"
+    },
+    "evasion": {
+      "bio": "Inizia a 0 Elo e guadagna 80 per mossa, evitando lo scacco matto.",
+      "name": "EvasionFish"
     }
   },
   "chat": {

@@ -7375,5 +7375,14 @@
       "bestScore": 38
     }
   ],
-  "ecoName": "Catalan Opening"
+  "ecoName": "Catalan Opening",
+  "middlegamePlan": {
+    "goal": "White should finish development, castle, and place pieces toward the center in Catalan Opening.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push d4 or e4 when your pieces are ready to open the center."
+  },
+  "stats": {
+    "positions": 539,
+    "moves": 539
+  }
 }

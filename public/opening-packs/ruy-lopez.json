@@ -5594,5 +5594,14 @@
       "bestScore": 32
     }
   ],
-  "ecoName": "Ruy Lopez"
+  "ecoName": "Ruy Lopez",
+  "middlegamePlan": {
+    "goal": "Pressure e5 and the center slowly, then improve pieces before opening the position.",
+    "watchFor": "Watch for ...Na5 hitting your bishop and ...Nxe4 tactics in the center.",
+    "pawnBreak": "Push d4 or c3+d4 to challenge the center when your pieces are ready."
+  },
+  "stats": {
+    "positions": 315,
+    "moves": 315
+  }
 }

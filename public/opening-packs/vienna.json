@@ -4555,5 +4555,14 @@
       "bestScore": 26
     }
   ],
-  "ecoName": "Vienna Game"
+  "ecoName": "Vienna Game",
+  "middlegamePlan": {
+    "goal": "White should finish development, castle, and place pieces toward the center in Vienna Game.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push d4 or e4 when your pieces are ready to open the center."
+  },
+  "stats": {
+    "positions": 372,
+    "moves": 372
+  }
 }

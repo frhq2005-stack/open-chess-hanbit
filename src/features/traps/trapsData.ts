@@ -2,6 +2,8 @@ import { Chess } from 'chess.js'
 
 export type TrapSide = 'w' | 'b'
 
+export type TrapStyle = 'solid' | 'balanced' | 'positional' | 'sharp' | 'aggressive'
+
 export interface Trap {
   id: string
   name: string
@@ -21,6 +23,9 @@ export interface Trap {
   refutation: string
   patterns: string[]
   popularity: number
+  style?: TrapStyle
+  riskScore?: number
+  beginnerFit?: boolean
 }
 
 export interface TrapGroup {

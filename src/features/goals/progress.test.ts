@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { GameRow, PuzzleAttemptRow } from '../../db/db'
 import { GOALS, goalProgress } from './progress'
 
@@ -9,6 +9,14 @@ const game = (id: string, date = at(0), more: Partial<GameRow> = {}): GameRow =>
 const badge = (p: ReturnType<typeof goalProgress>, id: string) => p.badges.find((b) => b.id === id)
 
 describe('daily goals', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 2, 30, 12, 0, 0))
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('need only the date, result and source of a game, as the database hands them over', () => {
     const slim = [{ id: 'g', date: at(0), result: '1-0' as const, source: 'bot' as const }, { id: 'gone', date: at(0), result: '1-0' as const, source: 'bot' as const, deleted: true }]
     expect(goalProgress([], slim, []).today.counts.games).toBe(1)
@@ -34,14 +42,14 @@ describe('daily goals', () => {
       attempt('c'),
     ]
     const p = goalProgress(rows, [], [])
-    expect(p.today.counts).toEqual({ puzzles: GOALS.puzzles, mistakes: GOALS.mistakes, games: 0 })
+    expect(p.today.counts).toEqual({ puzzles: GOALS.puzzles, mistakes: GOALS.mistakes, games: 0, lessons: 0 })
     expect(p.today.met).toBe(2)
   })
 
   it('count a finished bot game, and nothing deleted, unfinished, of another kind or still to come', () => {
     const games = [game('deleted', at(0), { deleted: true }), game('unfinished', at(0), { result: '*' }), game('local', at(0), { source: 'local' }), game('future', at(1)), game('real')]
     const p = goalProgress([attempt('deleted', at(0), { deleted: true }), attempt('future', at(1)), attempt('undated', NaN)], games, [])
-    expect(p.today.counts).toEqual({ puzzles: 0, mistakes: 0, games: 1 })
+    expect(p.today.counts).toEqual({ puzzles: 0, mistakes: 0, games: 1, lessons: 0 })
     expect(p.today.met).toBe(1)
     expect(badge(p, 'firstGame')).toMatchObject({ have: 1, need: 1, earned: true })
   })
@@ -66,20 +74,15 @@ describe('daily goals', () => {
   })
 
   it('count a streak across a month end and a clock change', () => {
-    const old = process.env.TZ
-    process.env.TZ = 'Europe/Madrid'
-    try {
-      // the clocks go forward on March 29, 2026; the run goes on into April
-      const day = (d: number) => new Date(2026, 2, d, 10).getTime()
-      const rows = [27, 28, 29, 30, 31, 32, 33].map((d) => attempt(`p${d}`, day(d)))
-      const p = goalProgress(rows, [], [])
-      expect(p.streak).toBe(7)
-      expect(p.longestStreak).toBe(7)
-      expect(badge(p, 'streak7')?.earned).toBe(true)
-    } finally {
-      if (old === undefined) delete process.env.TZ
-      else process.env.TZ = old
-    }
+    // Pin "now" to after the run so all days are in the past; dates cross month end.
+    vi.setSystemTime(new Date(2026, 3, 3, 12, 0, 0)) // 2026-04-03 local
+    // the clocks go forward on March 29, 2026; the run goes on into April
+    const day = (d: number) => new Date(2026, 2, d, 10).getTime()
+    const rows = [27, 28, 29, 30, 31, 32, 33].map((d) => attempt(`p${d}`, day(d)))
+    const p = goalProgress(rows, [], [])
+    expect(p.streak).toBe(7)
+    expect(p.longestStreak).toBe(7)
+    expect(badge(p, 'streak7')?.earned).toBe(true)
   })
 
   it('cap what a badge shows at what it needs', () => {

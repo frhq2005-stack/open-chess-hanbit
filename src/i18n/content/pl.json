@@ -20,14 +20,16 @@
       "title": "Mat zduszony",
       "intro": "Gdy król jest otoczony własnymi figurami, sam skoczek może dać mata.",
       "steps": [
-        "Król nie ma wolnych pól. Znajdź skok skoczka."
+        "Król nie ma wolnych pól. Znajdź skok skoczka.",
+        "Pełny mat Beniowskiego: szach skoczkiem, podwójny szach, poświęć hetmana na g8, potem mat skoczkiem."
       ]
     },
     "arabian-mate": {
       "title": "Mat arabski",
       "intro": "Wieża i skoczek współpracują: skoczek broni wieży i odbiera królowi drogę ucieczki w rogu.",
       "steps": [
-        "Ustaw wieżę obok króla. Skoczek jej broni."
+        "Postaw wieżę obok króla. Skoczek ją chroni.",
+        "Jeszcze raz: wjedź wieżą, aby dać mata arabskiego. Skoczek blokuje ucieczki."
       ]
     },
     "forks": {
@@ -51,42 +53,50 @@
       "title": "Atak przez odsłonięcie",
       "intro": "Zaatakuj cenną figurę tak, aby po jej odejściu odsłonić inną figurę stojącą za nią na tej samej linii.",
       "steps": [
-        "Daj szacha na linii króla, a stojący za nim hetman zostanie odsłonięty."
+        "Daj szacha na linii króla, a hetman zostanie z tyłu.",
+        "Inny przykład: daj szacha królowi i zabierz wieżę stojącą za nim."
       ]
     },
     "discovered-attack": {
       "title": "Atak z odsłony",
       "intro": "Ruch jednej figury otwiera linię innej, stojącej za nią. Jeśli poruszona figura również atakuje, przeciwnik nie może odeprzeć obu gróźb.",
       "steps": [
-        "Przesuń gońca, aby odsłonić szacha wieżą i zdobyć hetmana."
+        "Rusz gońcem, aby odsłonić atak wieży i wygrać hetmana.",
+        "Rusz skoczkiem, aby odsłonić atak wieży na hetmana."
       ]
     },
     "kq-vs-k": {
       "title": "Król i hetman przeciwko królowi",
       "intro": "Hetmanem ograniczaj przestrzeń przeciwnika, zbliż swojego króla i daj mata na brzegu szachownicy. Uważaj na pat.",
       "steps": [
-        "Daj mata czarnemu królowi."
+        "Krok 1: zbuduj pudełko. Nie goń za szachami na oślep. Postaw hetmana w odległości skoczka od króla, aby go zamknąć.",
+        "Krok 2: zmniejszaj pudełko. Naśladuj ruchy króla, utrzymując tę samą odległość skoczka, aż do brzegu.",
+        "Krok 3: zatrzymaj hetmana! Nie zbliżaj go bardziej, bo król nie będzie miał ruchów — to pat (remis). Teraz przyprowadź swojego króla.",
+        "Krok 4: twój król jest blisko. Daj ostatniego szacha hetmanem pod osłoną króla — mat na brzegu."
       ]
     },
     "kr-vs-k": {
       "title": "Król i wieża przeciwko królowi",
       "intro": "Wieża odcina króla kolejnymi liniami. Ustaw swojego króla w opozycji i szachuj wieżą, aby zepchnąć przeciwnika do brzegu.",
       "steps": [
-        "Daj mata czarnemu królowi."
+        "Twój król już blokuje pola ucieczki. Daj mata wieżą na ostatniej linii.",
+        "Ten sam wzór w rogu: król pilnuje pól, a wieża daje mata."
       ]
     },
     "two-rooks": {
       "title": "Mat schodkowy",
       "intro": "Dwie wieże na zmianę szachują i odcinają króla, jakby wspinały się po schodach do brzegu szachownicy.",
       "steps": [
-        "Daj mata dwiema wieżami."
+        "Jedna wieża odcina linię, druga daje ostatniego szacha na brzegu.",
+        "Dokończ drabinkę: wieża na b6 już blokuje ucieczki, daj mata drugą wieżą."
       ]
     },
     "promote-pawn": {
       "title": "Promocja piona",
       "intro": "Gdy Twój król stoi na szóstej linii przed pionem, wygrana jest pewna. Zdobądź opozycję i eskortuj piona do pola promocji.",
       "steps": [
-        "Promuj piona i wygraj partię."
+        "Promuj piona i wygraj partię. Trzymaj króla przed pionem.",
+        "Inna pozycja: zdobądź przestrzeń królem i przeprowadź piona do promocji."
       ]
     },
     "opposition": {
@@ -333,6 +343,43 @@
     "sf-grudge": {
       "name": "Grudgefish",
       "bio": "Jeśli zbijesz jego figurę, będzie atakował Twoje figury tego samego typu, o ile nie będzie go to zbyt wiele kosztować."
+    },
+    "arna": {
+      "bio": "Miłośniczka taktyki. Zawsze zaskakuje nieoczekiwanym ruchem.",
+      "says": {
+        "greet": [
+          "Odważ się poświęcić. Finał jest tego wart.",
+          "Cześć! Dziś gramy ostro."
+        ],
+        "win": [
+          "Poświęcenie się opłaciło!"
+        ],
+        "lose": [
+          "Następnym razem będzie lepiej."
+        ]
+      }
+    },
+    "cyp": {
+      "bio": "Doświadczona zawodniczka, która karze błędy. Silna w końcówkach.",
+      "says": {
+        "greet": [
+          "Powodzenia. Graj z głową."
+        ],
+        "win": [
+          "Końcówka jest moja."
+        ],
+        "lose": [
+          "Trudna partia. Czegoś się nauczyłam."
+        ]
+      }
+    },
+    "brute": {
+      "bio": "Gra pełną siłą i traci 100 Elo przy każdym ruchu.",
+      "name": "BruteFish"
+    },
+    "evasion": {
+      "bio": "Zaczyna od 0 Elo i zyskuje 80 za ruch, unikając mata.",
+      "name": "EvasionFish"
     }
   },
   "chat": {

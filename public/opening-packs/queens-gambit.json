@@ -5830,5 +5830,14 @@
       "bestScore": 33
     }
   ],
-  "ecoName": "Queen's Gambit"
+  "ecoName": "Queen's Gambit",
+  "middlegamePlan": {
+    "goal": "Use the space advantage to develop pieces and press on the queenside or center.",
+    "watchFor": "Watch for ...c5 or ...e5 breaks that free Black’s pieces.",
+    "pawnBreak": "Push e4 (or a4 on the queenside) to claim more space and open files."
+  },
+  "stats": {
+    "positions": 307,
+    "moves": 307
+  }
 }

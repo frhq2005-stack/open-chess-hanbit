@@ -3019,5 +3019,14 @@
       "bestScore": 39
     }
   ],
-  "ecoName": "Italian Game"
+  "ecoName": "Italian Game",
+  "middlegamePlan": {
+    "goal": "Develop quickly, castle, and pressure f7/d5 with pieces before pushing pawns.",
+    "watchFor": "Watch for ...Ng4 or ...Nxe4 tricks and defend f2/f7.",
+    "pawnBreak": "Push d4 when ready to open the center for your pieces."
+  },
+  "stats": {
+    "positions": 235,
+    "moves": 235
+  }
 }

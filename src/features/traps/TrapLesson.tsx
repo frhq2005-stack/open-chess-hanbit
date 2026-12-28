@@ -3,14 +3,14 @@ import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
-import { LessonLayout } from '../../ui/LessonLayout'
+import { BoardShell, useSheet } from '../../ui/BoardShell'
 import { play, playMoveSound } from '../../chess/sounds'
 import { uciArrow } from '../../board/shapes'
 import { loadTraps, type Trap } from './trapsData'
-import { buildTrapLesson } from './trapCourse'
+import { buildTrapLesson, trapUserColor, type TrapLessonMode } from './trapCourse'
 import { recordSrsResult } from '../../srs/scheduler'
 
-type Mode = 'learn' | 'practice'
+type StepMode = 'learn' | 'practice'
 
 interface Step {
   san: string
@@ -38,12 +38,12 @@ function sameMove(uci: string, step: Step) {
   return uci === step.uci || uci.slice(0, 4) === step.uci.slice(0, 4)
 }
 
-function MascotBubble({ text, label }: { text: string; label: string }) {
+function MascotBubble({ text, label, tone = 'normal' }: { text: string; label: string; tone?: 'normal' | 'warn' }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-line bg-panel p-3 shadow-sm">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-xl text-bg" aria-hidden>♞</div>
+    <div className={`flex items-start gap-3 rounded-xl border p-3 shadow-sm ${tone === 'warn' ? 'border-danger/40 bg-danger/5' : 'border-line bg-panel'}`}>
+      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl ${tone === 'warn' ? 'bg-danger/20 text-danger' : 'bg-accent text-bg'}`} aria-hidden>♞</div>
       <div className="min-w-0">
-        <div className="text-[11px] font-bold uppercase tracking-wide text-accent-mark">{label}</div>
+        <div className={`text-[11px] font-bold uppercase tracking-wide ${tone === 'warn' ? 'text-danger' : 'text-accent-mark'}`}>{label}</div>
         <p className="mt-0.5 text-[15px] font-medium leading-snug text-fg">{text}</p>
       </div>
     </div>
@@ -55,13 +55,14 @@ export default function TrapLesson() {
   const { t } = useTranslation()
   const [trap, setTrap] = useState<Trap | null>(null)
   const [all, setAll] = useState<Trap[] | null>(null)
-  const [mode, setMode] = useState<Mode>('learn')
-  const [showRefutation, setShowRefutation] = useState(false)
+  const [lessonMode, setLessonMode] = useState<TrapLessonMode>('refute')
+  const [stepMode] = useState<StepMode>('learn')
   const [stepIdx, setStepIdx] = useState(0)
   const [wrong, setWrong] = useState<string | null>(null)
   const [done, setDone] = useState(false)
   const recorded = useRef(false)
   const timer = useRef<number | null>(null)
+  const sheetApi = useSheet()
 
   useEffect(() => {
     loadTraps().then((list) => {
@@ -71,22 +72,27 @@ export default function TrapLesson() {
   }, [trapId])
 
   const lesson = useMemo(() => (trap ? buildTrapLesson(trap) : null), [trap])
-  const sans = useMemo(() => (showRefutation && lesson?.refutation.length ? lesson.refutation : (lesson?.moves ?? [])), [showRefutation, lesson])
+  const sans = useMemo(() => {
+    if (!lesson) return []
+    if (lessonMode === 'refute') return lesson.refutation.length ? lesson.refutation : lesson.moves
+    return lesson.moves
+  }, [lessonMode, lesson])
   const steps = useMemo(() => buildSteps(sans), [sans])
 
-  const practiceSide = trap?.side ?? 'w'
+  const userColor = trap ? trapUserColor(trap, lessonMode) : 'w'
+  const orientation = userColor
   const step = steps[stepIdx]
   const prevStep = steps[stepIdx - 1]
 
   const clearTimer = () => { if (timer.current) { window.clearTimeout(timer.current); timer.current = null } }
   useEffect(() => () => clearTimer(), [])
-  useEffect(() => { recorded.current=false; setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [mode, showRefutation, trapId])
+  useEffect(() => { recorded.current=false; setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [stepMode, lessonMode, trapId])
 
   useEffect(() => {
     clearTimer()
     if (done || !step) return
-    if (step.color === practiceSide) return
-    const delay = mode === 'learn' ? 650 : 450
+    if (step.color === userColor) return
+    const delay = stepMode === 'learn' ? 650 : 450
     timer.current = window.setTimeout(() => {
       const g = new Chess(step.fenBefore)
       const m = g.move(step.san)
@@ -95,10 +101,10 @@ export default function TrapLesson() {
       else setStepIdx((i) => i + 1)
     }, delay)
     return clearTimer
-  }, [stepIdx, mode, done, step, practiceSide, steps.length])
+  }, [stepIdx, stepMode, done, step, userColor, steps.length, trap?.id])
 
   const onMove = useCallback((from: string, to: string, promotion?: string) => {
-    if (!step || step.color !== practiceSide || done) return
+    if (!step || step.color !== userColor || done) return
     const uci = from + to + (promotion ?? '')
     const g = new Chess(step.fenBefore)
     let m
@@ -113,79 +119,82 @@ export default function TrapLesson() {
       return
     }
     play('wrong')
-    if (mode === 'practice') void recordSrsResult('trap', `${trap?.id ?? 'trap'}:${stepIdx}:${step.uci}`, false).catch(() => {})
-    setWrong(mode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
-  }, [step, practiceSide, done, stepIdx, steps.length, mode, t])
+    if (stepMode === 'practice') void recordSrsResult('trap', `${trap?.id ?? 'trap'}:${stepIdx}:${step.uci}`, false).catch(() => {})
+    setWrong(stepMode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
+  }, [step, userColor, done, stepIdx, steps.length, stepMode, t, trap?.id])
 
   const [spotlightOff, setSpotlightOff] = useState(false)
-  useEffect(() => { setSpotlightOff(false) }, [stepIdx, mode, showRefutation, trapId])
+  useEffect(() => { setSpotlightOff(false) }, [stepIdx, stepMode, lessonMode, trapId])
 
   if (!all) return <div className="p-4 text-sm text-fg-2">{t('common.loading', 'Loading...')}</div>
   if (!trap || !lesson) return <div className="p-4 text-sm text-fg-2">{t('traps.notFound')}</div>
 
   const fen = done && step ? step.fenAfter : step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen())
   const lastMove = done && step ? [step.uci.slice(0, 2), step.uci.slice(2, 4)] as [string, string] : prevStep ? [prevStep.uci.slice(0, 2), prevStep.uci.slice(2, 4)] as [string, string] : null
-  const isUserTurn = !!step && step.color === practiceSide && !done
-  const showArrow = mode === 'learn' && !!step && !done
+  const isUserTurn = !!step && step.color === userColor && !done
+  const showArrow = stepMode === 'learn' && !!step && !done
   const shapes = showArrow && step ? [uciArrow(step.uci, 'green')] : []
-  const spotlightSquares = !spotlightOff && mode === 'learn' && step ? [step.uci.slice(0, 2), step.uci.slice(2, 4)] : null
+  const highlightSquares = !spotlightOff && stepMode === 'learn' && step ? [step.uci.slice(0, 2), step.uci.slice(2, 4)] : []
 
-  // explanation: use real trap data (why/refutation) at meaningful moments
-  const isCritical = trap.criticalPly === stepIdx + 1
+  const criticalPly = trap.criticalPly ?? -1
+  const isCritical = criticalPly === stepIdx + 1
+  const refuteWarning = lessonMode === 'refute' && !done && isCritical
+    ? t('traps.refuteWarning', "Watch out! They're trying a trap here—find the safe reply.")
+    : null
+
   const explanation = done
-    ? (showRefutation ? (trap.refutation || t('traps.refutationDone', 'Refutation complete.')) : (trap.why || t('lessons.completed', 'Trap complete!')))
+    ? (lessonMode === 'refute' ? (trap.refutation || t('traps.refutationDone', 'Refutation complete.')) : (trap.why || t('lessons.completed', 'Trap complete!')))
     : !step
       ? t('common.loading', 'Loading...')
       : isUserTurn
-        ? (mode === 'learn'
-            ? (isCritical ? trap.why : (showRefutation ? t('traps.findRefutation', 'Play the refutation move.') : t('traps.playTrapMove', 'Play the trap move shown.')))
-            : (showRefutation ? t('traps.findRefutation', 'Find the refutation.') : t('traps.findTrapMove', 'Find the next move.')))
-        : (mode === 'learn'
-            ? (isCritical ? trap.why : (showRefutation ? t('traps.opponentContinues', 'Opponent continues...') : t('traps.opponentFalls', 'Opponent plays into the trap...')))
-            : t('openings.opponentMove', 'Opponent plays...'))
+        ? (lessonMode === 'refute'
+            ? (isCritical ? t('traps.findRefutation', 'Play the refutation move.') : t('traps.playSafeMove', 'Play the safe move shown.'))
+            : (stepMode === 'learn' ? (isCritical ? trap.why : t('traps.playTrapMove', 'Play the trap move shown.')) : t('traps.findTrapMove', 'Find the next move.')))
+        : (lessonMode === 'refute'
+            ? t('traps.opponentTrapAttempt', 'Opponent tries the trap idea...')
+            : (stepMode === 'learn' ? (isCritical ? trap.why : t('traps.opponentFalls', 'Opponent plays into the trap...')) : t('openings.opponentMove', 'Opponent plays...')))
 
   const restart = () => { clearTimer(); setStepIdx(0); setWrong(null); setDone(false) }
 
-  const comment = (
-    <div className="grid gap-2">
-      <MascotBubble text={explanation} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
-      {wrong && <p className="text-sm font-semibold text-bad">{wrong}</p>}
-      {!showRefutation && !isCritical && !done && trap.why && (
-        <p className="text-xs leading-relaxed text-fg-3">{trap.why}</p>
-      )}
+  const strip = (
+    <div className="grid gap-2 px-2 py-1">
+      <div className="flex items-center gap-2">
+        <span className="min-w-0 flex-1 truncate text-xs font-bold text-fg-2">{trap.name}</span>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${userColor==='w' ? 'bg-raise border border-line text-fg' : 'bg-fg text-bg'}`}>{userColor === 'w' ? t('common.white') : t('common.black')} · {lessonMode === 'refute' ? t('traps.youDefend', 'You defend') : t('traps.youAttack', 'You set trap')}</span>
+      </div>
+      {refuteWarning && <div className="rounded-lg border border-danger/40 bg-danger/5 px-3 py-2 text-sm font-semibold text-danger">{refuteWarning}</div>}
+      <MascotBubble text={explanation} label={lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('lessons.lesson', 'Learn')} tone={refuteWarning ? 'warn' : 'normal'} />
+      {lessonMode === 'refute' && !done && trap.why && <p className="text-xs leading-relaxed text-fg-3 line-clamp-2">{trap.why}</p>}
+    </div>
+  )
+
+  const context = (
+    <div className="flex items-center gap-2 px-2 py-1 text-xs text-fg-3">
+      <span className="min-w-0 flex-1 truncate">{done ? t('lessons.completed', 'Done') : t('lessons.step', { n: Math.min(stepIdx + 1, steps.length), total: steps.length })}</span>
+      {wrong && <span className="shrink-0 font-semibold text-bad">{wrong}</span>}
     </div>
   )
 
   const actions = (
-    <div className="flex flex-wrap gap-2">
-      <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
-      <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
-      <button className="btn" onClick={restart}>{t('common.reset', 'Restart')}</button>
-      {lesson.refutation.length > 0 && (
-        <button className={`btn ${showRefutation ? 'btn-primary' : ''}`} onClick={() => setShowRefutation((v) => !v)}>{t('traps.refutation', 'Refutation')}</button>
-      )}
-      {done && <button className="btn btn-primary" onClick={restart}>{t('common.again', 'Again')}</button>}
+    <div className="grid grid-cols-4 gap-2">
+      <button className="btn" onClick={restart}>{t('common.retry', 'Retry')}</button>
+      <button className={`btn ${lessonMode === 'refute' ? 'btn-primary' : ''}`} onClick={() => setLessonMode('refute')}>{t('traps.refute', 'Refute')}</button>
+      <button className={`btn ${lessonMode === 'learn_trap' ? 'btn-primary' : ''}`} onClick={() => setLessonMode('learn_trap')}>{t('traps.learnTrap', 'Learn')}</button>
+      <button className="btn" onClick={() => sheetApi.open(t('traps.whyTitle', 'Why this works'), <div className="space-y-3 text-sm text-fg-2"><p className="font-semibold text-fg">{trap.name}</p><p>{trap.why}</p>{trap.refutation && <><p className="font-semibold text-fg">{t('traps.refutation', 'Refutation')}</p><p>{trap.refutation}</p></>}<p className="text-xs text-fg-3">{t('traps.yourSide', 'Your side')}: {userColor === 'w' ? t('common.white') : t('common.black')} ({lessonMode === 'refute' ? t('traps.defendingSide', 'defending side') : t('traps.settingTrap', 'setting the trap')})</p></div>)}>{t('common.notes', 'Notes')}</button>
     </div>
   )
 
   return (
-    <LessonLayout
-      title={trap.name}
-      back="/traps"
-      board={<Board fen={fen} orientation={trap.side === 'w' ? 'w' : 'b'} lastMove={lastMove} movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} shapes={shapes} spotlight={spotlightSquares} onSpotlightDismiss={() => setSpotlightOff(true)} />}
-      meta={
-        <div className="grid gap-1">
-          <div className="flex items-center justify-between gap-2 text-xs text-fg-3">
-            <span>{trap.opening} · {trap.side === 'w' ? t('common.white') : t('common.black')}</span>
-            <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-raise-2">
-            <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
-          </div>
-        </div>
-      }
-      comment={comment}
+    <BoardShell
+      title={trap.opening}
+      back="/openings"
+      strip={strip}
+      board={<Board fen={fen} orientation={orientation === 'w' ? 'white' : 'black'} lastMove={lastMove} shapes={shapes} highlights={highlightSquares.length ? new Map(highlightSquares.map(sq => [sq, 'rgba(255,200,0,0.35)'])) : undefined} movable={isUserTurn ? (userColor === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} />}
+      context={context}
       actions={actions}
-    />
+      sheet={sheetApi.sheet}
+      onSheetClose={sheetApi.close}
+    >
+    </BoardShell>
   )
 }

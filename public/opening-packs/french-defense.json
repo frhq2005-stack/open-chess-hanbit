@@ -1168,5 +1168,14 @@
     }
   ],
   "traps": [],
-  "ecoName": "French Defense"
+  "ecoName": "French Defense",
+  "middlegamePlan": {
+    "goal": "Challenge White’s d4 pawn chain and activate pieces around the locked center.",
+    "watchFor": "Watch for White’s kingside attack with f4-f5 and piece pressure on e6.",
+    "pawnBreak": "Push ...c5 (and sometimes ...f6) to break open White’s pawn chain."
+  },
+  "stats": {
+    "positions": 153,
+    "moves": 153
+  }
 }

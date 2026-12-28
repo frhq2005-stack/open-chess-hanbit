@@ -19,6 +19,8 @@ export interface PackStats {
   traps: number
 }
 
+export type OpeningStyle = 'solid' | 'balanced' | 'positional' | 'sharp' | 'aggressive'
+
 export interface PackEntry {
   id: string
   name: string
@@ -33,6 +35,10 @@ export interface PackEntry {
   updated: string
   summary: LocalizedText
   stats: PackStats
+  style?: OpeningStyle
+  riskScore?: number
+  beginnerFit?: boolean
+  side?: 'white' | 'black'
 }
 
 export interface MoveCount {

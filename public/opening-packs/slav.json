@@ -5004,5 +5004,14 @@
       "bestScore": 34
     }
   ],
-  "ecoName": "Slav Defense"
+  "ecoName": "Slav Defense",
+  "middlegamePlan": {
+    "goal": "Black should finish development, castle, and place pieces toward the center in Slav Defence.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push ...d5 or ...c5 to challenge the center when your pieces are ready."
+  },
+  "stats": {
+    "positions": 257,
+    "moves": 257
+  }
 }
