@@ -9,6 +9,7 @@ import { useSettings } from '../../settings'
 
 import { play, playMoveSound } from '../../chess/sounds'
 import { uciArrow } from '../../board/shapes'
+import { recordSrsResult } from '../../srs/scheduler'
 
 type Mode = 'learn' | 'practice'
 
@@ -87,6 +88,7 @@ export function CourseSession({
   const [stepIdx, setStepIdx] = useState(0)
   const [wrong, setWrong] = useState<string | null>(null)
   const [done, setDone] = useState(false)
+  const recorded = useRef(false)
   const timer = useRef<number | null>(null)
 
   const chapters = pack.chapters ?? []
@@ -101,7 +103,7 @@ export function CourseSession({
   const clearTimer = () => { if (timer.current) { window.clearTimeout(timer.current); timer.current = null } }
 
   useEffect(() => () => clearTimer(), [])
-  useEffect(() => { setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [chapterIdx, mode])
+  useEffect(() => { recorded.current=false; setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [chapterIdx, mode])
 
   // auto-play opponent moves at the start / after user's correct move
   useEffect(() => {
@@ -115,7 +117,7 @@ export function CourseSession({
       const g = new Chess(step.fenBefore)
       const m = g.move(step.san)
       if (m) playMoveSound(m)
-      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct') }
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}`, true).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
     }, delay)
     return clearTimer
@@ -147,7 +149,7 @@ export function CourseSession({
     if (sameMove(uci, step)) {
       playMoveSound(m)
       setWrong(null)
-      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct') }
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}`, true).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
       return
     }

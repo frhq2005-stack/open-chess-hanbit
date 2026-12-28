@@ -8,6 +8,7 @@ import { play, playMoveSound } from '../../chess/sounds'
 import { uciArrow } from '../../board/shapes'
 import { loadTraps, type Trap } from './trapsData'
 import { buildTrapLesson } from './trapCourse'
+import { recordSrsResult } from '../../srs/scheduler'
 
 type Mode = 'learn' | 'practice'
 
@@ -59,6 +60,7 @@ export default function TrapLesson() {
   const [stepIdx, setStepIdx] = useState(0)
   const [wrong, setWrong] = useState<string | null>(null)
   const [done, setDone] = useState(false)
+  const recorded = useRef(false)
   const timer = useRef<number | null>(null)
 
   useEffect(() => {
@@ -78,7 +80,7 @@ export default function TrapLesson() {
 
   const clearTimer = () => { if (timer.current) { window.clearTimeout(timer.current); timer.current = null } }
   useEffect(() => () => clearTimer(), [])
-  useEffect(() => { setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [mode, showRefutation, trapId])
+  useEffect(() => { recorded.current=false; setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [mode, showRefutation, trapId])
 
   useEffect(() => {
     clearTimer()
@@ -89,7 +91,7 @@ export default function TrapLesson() {
       const g = new Chess(step.fenBefore)
       const m = g.move(step.san)
       if (m) playMoveSound(m)
-      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct') }
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('trap', trap?.id ?? 'trap', true).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
     }, delay)
     return clearTimer
@@ -105,7 +107,7 @@ export default function TrapLesson() {
     if (sameMove(uci, step)) {
       playMoveSound(m)
       setWrong(null)
-      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct') }
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('trap', trap?.id ?? 'trap', true).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
       return
     }
