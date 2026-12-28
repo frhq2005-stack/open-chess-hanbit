@@ -61,7 +61,10 @@
     "goHome": "返回首页",
     "errorTitle": "出了点问题",
     "errorBody": "此页面出现错误。重新加载通常可以解决；你的对局和进度都已保存。",
-    "reload": "重新加载"
+    "reload": "重新加载",
+    "all": "All",
+    "noResults": "No results",
+    "reset": "Reset"
   },
   "home": {
     "greeting": "今天练什么？",
@@ -491,7 +494,8 @@
     "playShown": "走出箭头所示的着法以继续。",
     "source": "统计来源",
     "searchLabel": "开局名称或 ECO 代码",
-    "searchExample": "Sicilian, Italian, B20…"
+    "searchExample": "Sicilian, Italian, B20…",
+    "exploring": "Exploring — reset to return to the line."
   },
   "lessons": {
     "endgames": "残局",
@@ -743,7 +747,9 @@
     "source": "GitHub 上的源代码",
     "showToken": "显示令牌",
     "hideToken": "隐藏令牌",
-    "backupSub": "在个人资料页将数据导出为文件，或恢复备份"
+    "backupSub": "在个人资料页将数据导出为文件，或恢复备份",
+    "autoSync": "Auto-sync linked accounts",
+    "autoSyncHint": "Check Chess.com/Lichess for new games every 6 hours."
   },
   "training": {
     "title": "你的薄弱环节",
@@ -1019,7 +1025,8 @@
     "goal": {
       "puzzles": "解出 {{n}} 道不同的谜题",
       "mistakes": "解出 {{n}} 道来自你自己失误的谜题",
-      "games": "下完一盘对机器人的棋"
+      "games": "下完一盘对机器人的棋",
+      "lessons": "完成 {{n}} 个课程"
     },
     "badge": {
       "firstPuzzle": "解出第一道谜题",
@@ -1288,7 +1295,10 @@
     "search": "Search traps...",
     "count": "{{count}} traps",
     "notFound": "Trap not found",
-    "refutation": "Refutation"
+    "refutation": "Refutation",
+    "expectedMove": "Expected move",
+    "keepExploring": "Keep exploring or reset to the line.",
+    "playMove": "Play the next move on the board (or step through)."
   },
   "curriculum": {
     "title": "Learn path",

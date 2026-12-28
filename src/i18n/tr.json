@@ -61,7 +61,10 @@
     "goHome": "Ana sayfaya git",
     "errorTitle": "Bir şeyler ters gitti",
     "errorBody": "Bu ekranda bir hata oluştu. Sayfayı yenilemek genellikle sorunu çözer; oyunlarınız ve ilerlemeniz kaydedilir.",
-    "reload": "Yenile"
+    "reload": "Yenile",
+    "all": "All",
+    "noResults": "No results",
+    "reset": "Reset"
   },
   "home": {
     "greeting": "Bugün ne çalışıyoruz?",
@@ -491,7 +494,8 @@
     "playShown": "Devam etmek için okun hamlesini oynayın.",
     "source": "İstatistik kaynağı",
     "searchLabel": "Açılış adı veya ECO kodu",
-    "searchExample": "Sicilian, Italian, B20…"
+    "searchExample": "Sicilian, Italian, B20…",
+    "exploring": "Exploring — reset to return to the line."
   },
   "lessons": {
     "endgames": "Oyun Sonları",
@@ -743,7 +747,9 @@
     "source": "GitHub'da kaynak kodu",
     "showToken": "Jetonu göster",
     "hideToken": "Jetonu gizle",
-    "backupSub": "Profilinizde verilerinizi bir dosyaya aktarın veya bir yedeği geri yükleyin"
+    "backupSub": "Profilinizde verilerinizi bir dosyaya aktarın veya bir yedeği geri yükleyin",
+    "autoSync": "Auto-sync linked accounts",
+    "autoSyncHint": "Check Chess.com/Lichess for new games every 6 hours."
   },
   "training": {
     "title": "Zayıf noktalarınız",
@@ -1019,7 +1025,8 @@
     "goal": {
       "puzzles": "{{n}} farklı bulmaca çözün",
       "mistakes": "Kendi hatalarınızdan {{n}} bulmaca çözün",
-      "games": "Bota karşı bir oyunu bitirin"
+      "games": "Bota karşı bir oyunu bitirin",
+      "lessons": "{{n}} ders tamamla"
     },
     "badge": {
       "firstPuzzle": "İlk bulmaca çözüldü",
@@ -1288,7 +1295,10 @@
     "search": "Search traps...",
     "count": "{{count}} traps",
     "notFound": "Trap not found",
-    "refutation": "Refutation"
+    "refutation": "Refutation",
+    "expectedMove": "Expected move",
+    "keepExploring": "Keep exploring or reset to the line.",
+    "playMove": "Play the next move on the board (or step through)."
   },
   "curriculum": {
     "title": "Learn path",

@@ -63,7 +63,8 @@
     "errorBody": "This screen hit an error. Reloading usually fixes it; your games and progress are saved.",
     "reload": "Reload",
     "all": "All",
-    "noResults": "No results"
+    "noResults": "No results",
+    "reset": "Reset"
   },
   "home": {
     "greeting": "What are we training today?",
@@ -493,7 +494,8 @@
     "playShown": "Play the arrow's move to continue.",
     "source": "Stats from",
     "searchLabel": "Opening name or ECO code",
-    "searchExample": "Sicilian, Italian, B20…"
+    "searchExample": "Sicilian, Italian, B20…",
+    "exploring": "Exploring — reset to return to the line."
   },
   "lessons": {
     "endgames": "Endgames",
@@ -1023,7 +1025,8 @@
     "goal": {
       "puzzles": "Solve {{n}} different puzzles",
       "mistakes": "Solve {{n}} puzzles from your own mistakes",
-      "games": "Finish a game against a bot"
+      "games": "Finish a game against a bot",
+      "lessons": "Complete {{n}} lessons"
     },
     "badge": {
       "firstPuzzle": "First puzzle solved",
@@ -1292,7 +1295,10 @@
     "search": "Search traps...",
     "count": "{{count}} traps",
     "notFound": "Trap not found",
-    "refutation": "Refutation"
+    "refutation": "Refutation",
+    "expectedMove": "Expected move",
+    "keepExploring": "Keep exploring or reset to the line.",
+    "playMove": "Play the next move on the board (or step through)."
   },
   "curriculum": {
     "title": "Learn path",

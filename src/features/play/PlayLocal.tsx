@@ -5,7 +5,7 @@ import { ArrowCounterClockwise, Flag, Handshake, Timer, X } from '@phosphor-icon
 import { Board } from '../../board/Board'
 import { useBoardKeys } from '../../board/useBoardKeys'
 import { BoardLayout } from '../../board/BoardLayout'
-import { EvalBar } from '../../board/EvalBar'
+import { EvalBar, EvalStrip } from '../../board/EvalBar'
 import { PlayerBar, SideAvatar, sideBar } from '../../board/PlayerBar'
 import { useGame } from '../../chess/useGame'
 import { useClock } from '../../chess/useClock'
@@ -307,6 +307,7 @@ export default function PlayLocal() {
       <BoardLayout
         top={bar(orientation === 'w' ? 'b' : 'w')}
         bottom={bar(orientation)}
+        above={assist.eval ? <EvalStrip score={help.score} orientation={orientation} /> : undefined}
         evalBar={assist.eval ? <EvalBar score={help.score} orientation={orientation} /> : undefined}
         board={
           <Board

@@ -61,7 +61,10 @@
     "goHome": "Vai alla home",
     "errorTitle": "Qualcosa è andato storto",
     "errorBody": "Questa schermata ha avuto un errore. Ricaricare di solito risolve; le tue partite e i tuoi progressi sono salvati.",
-    "reload": "Ricarica"
+    "reload": "Ricarica",
+    "all": "All",
+    "noResults": "No results",
+    "reset": "Reset"
   },
   "home": {
     "greeting": "Cosa alleniamo oggi?",
@@ -491,7 +494,8 @@
     "playShown": "Gioca la mossa della freccia per continuare.",
     "source": "Statistiche da",
     "searchLabel": "Nome dell’apertura o codice ECO",
-    "searchExample": "Sicilian, Italian, B20…"
+    "searchExample": "Sicilian, Italian, B20…",
+    "exploring": "Exploring — reset to return to the line."
   },
   "lessons": {
     "endgames": "Finali",
@@ -743,7 +747,9 @@
     "source": "Codice sorgente su GitHub",
     "showToken": "Mostra token",
     "hideToken": "Nascondi token",
-    "backupSub": "Esporta i tuoi dati in un file o ripristina un backup, nel tuo profilo"
+    "backupSub": "Esporta i tuoi dati in un file o ripristina un backup, nel tuo profilo",
+    "autoSync": "Auto-sync linked accounts",
+    "autoSyncHint": "Check Chess.com/Lichess for new games every 6 hours."
   },
   "training": {
     "title": "I tuoi punti deboli",
@@ -1019,7 +1025,8 @@
     "goal": {
       "puzzles": "Risolvi {{n}} problemi diversi",
       "mistakes": "Risolvi {{n}} problemi tratti dai tuoi errori",
-      "games": "Finisci una partita contro un bot"
+      "games": "Finisci una partita contro un bot",
+      "lessons": "Completa {{n}} lezioni"
     },
     "badge": {
       "firstPuzzle": "Primo problema risolto",
@@ -1288,7 +1295,10 @@
     "search": "Search traps...",
     "count": "{{count}} traps",
     "notFound": "Trap not found",
-    "refutation": "Refutation"
+    "refutation": "Refutation",
+    "expectedMove": "Expected move",
+    "keepExploring": "Keep exploring or reset to the line.",
+    "playMove": "Play the next move on the board (or step through)."
   },
   "curriculum": {
     "title": "Learn path",

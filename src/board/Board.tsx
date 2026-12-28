@@ -21,6 +21,10 @@ import { addPremove, plyOf, premoveLegal, virtualPlacement, type Premove } from 
 import { PromotionPicker } from './PromotionPicker'
 import { BRUSHES } from './brushes'
 
+const DRAW_COLORS = ['green', 'red', 'blue', 'yellow'] as const
+type DrawColor = (typeof DRAW_COLORS)[number]
+const DRAW_HEX: Record<DrawColor, string> = { green: '#15781b', red: '#882020', blue: '#003088', yellow: '#e68f00' }
+
 export interface BoardProps {
   fen: string
   orientation?: BoardSide
@@ -75,6 +79,9 @@ function BoardView({
   // moves queued while the opponent thinks; chessground holds only one, so the queue lives here
   const [queue, setQueue] = useState<Premove[]>([])
   const queueOn = premoves && (movable === 'white' || movable === 'black')
+  const [drawColor, setDrawColor] = useState<DrawColor | null>(null)
+  const [userShapes, setUserShapes] = useState<DrawShape[]>([])
+  const [, setArrowFrom] = useState<Key | null>(null)
 
   const chess = useMemo(() => {
     try {
@@ -98,11 +105,13 @@ function BoardView({
     return out
   }, [shown, highlights])
 
+  const mergedShapes = useMemo(() => [...(shapes ?? []), ...userShapes], [shapes, userShapes])
+
   const config: Config = useMemo(() => {
     const turn = chess?.turn() === 'b' ? 'black' : 'white'
     // a bare FEN has no history, and the 50-move rule needs a claim: only a position with no
     // legal play locks the board (games that ended otherwise pass movable 'none')
-    const canMove = movable !== 'none' && chess && !chess.isCheckmate() && !chess.isStalemate() && !chess.isInsufficientMaterial()
+    const canMove = !drawColor && movable !== 'none' && chess && !chess.isCheckmate() && !chess.isStalemate() && !chess.isInsufficientMaterial()
     return {
       fen: boardFen,
       orientation,
@@ -118,11 +127,35 @@ function BoardView({
         dests: canMove && chess ? toDests(chess) : new Map(),
         showDests: settings.showDests,
       },
-      premovable: { enabled: queueOn },
-      draggable: { enabled: true, showGhost: true },
-      drawable: { enabled: true, autoShapes: shapes ?? [], brushes: BRUSHES },
+      premovable: { enabled: queueOn && !drawColor },
+      draggable: { enabled: !drawColor, showGhost: true },
+      drawable: { enabled: true, autoShapes: mergedShapes, brushes: BRUSHES, defaultBrush: drawColor ?? 'green' },
+      events: {
+        select: (key) => {
+          if (!drawColor) return
+          setArrowFrom((prev) => {
+            if (!prev) return key
+            if (prev === key) {
+              // toggle circle/highlight on same square
+              setUserShapes((cur) => {
+                const exists = cur.findIndex((s) => !s.dest && s.orig === key && s.brush === drawColor)
+                if (exists >= 0) return cur.filter((_, i) => i !== exists)
+                return [...cur, { orig: key, brush: drawColor }]
+              })
+              return null
+            }
+            // draw arrow
+            setUserShapes((cur) => {
+              const exists = cur.findIndex((s) => s.orig === prev && s.dest === key && s.brush === drawColor)
+              if (exists >= 0) return cur.filter((_, i) => i !== exists)
+              return [...cur, { orig: prev, dest: key, brush: drawColor }]
+            })
+            return null
+          })
+        },
+      },
     }
-  }, [boardFen, orientation, movable, lastMove, settings.coords, settings.animation, settings.showDests, shapes, queued, chess, queueOn])
+  }, [boardFen, orientation, movable, lastMove, settings.coords, settings.animation, settings.showDests, mergedShapes, queued, chess, queueOn, drawColor])
 
   // mount once
   useEffect(() => {
@@ -211,6 +244,9 @@ function BoardView({
     }
   }, [queue.length])
 
+  useEffect(() => { if (!drawColor) setArrowFrom(null) }, [drawColor])
+
+  // clear user drawings when board position context fully resets? no - keep them.
   // Badge position as a percentage of the board
   const badgePos = useMemo(() => (badge ? cornerPercent(badge.square, side, 1.5) : null), [badge, side])
   const kings = useMemo(() => (outcome && chess ? kingSquares(chess) : null), [outcome, chess])
@@ -218,24 +254,50 @@ function BoardView({
   const promoColor = chess?.turn() === 'b' ? 'b' : 'w'
 
   return (
-    <div className={`relative aspect-square w-full select-none ${className}`}>
-      {/* chessground rounds the board down to whole pixels per square: centre it so the spare pixels split on both sides */}
-      <div ref={el} style={{ position: 'absolute', inset: 0 }} className="[&_cg-container]:left-1/2 [&_cg-container]:-translate-x-1/2" />
-      {badge && badgePos && <QualityBadge quality={badge.quality} style={badgePos} />}
-      {outcome && kings && <OutcomeMarks kings={kings} outcome={outcome} orientation={side} />}
-      {promo && (
-        <PromotionPicker
-          col={squareCell(promo.to, side).col}
-          fromTop={promoColor === side}
-          options={PROMOTIONS.map((p) => ({ id: p, label: t(`common.piece.${ROLE_BY_LETTER[p]}`), piece: <PieceSprite role={ROLE_BY_LETTER[p]} color={promoColor} /> }))}
-          onPick={(p) => {
-            const m = promo
-            setPromo(null)
-            if (p) onMoveRef.current?.(m.from, m.to, p)
-            else api.current?.set(config)
-          }}
-        />
-      )}
+    <div className={`w-full ${className}`}>
+      <div className="relative aspect-square w-full select-none">
+        {/* chessground rounds the board down to whole pixels per square: centre it so the spare pixels split on both sides */}
+        <div ref={el} style={{ position: 'absolute', inset: 0 }} className="[&_cg-container]:left-1/2 [&_cg-container]:-translate-x-1/2" />
+        {badge && badgePos && <QualityBadge quality={badge.quality} style={badgePos} />}
+        {outcome && kings && <OutcomeMarks kings={kings} outcome={outcome} orientation={side} />}
+        {promo && (
+          <PromotionPicker
+            col={squareCell(promo.to, side).col}
+            fromTop={promoColor === side}
+            options={PROMOTIONS.map((p) => ({ id: p, label: t(`common.piece.${ROLE_BY_LETTER[p]}`), piece: <PieceSprite role={ROLE_BY_LETTER[p]} color={promoColor} /> }))}
+            onPick={(p) => {
+              const m = promo
+              setPromo(null)
+              if (p) onMoveRef.current?.(m.from, m.to, p)
+              else api.current?.set(config)
+            }}
+          />
+        )}
+      </div>
+      <div className="mt-1 flex items-center justify-center gap-1.5">
+        {DRAW_COLORS.map((c) => (
+          <button
+            key={c}
+            type="button"
+            aria-label={`draw ${c}`}
+            aria-pressed={drawColor === c}
+            title={c}
+            className={`h-5 w-5 rounded-full border-2 ${drawColor === c ? 'border-fg scale-110' : 'border-transparent opacity-70'}`}
+            style={{ backgroundColor: DRAW_HEX[c] }}
+            onClick={() => setDrawColor((cur) => (cur === c ? null : c))}
+          />
+        ))}
+        {(userShapes.length > 0 || drawColor) && (
+          <button
+            type="button"
+            className="btn btn-sm ml-1 px-2 text-xs"
+            onClick={() => { setUserShapes([]); setArrowFrom(null); setDrawColor(null) }}
+            title={t('common.clear', 'Clear')}
+          >
+            {t('common.clear', 'Clear')}
+          </button>
+        )}
+      </div>
     </div>
   )
 }

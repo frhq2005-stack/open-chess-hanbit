@@ -61,7 +61,10 @@
     "goHome": "Ir al inicio",
     "errorTitle": "Algo ha ido mal",
     "errorBody": "Esta pantalla ha fallado. Recargar suele arreglarlo; tus partidas y tu progreso están guardados.",
-    "reload": "Recargar"
+    "reload": "Recargar",
+    "all": "All",
+    "noResults": "No results",
+    "reset": "Reset"
   },
   "home": {
     "greeting": "¿Qué entrenamos hoy?",
@@ -491,7 +494,8 @@
     "playShown": "Juega la jugada de la flecha para continuar.",
     "source": "Estadísticas de",
     "searchLabel": "Nombre de la apertura o código ECO",
-    "searchExample": "Sicilian, Italian, B20…"
+    "searchExample": "Sicilian, Italian, B20…",
+    "exploring": "Exploring — reset to return to the line."
   },
   "lessons": {
     "endgames": "Finales",
@@ -743,7 +747,9 @@
     "source": "Código fuente en GitHub",
     "showToken": "Mostrar token",
     "hideToken": "Ocultar token",
-    "backupSub": "Exporta tus datos a un archivo o restaura una copia, en tu perfil"
+    "backupSub": "Exporta tus datos a un archivo o restaura una copia, en tu perfil",
+    "autoSync": "Auto-sync linked accounts",
+    "autoSyncHint": "Check Chess.com/Lichess for new games every 6 hours."
   },
   "training": {
     "title": "Tu talón de Aquiles",
@@ -1019,7 +1025,8 @@
     "goal": {
       "puzzles": "Resuelve {{n}} puzzles distintos",
       "mistakes": "Resuelve {{n}} puzzles de tus propios errores",
-      "games": "Termina una partida contra un bot"
+      "games": "Termina una partida contra un bot",
+      "lessons": "Completa {{n}} lecciones"
     },
     "badge": {
       "firstPuzzle": "Primer puzzle resuelto",
@@ -1288,7 +1295,10 @@
     "search": "Search traps...",
     "count": "{{count}} traps",
     "notFound": "Trap not found",
-    "refutation": "Refutation"
+    "refutation": "Refutation",
+    "expectedMove": "Expected move",
+    "keepExploring": "Keep exploring or reset to the line.",
+    "playMove": "Play the next move on the board (or step through)."
   },
   "curriculum": {
     "title": "Learn path",

@@ -61,7 +61,10 @@
     "goHome": "ホームへ",
     "errorTitle": "問題が発生しました",
     "errorBody": "この画面でエラーが発生しました。再読み込みすると通常は直ります。対局と進捗は保存されています。",
-    "reload": "再読み込み"
+    "reload": "再読み込み",
+    "all": "All",
+    "noResults": "No results",
+    "reset": "Reset"
   },
   "home": {
     "greeting": "今日は何を練習しますか？",
@@ -491,7 +494,8 @@
     "playShown": "矢印の手を指して続けましょう。",
     "source": "統計の出典",
     "searchLabel": "オープニング名または ECO コード",
-    "searchExample": "Sicilian, Italian, B20…"
+    "searchExample": "Sicilian, Italian, B20…",
+    "exploring": "Exploring — reset to return to the line."
   },
   "lessons": {
     "endgames": "エンドゲーム",
@@ -743,7 +747,9 @@
     "source": "GitHub のソースコード",
     "showToken": "トークンを表示",
     "hideToken": "トークンを隠す",
-    "backupSub": "プロフィールで、データをファイルに書き出したりバックアップを復元したりできます"
+    "backupSub": "プロフィールで、データをファイルに書き出したりバックアップを復元したりできます",
+    "autoSync": "Auto-sync linked accounts",
+    "autoSyncHint": "Check Chess.com/Lichess for new games every 6 hours."
   },
   "training": {
     "title": "あなたの弱点",
@@ -1019,7 +1025,8 @@
     "goal": {
       "puzzles": "異なるパズルを {{n}} 問解く",
       "mistakes": "自分のミスから作られたパズルを {{n}} 問解く",
-      "games": "ボットとの対局を1局終える"
+      "games": "ボットとの対局を1局終える",
+      "lessons": "レッスンを{{n}}個完了する"
     },
     "badge": {
       "firstPuzzle": "初めてのパズル正解",
@@ -1288,7 +1295,10 @@
     "search": "Search traps...",
     "count": "{{count}} traps",
     "notFound": "Trap not found",
-    "refutation": "Refutation"
+    "refutation": "Refutation",
+    "expectedMove": "Expected move",
+    "keepExploring": "Keep exploring or reset to the line.",
+    "playMove": "Play the next move on the board (or step through)."
   },
   "curriculum": {
     "title": "Learn path",

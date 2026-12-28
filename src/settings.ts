@@ -86,7 +86,7 @@ export const useSettings = create<Settings>()(
       highContrast: false,
       haptics: true,
       reviewDepth: 14,
-      assist: { eval: false, threats: false, suggest: false, feedback: true, engine: false },
+      assist: { eval: true, threats: false, suggest: false, feedback: true, engine: false },
       lichessToken: '',
       set: (patch) => set(patch),
     }),

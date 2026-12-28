@@ -74,16 +74,16 @@ export default function Goals() {
             <section>
               <SectionTitle className="mb-2">{t('goals.week')}</SectionTitle>
               <Panel className="p-3">
-                <ol className="grid grid-cols-7 gap-1.5">
+                <ol className="grid grid-cols-7 gap-1">
                   {progress.week.map((d) => (
-                    <li key={d.day} className={`flex flex-col items-center gap-2 rounded-lg px-1 py-2.5 ${d.day === progress.today.day ? 'bg-raise' : ''}`}>
+                    <li key={d.day} className={`flex min-w-0 flex-col items-center gap-1.5 rounded-lg px-0.5 py-2 ${d.day === progress.today.day ? 'bg-raise' : ''}`}>
                       <span className="sr-only">{t('goals.dayLabel', { date: fullDay.format(d.date), done: d.met, total })}</span>
-                      <span aria-hidden="true" className="text-xs font-semibold capitalize text-fg-3">
+                      <span aria-hidden="true" className="max-w-full truncate text-[11px] font-semibold capitalize text-fg-3">
                         {weekday.format(d.date)}
                       </span>
-                      <span aria-hidden="true" className="flex gap-1">
+                      <span aria-hidden="true" className="grid grid-cols-2 gap-0.5" title={`${d.met}/${total}`}>
                         {GOAL_IDS.map((id, i) => (
-                          <span key={id} className={`h-2 w-2 rounded-full ${i < d.met ? 'bg-accent-mark' : 'border border-line-strong'}`} />
+                          <span key={id} className={`h-1.5 w-1.5 rounded-full ${i < d.met ? 'bg-accent-mark' : 'border border-line-strong'}`} />
                         ))}
                       </span>
                     </li>

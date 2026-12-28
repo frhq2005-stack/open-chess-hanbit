@@ -1,9 +1,16 @@
 {
   "analysis": "ניתוח",
   "accounts": "חשבונות",
-  "goals": "מטרות",
+  "goals": {
+    "goal": {
+      "lessons": "השלם {{n}} שיעורים"
+    }
+  },
   "lessons": "שיעורים",
-  "openings": "פותחי פתיחה",
+  "openings": {
+    "exploring": "Exploring — reset to return to the line.",
+    "yourMove": "Play the next move on the board."
+  },
   "play": "משחק",
   "profile": "פרופיל",
   "puzzles": "חידות",
@@ -15,7 +22,10 @@
     "search": "Search traps...",
     "count": "{{count}} traps",
     "notFound": "Trap not found",
-    "refutation": "Refutation"
+    "refutation": "Refutation",
+    "expectedMove": "Expected move",
+    "keepExploring": "Keep exploring or reset to the line.",
+    "playMove": "Play the next move on the board (or step through)."
   },
   "curriculum": {
     "title": "Learn path",
@@ -33,5 +43,14 @@
       "middlegame": "Middlegame",
       "endgame": "Endgame"
     }
+  },
+  "common": {
+    "all": "All",
+    "noResults": "No results",
+    "reset": "Reset"
+  },
+  "settings": {
+    "autoSync": "Auto-sync linked accounts",
+    "autoSyncHint": "Check Chess.com/Lichess for new games every 6 hours."
   }
 }

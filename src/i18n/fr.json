@@ -61,7 +61,10 @@
     "goHome": "Aller à l'accueil",
     "errorTitle": "Un problème est survenu",
     "errorBody": "Cet écran a rencontré une erreur. Recharger règle généralement le problème ; vos parties et votre progression sont enregistrées.",
-    "reload": "Recharger"
+    "reload": "Recharger",
+    "all": "All",
+    "noResults": "No results",
+    "reset": "Reset"
   },
   "home": {
     "greeting": "On s’entraîne à quoi aujourd’hui ?",
@@ -491,7 +494,8 @@
     "playShown": "Joue le coup de la flèche pour continuer.",
     "source": "Statistiques de",
     "searchLabel": "Nom de l’ouverture ou code ECO",
-    "searchExample": "Sicilian, Italian, B20…"
+    "searchExample": "Sicilian, Italian, B20…",
+    "exploring": "Exploring — reset to return to the line."
   },
   "lessons": {
     "endgames": "Finales",
@@ -743,7 +747,9 @@
     "source": "Code source sur GitHub",
     "showToken": "Afficher le jeton",
     "hideToken": "Masquer le jeton",
-    "backupSub": "Exporte tes données dans un fichier ou restaure une sauvegarde, sur ton profil"
+    "backupSub": "Exporte tes données dans un fichier ou restaure une sauvegarde, sur ton profil",
+    "autoSync": "Auto-sync linked accounts",
+    "autoSyncHint": "Check Chess.com/Lichess for new games every 6 hours."
   },
   "training": {
     "title": "Vos points faibles",
@@ -1019,7 +1025,8 @@
     "goal": {
       "puzzles": "Résolvez {{n}} problèmes différents",
       "mistakes": "Résolvez {{n}} problèmes tirés de vos erreurs",
-      "games": "Terminez une partie contre un bot"
+      "games": "Terminez une partie contre un bot",
+      "lessons": "Terminer {{n}} leçons"
     },
     "badge": {
       "firstPuzzle": "Premier problème résolu",
@@ -1288,7 +1295,10 @@
     "search": "Search traps...",
     "count": "{{count}} traps",
     "notFound": "Trap not found",
-    "refutation": "Refutation"
+    "refutation": "Refutation",
+    "expectedMove": "Expected move",
+    "keepExploring": "Keep exploring or reset to the line.",
+    "playMove": "Play the next move on the board (or step through)."
   },
   "curriculum": {
     "title": "Learn path",

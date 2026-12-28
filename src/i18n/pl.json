@@ -61,7 +61,10 @@
     "goHome": "Przejdź na stronę główną",
     "errorTitle": "Coś poszło nie tak",
     "errorBody": "Na tym ekranie wystąpił błąd. Odświeżenie zwykle pomaga; partie i postępy są zapisane.",
-    "reload": "Odśwież"
+    "reload": "Odśwież",
+    "all": "All",
+    "noResults": "No results",
+    "reset": "Reset"
   },
   "home": {
     "greeting": "Co dziś trenujemy?",
@@ -491,7 +494,8 @@
     "playShown": "Wykonaj ruch wskazany strzałką, aby kontynuować.",
     "source": "Statystyki z",
     "searchLabel": "Nazwa debiutu lub kod ECO",
-    "searchExample": "Sicilian, Italian, B20…"
+    "searchExample": "Sicilian, Italian, B20…",
+    "exploring": "Exploring — reset to return to the line."
   },
   "lessons": {
     "endgames": "Końcówki",
@@ -743,7 +747,9 @@
     "source": "Kod źródłowy na GitHubie",
     "showToken": "Pokaż token",
     "hideToken": "Ukryj token",
-    "backupSub": "Wyeksportuj dane do pliku lub przywróć kopię zapasową w swoim profilu"
+    "backupSub": "Wyeksportuj dane do pliku lub przywróć kopię zapasową w swoim profilu",
+    "autoSync": "Auto-sync linked accounts",
+    "autoSyncHint": "Check Chess.com/Lichess for new games every 6 hours."
   },
   "training": {
     "title": "Twoje słabe strony",
@@ -1019,7 +1025,8 @@
     "goal": {
       "puzzles": "Rozwiąż {{n}} różnych zadań",
       "mistakes": "Rozwiąż {{n}} zadania z własnych błędów",
-      "games": "Dokończ partię z botem"
+      "games": "Dokończ partię z botem",
+      "lessons": "Ukończ {{n}} lekcje"
     },
     "badge": {
       "firstPuzzle": "Pierwsze rozwiązane zadanie",
@@ -1288,7 +1295,10 @@
     "search": "Search traps...",
     "count": "{{count}} traps",
     "notFound": "Trap not found",
-    "refutation": "Refutation"
+    "refutation": "Refutation",
+    "expectedMove": "Expected move",
+    "keepExploring": "Keep exploring or reset to the line.",
+    "playMove": "Play the next move on the board (or step through)."
   },
   "curriculum": {
     "title": "Learn path",

@@ -91,11 +91,11 @@ export default function Curriculum() {
   return (
     <div className="mx-auto max-w-4xl pb-8">
       <PageHeader title={t('curriculum.title', 'Learn path')} />
-      <div className="grid gap-4 px-4 lg:px-6">
+      <div className="grid min-w-0 gap-4 overflow-x-hidden px-4 lg:px-6">
         <p className="text-sm text-fg-2">{t('curriculum.intro', 'A path through openings, traps and endgames, from the first idea to instinct.')}</p>
         {next && (
-          <Panel className="grid gap-2 p-4">
-            <div className="text-xs font-bold uppercase tracking-wide text-fg-3">{t('curriculum.upNext', 'Up next')}</div>
+          <Panel className="grid min-w-0 gap-2 overflow-hidden p-4">
+            <div className="min-w-0 text-xs font-bold uppercase tracking-wide text-fg-3">{t('curriculum.upNext', 'Up next')}</div>
             <div className="min-w-0">
               <div className="truncate text-xs font-semibold text-fg-3">{next.track.title}</div>
               <div className="truncate font-bold">{next.unit.title}</div>
@@ -107,22 +107,22 @@ export default function Curriculum() {
           const levelTracks = tracks.filter((tr) => tr.level === level)
           if (levelTracks.length === 0) return null
           return (
-            <section key={level} className="grid gap-2">
-              <div className="text-xs font-bold uppercase tracking-wide text-fg-3">
+            <section key={level} className="grid min-w-0 gap-2">
+              <div className="min-w-0 text-xs font-bold uppercase tracking-wide text-fg-3">
                 {t(level === 1 ? 'curriculum.level.foundations' : level === 2 ? 'curriculum.level.developing' : 'curriculum.level.advanced', level === 1 ? 'Foundations' : level === 2 ? 'Developing' : 'Advanced')}
               </div>
               {levelTracks.map((track) => (
-                <Panel key={track.id} className="p-4">
-                  <div className="font-bold">{localize(track.kind === 'endgame' ? (ENDGAMES.find((e) => `endgame-${e.id}` === track.id)?.title ?? { en: track.title, es: track.title }) : { en: track.title, es: track.title }, lang, '') || track.title}</div>
+                <Panel key={track.id} className="min-w-0 overflow-hidden p-4">
+                  <div className="truncate font-bold">{localize(track.kind === 'endgame' ? (ENDGAMES.find((e) => `endgame-${e.id}` === track.id)?.title ?? { en: track.title, es: track.title }) : { en: track.title, es: track.title }, lang, '') || track.title}</div>
                   <ul className="mt-2 divide-y divide-line">
                     {track.units.map((unit) => {
                       const done = review ? unitDone(unit, review, doneLessons) : false
                       return (
                         <li key={unit.id}>
-                          <Link to={unit.href} className="row-link flex items-center gap-3 py-2 hover:bg-raise">
+                          <Link to={unit.href} className="row-link flex min-w-0 items-center gap-3 py-2 hover:bg-raise">
                             {done ? <CheckCircle size={20} weight="fill" className="shrink-0 text-accent-mark" /> : <span className="h-5 w-5 shrink-0 rounded-full border-2 border-raise-2" />}
                             <span className="min-w-0 flex-1 truncate text-sm font-semibold">{unit.title}</span>
-                            <span className="text-xs text-fg-3">{t(`curriculum.kind.${unit.kind}`, unit.kind)}</span>
+                            <span className="shrink-0 text-xs text-fg-3">{t(`curriculum.kind.${unit.kind}`, unit.kind)}</span>
                           </Link>
                         </li>
                       )
