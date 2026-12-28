@@ -408,15 +408,21 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
 
   const onRetryMove = async (from: string, to: string, promotion?: string) => {
     if (!current || !review) return
-    const before = parsed.fens[at - 1]
+    const before = variation?.fen ?? parsed.fens[at - 1]
     const uci = from + to + (promotion ?? '')
     const m = rules.play(before, uci)
     if (!m) return
     playMoveSound(m)
     setPlayed(m.fen)
+    const lastMove: [string, string] = [m.from, m.to]
+    // free exploration (not a graded retry): just show the move on the board
+    if (retry !== 'waiting') {
+      cancelRetry()
+      dispatch({ type: 'retry', phase: 'right', variation: { fen: m.fen, lastMove } })
+      return
+    }
     cancelRetry()
     const gen = retryGen.current
-    const lastMove: [string, string] = [m.from, m.to]
     // the move stays on the board, locked, while the engine looks at it
     dispatch({ type: 'retry', phase: 'checking', variation: { fen: m.fen, lastMove } })
     let good = uci === current.bestUci && uci !== current.uci
@@ -451,8 +457,9 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
   // the video draws a standard board
   const onVideo = !variant && canExportVideo() ? () => setVideoOpen(true) : undefined
   const variantName = variant ? t(`variants.v.${variant.id}.name`) : undefined
-  // a retry is one move: none while the one just tried is being looked at
-  const movable = retry === 'waiting' && !variation && !!current
+  // a retry is one move: none while the one just tried is being looked at; otherwise free exploration
+  const canExplore = !variant && inMoves && !!current && !lineView && retry !== 'checking'
+  const movable = (retry === 'waiting' && !variation && !!current) || canExplore
   // a variant's letters are read with that variant's names, as during the game ("Ac4" is an archbishop)
   const spokenPiece = variant ? (letter: string) => t(pieceNameKey(letter, variant.fairy)) : undefined
   const announcement = !inMoves
@@ -511,7 +518,7 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
             highlights={highlights}
             badge={badge}
             outcome={outcome}
-            movable={movable ? (current.color === 'w' ? 'white' : 'black') : 'none'}
+            movable={movable ? (fen.split(' ')[1] === 'w' ? 'white' : 'black') : 'none'}
             onMove={onRetryMove}
           />
         )
