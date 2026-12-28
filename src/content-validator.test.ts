@@ -14,7 +14,7 @@ describe('content validator', () => {
     const byName: Record<string, { total: number; legal: number; flagged: number }> = {}
     for (const s of report.sets) byName[s.name] = s
     expect(byName['puzzles'].total).toBe(104000)
-    expect(byName['opening-catalog entries'].total).toBe(52)
+    expect(byName['opening-catalog entries'].total).toBe(55)
     expect(byName['opening packs'].total).toBe(55)
     expect(byName['openings.json (positions)'].total).toBe(3865)
   })

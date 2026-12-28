@@ -437,7 +437,12 @@ h1[tabindex='-1']:focus,
   border-radius: var(--radius-lg);
   font-weight: 700;
   font-size: 1rem;
-  white-space: nowrap;
+  line-height: 1.2;
+  white-space: normal;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
   background: var(--raise);
   color: var(--text);
   border: 2.5px solid var(--line-strong);
@@ -448,6 +453,12 @@ h1[tabindex='-1']:focus,
     box-shadow 80ms var(--ease-out);
   cursor: pointer;
   user-select: none;
+}
+@media (max-width: 400px) {
+  .btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9375rem;
+  }
 }
 .btn:active:not(:disabled) {
   transform: translate(4px, 4px);
@@ -496,6 +507,9 @@ h1[tabindex='-1']:focus,
   min-height: 2.75rem;
   width: 2.75rem;
   padding: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  flex-shrink: 0;
 }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover:not(:disabled) {

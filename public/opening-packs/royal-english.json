@@ -1,1 +1,54 @@
-{"format":"open-chess-opening-pack","id":"royal-english","version":1,"name":"Royal English Opening","family":"English Openings","eco":"A20","color":"w","summary":{"en":"1. c4: A solid flank opening controlling the d5 square and preparing a flexible setup.","es":"1. c4: Una apertura flank sólida que controla el cuadrado d5 y prepara una configuración flexible."},"ideas":[{"en":"Control the d5 square","es":"Controlar el cuadrado d5"},{"en":"Develop the knight to f3","es":"Desarrollar el caballo a f3"}],"updated":"2026-12-17","chapters":[{"id":"chapter-1","title":"Main line","tree":[{"san":"c4","comment":{"en":"Start with the flank move","es":"Comienza con el movimiento de flanco"},"children":[]},{"san":"e4","comment":{"en":"Double pawn advance","es":"Avance de peones doble"},"children":[]}],"plan":{"en":"Main line: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].","es":"Main line: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."}}],"ratingIndex":{},"traps":[]}
+{
+  "format": "open-chess-opening-pack",
+  "id": "royal-english",
+  "version": 1,
+  "name": "Royal English Opening",
+  "family": "English Openings",
+  "eco": "A20",
+  "color": "w",
+  "summary": {
+    "en": "1. c4: A solid flank opening controlling the d5 square and preparing a flexible setup.",
+    "es": "1. c4: Una apertura flank sólida que controla el cuadrado d5 y prepara una configuración flexible."
+  },
+  "ideas": [
+    {
+      "en": "Control the d5 square",
+      "es": "Controlar el cuadrado d5"
+    },
+    {
+      "en": "Develop the knight to f3",
+      "es": "Desarrollar el caballo a f3"
+    }
+  ],
+  "updated": "2026-12-17",
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Main line",
+      "tree": [
+        {
+          "san": "c4",
+          "comment": {
+            "en": "Start with the flank move",
+            "es": "Comienza con el movimiento de flanco"
+          },
+          "children": []
+        },
+        {
+          "san": "e4",
+          "comment": {
+            "en": "Double pawn advance",
+            "es": "Avance de peones doble"
+          },
+          "children": []
+        }
+      ],
+      "plan": {
+        "en": "Main line: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Main line: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
+    }
+  ],
+  "ratingIndex": {},
+  "traps": []
+}
