@@ -1,6 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { HubTabs } from '../../ui/HubTabs'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, put, softDelete, type GameRow } from '../../db/db'
 import { EmptyState, PageHeader, Panel, Segmented, ShowMore, SkeletonRows, focusPageHeading, toast } from '../../ui/kit'
@@ -91,6 +92,15 @@ export default function Games() {
         }
       />
       <div className="px-4 lg:px-6">
+        <HubTabs
+          ariaLabel={t('games.title')}
+          tabs={[
+            { to: '/games', label: t('games.title', 'Games'), end: true },
+            { to: '/analysis', label: t('nav.analysis', 'Analysis') },
+            { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
+            { to: '/import', label: t('nav.import', 'Import') },
+          ]}
+        />
         <div className="mb-3 flex flex-wrap gap-2">
           <Segmented
             className="w-full sm:w-auto sm:min-w-72"

@@ -81,7 +81,7 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'variants', element: page(VariantsHub), title: 'variants.title', skeleton: 'hub', nav: { label: 'variants.title', icon: 'variants', group: 'play' } },
   { path: 'puzzles', element: page(PuzzlesHub), title: 'nav.puzzles', skeleton: 'hub', nav: { label: 'nav.puzzles', icon: 'puzzles', group: 'progress' } },
   { path: 'curriculum', element: page(Curriculum), title: 'curriculum.title', skeleton: 'hub', nav: { label: 'curriculum.title', icon: 'curriculum', group: 'learn' } },
-  { path: 'lessons', element: page(Lessons), title: 'nav.learn', skeleton: 'hub', nav: { label: 'nav.learn', icon: 'learn', group: 'learn', mobile: 'bar' } },
+  { path: 'lessons', element: page(Lessons), title: 'nav.study', skeleton: 'hub', nav: { label: 'nav.study', icon: 'learn', group: 'learn', mobile: 'bar' } },
   { path: 'openings', element: page(Openings), title: 'nav.openings', skeleton: 'board', nav: { label: 'nav.openings', icon: 'openings', group: 'learn' } },
   { path: 'endgames', element: page(Endgames), title: 'endgames.title', skeleton: 'hub', nav: { label: 'endgames.title', icon: 'trophy', group: 'learn' } },
   { path: 'traps', element: page(Traps), title: 'traps.title', skeleton: 'hub', nav: { label: 'traps.title', icon: 'traps', group: 'learn' } },

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { HubTabs } from '../../ui/HubTabs'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { CheckCircle } from '@phosphor-icons/react'
 import { LinkCard, PageHeader, Panel, RowChevron, SectionTitle } from '../../ui/kit'
@@ -21,8 +22,18 @@ export default function Lessons() {
 
   return (
     <div className="mx-auto max-w-5xl pb-8">
-      <PageHeader title={t('nav.learn')} right={<span className="tabular text-ui font-semibold text-fg-3">{completed}/{total}</span>} />
+      <PageHeader title={t('nav.study')} right={<span className="tabular text-ui font-semibold text-fg-3">{completed}/{total}</span>} />
       <div className="px-4 lg:px-6">
+        <HubTabs
+          ariaLabel={t('nav.study')}
+          tabs={[
+            { to: '/lessons', label: t('nav.learn'), end: true },
+            { to: '/openings', label: t('nav.openings') },
+            { to: '/endgames', label: t('endgames.title', 'Endgames') },
+            { to: '/traps', label: t('traps.title', 'Traps') },
+            { to: '/curriculum', label: t('curriculum.title', 'Path') },
+          ]}
+        />
         {next && (
           <div className="mb-5">
             <LinkCard to={`/lessons/${next.id}`} className="grid items-center gap-4 overflow-hidden p-4 sm:grid-cols-[180px_1fr]">

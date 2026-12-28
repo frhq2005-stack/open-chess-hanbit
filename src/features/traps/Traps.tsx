@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { HubTabs } from '../../ui/HubTabs'
 import { MagnifyingGlass } from '@phosphor-icons/react'
 import { PageHeader, Panel } from '../../ui/kit'
 import { filterTrapGroups, groupTraps, loadTraps, type Trap, type TrapGroup } from './trapsData'
@@ -37,6 +38,16 @@ export default function Traps() {
     <div className="mx-auto max-w-4xl pb-8">
       <PageHeader title={t('traps.title')} />
       <div className="grid gap-4 px-4 lg:px-6">
+        <HubTabs
+          ariaLabel={t('nav.study')}
+          tabs={[
+            { to: '/lessons', label: t('nav.learn'), end: true },
+            { to: '/openings', label: t('nav.openings') },
+            { to: '/endgames', label: t('endgames.title', 'Endgames') },
+            { to: '/traps', label: t('traps.title', 'Traps') },
+            { to: '/curriculum', label: t('curriculum.title', 'Path') },
+          ]}
+        />
         <p className="text-sm text-fg-2">{t('traps.intro')}</p>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">

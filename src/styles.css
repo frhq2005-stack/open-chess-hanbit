@@ -1,6 +1,6 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/jetbrains-mono';
 @import '@lichess-org/chessground/assets/chessground.base.css';
 @import '@lichess-org/chessground/assets/chessground.cburnett.css';
 
@@ -191,8 +191,8 @@
   --color-success-strong: var(--success-strong);
   --color-promo: var(--promo-bg);
   --color-promo-hover: var(--promo-hover);
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans JP', 'Microsoft YaHei', 'Yu Gothic UI', sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Noto Sans JP', 'Microsoft YaHei', 'Yu Gothic UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --radius-ui: var(--radius);
   --radius-ui-lg: var(--radius-lg);
   --font-weight-extrabold: var(--w-heavy);
@@ -943,7 +943,7 @@ cg-board square.right {
 
 /* Japanese shares code points with Chinese; prefer Japanese glyph shapes */
 :root:lang(ja) {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo', sans-serif;
 }
 
 /* Variant boards (VariantBoard): any size, same square colours as the main board */

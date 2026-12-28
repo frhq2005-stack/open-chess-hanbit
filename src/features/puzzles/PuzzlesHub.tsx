@@ -9,6 +9,7 @@ import { db, kvGet, type PuzzleAttemptRow } from '../../db/db'
 import { getPuzzleRating, solvedRun, THEME_GROUPS } from './puzzlesData'
 import { forToday, mistakePuzzles } from './mistakes'
 import { useSettings } from '../../settings'
+import { HubTabs } from '../../ui/HubTabs'
 
 const HISTORY_SHORT = 5
 const HISTORY_FULL = 12
@@ -92,6 +93,15 @@ export default function PuzzlesHub() {
     <div className="mx-auto max-w-4xl pb-8">
       <PageHeader title={t('puzzles.title')} />
       <div className="grid gap-3 px-4 lg:px-6">
+        <HubTabs
+          ariaLabel={t('puzzles.title')}
+          tabs={[
+            { to: '/puzzles', label: t('puzzles.title', 'Puzzles'), end: true },
+            { to: '/puzzles/rated', label: t('puzzles.rated', 'Rated') },
+            { to: '/puzzles/daily', label: t('puzzles.daily', 'Daily') },
+            { to: '/puzzles/mistakes', label: t('puzzles.mistakes', 'Mistakes') },
+          ]}
+        />
         <ModeRow
           to="/puzzles/rated"
           icon={<AppIcon name="puzzles" size={24} />}

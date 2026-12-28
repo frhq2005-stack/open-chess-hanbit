@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { HubTabs } from '../../ui/HubTabs'
 import { PageHeader, Panel } from '../../ui/kit'
 import { useSettings } from '../../settings'
 import { localize } from '../../i18n/content'
@@ -13,6 +14,16 @@ export default function Endgames() {
     <div className="mx-auto max-w-4xl pb-8">
       <PageHeader title={t('endgames.title')} back="/lessons" />
       <div className="grid gap-3 px-4 lg:px-6">
+        <HubTabs
+          ariaLabel={t('nav.study')}
+          tabs={[
+            { to: '/lessons', label: t('nav.learn'), end: true },
+            { to: '/openings', label: t('nav.openings') },
+            { to: '/endgames', label: t('endgames.title', 'Endgames') },
+            { to: '/traps', label: t('traps.title', 'Traps') },
+            { to: '/curriculum', label: t('curriculum.title', 'Path') },
+          ]}
+        />
         <p className="text-sm text-fg-2">{t('endgames.intro')}</p>
         {ENDGAMES.map((lesson) => (
           <Panel key={lesson.id} className="p-4">
