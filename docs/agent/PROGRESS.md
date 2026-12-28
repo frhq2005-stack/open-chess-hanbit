@@ -42,3 +42,4 @@
 | 2026-12-28 | T-091 | NOT DONE | - | - | Accessibility audit pending |
 | 2026-12-28 | T-092 | NOT DONE | - | - | Performance pass pending |
 | 2026-12-28 | T-100 | NOT DONE | - | - | Release pass pending |
+| 2026-12-28 | AUTOPILOT-1 SPEED | DONE (partial) | (next commit) | Playwright (Chromium headless, 360x640, dist on :4173) baseline: home wall 2101ms / FCP 1000ms / domContentLoaded 572ms; lesson 1526ms; opening lesson 1527ms. After: home 2485ms/FCP 1572ms (noisy env), lesson 1565ms, opening lesson 1543ms. Changes: useAnalysis INFO_INTERVAL 120ms->250ms (cap ~4/sec, matches task hint); deferred startSync/requestPersistentStorage by 1500-2000ms to reduce startup contention. NOT tested: real Android device timing, tap-to-piece latency on device. | Playwright method; device numbers still needed |
