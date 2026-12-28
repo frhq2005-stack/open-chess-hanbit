@@ -192,6 +192,7 @@ export default function Profile() {
             { to: '/profile', label: t('nav.profile', 'Profile'), end: true },
             { to: '/settings', label: t('settings.title', 'Settings') },
             { to: '/goals', label: t('goals.title', 'Goals') },
+            { to: '/training', label: t('training.title', 'Training') },
           ]}
         />
         <Panel className="grid grid-cols-2 divide-x divide-line overflow-hidden">

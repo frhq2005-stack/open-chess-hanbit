@@ -19,9 +19,10 @@ export default function Endgames() {
           tabs={[
             { to: '/lessons', label: t('nav.learn'), end: true },
             { to: '/openings', label: t('nav.openings') },
-            { to: '/endgames', label: t('endgames.title', 'Endgames') },
             { to: '/traps', label: t('traps.title', 'Traps') },
+            { to: '/endgames', label: t('endgames.title', 'Endgames') },
             { to: '/curriculum', label: t('curriculum.title', 'Path') },
+            { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
           ]}
         />
         <p className="text-sm text-fg-2">{t('endgames.intro')}</p>
