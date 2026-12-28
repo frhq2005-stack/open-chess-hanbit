@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#F8FAFC"/>
+  <rect x="30" y="30" width="1140" height="660" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="30" y="30" width="1140" height="90" rx="28" fill="#191C33"/>
+  <rect x="30" y="92" width="1140" height="28" fill="#191C33"/>
+  <text x="70" y="88" font-size="34" font-family="Arial, sans-serif" font-weight="700" fill="#FFFFFF">Today / Home</text>
+  <text x="70" y="145" font-size="18" font-family="Arial, sans-serif" fill="#64748B">Route/page: home — Hanbit Chess (open-chess-hanbit)</text>
+  <rect x="60" y="190" width="700" height="430" rx="20" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="800" y="190" width="320" height="430" rx="20" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="90" y="230" font-size="22" font-family="Arial, sans-serif" font-weight="700" fill="#0F172A">Main content</text>
+  <text x="70" y="170" font-size="16" fill="#334155">• Daily greeting</text>
+<text x="70" y="198" font-size="16" fill="#334155">• continue game</text>
+<text x="70" y="226" font-size="16" fill="#334155">• next lesson</text>
+<text x="70" y="254" font-size="16" fill="#334155">• puzzles</text>
+<text x="70" y="282" font-size="16" fill="#334155">• streak/goals</text>
+<text x="70" y="310" font-size="16" fill="#334155">• quick links</text>
+  <text x="830" y="230" font-size="22" font-family="Arial, sans-serif" font-weight="700" fill="#0F172A">Side / actions</text>
+  <rect x="830" y="255" width="260" height="52" rx="12" fill="#191C33"/>
+  <text x="960" y="288" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#FFFFFF">Primary action</text>
+  <rect x="830" y="325" width="260" height="52" rx="12" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="960" y="358" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#0F172A">Secondary action</text>
+  <text x="830" y="420" font-size="15" font-family="Arial, sans-serif" fill="#475569">State: local-first, offline-capable.</text>
+  <text x="830" y="448" font-size="15" font-family="Arial, sans-serif" fill="#475569">Data: Dexie/IndexedDB + static packs.</text>
+  <text x="830" y="476" font-size="15" font-family="Arial, sans-serif" fill="#475569">UI: React + Tailwind + PWA.</text>
+</svg>
