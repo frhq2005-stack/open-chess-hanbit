@@ -139,10 +139,34 @@ export default function TrapLesson() {
 
   const restart = () => { clearTimer(); setStepIdx(0); setWrong(null); setDone(false) }
 
+  const controls = (
+    <div className="grid gap-2">
+      <MascotBubble text={explanation} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
+      {wrong && <p className="text-sm font-semibold text-bad">{wrong}</p>}
+      <div className="flex items-center justify-between gap-2 text-xs text-fg-3">
+        <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
+        <span>{showRefutation ? t('traps.refutation', 'Refutation') : (trap.side === 'w' ? t('common.white') : t('common.black'))}</span>
+      </div>
+      <div className="h-1.5 overflow-hidden rounded-full bg-raise-2">
+        <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
+        <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
+        <button className="btn" onClick={restart}>{t('common.reset', 'Restart')}</button>
+        {lesson.refutation.length > 0 && (
+          <button className={`btn ${showRefutation ? 'btn-primary' : ''}`} onClick={() => setShowRefutation((v) => !v)}>{t('traps.refutation', 'Refutation')}</button>
+        )}
+        {done && <button className="btn btn-primary" onClick={restart}>{t('common.again', 'Again')}</button>}
+      </div>
+    </div>
+  )
+
   return (
     <div className="mx-auto max-w-6xl pb-8">
       <PageHeader title={trap.name} back="/traps" />
       <BoardLayout
+        above={<div className="grid gap-2">{controls}</div>}
         board={<Board fen={fen} orientation={trap.side === 'w' ? 'w' : 'b'} lastMove={lastMove} movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} shapes={shapes} />}
         side={
           <div className="grid gap-3 p-4">
@@ -157,38 +181,9 @@ export default function TrapLesson() {
                 {trap.side === 'w' ? t('common.white') : t('common.black')} · {trap.level} · {trap.result}
                 {trap.materialDelta ? ` · ${trap.materialDelta}` : ''}
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
-                <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
-                <button className="btn" onClick={restart}>{t('common.reset', 'Restart')}</button>
-              </div>
+              <p className="mt-3 text-sm leading-relaxed text-fg-2">{trap.why}</p>
             </Panel>
-
-            <Panel className="p-4">
-              <MascotBubble text={explanation} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
-              {wrong && <p className="mt-3 text-sm font-semibold text-bad">{wrong}</p>}
-
-              <div className="mt-3 flex items-center justify-between gap-2 text-xs text-fg-3">
-                <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
-                <span>{showRefutation ? t('traps.refutation', 'Refutation') : t('traps.title', 'Trap')}</span>
-              </div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-raise-2">
-                <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {lesson.refutation.length > 0 && (
-                  <button className={`btn ${showRefutation ? 'btn-primary' : ''}`} onClick={() => { setShowRefutation((v) => !v); }}>
-                    {t('traps.refutation', 'Refutation')}
-                  </button>
-                )}
-                {done && <button className="btn btn-primary" onClick={restart}>{t('common.again', 'Again')}</button>}
-              </div>
-            </Panel>
-
-            <div className="text-xs text-fg-3">
-              {mode === 'learn' ? t('openings.learnHint', 'Follow the arrows and play the moves for your side.') : t('openings.practiceHint', 'Play the correct moves. Opponent replies automatically.')}
-            </div>
+            <div className="hidden lg:block">{controls}</div>
           </div>
         }
       />

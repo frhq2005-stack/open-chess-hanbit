@@ -60,11 +60,11 @@ function sameMove(uci: string, step: Step) {
 
 function MascotBubble({ text, label }: { text: string; label: string }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-raise p-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-lg" aria-hidden>♞</div>
+    <div className="flex items-start gap-3 rounded-xl border border-line bg-panel p-3 shadow-sm">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-xl text-bg" aria-hidden>♞</div>
       <div className="min-w-0">
-        <div className="text-[11px] font-bold uppercase tracking-wide text-fg-3">{label}</div>
-        <p className="mt-0.5 text-sm leading-relaxed text-fg">{text}</p>
+        <div className="text-[11px] font-bold uppercase tracking-wide text-accent-mark">{label}</div>
+        <p className="mt-0.5 text-[15px] font-medium leading-snug text-fg">{text}</p>
       </div>
     </div>
   )
@@ -168,10 +168,33 @@ export function CourseSession({
             ? (step.comment || t('openings.opponentMove', 'Opponent plays...'))
             : t('openings.opponentMove', 'Opponent plays...'))
 
+  const controls = (
+    <div className="grid gap-2">
+      <MascotBubble text={prompt} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
+      {wrong && <p className="text-sm font-semibold text-bad">{wrong}</p>}
+      <div className="flex items-center justify-between gap-2 text-xs text-fg-3">
+        <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
+        <span>{practiceSide === 'w' ? t('common.white') : t('common.black')}</span>
+      </div>
+      <div className="h-1.5 overflow-hidden rounded-full bg-raise-2">
+        <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
+        <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
+        <button className="btn" onClick={restart}>{t('common.reset', 'Restart')}</button>
+        {done && chapterIdx < chapters.length - 1 && (
+          <button className="btn btn-primary" onClick={() => { setChapterIdx((i) => i + 1) }}>{t('review.next', 'Next')}</button>
+        )}
+      </div>
+    </div>
+  )
+
   return (
     <div className="mx-auto max-w-6xl pb-8">
       <PageHeader title={entry.name} back={back} />
       <BoardLayout
+        above={<div className="grid gap-2">{controls}</div>}
         board={
           <Board
             fen={fen}
@@ -185,53 +208,20 @@ export function CourseSession({
         side={
           <div className="grid gap-3 p-4">
             <Panel className="p-4">
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <div className="text-sm font-bold">{entry.name} <span className="text-fg-3">{entry.eco}</span></div>
-                  <p className="mt-1 text-xs text-fg-3">{localized(pack.summary, lang)}</p>
-                </div>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
-                <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
-                <button className="btn" onClick={restart}>{t('common.reset', 'Restart')}</button>
-              </div>
+              <div className="text-sm font-bold">{entry.name} <span className="text-fg-3">{entry.eco}</span></div>
+              <p className="mt-1 text-xs text-fg-3 line-clamp-2">{localized(pack.summary, lang)}</p>
             </Panel>
-
-            <Panel className="p-4">
-              {chapters.length > 1 && (
-                <div className="mb-3 flex flex-wrap gap-1.5">
+            <div className="hidden lg:block">{controls}</div>
+            {chapters.length > 1 && (
+              <Panel className="p-3">
+                <div className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-3">{t('openingLib.chapters', 'Chapters')}</div>
+                <div className="flex flex-wrap gap-1.5">
                   {chapters.map((c, i) => (
                     <button key={c.id} className={`btn btn-sm ${i === chapterIdx ? 'btn-primary' : ''}`} onClick={() => setChapterIdx(i)}>{c.title}</button>
                   ))}
                 </div>
-              )}
-
-              <MascotBubble text={prompt} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
-
-              {wrong && <p className="mt-3 text-sm font-semibold text-bad">{wrong}</p>}
-
-              <div className="mt-3 flex items-center justify-between gap-2 text-xs text-fg-3">
-                <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
-                <span>{practiceSide === 'w' ? t('common.white') : t('common.black')}</span>
-              </div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-raise-2">
-                <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
-              </div>
-
-              {done && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <button className="btn btn-primary" onClick={restart}>{t('common.again', 'Again')}</button>
-                  {chapterIdx < chapters.length - 1 && (
-                    <button className="btn" onClick={() => { setChapterIdx((i) => i + 1) }}>{t('review.next', 'Next')}</button>
-                  )}
-                </div>
-              )}
-            </Panel>
-
-            <div className="text-xs text-fg-3">
-              {mode === 'learn' ? t('openings.learnHint', 'Follow the arrows and play the moves for your side.') : t('openings.practiceHint', 'Play the correct moves. Opponent replies automatically.')}
-            </div>
+              </Panel>
+            )}
           </div>
         }
       />

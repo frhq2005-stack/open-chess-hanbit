@@ -23,11 +23,11 @@ function uciToMove(uci: string) { return { from: uci.slice(0, 2), to: uci.slice(
 
 function MascotBubble({ text, label }: { text: string; label: string }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-raise p-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-lg" aria-hidden>♞</div>
+    <div className="flex items-start gap-3 rounded-xl border border-line bg-panel p-3 shadow-sm">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-xl text-bg" aria-hidden>♞</div>
       <div className="min-w-0">
-        <div className="text-[11px] font-bold uppercase tracking-wide text-fg-3">{label}</div>
-        <p className="mt-0.5 text-sm leading-relaxed text-fg">{text}</p>
+        <div className="text-[11px] font-bold uppercase tracking-wide text-accent-mark">{label}</div>
+        <p className="mt-0.5 text-[15px] font-medium leading-snug text-fg">{text}</p>
       </div>
     </div>
   )
@@ -120,10 +120,21 @@ export default function MiddlegamePuzzle() {
         ? t('puzzles.findBestMove', 'Find the best move.')
         : t('openings.opponentMove', 'Opponent plays...')
 
+  const controls = (
+    <div className="grid gap-2">
+      <MascotBubble text={prompt} label={t('curriculum.kind.middlegame', 'Puzzle')} />
+      <div className="flex flex-wrap gap-2">
+        <button className="btn" onClick={() => { setStep(0); setWrong(false); setDone(false); setShowHint(false) }}>{t('common.reset', 'Restart')}</button>
+        {!done && <button className="btn" onClick={() => setShowHint(true)}>{t('common.hint', 'Hint')}</button>}
+      </div>
+    </div>
+  )
+
   return (
     <div className="mx-auto max-w-5xl pb-8">
       <PageHeader title={`${puzzle.opening} · ${puzzle.rating}`} back="/curriculum" />
       <BoardLayout
+        above={<div className="grid gap-2">{controls}</div>}
         board={<Board fen={view.fen} orientation={view.turn === 'w' ? 'w' : 'b'} lastMove={view.lastMove} movable={userTurn ? (view.turn === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} shapes={shapes} />}
         side={
           <div className="grid gap-3 p-4">
@@ -131,13 +142,7 @@ export default function MiddlegamePuzzle() {
               <div className="text-sm font-bold">{puzzle.opening}</div>
               <div className="mt-1 text-xs text-fg-3">{puzzle.rating} · {puzzle.themes.slice(0, 3).join(', ')}</div>
             </Panel>
-            <Panel className="p-4">
-              <MascotBubble text={prompt} label={t('curriculum.kind.middlegame', 'Puzzle')} />
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button className="btn" onClick={() => { setStep(0); setWrong(false); setDone(false); setShowHint(false) }}>{t('common.reset', 'Restart')}</button>
-                {!done && <button className="btn" onClick={() => setShowHint(true)}>{t('common.hint', 'Hint')}</button>}
-              </div>
-            </Panel>
+            <div className="hidden lg:block">{controls}</div>
           </div>
         }
       />

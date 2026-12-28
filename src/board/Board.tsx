@@ -20,6 +20,7 @@ import { useBoardPrefs } from './useBoardPrefs'
 import { addPremove, plyOf, premoveLegal, virtualPlacement, type Premove } from './premoves'
 import { PromotionPicker } from './PromotionPicker'
 import { BRUSHES } from './brushes'
+import { PencilSimple } from '@phosphor-icons/react'
 
 const DRAW_COLORS = ['green', 'red', 'blue', 'yellow'] as const
 type DrawColor = (typeof DRAW_COLORS)[number]
@@ -130,30 +131,6 @@ function BoardView({
       premovable: { enabled: queueOn && !drawColor },
       draggable: { enabled: !drawColor, showGhost: true },
       drawable: { enabled: true, autoShapes: mergedShapes, brushes: BRUSHES, defaultBrush: drawColor ?? 'green' },
-      events: {
-        select: (key) => {
-          if (!drawColor) return
-          setArrowFrom((prev) => {
-            if (!prev) return key
-            if (prev === key) {
-              // toggle circle/highlight on same square
-              setUserShapes((cur) => {
-                const exists = cur.findIndex((s) => !s.dest && s.orig === key && s.brush === drawColor)
-                if (exists >= 0) return cur.filter((_, i) => i !== exists)
-                return [...cur, { orig: key, brush: drawColor }]
-              })
-              return null
-            }
-            // draw arrow
-            setUserShapes((cur) => {
-              const exists = cur.findIndex((s) => s.orig === prev && s.dest === key && s.brush === drawColor)
-              if (exists >= 0) return cur.filter((_, i) => i !== exists)
-              return [...cur, { orig: prev, dest: key, brush: drawColor }]
-            })
-            return null
-          })
-        },
-      },
     }
   }, [boardFen, orientation, movable, lastMove, settings.coords, settings.animation, settings.showDests, mergedShapes, queued, chess, queueOn, drawColor])
 
@@ -221,6 +198,44 @@ function BoardView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fen, myTurn, queueOn, queue.length])
 
+  // draw mode: drag to draw arrows, tap to highlight squares
+  useEffect(() => {
+    const root = el.current
+    if (!root || !drawColor) return
+    let from: Key | null = null
+    const keyAt = (e: PointerEvent) => api.current?.getKeyAtDomPos([e.clientX, e.clientY]) ?? null
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0) return
+      from = keyAt(e)
+    }
+    const up = (e: PointerEvent) => {
+      if (e.button !== 0 || !from) return
+      const to = keyAt(e)
+      if (!to) { from = null; return }
+      const brush = drawColor
+      if (from === to) {
+        setUserShapes((cur) => {
+          const exists = cur.findIndex((s) => !s.dest && s.orig === to && s.brush === brush)
+          if (exists >= 0) return cur.filter((_, i) => i !== exists)
+          return [...cur, { orig: to, brush }]
+        })
+      } else {
+        setUserShapes((cur) => {
+          const exists = cur.findIndex((s) => s.orig === from && s.dest === to && s.brush === brush)
+          if (exists >= 0) return cur.filter((_, i) => i !== exists)
+          return [...cur, { orig: from as Key, dest: to, brush }]
+        })
+      }
+      from = null
+    }
+    root.addEventListener('pointerdown', down, true)
+    window.addEventListener('pointerup', up, true)
+    return () => {
+      root.removeEventListener('pointerdown', down, true)
+      window.removeEventListener('pointerup', up, true)
+    }
+  }, [drawColor])
+
   // a right-click, tapping an empty or enemy square with nothing selected, or Escape cancels the queue
   useEffect(() => {
     const root = el.current
@@ -274,24 +289,46 @@ function BoardView({
           />
         )}
       </div>
-      <div className="mt-1 flex items-center justify-center gap-1.5">
-        {DRAW_COLORS.map((c) => (
+      <div className="mt-1 flex items-center justify-center gap-2">
+        <button
+          type="button"
+          className={`btn btn-sm btn-icon ${drawColor ? 'btn-primary' : ''}`}
+          aria-label={t('common.draw', 'Draw')}
+          aria-pressed={!!drawColor}
+          title={t('common.draw', 'Draw')}
+          onClick={() => { setDrawColor((cur) => (cur ? null : 'green')); setArrowFrom(null) }}
+        >
+          <PencilSimple size={18} weight="bold" />
+        </button>
+        {drawColor && (
+          <>
+            {DRAW_COLORS.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-label={`draw ${c}`}
+                aria-pressed={drawColor === c}
+                title={c}
+                className={`h-6 w-6 rounded-full border-2 transition-transform ${drawColor === c ? 'border-fg scale-110' : 'border-transparent opacity-70'}`}
+                style={{ backgroundColor: DRAW_HEX[c] }}
+                onClick={() => setDrawColor(c)}
+              />
+            ))}
+            <button
+              type="button"
+              className="btn btn-sm px-2 text-xs"
+              onClick={() => { setUserShapes([]); setArrowFrom(null) }}
+              title={t('common.clear', 'Clear')}
+            >
+              {t('common.clear', 'Clear')}
+            </button>
+          </>
+        )}
+        {!drawColor && userShapes.length > 0 && (
           <button
-            key={c}
             type="button"
-            aria-label={`draw ${c}`}
-            aria-pressed={drawColor === c}
-            title={c}
-            className={`h-5 w-5 rounded-full border-2 ${drawColor === c ? 'border-fg scale-110' : 'border-transparent opacity-70'}`}
-            style={{ backgroundColor: DRAW_HEX[c] }}
-            onClick={() => setDrawColor((cur) => (cur === c ? null : c))}
-          />
-        ))}
-        {(userShapes.length > 0 || drawColor) && (
-          <button
-            type="button"
-            className="btn btn-sm ml-1 px-2 text-xs"
-            onClick={() => { setUserShapes([]); setArrowFrom(null); setDrawColor(null) }}
+            className="btn btn-sm px-2 text-xs"
+            onClick={() => { setUserShapes([]); setArrowFrom(null) }}
             title={t('common.clear', 'Clear')}
           >
             {t('common.clear', 'Clear')}
