@@ -137,9 +137,11 @@ export default function PlayHub() {
   const start = () => (hasSaved ? guard(selected.id, begin, { sameBot: true }) : begin())
 
   const modes = [
+    { to: '/play/local', icon: Users, label: t('play.local') },
     { to: '/league', icon: Ranking, label: t('league.title') },
     { to: '/variants', icon: SquaresFour, label: t('variants.title') },
-    { to: '/play/local', icon: Users, label: t('play.local') },
+    { to: '/analysis', icon: PuzzlePiece, label: t('nav.analysis', 'Analysis') },
+    { to: '/clones', icon: UsersThree, label: t('clone.title', 'Clones') },
   ]
 
   return (

@@ -35,6 +35,7 @@ import { isProvisional } from '../league/league'
 import { goalProgress } from '../goals/progress'
 import { RatingChart } from './RatingChart'
 import { useSettings } from '../../settings'
+import { HubTabs } from '../../ui/HubTabs'
 import { exportBackup, importBackup, signInWithEmail, signInWithGoogle, signOut, syncConfigured, syncNow, useSync } from '../../sync/sync'
 import { saveTextFile } from '../../ui/files'
 import { fmtDecimal, localDay } from '../../i18n/format'
@@ -185,6 +186,14 @@ export default function Profile() {
     <div className="mx-auto max-w-4xl pb-8">
       <PageHeader title={t('profile.title')} />
       <div className="grid gap-4 px-4 lg:px-6">
+        <HubTabs
+          ariaLabel={t('nav.profile')}
+          tabs={[
+            { to: '/profile', label: t('nav.profile', 'Profile'), end: true },
+            { to: '/settings', label: t('settings.title', 'Settings') },
+            { to: '/goals', label: t('goals.title', 'Goals') },
+          ]}
+        />
         <Panel className="grid grid-cols-2 divide-x divide-line overflow-hidden">
           <RatingBlock to="/puzzles" label={t('profile.puzzleRating')} value={data ? fmt.int(data.rating) : undefined} />
           <RatingBlock to="/league" label={t('profile.leagueRating')} value={leagueValue} sub={leagueSub} />

@@ -33,6 +33,7 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
   const [query, setQuery] = useState('')
   const [color, setColor] = useState<ColorFilter>('all')
   const [rating, setRating] = useState<'all' | number>('all')
+  const [eco, setEco] = useState<'all' | 'A' | 'B' | 'C' | 'D' | 'E'>('all')
   const [selected, setSelected] = useState<{ entry: PackEntry; pack: OpeningPack } | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -51,10 +52,11 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
     return (entries ?? []).filter((e) => {
       if (color !== 'all' && e.color !== color) return false
       if (rating !== 'all' && e.rating !== rating) return false
+      if (eco !== 'all' && !(e.eco || '').toUpperCase().startsWith(eco)) return false
       if (!needle) return true
       return [e.name, e.family, e.eco, localized(e.summary, lang)].some((v) => v.toLowerCase().includes(needle))
     })
-  }, [entries, query, color, rating, lang])
+  }, [entries, query, color, rating, lang, eco])
 
   const groups = useMemo(() => {
     const map = new Map<string, { key: string; family: string; eco: string; color: PackColor; summary: PackEntry['summary']; entries: PackEntry[] }>()
@@ -66,7 +68,7 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
     }
     return [...map.values()]
       .map((g) => ({ ...g, entries: [...g.entries].sort((a, b) => (a.rating ?? 0) - (b.rating ?? 0) || a.name.localeCompare(b.name)) }))
-      .sort((a, b) => a.family.localeCompare(b.family) || a.color.localeCompare(b.color))
+      .sort((a, b) => (a.eco[0] || '').localeCompare(b.eco[0] || '') || a.family.localeCompare(b.family) || a.color.localeCompare(b.color))
   }, [filtered])
 
   const open = async (entry: PackEntry, install: boolean) => {
@@ -150,6 +152,13 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
             { value: 'b', label: t('common.black') },
           ]}
         />
+        <div className="mt-2 flex flex-wrap gap-1.5" aria-label="ECO">
+          {(['all','A','B','C','D','E'] as const).map((v) => (
+            <button key={v} className={`btn btn-sm !min-h-8 !px-2.5 text-xs ${eco===v ? 'btn-primary' : ''}`} onClick={() => setEco(v)}>
+              {v === 'all' ? t('common.all', 'All') : `ECO ${v}`}
+            </button>
+          ))}
+        </div>
         <select className="field mt-2 min-h-9 text-ui" value={rating} onChange={(e) => setRating(e.target.value === 'all' ? 'all' : Number(e.target.value))} aria-label={t('openingLib.allLevels')}>
           <option value="all">{t('openingLib.allLevels')}</option>
           {[1400, 1600, 1800, 2000, 2200].map((n) => (
@@ -158,10 +167,14 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
         </select>
       </div>
       <ul className="min-h-0 flex-1 divide-y divide-line overflow-y-auto">
-        {groups.map((g) => {
+        {groups.map((g, idx) => {
           const base = g.entries.find((e) => !e.rating) ?? g.entries[0]
+          const prev = groups[idx - 1]
+          const ecoLetter = (g.eco || '?')[0].toUpperCase()
+          const showEco = idx === 0 || (prev?.eco || '?')[0].toUpperCase() !== ecoLetter
           return (
             <li key={g.key} className="p-3">
+              {showEco && <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-fg-3">ECO {ecoLetter}</div>}
               <div className="flex items-start gap-2">
                 <PieceIcon piece="k" color={g.color} size={22} />
                 <div className="min-w-0 flex-1">
