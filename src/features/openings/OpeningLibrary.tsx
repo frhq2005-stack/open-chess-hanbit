@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft, Download, Brain, Plus, Trash, BookOpen, MagnifyingGlass } from '@phosphor-icons/react'
+
+import { ArrowLeft, Download, Plus, BookOpen, MagnifyingGlass, Brain } from '@phosphor-icons/react'
 import { PieceIcon } from '../../board/PieceIcon'
 import { ErrorNotice, Segmented, SkeletonRows, toast } from '../../ui/kit'
-import { installedPacks, markPackInstalled, removeInstalledPack } from '../../db/openingPacks'
+import { markPackInstalled } from '../../db/openingPacks'
 import type { Lang } from '../../settings'
 import { addLine } from './repertoire'
 import {
@@ -35,8 +35,6 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
   const [rating, setRating] = useState<'all' | number>('all')
   const [selected, setSelected] = useState<{ entry: PackEntry; pack: OpeningPack } | null>(null)
   const [busy, setBusy] = useState(false)
-  const [confirmId, setConfirmId] = useState<string | null>(null)
-  const installed = useLiveQuery(() => installedPacks(), [])
 
   const refresh = () => {
     setError(null)
@@ -58,6 +56,19 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
     })
   }, [entries, query, color, rating, lang])
 
+  const groups = useMemo(() => {
+    const map = new Map<string, { key: string; family: string; eco: string; color: PackColor; summary: PackEntry['summary']; entries: PackEntry[] }>()
+    for (const e of filtered) {
+      const key = `${e.family || e.name}__${e.color}`
+      const g = map.get(key) ?? { key, family: e.family || e.name, eco: e.eco, color: e.color, summary: e.summary, entries: [] }
+      g.entries.push(e)
+      map.set(key, g)
+    }
+    return [...map.values()]
+      .map((g) => ({ ...g, entries: [...g.entries].sort((a, b) => (a.rating ?? 0) - (b.rating ?? 0) || a.name.localeCompare(b.name)) }))
+      .sort((a, b) => a.family.localeCompare(b.family) || a.color.localeCompare(b.color))
+  }, [filtered])
+
   const open = async (entry: PackEntry, install: boolean) => {
     if (busy) return
     setBusy(true)
@@ -72,15 +83,6 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
     }
   }
 
-  const remove = async (entry: PackEntry) => {
-    if (confirmId !== entry.id) {
-      setConfirmId(entry.id)
-      return
-    }
-    setConfirmId(null)
-    await removeInstalledPack(entry.id)
-    if (selected?.entry.id === entry.id) setSelected(null)
-  }
 
   const addPack = async () => {
     if (!selected || busy) return
@@ -156,35 +158,41 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
         </select>
       </div>
       <ul className="min-h-0 flex-1 divide-y divide-line overflow-y-auto">
-        {filtered.map((entry) => {
-          const row = installed?.find((i) => i.id === entry.id && i.version === entry.version)
-          const update = installed?.find((i) => i.id === entry.id && i.version < entry.version)
+        {groups.map((g) => {
+          const base = g.entries.find((e) => !e.rating) ?? g.entries[0]
           return (
-            <li key={entry.id} className="p-3">
+            <li key={g.key} className="p-3">
               <div className="flex items-start gap-2">
-                <PieceIcon piece="k" color={entry.color} size={22} />
+                <PieceIcon piece="k" color={g.color} size={22} />
                 <div className="min-w-0 flex-1">
-                  <div className="font-bold"><span className="tabular text-fg-3">{entry.eco}</span> {entry.name}</div>
+                  <div className="font-bold"><span className="tabular text-fg-3">{g.eco}</span> {g.family}</div>
                   <div className="text-xs text-fg-3">
-                    {t('openingLib.linesCount', { count: entry.stats.lines })} · {t('openingLib.trainable', { count: entry.stats.trainable })}
+                    {g.entries.length > 1 ? `${g.entries.length} levels` : t('openingLib.linesCount', { count: base.stats.lines })}
+                    {' · '}{t('common.' + (g.color === 'w' ? 'white' : 'black'))}
                   </div>
-                  <p className="mt-1 text-sm text-fg-2">{localized(entry.summary, lang)}</p>
-                  {row && <span className="mt-1 inline-block rounded bg-raise px-2 py-0.5 text-xs font-semibold text-fg-2">{t('openingLib.installed')}</span>}
+                  <p className="mt-1 text-sm text-fg-2 line-clamp-2">{localized(g.summary, lang)}</p>
                 </div>
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
-                <button className="btn min-h-9 px-3 text-ui" disabled={busy} onClick={() => void open(entry, false)}>
-                  <BookOpen size={16} weight="bold" /> {t('openingLib.study')}
+                <button className="btn btn-primary min-h-9 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${base.id}`)}>
+                  <BookOpen size={16} weight="bold" /> {t('lessons.lesson', 'Learn')}
                 </button>
-                <button className="btn btn-primary min-h-9 px-3 text-ui" disabled={busy} onClick={() => void open(entry, true)}>
-                  <Download size={16} weight="bold" /> {t(update ? 'openingLib.update' : 'openingLib.downloadCourse')}
+                <button className="btn min-h-9 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${base.id}?mode=practice`)}>
+                  {t('lessons.practice', 'Practice')}
                 </button>
-                {(row || update) && (
-                  <button className="btn btn-ghost min-h-9 px-3 text-ui" onClick={() => void remove(entry)}>
-                    <Trash size={16} /> {t(confirmId === entry.id ? 'openingLib.confirmDelete' : 'openingLib.delete')}
-                  </button>
-                )}
+                <button className="btn min-h-9 px-3 text-ui" disabled={busy} onClick={() => void open(base, false)}>
+                  {t('openingLib.study', 'Details')}
+                </button>
               </div>
+              {g.entries.length > 1 && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {g.entries.map((e) => (
+                    <button key={e.id} className="btn btn-sm text-xs" onClick={() => navigate(`/openings/lesson/${e.id}`)}>
+                      {e.rating ? `${e.rating}` : t('openingLib.allLevels', 'All')}
+                    </button>
+                  ))}
+                </div>
+              )}
             </li>
           )
         })}
@@ -212,6 +220,7 @@ function PackDetail({
   onPgn: () => void
 }) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const { entry, pack } = selected
   const lines = useMemo(() => packLines(pack, lang), [pack, lang])
   return (
@@ -248,7 +257,13 @@ function PackDetail({
           </div>
         )}
         <div className="flex flex-wrap gap-2">
-          <button className="btn btn-primary min-h-9 px-3 text-ui" disabled={busy} onClick={onAdd}>
+          <button className="btn btn-primary min-h-9 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${entry.id}`)}>
+            <BookOpen size={16} weight="bold" /> {t('lessons.lesson', 'Learn')}
+          </button>
+          <button className="btn min-h-9 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${entry.id}?mode=practice`)}>
+            {t('lessons.practice', 'Practice')}
+          </button>
+          <button className="btn min-h-9 px-3 text-ui" disabled={busy} onClick={onAdd}>
             <Plus size={16} weight="bold" /> {t('openingLib.practiceAll')}
           </button>
           <button className="btn min-h-9 px-3 text-ui" onClick={onPgn}>
