@@ -517,7 +517,7 @@ h1[tabindex='-1']:focus,
   padding: 0 0.85rem;
   border-radius: var(--radius);
   background: var(--panel-2);
-  border: 1px solid var(--line-strong);
+  border: 2px solid var(--line-strong);
   color: var(--text);
   font-size: var(--text-base);
 }
