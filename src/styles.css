@@ -391,7 +391,7 @@ h1[tabindex='-1']:focus,
   transition: opacity 150ms var(--ease-out);
 }
 .nav-sheet[open]:not([data-closing])::backdrop {
-  transition-duration: 220ms;
+  transition-duration: 180ms;
   @starting-style {
     opacity: 0;
   }
@@ -795,7 +795,7 @@ cg-board square.right {
   75% { transform: translateX(4px); }
 }
 .shake {
-  animation: shake 220ms var(--ease-out);
+  animation: shake 180ms var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -812,6 +812,22 @@ cg-board square.right {
   .btn {
     transition: none;
   }
+}
+:root[data-low-power="true"] .shake,
+:root[data-low-power="1"] .shake,
+:root[data-low-power="true"] .outcome-in,
+:root[data-low-power="1"] .outcome-in,
+:root[data-low-power="true"] .skeleton::after,
+:root[data-low-power="1"] .skeleton::after {
+  animation: none !important;
+}
+:root[data-low-power="true"] .btn,
+:root[data-low-power="1"] .btn,
+:root[data-low-power="true"] .pop,
+:root[data-low-power="1"] .pop,
+:root[data-low-power="true"] .enter,
+:root[data-low-power="1"] .enter {
+  transition: none !important;
 }
 
 /* Game outcome badge on each king (crown, mate, flag, clock, ½) */

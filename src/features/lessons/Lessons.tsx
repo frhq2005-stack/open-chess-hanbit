@@ -7,9 +7,7 @@ import { LinkCard, PageHeader, Panel, RowChevron, SectionTitle } from '../../ui/
 import { CATEGORIES, LESSONS } from './lessonData'
 import { db } from '../../db/db'
 import { useSettings } from '../../settings'
-import { Board } from '../../board/Board'
 import { localize } from '../../i18n/content'
-import { fenTurn } from '../../chess/util'
 
 export default function Lessons() {
   const { t } = useTranslation()
@@ -37,16 +35,11 @@ export default function Lessons() {
         />
         {next && (
           <div className="mb-5">
-            <LinkCard to={`/lessons/${next.id}`} className="grid items-center gap-4 overflow-hidden p-4 sm:grid-cols-[180px_1fr]">
-              <div className="pointer-events-none hidden sm:block">
-                <Board fen={next.steps[0].fen} orientation={fenTurn(next.steps[0].fen)} />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-fg-3">{t(`lessons.category.${next.category}`)}</div>
-                <div className="text-xl font-extrabold">{localize(next.title, lang, `lessons.${next.id}.title`)}</div>
-                <p className="mt-1 max-w-[60ch] text-fg-2">{localize(next.intro, lang, `lessons.${next.id}.intro`)}</p>
-                <span className="btn btn-primary mt-3">{completed ? t('lessons.continue') : t('lessons.start')}</span>
-              </div>
+            <LinkCard to={`/lessons/${next.id}`} className="block overflow-hidden p-4">
+              <div className="text-sm font-bold text-fg-3">{t(`lessons.category.${next.category}`)}</div>
+              <div className="mt-1 text-xl font-extrabold">{localize(next.title, lang, `lessons.${next.id}.title`)}</div>
+              <p className="mt-2 max-w-[60ch] text-fg-2">{localize(next.intro, lang, `lessons.${next.id}.intro`)}</p>
+              <span className="btn btn-primary mt-4">{completed ? t('lessons.continue') : t('lessons.start')}</span>
             </LinkCard>
           </div>
         )}

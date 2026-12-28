@@ -1,218 +1,133 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { HubTabs } from '../../ui/HubTabs'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { DownloadSimple, GithubLogo } from '@phosphor-icons/react'
-import { PieceIcon } from '../../board/PieceIcon'
-import { Board } from '../../board/Board'
-import { EmptyState, ErrorNotice, ExternalLink, LinkCard, LinkRow, Panel, RowChevron, SectionTitle, Skeleton, SkeletonRows, SkeletonText, useNow } from '../../ui/kit'
+import { GithubLogo, PuzzlePiece, Target } from '@phosphor-icons/react'
+import { ExternalLink, Panel, RowChevron, SectionTitle, SkeletonText } from '../../ui/kit'
 import { Logo } from '../../ui/Logo'
-import { db, kvGet } from '../../db/db'
+import { db } from '../../db/db'
 import { gamesSince, useRecentGames } from '../../db/games'
-import { dailyPuzzle, getPuzzleRating, puzzleStartFen, solverColor, type Puzzle } from '../puzzles/puzzlesData'
+import { dailyPuzzle, puzzleStartFen, solverColor, type Puzzle } from '../puzzles/puzzlesData'
 import type { Side } from '../../chess/types'
-import { GameRowItem } from '../profile/GameRowItem'
 import { playerName } from '../play/playerName'
-import { CHALLENGE_BOTS } from '../play/standardBots'
-import { useLeague } from '../league/store'
-import { isProvisional } from '../league/league'
-import { VARIANTS } from '../variants/catalog'
 import { REPO_URL } from '../../ui/links'
 import { formatResult } from '../../chess/util'
-import { GOAL_IDS, goalProgress } from '../goals/progress'
-
-/* LinkCard's anchor is inline: as a block with the card's radius, its focus ring wraps the whole card */
-const CARD_ITEM = '[&>a]:block [&>a]:h-full [&>a]:rounded-ui-lg'
+import { goalProgress } from '../goals/progress'
 
 export function Home() {
   const { t } = useTranslation()
-  const games = useRecentGames(5)
-  const rating = useLiveQuery(() => getPuzzleRating(), [])
-  const rushBest = useLiveQuery(() => kvGet<Record<string, number>>('rushBest', {}), [])
-  const league = useLeague()
-  // cards fall due and the day changes as time passes, not only when a table changes
-  const now = useNow()
+  const games = useRecentGames(1)
+  const now = Date.now()
   const due = useLiveQuery(() => db.repertoire.where('due').below(now).filter((r) => !r.deleted).count(), [now])
-  // only today's rows: the home screen needs the count, not the streak or the badges
   const goalsMet = useLiveQuery(async () => {
     const midnight = new Date().setHours(0, 0, 0, 0)
-    const [attempts, played, lessons] = await Promise.all([db.puzzleAttempts.where('date').aboveOrEqual(midnight).toArray(), gamesSince(midnight), db.lessonProgress.where('updatedAt').aboveOrEqual(midnight).toArray()])
+    const [attempts, played, lessons] = await Promise.all([
+      db.puzzleAttempts.where('date').aboveOrEqual(midnight).toArray(),
+      gamesSince(midnight),
+      db.lessonProgress.where('updatedAt').aboveOrEqual(midnight).toArray(),
+    ])
     return goalProgress(attempts, played, lessons).today.met
   }, [now])
   const [daily, setDaily] = useState<{ p: Puzzle; fen: string; color: Side } | null>(null)
-  const [dailyFailed, setDailyFailed] = useState(false)
-
-  const loadDaily = useCallback(() => {
+  useEffect(() => {
+    let alive = true
     void dailyPuzzle()
-      .then((p) => {
-        if (!p) return setDailyFailed(true)
-        setDaily({ p, fen: puzzleStartFen(p), color: solverColor(p) })
-      })
-      // offline before the puzzles were ever cached
-      .catch(() => setDailyFailed(true))
+      .then((p) => { if (alive && p) setDaily({ p, fen: puzzleStartFen(p), color: solverColor(p) }) })
+      .catch(() => {})
+    return () => { alive = false }
   }, [])
-  useEffect(loadDaily, [loadDaily])
 
   const last = games?.[0]
-  // undefined while loading: the tile waits rather than flashing the call to start
-  const leagueSub =
-    league === undefined
-      ? undefined
-      : league
-        ? t('home.ratingValue', { rating: `${league.rating.rating}${isProvisional(league.rating) ? '?' : ''}` })
-        : t('home.leagueStart')
+  const continueTo = last ? `/review/${last.id}` : '/lessons'
+  const continueTitle = last ? t('home.review') : t('lessons.continue', 'Continue learning')
+  const continueSub = last
+    ? `${playerName(last.white, last.source, t)} ${t('games.vs')} ${playerName(last.black, last.source, t)} · ${formatResult(last.result)}`
+    : t('home.lessons', 'Pick up your next lesson')
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-8 pt-4 lg:px-6 lg:pt-6">
-      <div className="mb-5 flex items-center gap-3 lg:hidden">
-        <Logo size={34} />
-        <span className="text-xl font-extrabold tracking-tight">Open Chess</span>
+    <div className="mx-auto max-w-3xl px-4 pb-8 pt-4 lg:px-6">
+      <div className="mb-4 flex items-center gap-3">
+        <Logo size={36} />
+        <div>
+          <h1 className="text-2xl font-extrabold tracking-tight">Hanbit Chess</h1>
+          <p className="text-sm text-fg-2">{t('home.greeting')}</p>
+        </div>
       </div>
-      <h1 className="mb-4 text-xl font-extrabold tracking-tight text-balance lg:text-2xl">{t('home.greeting')}</h1>
+
       <HubTabs
         ariaLabel={t('nav.home')}
         tabs={[
           { to: '/', label: t('nav.home', 'Today'), end: true },
-          { to: '/training', label: t('training.title', 'Training') },
-          { to: '/goals', label: t('goals.title', 'Goals') },
           { to: '/openings', label: t('nav.openings', 'Openings') },
+          { to: '/traps', label: t('traps.title', 'Traps') },
           { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
+          { to: '/goals', label: t('goals.title', 'Goals') },
         ]}
       />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="grid content-start gap-3">
-          <div className={CARD_ITEM}>
-            <LinkRow to="/play" size="hero" icon={<PieceIcon piece="n" color="w" size={50} />} title={t('home.playBot')} sub={t('home.playBotSub')} />
-          </div>
-
-          {/* the other ways to play, one tap away and above everything else */}
-          <ul role="list" className="grid grid-cols-3 gap-3">
-            <ModeTile to="/league" title={t('league.title')} sub={leagueSub} testId="home-league" />
-            <ModeTile to="/play?tab=challenges" title={t('bots.group.challenge')} sub={t('home.challengesCount', { count: CHALLENGE_BOTS.length })} testId="home-challenges" />
-            <ModeTile to="/variants" title={t('variants.title')} sub={t('home.variantsCount', { count: VARIANTS.length })} testId="home-variants" />
-          </ul>
-
-          <ul role="list" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <Tile to="/puzzles/rated" title={t('home.puzzles')} sub={rating ? t('home.ratingValue', { rating: rating.rating }) : undefined} />
-            <Tile
-              to="/puzzles/rush/3"
-              title={t('home.rush')}
-              sub={rushBest ? `${t('puzzles.rush3')} · ${t('puzzles.best')}: ${rushBest['3'] ?? 0}` : undefined}
-            />
-            <Tile to="/lessons" title={t('home.lessons')} />
-            <Tile to="/openings" title={t('home.openings')} sub={due ? t('home.due', { count: due }) : undefined} />
-          </ul>
-
-          <Panel className="overflow-hidden">
-            <ul role="list" className="divide-y divide-line">
-              {last && (
-                <Row
-                  to={`/review/${last.id}`}
-                  title={t('home.review')}
-                  sub={`${playerName(last.white, last.source, t)} ${t('games.vs')} ${playerName(last.black, last.source, t)} · ${formatResult(last.result)}`}
-                  truncate
-                />
-              )}
-              <Row to="/training" title={t('home.training')} sub={t('home.trainingSub')} />
-              <Row to="/goals" title={t('goals.title')} sub={<span className="tabular">{t('goals.todayDone', { done: goalsMet ?? 0, total: GOAL_IDS.length })}</span>} />
-            </ul>
-          </Panel>
-
-          <Panel className="overflow-hidden">
-            <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <SectionTitle>{t('home.recent')}</SectionTitle>
-              <Link to="/games" className="text-ui font-semibold text-fg-3 hover:text-fg">
-                {t('nav.games')}
-              </Link>
-            </div>
-            {games && games.length === 0 ? (
-              <EmptyState text={t('home.noGames')}>
-                <Link to="/play" className="btn btn-primary">
-                  {t('nav.play')}
-                </Link>
-                <Link to="/import" className="btn">
-                  <DownloadSimple size={20} weight="bold" /> {t('home.import')}
-                </Link>
-              </EmptyState>
-            ) : (
-              <div className="divide-y divide-line">{games ? games.map((g) => <GameRowItem key={g.id} game={g} />) : <SkeletonRows count={3} />}</div>
-            )}
-          </Panel>
-        </div>
-
-        <div className="grid content-start gap-3">
-          {dailyFailed ? (
-            // not a link: Retry is a button, and a button cannot sit inside a link
-            <Panel className="p-4">
-              <SectionTitle className="mb-3">{t('home.dailyPuzzle')}</SectionTitle>
-              <ErrorNotice
-                text={t('puzzles.offline')}
-                onRetry={() => {
-                  setDailyFailed(false)
-                  loadDaily()
-                }}
-              />
-            </Panel>
-          ) : (
-            <div className={CARD_ITEM}>
-              <LinkCard to="/puzzles/daily" className="overflow-hidden">
-                <div className="flex items-center justify-between gap-2 px-4 py-3">
-                  <SectionTitle>{t('home.dailyPuzzle')}</SectionTitle>
-                  {daily && <span className="tabular text-sm text-fg-3">{t('home.ratingValue', { rating: daily.p.rating })}</span>}
-                </div>
-                <div className="px-3 pb-3">{daily ? <Board fen={daily.fen} orientation={daily.color} /> : <Skeleton className="aspect-square w-full rounded" />}</div>
-              </LinkCard>
-            </div>
-          )}
-          <p className="px-1 text-sm text-fg-3">
-            {t('home.openSource')}{' '}
-            <ExternalLink href={REPO_URL} className="inline-flex items-center gap-1 font-semibold text-fg-2 underline underline-offset-2 hover:text-fg">
-              <GithubLogo size={15} weight="fill" /> {t('home.star')}
-            </ExternalLink>
-          </p>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-/** A way to play: the name and one figure (rating, count), no icon. */
-function ModeTile({ to, title, sub, testId }: { to: string; title: string; sub?: string; testId: string }) {
-  return (
-    <li className={CARD_ITEM} data-testid={testId}>
-      <LinkCard to={to} className="flex h-full flex-col gap-1 p-3 lg:p-4">
-        <span className="text-base font-extrabold leading-tight [overflow-wrap:anywhere] lg:text-lg">{title}</span>
-        {sub ? <span className="tabular text-sm text-fg-2 text-pretty">{sub}</span> : <SkeletonText width="6ch" className="text-sm" />}
-      </LinkCard>
-    </li>
-  )
-}
-
-/** Puzzles and learning: lighter than the modes, the figure under the name. */
-function Tile({ to, title, sub }: { to: string; title: string; sub?: string }) {
-  return (
-    <li className={CARD_ITEM}>
-      <LinkCard to={to} className="flex h-full flex-col gap-1 p-3 lg:p-4">
-        <span className="text-ui font-bold leading-tight">{title}</span>
-        {sub && <span className="tabular text-sm text-fg-3 text-pretty">{sub}</span>}
-      </LinkCard>
-    </li>
-  )
-}
-
-/** A row of the compact list: the whole row is the link. */
-function Row({ to, title, sub, truncate = false }: { to: string; title: string; sub: ReactNode; truncate?: boolean }) {
-  return (
-    <li>
-      <Link to={to} className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
-        <span className="min-w-0 flex-1">
-          <span className="block text-ui font-semibold">{title}</span>
-          <span className={`block text-sm text-fg-3 ${truncate ? 'truncate' : 'text-pretty'}`}>{sub}</span>
-        </span>
-        <RowChevron />
+      {/* Tier 1: one primary CTA */}
+      <Link to="/play" className="btn btn-primary w-full justify-center !min-h-12 text-base">
+        {t('home.playBot', 'Play')}
       </Link>
-    </li>
+
+      {/* Tier 2: one compact Continue card */}
+      <div className="mt-4">
+        <SectionTitle className="mb-2">{t('home.continue', 'Continue')}</SectionTitle>
+        <Link to={continueTo} className="card-link flex items-center gap-3 p-4">
+          <div className="min-w-0 flex-1">
+            <div className="font-bold">{continueTitle}</div>
+            <div className="truncate text-sm text-fg-2">{continueSub}</div>
+          </div>
+          <RowChevron />
+        </Link>
+      </div>
+
+      {/* Tier 3: short daily list */}
+      <div className="mt-5">
+        <SectionTitle className="mb-2">{t('home.today', 'Today')}</SectionTitle>
+        <Panel className="overflow-hidden">
+          <ul role="list" className="divide-y divide-line">
+            <li>
+              <Link to="/puzzles/daily" className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
+                <PuzzlePiece size={20} weight="bold" className="shrink-0 text-accent-mark" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-ui font-semibold">{t('home.dailyPuzzle')}</span>
+                  <span className="block text-sm text-fg-3">{daily ? t('home.ratingValue', { rating: daily.p.rating }) : <SkeletonText width="7ch" className="text-sm" />}</span>
+                </span>
+                <RowChevron />
+              </Link>
+            </li>
+            <li>
+              <Link to="/goals" className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
+                <Target size={20} weight="bold" className="shrink-0 text-accent-mark" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-ui font-semibold">{t('goals.title')}</span>
+                  <span className="block text-sm text-fg-3 tabular">{t('goals.todayDone', { done: goalsMet ?? 0, total: 3 })}</span>
+                </span>
+                <RowChevron />
+              </Link>
+            </li>
+            <li>
+              <Link to="/openings" className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-raise text-[11px] font-bold text-fg-2">♞</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-ui font-semibold">{t('nav.openings')}</span>
+                  <span className="block text-sm text-fg-3">{due ? t('home.due', { count: due }) : t('traps.title', 'Traps & openings')}</span>
+                </span>
+                <RowChevron />
+              </Link>
+            </li>
+          </ul>
+        </Panel>
+      </div>
+
+      <p className="mt-6 px-1 text-sm text-fg-3">
+        {t('home.openSource')}{' '}
+        <ExternalLink href={REPO_URL} className="inline-flex items-center gap-1 font-semibold text-fg-2 underline underline-offset-2 hover:text-fg">
+          <GithubLogo size={15} weight="fill" /> {t('home.star')}
+        </ExternalLink>
+      </p>
+    </div>
   )
 }

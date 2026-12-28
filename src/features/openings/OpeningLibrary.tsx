@@ -280,7 +280,7 @@ function PackDetail({
           </div>
         </div>
       </div>
-      <div className="grid min-w-0 gap-3 p-3">
+      <div className="grid min-w-0 gap-3 p-3" style={{ paddingBottom: 'calc(var(--dock-height, 72px) + env(safe-area-inset-bottom) + 24px)' }}>
         <p className="text-ui text-fg-2">{localized(pack.summary, lang)}</p>
         {(pack as any).middlegamePlan && (
           <div className="rounded-ui-lg border border-line bg-panel-2 p-3">
