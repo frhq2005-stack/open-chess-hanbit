@@ -171,9 +171,17 @@ export function CourseSession({
             ? (step.comment || t('openings.opponentMove', 'Opponent plays...'))
             : t('openings.opponentMove', 'Opponent plays...'))
 
+  const plan = (chapter as any)?.plan
+  const planText = plan ? ((plan as Record<string, string>)[lang] || (plan as Record<string, string>).en) : null
   const comment = (
     <div className="grid gap-2">
       <MascotBubble text={prompt} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
+      {planText && (
+        <div className="rounded-xl border border-line bg-panel-2 px-3 py-2">
+          <div className="text-[11px] font-bold uppercase tracking-wide text-fg-3">{t('openings.plan', 'Plan')}</div>
+          <div className="mt-1 text-sm text-fg-2">{planText}</div>
+        </div>
+      )}
       {wrong && <p className="text-sm font-semibold text-bad">{wrong}</p>}
     </div>
   )
