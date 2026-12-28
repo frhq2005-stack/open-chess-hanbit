@@ -60,6 +60,7 @@ export default function EndgamePlayer() {
   const [practiceState, setState] = useState<State>('playing')
   const [highlights, setHighlights] = useState<Map<string, string> | undefined>()
   const hinted = useRef(false)
+  const [spotlightOff, setSpotlightOff] = useState(false)
 
   const solver = step ? fenTurn(step.fen) : 'w'
 
@@ -169,6 +170,8 @@ export default function EndgamePlayer() {
     }
   }, [step, state, pz])
 
+  useEffect(() => { setSpotlightOff(false) }, [stepIdx, attempt, mode])
+
   // Learn mode: show a hint automatically once per step attempt.
   useEffect(() => {
     if (mode !== 'learn' || !step || state !== 'playing' || hinted.current) return
@@ -176,6 +179,15 @@ export default function EndgamePlayer() {
     const id = window.setTimeout(() => hint(), 350)
     return () => window.clearTimeout(id)
   }, [mode, step, state, attempt, stepIdx, hint])
+
+  const spotlightSquares = useMemo(() => {
+    if (spotlightOff || mode !== 'learn' || !step) return null
+    if (step.kind === 'puzzle' && step.moves?.[0]) {
+      const u = step.moves[0]
+      return [u.slice(0, 2), u.slice(2, 4)]
+    }
+    return null
+  }, [spotlightOff, mode, step])
 
   if (!lesson || !step) {
     return (
@@ -242,6 +254,8 @@ export default function EndgamePlayer() {
           highlights={board.highlights}
           movable={state === 'playing' && !finished ? solver : 'none'}
           onMove={boardMove}
+          spotlight={spotlightSquares}
+          onSpotlightDismiss={() => setSpotlightOff(true)}
         />
       }
       meta={

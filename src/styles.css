@@ -1068,3 +1068,11 @@ cg-board square.right {
     animation: none;
   }
 }
+
+/* Lesson spotlight: dim squares except the ones the comment is about */
+.board-spotlight cg-board square { filter: brightness(0.45) saturate(0.35); transition: filter 180ms ease; }
+.board-spotlight cg-board square.spotlight-lit,
+.board-spotlight cg-board square.last-move { filter: none; }
+.board-spotlight cg-board piece { filter: brightness(0.72); transition: filter 180ms ease; }
+.board-spotlight cg-board square.spotlight-lit piece,
+.board-spotlight cg-board square.last-move piece { filter: none; }

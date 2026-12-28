@@ -121,6 +121,9 @@ export default function TrapLesson() {
   const isUserTurn = !!step && step.color === practiceSide && !done
   const showArrow = mode === 'learn' && !!step && !done
   const shapes = showArrow && step ? [uciArrow(step.uci, 'green')] : []
+  const [spotlightOff, setSpotlightOff] = useState(false)
+  useEffect(() => { setSpotlightOff(false) }, [stepIdx, mode, showRefutation, trapId])
+  const spotlightSquares = !spotlightOff && mode === 'learn' && step ? [step.uci.slice(0, 2), step.uci.slice(2, 4)] : null
 
   // explanation: use real trap data (why/refutation) at meaningful moments
   const isCritical = trap.criticalPly === stepIdx + 1
@@ -164,7 +167,7 @@ export default function TrapLesson() {
     <LessonLayout
       title={trap.name}
       back="/traps"
-      board={<Board fen={fen} orientation={trap.side === 'w' ? 'w' : 'b'} lastMove={lastMove} movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} shapes={shapes} />}
+      board={<Board fen={fen} orientation={trap.side === 'w' ? 'w' : 'b'} lastMove={lastMove} movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} shapes={shapes} spotlight={spotlightSquares} onSpotlightDismiss={() => setSpotlightOff(true)} />}
       meta={
         <div className="grid gap-1">
           <div className="flex items-center justify-between gap-2 text-xs text-fg-3">

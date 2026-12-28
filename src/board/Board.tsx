@@ -37,6 +37,9 @@ export interface BoardProps {
   badge?: { square: string; quality: Quality } | null
   /** extra square classes, e.g. hints or wrong-move flashes */
   highlights?: Map<string, string>
+  /** dim all squares except these (lesson explanation). Tap board to dismiss via onSpotlightDismiss. */
+  spotlight?: string[] | null
+  onSpotlightDismiss?: () => void
   premoves?: boolean
   /** finished game: marks both kings with the outcome (an imported game's reason may be any text) */
   outcome?: GameEnd<string> | null
@@ -60,6 +63,8 @@ function BoardView({
   shapes,
   badge,
   highlights,
+  spotlight,
+  onSpotlightDismiss,
   premoves = false,
   outcome,
   className = '',
@@ -97,14 +102,18 @@ function BoardView({
   const shown = queueOn && queue.length && (!myTurn || premoveLegal(fen, queue[0])) ? queue : null
   const boardFen = useMemo(() => (shown ? virtualPlacement(fen, shown) : fen), [fen, shown])
   const queued = useMemo(() => {
-    if (!shown) return highlights
-    const out = new Map(highlights)
-    for (const m of shown) {
-      out.set(m.from, 'current-premove')
-      out.set(m.to, 'current-premove')
+    const base = new Map(highlights)
+    if (shown) {
+      for (const m of shown) {
+        base.set(m.from, 'current-premove')
+        base.set(m.to, 'current-premove')
+      }
     }
-    return out
-  }, [shown, highlights])
+    if (spotlight && spotlight.length > 0) {
+      for (const sq of spotlight) base.set(sq as Key, ((base.get(sq as Key) ? base.get(sq as Key) + ' ' : '') + 'spotlight-lit'))
+    }
+    return base.size > 0 ? base : highlights
+  }, [shown, highlights, spotlight])
 
   const mergedShapes = useMemo(() => [...(shapes ?? []), ...userShapes], [shapes, userShapes])
 
@@ -278,8 +287,9 @@ function BoardView({
 
   const promoColor = chess?.turn() === 'b' ? 'b' : 'w'
 
+  const spotlightActive = !!spotlight && spotlight.length > 0
   return (
-    <div className={`w-full ${className}`}>
+    <div className={`w-full ${className} ${spotlightActive ? 'board-spotlight' : ''}`} onClick={spotlightActive ? onSpotlightDismiss : undefined}>
       <div className="relative aspect-square w-full select-none">
         {/* chessground rounds the board down to whole pixels per square: centre it so the spare pixels split on both sides */}
         <div ref={el} style={{ position: 'absolute', inset: 0 }} className="[&_cg-container]:left-1/2 [&_cg-container]:-translate-x-1/2" />
