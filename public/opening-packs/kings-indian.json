@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "kings-indian",
-  "version": 3,
+  "version": 5,
   "name": "King's Indian Defence",
   "eco": "E60",
   "color": "b",
@@ -50,7 +50,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-Nc3",
@@ -322,6 +322,75 @@
                                                       "children": []
                                                     }
                                                   ]
+                                                },
+                                                {
+                                                  "san": "Be3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nc6",
+                                                      "comment": {
+                                                        "en": "White develops the other bishop to e3. We continue with knight to c6, applying pressure on the d4 pawn.",
+                                                        "es": "White develops the other bishop to e3. We continue with knight to c6, applying pressure on the d4 pawn."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "d5",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nb4",
+                                                              "comment": {
+                                                                "en": "White plays the most principled move, as we were ready to strike with the pawn to e5. Our knight now jumps to b4.",
+                                                                "es": "White plays the most principled move, as we were ready to strike with the pawn to e5. Our knight now jumps to b4."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "a3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Na6",
+                                                                      "comment": {
+                                                                        "en": "White will play this move sooner or later. Our knight retreats to a6.",
+                                                                        "es": "White will play this move sooner or later. Our knight retreats to a6."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "b4",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "c5",
+                                                                              "comment": {
+                                                                                "en": "White decides to take control of the c5 square, aiming to restrict our queenside play. However, this doesn’t aid White’s development, so we should react with the pawn to c5.",
+                                                                                "es": "White decides to take control of the c5 square, aiming to restrict our queenside play. However, this doesn’t aid White’s development, so we should react with the pawn to c5."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Rb1",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "e6",
+                                                                                      "comment": {
+                                                                                        "en": "White plays the strongest move, keeping the tension. We now counter in the center with pawn to e6.",
+                                                                                        "es": "White plays the strongest move, keeping the tension. We now counter in the center with pawn to e6."
+                                                                                      },
+                                                                                      "children": []
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
                                                 }
                                               ]
                                             }
@@ -367,7 +436,307 @@
                                                     "positionGames": 14796,
                                                     "score": 38
                                                   },
-                                                  "children": []
+                                                  "children": [
+                                                    {
+                                                      "san": "c5",
+                                                      "comment": {
+                                                        "en": "Now we start our active counterplay against White's center with pawn to c5, offering a pawn sacrifice.",
+                                                        "es": "Now we start our active counterplay against White's center with pawn to c5, offering a pawn sacrifice."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Nge2",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qa5",
+                                                              "comment": {
+                                                                "en": "White decides to remain flexible for now and develops his kingside knight. We respond by placing our queen on a5, pinning the knight on c5 and keeping pressure on the queenside.",
+                                                                "es": "White decides to remain flexible for now and develops his kingside knight. We respond by placing our queen on a5, pinning the knight on c5 and keeping pressure on the queenside."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nc1",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "cxd4",
+                                                                      "comment": {
+                                                                        "en": "The knight is headed to b3, attacking our queen. We respond by capturing on d4.",
+                                                                        "es": "The knight is headed to b3, attacking our queen. We respond by capturing on d4."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nb3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Qb6",
+                                                                              "comment": {
+                                                                                "en": "We return our queen to b6, forcing White to take on d4 with the bishop, which gives us a tempo for developing the queenside knight.",
+                                                                                "es": "We return our queen to b6, forcing White to take on d4 with the bishop, which gives us a tempo for developing the queenside knight."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Bxd4",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Qd8",
+                                                                                      "comment": {
+                                                                                        "en": "Our queen returns to d8.",
+                                                                                        "es": "Our queen returns to d8."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Be2",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Nc6",
+                                                                                              "comment": {
+                                                                                                "en": "We develop the knight to c6, attacking White’s important dark-squared bishop.",
+                                                                                                "es": "We develop the knight to c6, attacking White’s important dark-squared bishop."
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Be3",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Be6",
+                                                                                                      "comment": {
+                                                                                                        "en": "We continue our queenside development with the bishop to e6.",
+                                                                                                        "es": "We continue our queenside development with the bishop to e6."
+                                                                                                      },
+                                                                                                      "children": []
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "san": "d5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b5",
+                                                                      "comment": {
+                                                                        "en": "White stabilizes the central situation, which gives us the chance to strike on the queenside with the typical pawn push to b5.",
+                                                                        "es": "White stabilizes the central situation, which gives us the chance to strike on the queenside with the typical pawn push to b5."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "cxb5",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "a6",
+                                                                              "comment": {
+                                                                                "en": "After White takes the pawn, we continue with pawn to a6, opening the a-file for our rook.",
+                                                                                "es": "After White takes the pawn, we continue with pawn to a6, opening the a-file for our rook."
+                                                                              },
+                                                                              "children": []
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "d5",
+                                                          "children": [
+                                                            {
+                                                              "san": "e6",
+                                                              "comment": {
+                                                                "en": "White refuses the pawn sacrifice and opts for a Benoni‑type structure. We play pawn to e6, opening the e‑file.",
+                                                                "es": "White refuses the pawn sacrifice and opts for a Benoni‑type structure. We play pawn to e6, opening the e‑file."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qd2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "exd5",
+                                                                      "comment": {
+                                                                        "en": "We take on d5 with the pawn.",
+                                                                        "es": "We take on d5 with the pawn."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "cxd5",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "a6",
+                                                                              "comment": {
+                                                                                "en": "Queenside counterplay is essential for us in the Benoni, so we begin with pawn to a6, taking control of b5 and preparing pawn to b5 ourselves.",
+                                                                                "es": "Queenside counterplay is essential for us in the Benoni, so we begin with pawn to a6, taking control of b5 and preparing pawn to b5 ourselves."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "a4",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Re8",
+                                                                                      "comment": {
+                                                                                        "en": "White naturally prevents our pawn push to b5. We continue by bringing the rook to e8, placing it on an active square. It’s also very important to keep an eye on the h3 square, prev",
+                                                                                        "es": "White naturally prevents our pawn push to b5. We continue by bringing the rook to e8, placing it on an active square. It’s also very important to keep an eye on the h3 square, prev"
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Nge2",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Nbd7",
+                                                                                              "comment": {
+                                                                                                "en": "Now that White has committed his knight to e2, we block our light‑squared bishop and develop the knight to d7.",
+                                                                                                "es": "Now that White has committed his knight to e2, we block our light‑squared bishop and develop the knight to d7."
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Ng3",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "h5",
+                                                                                                      "comment": {
+                                                                                                        "en": "We continue with pawn to h5, a typical advance in these positions, harassing White’s knight.",
+                                                                                                        "es": "We continue with pawn to h5, a typical advance in these positions, harassing White’s knight."
+                                                                                                      },
+                                                                                                      "children": []
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "dxc5",
+                                                          "children": [
+                                                            {
+                                                              "san": "dxc5",
+                                                              "comment": {
+                                                                "en": "White decides to win a pawn, which will also lead to a queen exchange. Although this may look strange at first glance, we keep good compensation for the pawn thanks to White’s lag ",
+                                                                "es": "White decides to win a pawn, which will also lead to a queen exchange. Although this may look strange at first glance, we keep good compensation for the pawn thanks to White’s lag "
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qxd8",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Rxd8",
+                                                                      "comment": {
+                                                                        "en": "We recapture the queen.",
+                                                                        "es": "We recapture the queen."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bxc5",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nc6",
+                                                                              "comment": {
+                                                                                "en": "We develop the knight to c6, defending the e7 pawn and eyeing the important squares d4 and b4.",
+                                                                                "es": "We develop the knight to c6, defending the e7 pawn and eyeing the important squares d4 and b4."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nd5",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Nd7",
+                                                                                      "comment": {
+                                                                                        "en": "This is the most direct move for White. We should play knight to d7, attacking the bishop on c5 and hitting the b2 pawn with our powerful dark‑squared bishop. Now White has to deci",
+                                                                                        "es": "This is the most direct move for White. We should play knight to d7, attacking the bishop on c5 and hitting the b2 pawn with our powerful dark‑squared bishop. Now White has to deci"
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Nxe7+",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Nxe7",
+                                                                                              "comment": {
+                                                                                                "en": "We capture the knight.",
+                                                                                                "es": "We capture the knight."
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Bxe7",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Bxb2",
+                                                                                                      "comment": {
+                                                                                                        "en": "We take the pawn on b2, attacking White’s rook on a1.",
+                                                                                                        "es": "We take the pawn on b2, attacking White’s rook on a1."
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Rd1",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Re8",
+                                                                                                              "comment": {
+                                                                                                                "en": "Finally, we remove the rook from the attack with rook to e8.",
+                                                                                                                "es": "Finally, we remove the rook from the attack with rook to e8."
+                                                                                                              },
+                                                                                                              "children": []
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
                                                 }
                                               ]
                                             }
@@ -568,6 +937,220 @@
                         "en": "Black plays g6, improving the position and keeping the plan flexible.",
                         "es": "Las negras juegan g6, mejorando la posición y manteniendo el plan flexible."
                       }
+                    },
+                    {
+                      "san": "d6",
+                      "comment": {
+                        "en": "This is an Old Indian move order, but it will transpose to the King's Indian to avoid several lines. The King’s Indian Defence has always felt like one of the most harmonious openi",
+                        "es": "This is an Old Indian move order, but it will transpose to the King's Indian to avoid several lines. The King’s Indian Defence has always felt like one of the most harmonious openi"
+                      },
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "Nbd7",
+                              "comment": {
+                                "en": "Continue the King's Indian plan.",
+                                "es": "Continue the King's Indian plan."
+                              },
+                              "children": [
+                                {
+                                  "san": "e4",
+                                  "children": [
+                                    {
+                                      "san": "e5",
+                                      "comment": {
+                                        "en": "One practical detail worth remembering is White's quick pawn advance to e5. In many positions, we should take measures against it before it becomes a nuisance. Even Bobby Fischer d",
+                                        "es": "One practical detail worth remembering is White's quick pawn advance to e5. In many positions, we should take measures against it before it becomes a nuisance. Even Bobby Fischer d"
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "g6",
+                                              "comment": {
+                                                "en": "Naturally, we continue with our kingside development. One of the beauties of the King's Indian is that the pieces seem to find their ideal squares almost by themselves.\n\nWhile keep",
+                                                "es": "Naturally, we continue with our kingside development. One of the beauties of the King's Indian is that the pieces seem to find their ideal squares almost by themselves.\n\nWhile keep"
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "d5",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nc5",
+                                                      "comment": {
+                                                        "en": "Weaken the c5-square, which will be great for our knight.",
+                                                        "es": "Weaken the c5-square, which will be great for our knight."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Qc2",
+                                                          "children": [
+                                                            {
+                                                              "san": "a5",
+                                                              "comment": {
+                                                                "en": "Let's stop White from playing pawn to b4.",
+                                                                "es": "Let's stop White from playing pawn to b4."
+                                                              },
+                                                              "children": []
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "dxe5",
+                                                  "children": [
+                                                    {
+                                                      "san": "dxe5",
+                                                      "comment": {
+                                                        "en": "We almost always capture with the pawn, because we would like to keep the center.",
+                                                        "es": "We almost always capture with the pawn, because we would like to keep the center."
+                                                      },
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "d5",
+                                          "children": [
+                                            {
+                                              "san": "Nc5",
+                                              "comment": {
+                                                "en": "When White closes the center, our d7-knight jumps to c5.",
+                                                "es": "When White closes the center, our d7-knight jumps to c5."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "f3",
+                                                  "children": [
+                                                    {
+                                                      "san": "a5",
+                                                      "comment": {
+                                                        "en": "Now White can already play the pawn push to b4, so stop it.",
+                                                        "es": "Now White can already play the pawn push to b4, so stop it."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Be3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Be7",
+                                                              "comment": {
+                                                                "en": "Surprisingly, we play our bishop to e7. The reason is that we would like to exchange that \"bad bishop\" for White's \"good bishop\" with pawn to h5 and knight to h7, followed by bisho",
+                                                                "es": "Surprisingly, we play our bishop to e7. The reason is that we would like to exchange that \"bad bishop\" for White's \"good bishop\" with pawn to h5 and knight to h7, followed by bisho"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qd2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "h5",
+                                                                      "comment": {
+                                                                        "en": "and continue the plan.",
+                                                                        "es": "and continue the plan."
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Qc2",
+                                                  "children": [
+                                                    {
+                                                      "san": "a5",
+                                                      "comment": {
+                                                        "en": "This protects e4, so a pawn push to b4 is White's plan.",
+                                                        "es": "This protects e4, so a pawn push to b4 is White's plan."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Nf3",
+                                                          "children": [
+                                                            {
+                                                              "san": "g6",
+                                                              "comment": {
+                                                                "en": "and the fianchetto setup.",
+                                                                "es": "and the fianchetto setup."
+                                                              },
+                                                              "children": []
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Bd3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nxd3+",
+                                                      "comment": {
+                                                        "en": "We'd like to capture this bishop. The reason is that later we will play for the pawn push to f5, and that bishop will be important on the b1-h7 diagonal.",
+                                                        "es": "We'd like to capture this bishop. The reason is that later we will play for the pawn push to f5, and that bishop will be important on the b1-h7 diagonal."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Qxd3",
+                                                          "children": [
+                                                            {
+                                                              "san": "g6",
+                                                              "comment": {
+                                                                "en": "The typical development.",
+                                                                "es": "The typical development."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nge2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bg7",
+                                                                      "comment": {
+                                                                        "en": "Continue the plan.",
+                                                                        "es": "Continue the plan."
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ],
                   "comment": {

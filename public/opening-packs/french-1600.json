@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "french-1600",
-  "version": 2,
+  "version": 4,
   "name": "French Defence",
   "eco": "C00",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess: masters for the repertoire, Lichess 1600 sample for the opponent",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-d4",
@@ -417,7 +417,623 @@
                                         "positionGames": 15927,
                                         "score": 34
                                       },
-                                      "children": []
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "Qb6",
+                                              "comment": {
+                                                "en": "Now queen to b6 continues to add pressure to d4. We could also continue with bishop to d7, but queen to b6 is thematic.",
+                                                "es": "Now queen to b6 continues to add pressure to d4. We could also continue with bishop to d7, but queen to b6 is thematic."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Be2",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nh6",
+                                                      "comment": {
+                                                        "en": "We have several moves here, but knight to h6 is good, or even 6...cxd4 7.cxc4 and then similarly 7...Nh6. The plan is to later go to f5 to continue to harass the d4 pawn. Don't be ",
+                                                        "es": "We have several moves here, but knight to h6 is good, or even 6...cxd4 7.cxc4 and then similarly 7...Nh6. The plan is to later go to f5 to continue to harass the d4 pawn. Don't be "
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Bxh6",
+                                                          "children": [
+                                                            {
+                                                              "san": "gxh6",
+                                                              "comment": {
+                                                                "en": "Now 7...Qxb2? is a trap as after 8.Be3! Qxa1 9.Qc2 our queen is trapped in the corner. So the simple recapture with the pawn on h6 is best.",
+                                                                "es": "Now 7...Qxb2? is a trap as after 8.Be3! Qxa1 9.Qc2 our queen is trapped in the corner. So the simple recapture with the pawn on h6 is best."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qd2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bg7",
+                                                                      "comment": {
+                                                                        "en": "Get ready to castle with bishop to g7. Yes, castling kingside is not as dangerous as it looks, since the dark-squared bishop guards the dark squares and we'll later be able to brea",
+                                                                        "es": "Get ready to castle with bishop to g7. Yes, castling kingside is not as dangerous as it looks, since the dark-squared bishop guards the dark squares and we'll later be able to brea"
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "cxd4",
+                                                              "comment": {
+                                                                "en": "Now is the right time to capture the d-pawn, now that the other knight can go to f5. Knight to f5 is hasty, when White can play pawn to g4! and we have to retreat, as knight takes ",
+                                                                "es": "Now is the right time to capture the d-pawn, now that the other knight can go to f5. Knight to f5 is hasty, when White can play pawn to g4! and we have to retreat, as knight takes "
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "cxd4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nf5",
+                                                                      "comment": {
+                                                                        "en": "White is in trouble! After the natural knight to f5, there's no good way to guard the d-pawn, as bishop to e3 allows our queen to take on b2.",
+                                                                        "es": "White is in trouble! After the natural knight to f5, there's no good way to guard the d-pawn, as bishop to e3 allows our queen to take on b2."
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "san": "Bxh6",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "dxc3",
+                                                                      "comment": {
+                                                                        "en": "We can try to hold our pawn with pawn takes on c3, as White cannot save his bishop due to the threat of pawn takes on b2.",
+                                                                        "es": "We can try to hold our pawn with pawn takes on c3, as White cannot save his bishop due to the threat of pawn takes on b2."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nxc3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "gxh6",
+                                                                              "comment": {
+                                                                                "en": "Now we must recapture. White has a normal, slight advantage.",
+                                                                                "es": "Now we must recapture. White has a normal, slight advantage."
+                                                                              },
+                                                                              "children": []
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Bd3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bd7",
+                                                      "comment": {
+                                                        "en": "Now we cannot win the d-pawn with 6...cxd4 7.cxd4 Nxd4?? allowing the famous trap 8.Nxd4 Qxd4? 9.Bb5+ Bd7 10.Bxd7+ (better than 10.Qxd4) 10...Kxd7 11.Qxd4 winning our queen.\n\nSo ju",
+                                                        "es": "Now we cannot win the d-pawn with 6...cxd4 7.cxd4 Nxd4?? allowing the famous trap 8.Nxd4 Qxd4? 9.Bb5+ Bd7 10.Bxd7+ (better than 10.Qxd4) 10...Kxd7 11.Qxd4 winning our queen.\n\nSo ju"
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "cxd4",
+                                                              "comment": {
+                                                                "en": "This allows us to win the d-pawn starting with pawn takes on d4. This is a known gambit called the Milner-Barry Gambit, but we're fine winning the pawn.",
+                                                                "es": "This allows us to win the d-pawn starting with pawn takes on d4. This is a known gambit called the Milner-Barry Gambit, but we're fine winning the pawn."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "cxd4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nxd4",
+                                                                      "comment": {
+                                                                        "en": "Now after knight takes on d4, we have a line where White has sacrificed the d-pawn: the Milner-Barry Gambit.",
+                                                                        "es": "Now after knight takes on d4, we have a line where White has sacrificed the d-pawn: the Milner-Barry Gambit."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nxd4",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Qxd4",
+                                                                              "comment": {
+                                                                                "en": "We must recapture. Importantly, White does not have bishop to b5 check winning the queen, which is the reason we played our bishop to d7.",
+                                                                                "es": "We must recapture. Importantly, White does not have bishop to b5 check winning the queen, which is the reason we played our bishop to d7."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nc3",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "a6",
+                                                                                      "comment": {
+                                                                                        "en": "Now we could take the e-pawn with queen takes on e5, but this is very complicated. Instead the best move, engine-approved, is pawn to a6! This stops later tricks with their knight ",
+                                                                                        "es": "Now we could take the e-pawn with queen takes on e5, but this is very complicated. Instead the best move, engine-approved, is pawn to a6! This stops later tricks with their knight "
+                                                                                      },
+                                                                                      "children": []
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "Bc2",
+                                                          "children": [
+                                                            {
+                                                              "san": "cxd4",
+                                                              "comment": {
+                                                                "en": "Saving the pawn this way is not good for White, but many amateurs try it because they don't know the Milner-Barry Gambit and don't want to lose the d-pawn. We can take advantage in",
+                                                                "es": "Saving the pawn this way is not good for White, but many amateurs try it because they don't know the Milner-Barry Gambit and don't want to lose the d-pawn. We can take advantage in"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "cxd4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nb4",
+                                                                      "comment": {
+                                                                        "en": "Attack the bishop with knight to b4",
+                                                                        "es": "Attack the bishop with knight to b4"
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bb3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Qa6",
+                                                                              "comment": {
+                                                                                "en": "If White tries to save the bishop this way, we can dominate the d3 square with queen to a6!",
+                                                                                "es": "If White tries to save the bishop this way, we can dominate the d3 square with queen to a6!"
+                                                                              },
+                                                                              "children": []
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "Bd7",
+                                              "comment": {
+                                                "en": "Here, I still recommend playing bishop to d7 - a classy and productive waiting move that waits for White to reveal their intentions before committing to any particular way of devel",
+                                                "es": "Here, I still recommend playing bishop to d7 - a classy and productive waiting move that waits for White to reveal their intentions before committing to any particular way of devel"
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "a3",
+                                                  "children": [
+                                                    {
+                                                      "san": "f6",
+                                                      "comment": {
+                                                        "en": "White's pawn to a3 is a fairly common move. The idea is to expand on the queenside with pawn to b4. However, this is where a fundamental principle comes into play: Whenever your op",
+                                                        "es": "White's pawn to a3 is a fairly common move. The idea is to expand on the queenside with pawn to b4. However, this is where a fundamental principle comes into play: Whenever your op"
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "exf6",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nxf6",
+                                                              "comment": {
+                                                                "en": "Naturally, we should recapture with the Knight.",
+                                                                "es": "Naturally, we should recapture with the Knight."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "b4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "cxd4",
+                                                                      "comment": {
+                                                                        "en": "Now the pressure on c5 is increasing, so we must take on d4.",
+                                                                        "es": "Now the pressure on c5 is increasing, so we must take on d4."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "cxd4",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bd6",
+                                                                              "comment": {
+                                                                                "en": "Our position plays itself here - simply develop your pieces to open lines, starting with the bishop to d6.",
+                                                                                "es": "Our position plays itself here - simply develop your pieces to open lines, starting with the bishop to d6."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "b5",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Na5",
+                                                                                      "comment": {
+                                                                                        "en": "Whenever our Knight is attacked like so, we'll want to move it to a5, preparing to land on c4 once our development is complete.",
+                                                                                        "es": "Whenever our Knight is attacked like so, we'll want to move it to a5, preparing to land on c4 once our development is complete."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Bd3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "O-O",
+                                                                                              "comment": {
+                                                                                                "en": "Of course, with the f-file open, we'll want to castle short.",
+                                                                                                "es": "Of course, with the f-file open, we'll want to castle short."
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "O-O",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Rc8",
+                                                                                                      "comment": {
+                                                                                                        "en": "Finally, the other open file is the c-file, so send the rook to c8.",
+                                                                                                        "es": "Finally, the other open file is the c-file, so send the rook to c8."
+                                                                                                      },
+                                                                                                      "children": []
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Bd3",
+                                                  "children": [
+                                                    {
+                                                      "san": "cxd4",
+                                                      "comment": {
+                                                        "en": "Bishop to d3 cuts White's Queen off from defending the d4-pawn. Therefore, we should first clarify the tension on d4 before pressuring it. Start by taking on d4 with the pawn.",
+                                                        "es": "Bishop to d3 cuts White's Queen off from defending the d4-pawn. Therefore, we should first clarify the tension on d4 before pressuring it. Start by taking on d4 with the pawn."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "cxd4",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qb6",
+                                                              "comment": {
+                                                                "en": "Now that the d4-pawn is left cleared, we can pressure it with queen to b6.",
+                                                                "es": "Now that the d4-pawn is left cleared, we can pressure it with queen to b6."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bc2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nb4",
+                                                                      "comment": {
+                                                                        "en": "This is a bad panic move from many White players who do not realise that they have just inadvertently played a gambit. The idea is to allow the d1-Queen to keep the d4-pawn defende",
+                                                                        "es": "This is a bad panic move from many White players who do not realise that they have just inadvertently played a gambit. The idea is to allow the d1-Queen to keep the d4-pawn defende"
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bb3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Qa6",
+                                                                              "comment": {
+                                                                                "en": "If White hadn't saved the Bishop, we would capture it. So, what happens if White insists on keeping the Bishop like so? The problem is that the d3-square is now extremely weak, and",
+                                                                                "es": "If White hadn't saved the Bishop, we would capture it. So, what happens if White insists on keeping the Bishop like so? The problem is that the d3-square is now extremely weak, and"
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nc3",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Nd3+",
+                                                                                      "comment": {
+                                                                                        "en": "If White had protected d3 with the Bishop on c2, then we would take the Bishop. In this line, however, since White has left d3 unguarded, we would happily accept this gift.",
+                                                                                        "es": "If White had protected d3 with the Bishop on c2, then we would take the Bishop. In this line, however, since White has left d3 unguarded, we would happily accept this gift."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Kd2",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Nxf2",
+                                                                                              "comment": {
+                                                                                                "en": "Naturally, White's King wouldn't want to step onto e2 or f1 and walk into a discovered attack from our a6-Queen. However, this line allows knight takes on f2.",
+                                                                                                "es": "Naturally, White's King wouldn't want to step onto e2 or f1 and walk into a discovered attack from our a6-Queen. However, this line allows knight takes on f2."
+                                                                                              },
+                                                                                              "children": []
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "san": "O-O",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nxd4",
+                                                                      "comment": {
+                                                                        "en": "Castling is the best way to play here, giving up the d4-pawn. This is known as the Milner-Barry Gambit. I recommend accepting the gambit by taking on d4 with the knight.",
+                                                                        "es": "Castling is the best way to play here, giving up the d4-pawn. This is known as the Milner-Barry Gambit. I recommend accepting the gambit by taking on d4 with the knight."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nxd4",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Qxd4",
+                                                                              "comment": {
+                                                                                "en": "Naturally, we should recapture with the Queen.",
+                                                                                "es": "Naturally, we should recapture with the Queen."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nc3",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "a6",
+                                                                                      "comment": {
+                                                                                        "en": "Finally, we should prevent any tricks with Knight to b5 or Bishop to b5 by playing pawn to a6.",
+                                                                                        "es": "Finally, we should prevent any tricks with Knight to b5 or Bishop to b5 by playing pawn to a6."
+                                                                                      },
+                                                                                      "children": []
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Bb5",
+                                          "children": [
+                                            {
+                                              "san": "Bd7",
+                                              "comment": {
+                                                "en": "Now we have a tricky move: bishop to d7. It typically serves as a productive waiting move, though in this particular position, we're setting a cool trap.",
+                                                "es": "Now we have a tricky move: bishop to d7. It typically serves as a productive waiting move, though in this particular position, we're setting a cool trap."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nxe5",
+                                                      "comment": {
+                                                        "en": "Here comes a very classic tactic to exploit the unprotected b5-Bishop. This idea is very common in the French Defence, so remember this pattern well! The move is knight takes on e5",
+                                                        "es": "Here comes a very classic tactic to exploit the unprotected b5-Bishop. This idea is very common in the French Defence, so remember this pattern well! The move is knight takes on e5"
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Bxd7+",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nxd7",
+                                                              "comment": {
+                                                                "en": "And now we can conveniently save the Knight while recapturing the Bishop.",
+                                                                "es": "And now we can conveniently save the Knight while recapturing the Bishop."
+                                                              },
+                                                              "children": []
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Bxc6",
+                                                  "children": [
+                                                    {
+                                                      "san": "bxc6",
+                                                      "comment": {
+                                                        "en": "Here we should take back with the b-pawn, voluntarily doubling our pawns. The logic is simple - having doubled c-pawns while White has a pawn on d4 means we can play the c5 break t",
+                                                        "es": "Here we should take back with the b-pawn, voluntarily doubling our pawns. The logic is simple - having doubled c-pawns while White has a pawn on d4 means we can play the c5 break t"
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Nf3",
+                                                          "children": [
+                                                            {
+                                                              "san": "cxd4",
+                                                              "comment": {
+                                                                "en": "Now we can take on d4 to chip away at White's centre.",
+                                                                "es": "Now we can take on d4 to chip away at White's centre."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "cxd4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "c5",
+                                                                      "comment": {
+                                                                        "en": "Ordinarily, White would maintain a good centre here with a pawn still on d4. However, thanks to our deliberately doubled pawns, we can now break with pawn to c5 a second time.",
+                                                                        "es": "Ordinarily, White would maintain a good centre here with a pawn still on d4. However, thanks to our deliberately doubled pawns, we can now break with pawn to c5 a second time."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "O-O",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "cxd4",
+                                                                              "comment": {
+                                                                                "en": "Alas, White has no way of providing further support to d4, and must give up the monopoly over the centre.",
+                                                                                "es": "Alas, White has no way of providing further support to d4, and must give up the monopoly over the centre."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nxd4",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Ne7",
+                                                                                      "comment": {
+                                                                                        "en": "This structure is great for us already - our d5-pawn is a protected passed pawn and we have the Bishop pair. From here, our g8-Knight can't develop to f6, so the best plan is knigh",
+                                                                                        "es": "This structure is great for us already - our d5-pawn is a protected passed pawn and we have the Bishop pair. From here, our g8-Knight can't develop to f6, so the best plan is knigh"
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Nc3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Ng6",
+                                                                                              "comment": {
+                                                                                                "en": "And now we can attack the e5-pawn with knight to g6.",
+                                                                                                "es": "And now we can attack the e5-pawn with knight to g6."
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "f4",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Bc5",
+                                                                                                      "comment": {
+                                                                                                        "en": "This preserves the e5-pawn, but it weakens the a7-g1 diagonal. Attack it with the bishop to c5.",
+                                                                                                        "es": "This preserves the e5-pawn, but it weakens the a7-g1 diagonal. Attack it with the bishop to c5."
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Be3",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "O-O",
+                                                                                                              "comment": {
+                                                                                                                "en": "Finally, we can castle with a solid position.",
+                                                                                                                "es": "Finally, we can castle with a solid position."
+                                                                                                              },
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "f5",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Nxe5",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "I'm throwing in this final move just to show that White cannot easily play the f5-pawn break because the e5-pawn hangs.",
+                                                                                                                        "es": "I'm throwing in this final move just to show that White cannot easily play the f5-pawn break because the e5-pawn hangs."
+                                                                                                                      },
+                                                                                                                      "children": []
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
                                     }
                                   ]
                                 }

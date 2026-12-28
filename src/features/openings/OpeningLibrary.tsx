@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Download, Plus, BookOpen, MagnifyingGlass, Brain } from '@phosphor-icons/react'
 import { PieceIcon } from '../../board/PieceIcon'
 import { ErrorNotice, Segmented, SkeletonRows, toast } from '../../ui/kit'
-import { markPackInstalled } from '../../db/openingPacks'
+import { installedPacks, markPackInstalled } from '../../db/openingPacks'
 import type { Lang } from '../../settings'
 import { addLine } from './repertoire'
 import {
@@ -34,6 +34,8 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
   const [color, setColor] = useState<ColorFilter>('all')
   const [rating, setRating] = useState<'all' | number>('all')
   const [eco, setEco] = useState<'all' | 'A' | 'B' | 'C' | 'D' | 'E'>('all')
+  const [onlyInstalled, setOnlyInstalled] = useState(false)
+  const [installed, setInstalled] = useState<Set<string>>(new Set())
   const [selected, setSelected] = useState<{ entry: PackEntry; pack: OpeningPack } | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -45,6 +47,7 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
   }
   useEffect(() => {
     void loadCatalog().then(setEntries).catch((e: unknown) => setError(e instanceof PackError ? e.kind : 'format'))
+    void installedPacks().then((rows) => setInstalled(new Set(rows.map(r => r.id)))).catch(() => {})
   }, [])
 
   const filtered = useMemo(() => {
@@ -53,10 +56,11 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
       if (color !== 'all' && e.color !== color) return false
       if (rating !== 'all' && e.rating !== rating) return false
       if (eco !== 'all' && !(e.eco || '').toUpperCase().startsWith(eco)) return false
+      if (onlyInstalled && !installed.has(e.id)) return false
       if (!needle) return true
       return [e.name, e.family, e.eco, localized(e.summary, lang)].some((v) => v.toLowerCase().includes(needle))
     })
-  }, [entries, query, color, rating, lang, eco])
+  }, [entries, query, color, rating, lang, eco, onlyInstalled, installed])
 
   const groups = useMemo(() => {
     const map = new Map<string, { key: string; family: string; eco: string; color: PackColor; summary: PackEntry['summary']; entries: PackEntry[] }>()
@@ -76,7 +80,7 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
     setBusy(true)
     try {
       const pack = await loadPack(entry)
-      if (install) await markPackInstalled(entry.id, entry.version)
+      if (install) { await markPackInstalled(entry.id, entry.version); setInstalled(prev => new Set([...prev, entry.id])) }
       setSelected({ entry, pack })
     } catch (e) {
       toast(t(`openingLib.downloadError.${e instanceof PackError ? e.kind : 'format'}`), 'error')
@@ -94,7 +98,7 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
       let added = 0
       for (const line of lines) added += await addLine(line.sans, selected.entry.color)
       toast(t('openingLib.added', { count: added }), 'success')
-      await markPackInstalled(selected.entry.id, selected.entry.version)
+      await markPackInstalled(selected.entry.id, selected.entry.version); setInstalled(prev => new Set([...prev, selected.entry.id]))
       navigate(`/openings/trainer/${selected.entry.color}`)
     } catch {
       toast(t('common.error'), 'error')
@@ -158,6 +162,9 @@ export default function OpeningLibrary({ onShow }: { onShow: (sans: string[], co
               {v === 'all' ? t('common.all', 'All') : `ECO ${v}`}
             </button>
           ))}
+          <button className={`btn btn-sm !min-h-8 !px-2.5 text-xs ${onlyInstalled ? 'btn-primary' : ''}`} onClick={() => setOnlyInstalled(v=>!v)}>
+            {t('openingLib.installed', 'Installed')}
+          </button>
         </div>
         <select className="field mt-2 min-h-9 text-ui" value={rating} onChange={(e) => setRating(e.target.value === 'all' ? 'all' : Number(e.target.value))} aria-label={t('openingLib.allLevels')}>
           <option value="all">{t('openingLib.allLevels')}</option>

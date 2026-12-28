@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "qgd-black",
-  "version": 3,
+  "version": 4,
   "name": "Queen's Gambit Declined (Black)",
   "eco": "D37",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-Nc3",
@@ -793,6 +793,197 @@
                             "en": "White develops the knight to c3, improving piece activity and preparing castling.",
                             "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
                           }
+                        },
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "Be7",
+                              "comment": {
+                                "en": "White develops naturally and keeps the Catalan option available. We should continue with bishop to e7 and avoid committing too early. The idea is to build a flexible QGD setup firs",
+                                "es": "White develops naturally and keeps the Catalan option available. We should continue with bishop to e7 and avoid committing too early. The idea is to build a flexible QGD setup firs"
+                              },
+                              "children": [
+                                {
+                                  "san": "g3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "White goes for a Catalan-style setup with the bishop on the long diagonal. We shouldn't panic about the bishop on g2. Complete development and keep the centre strong.",
+                                        "es": "White goes for a Catalan-style setup with the bishop on the long diagonal. We shouldn't panic about the bishop on g2. Complete development and keep the centre strong."
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Bg2",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "comment": {
+                                                "en": "White places the bishop on the long diagonal. We should castle and remove any tactical issues around our king. After that, the focus is simple development and central control.",
+                                                "es": "White places the bishop on the long diagonal. We should castle and remove any tactical issues around our king. After that, the focus is simple development and central control."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "c6",
+                                                      "comment": {
+                                                        "en": "White castles and finishes basic king safety. We should continue with pawn to c6 and make the centre harder to break. The setup should stay compact before we look for active play.",
+                                                        "es": "White castles and finishes basic king safety. We should continue with pawn to c6 and make the centre harder to break. The setup should stay compact before we look for active play."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Qc2",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nbd7",
+                                                              "comment": {
+                                                                "en": "White supports a future e4 break. We should continue with the b8-knight to d7 and complete development before reacting to White's plans. The main priority is to prepare counterplay",
+                                                                "es": "White supports a future e4 break. We should continue with the b8-knight to d7 and complete development before reacting to White's plans. The main priority is to prepare counterplay"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Rd1",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "comment": {
+                                                                        "en": "White places the rook behind the d-pawn and prepares central play. We should continue with pawn to b6 and bishop to b7 rather than changing plans. Queenside development remains the",
+                                                                        "es": "White places the rook behind the d-pawn and prepares central play. We should continue with pawn to b6 and bishop to b7 rather than changing plans. Queenside development remains the"
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "Nc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nbd7",
+                                                              "comment": {
+                                                                "en": "White develops the knight and puts more pressure on the centre. We should continue with the b8-knight to d7 and keep the position solid. The goal is to finish development before Wh",
+                                                                "es": "White develops the knight and puts more pressure on the centre. We should continue with the b8-knight to d7 and keep the position solid. The goal is to finish development before Wh"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bf4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nh5",
+                                                                      "comment": {
+                                                                        "en": "White develops the bishop to an active square. We should continue with knight to h5 and challenge one of White's most important pieces. Exchanging or chasing this bishop often make",
+                                                                        "es": "White develops the bishop to an active square. We should continue with knight to h5 and challenge one of White's most important pieces. Exchanging or chasing this bishop often make"
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "san": "b3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "comment": {
+                                                                        "en": "White prepares bishop to b2 and a solid queenside setup. We should answer with pawn to b6 and meet development with development. Do not rush; just make sure White does not get the ",
+                                                                        "es": "White prepares bishop to b2 and a solid queenside setup. We should answer with pawn to b6 and meet development with development. Do not rush; just make sure White does not get the "
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bb2",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bb7",
+                                                                              "comment": {
+                                                                                "en": "White develops the bishop to the long diagonal. We should continue with bishop to b7 and match White's setup. The key is to keep the centre stable before choosing a break.",
+                                                                                "es": "White develops the bishop to the long diagonal. We should continue with bishop to b7 and match White's setup. The key is to keep the centre stable before choosing a break."
+                                                                              },
+                                                                              "children": []
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "san": "Qc2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "comment": {
+                                                                        "en": "White supports e4 and prepares central expansion. We should strike with pawn to b6 and develop the queenside before White gets too comfortable. The centre must be challenged, not a",
+                                                                        "es": "White supports e4 and prepares central expansion. We should strike with pawn to b6 and develop the queenside before White gets too comfortable. The centre must be challenged, not a"
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "b3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nbd7",
+                                                              "comment": {
+                                                                "en": "White chooses a quieter Catalan setup with bishop to b2. We should continue with the b8-knight to d7 and develop without rushing. The plan is to complete the setup and only then de",
+                                                                "es": "White chooses a quieter Catalan setup with bishop to b2. We should continue with the b8-knight to d7 and develop without rushing. The plan is to complete the setup and only then de"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bb2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "comment": {
+                                                                        "en": "White develops the bishop to the long diagonal. We should answer with pawn to b6 and prepare bishop to b7. Matching White's development keeps the position easy to play.",
+                                                                        "es": "White develops the bishop to the long diagonal. We should answer with pawn to b6 and prepare bishop to b7. Matching White's development keeps the position easy to play."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nbd2",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bb7",
+                                                                              "comment": {
+                                                                                "en": "White develops the knight and supports future central play. We should continue with bishop to b7 and keep everything coordinated. There is no need to force the issue yet.",
+                                                                                "es": "White develops the knight and supports future central play. We should continue with bishop to b7 and keep everything coordinated. There is no need to force the issue yet."
+                                                                              },
+                                                                              "children": []
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ],
                       "comment": {

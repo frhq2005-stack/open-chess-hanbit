@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "scotch",
-  "version": 3,
+  "version": 4,
   "name": "Scotch Game",
   "eco": "C45",
   "color": "w",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-exd4",
@@ -304,6 +304,262 @@
                                                 "score": 37
                                               },
                                               "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Bc4",
+                                  "comment": {
+                                    "en": "Here, we begin the Scotch Gambit. If we took on d4 with our knight, it would be the Scotch Game. We are gambiting our d4 pawn for a fun, exciting gambit. Roll up your sleeves, or b",
+                                    "es": "Here, we begin the Scotch Gambit. If we took on d4 with our knight, it would be the Scotch Game. We are gambiting our d4 pawn for a fun, exciting gambit. Roll up your sleeves, or b"
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Be7",
+                                      "children": [
+                                        {
+                                          "san": "c3",
+                                          "comment": {
+                                            "en": "Here we should play pawn to c3 to open lines and develop our b1 knight.",
+                                            "es": "Here we should play pawn to c3 to open lines and develop our b1 knight."
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "dxc3",
+                                              "children": [
+                                                {
+                                                  "san": "Qd5",
+                                                  "comment": {
+                                                    "en": "This innocent-seeming capture by Black now gives us a HUGE advantage. Find a move that threatens checkmate in 1!",
+                                                    "es": "This innocent-seeming capture by Black now gives us a HUGE advantage. Find a move that threatens checkmate in 1!"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Nh6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bxh6",
+                                                          "comment": {
+                                                            "en": "Right now, we want to checkmate with queen takes on f7; however, the black knight is protecting the f7 pawn. So, we need to remove the guard here...",
+                                                            "es": "Right now, we want to checkmate with queen takes on f7; however, the black knight is protecting the f7 pawn. So, we need to remove the guard here..."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "gxh6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qxf7#",
+                                                                  "comment": {
+                                                                    "en": "Now we can checkmate with queen takes on f7!",
+                                                                    "es": "Now we can checkmate with queen takes on f7!"
+                                                                  },
+                                                                  "children": []
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "san": "O-O",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bxg7",
+                                                                  "comment": {
+                                                                    "en": "This is a much better response for black. However, we still have a nice advantage. It is important to be vigilant for tactics. We want to save our bishop but not at the cost of los",
+                                                                    "es": "This is a much better response for black. However, we still have a nice advantage. It is important to be vigilant for tactics. We want to save our bishop but not at the cost of los"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Kxg7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nxc3",
+                                                                          "comment": {
+                                                                            "en": "Here we want to recapture with our knight to develop a piece. ",
+                                                                            "es": "Here we want to recapture with our knight to develop a piece. "
+                                                                          },
+                                                                          "children": []
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Bb4+",
+                                      "children": [
+                                        {
+                                          "san": "c3",
+                                          "comment": {
+                                            "en": "Here we are in check. When we are in check, as we know, we can CPR: Capture (the checking piece), Protect (block), or Run. It is not wise to run our king to f1, since then we canno",
+                                            "es": "Here we are in check. When we are in check, as we know, we can CPR: Capture (the checking piece), Protect (block), or Run. It is not wise to run our king to f1, since then we canno"
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "dxc3",
+                                              "children": [
+                                                {
+                                                  "san": "bxc3",
+                                                  "comment": {
+                                                    "en": "Again, while taking on c3 with the knight seems good since the knight is developing, it is better to recapture with the b2 pawn and gain a tempo.",
+                                                    "es": "Again, while taking on c3 with the knight seems good since the knight is developing, it is better to recapture with the b2 pawn and gain a tempo."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Bc5",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bxf7+",
+                                                          "comment": {
+                                                            "en": "Here, we can take advantage of Black's undefended bishop. We also want to train our brain to always look for forcing moves, but especially in a gambit. Look for checks, captures an",
+                                                            "es": "Here, we can take advantage of Black's undefended bishop. We also want to train our brain to always look for forcing moves, but especially in a gambit. Look for checks, captures an"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Kxf7",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qd5+",
+                                                                  "comment": {
+                                                                    "en": "Here we play queen to d5, giving check, so we can win back our sacrificed bishop by capturing Black's bishop on c5 on the next move.",
+                                                                    "es": "Here we play queen to d5, giving check, so we can win back our sacrificed bishop by capturing Black's bishop on c5 on the next move."
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Ke8",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Qxc5",
+                                                                          "comment": {
+                                                                            "en": "Here we capture the bishop on c5 to level the playing field in material. We have now won back our sacrificed gambit pawn as well, and forced our opponent's king to move, so the kin",
+                                                                            "es": "Here we capture the bishop on c5 to level the playing field in material. We have now won back our sacrificed gambit pawn as well, and forced our opponent's king to move, so the kin"
+                                                                          },
+                                                                          "children": []
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "san": "Ba5",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qb3",
+                                                          "comment": {
+                                                            "en": "Here, we should play queen to b3 to attack the f7 pawn a second time.",
+                                                            "es": "Here, we should play queen to b3 to attack the f7 pawn a second time."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Qe7",
+                                                              "children": [
+                                                                {
+                                                                  "san": "O-O",
+                                                                  "comment": {
+                                                                    "en": "Here we should castle short to shield the e4 pawn! If Black takes the e4 pawn once we are castled, we can play rook to e1 and win the queen.",
+                                                                    "es": "Here we should castle short to shield the e4 pawn! If Black takes the e4 pawn once we are castled, we can play rook to e1 and win the queen."
+                                                                  },
+                                                                  "children": []
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "san": "Be7",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qd5",
+                                                          "comment": {
+                                                            "en": "HUGE blunder that occurs frequently! Take note that here, Black has boxed in his kingside, and we will threaten checkmate with queen to d5.",
+                                                            "es": "HUGE blunder that occurs frequently! Take note that here, Black has boxed in his kingside, and we will threaten checkmate with queen to d5."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Nh6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bxh6",
+                                                                  "comment": {
+                                                                    "en": "We should remove the guard to attack f7!",
+                                                                    "es": "We should remove the guard to attack f7!"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bg5",
+                                                                          "comment": {
+                                                                            "en": "You might say to yourself, \"Hmm, the other time Black goes knight to h6 there is counterplay, so why not here?\" Now we have our pawn on c3, and there are no tricks at all for Black",
+                                                                            "es": "You might say to yourself, \"Hmm, the other time Black goes knight to h6 there is counterplay, so why not here?\" Now we have our pawn on c3, and there are no tricks at all for Black"
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bxg5",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Qxg5",
+                                                                                  "comment": {
+                                                                                    "en": "We should play Qxg5 since we are up material and trading is usually a good idea when up. ",
+                                                                                    "es": "We should play Qxg5 since we are up material and trading is usually a good idea when up. "
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Qxg5",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Nxg5",
+                                                                                          "comment": {
+                                                                                            "en": "After we trade queens, we're up a clear piece.",
+                                                                                            "es": "After we trade queens, we're up a clear piece."
+                                                                                          },
+                                                                                          "children": []
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
                                             }
                                           ]
                                         }

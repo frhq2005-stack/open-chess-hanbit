@@ -1,0 +1,13 @@
+{
+  "format": "hanbit-polyglot-books",
+  "books": [
+    {
+      "id": "hanbit",
+      "name": "Hanbit Opening Book",
+      "file": "data/books/hanbit.bin",
+      "entries": 4897,
+      "size": 78352,
+      "generated": "2026-12-28"
+    }
+  ]
+}

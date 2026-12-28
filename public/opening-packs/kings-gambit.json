@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "kings-gambit",
-  "version": 3,
+  "version": 4,
   "name": "King's Gambit",
   "eco": "C30",
   "color": "w",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-exf4",
@@ -176,7 +176,166 @@
                                                 "positionGames": 431,
                                                 "score": 17
                                               },
-                                              "children": []
+                                              "children": [
+                                                {
+                                                  "san": "Nxg4",
+                                                  "comment": {
+                                                    "en": "With their last move, Black's hoping for quick development. They don't want to give up the initiative so easily. That being said, we recover the lost pawn while retaining good chan",
+                                                    "es": "With their last move, Black's hoping for quick development. They don't want to give up the initiative so easily. That being said, we recover the lost pawn while retaining good chan"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Bxg4",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qxg4",
+                                                          "comment": {
+                                                            "en": "I think this natural move is a big mistake. We now enjoy the advantage of the bishop pair in an open position. Once our queen takes on g4, the f4-pawn is attacked with tempo!",
+                                                            "es": "I think this natural move is a big mistake. We now enjoy the advantage of the bishop pair in an open position. Once our queen takes on g4, the f4-pawn is attacked with tempo!"
+                                                          },
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "san": "Be7",
+                                                      "children": [
+                                                        {
+                                                          "san": "d4",
+                                                          "comment": {
+                                                            "en": "Black wants to not just win the pawn back but deliver a check to our king. This can be slightly dangerous, as we don't want to lose our right to castle. \n\nHowever, we never comprom",
+                                                            "es": "Black wants to not just win the pawn back but deliver a check to our king. This can be slightly dangerous, as we don't want to lose our right to castle. \n\nHowever, we never comprom"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Bxh4+",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nf2",
+                                                                  "comment": {
+                                                                    "en": "We are forced to block the check now.",
+                                                                    "es": "We are forced to block the check now."
+                                                                  },
+                                                                  "children": []
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "san": "h5",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nf2",
+                                                          "comment": {
+                                                            "en": "I find this to be slightly weaker for Black. Now, even if they capture the h-pawn by bringing their bishop to e7 and then taking on h4, we'll end up with a target on h5 to attack.",
+                                                            "es": "I find this to be slightly weaker for Black. Now, even if they capture the h-pawn by bringing their bishop to e7 and then taking on h4, we'll end up with a target on h5 to attack."
+                                                          },
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "h5",
+                                              "children": [
+                                                {
+                                                  "san": "Bc4",
+                                                  "comment": {
+                                                    "en": "Our compensation comes in the form of an initiative, which is why we ought to bring our pieces out and make threats on every single move!",
+                                                    "es": "Our compensation comes in the form of an initiative, which is why we ought to bring our pieces out and make threats on every single move!"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Nh6",
+                                                      "children": [
+                                                        {
+                                                          "san": "d4",
+                                                          "comment": {
+                                                            "en": "We'll stabilise our knight on e5 and threaten to win the pawn back by taking on f4 with our bishop. Look at how active our pieces are!",
+                                                            "es": "We'll stabilise our knight on e5 and threaten to win the pawn back by taking on f4 with our bishop. Look at how active our pieces are!"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "d6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nd3",
+                                                                  "comment": {
+                                                                    "en": "They force our knight back. We're hoping to take on f4 with our bishop next and keep some pressure due to our active piece placement combined with a huge space advantage!",
+                                                                    "es": "They force our knight back. We're hoping to take on f4 with our bishop next and keep some pressure due to our active piece placement combined with a huge space advantage!"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "f3",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "gxf3",
+                                                                          "comment": {
+                                                                            "en": "Winning the pawn back. ",
+                                                                            "es": "Winning the pawn back. "
+                                                                          },
+                                                                          "children": []
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "san": "Be7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bxf4",
+                                                                          "comment": {
+                                                                            "en": "Surprisingly, their last move is a big mistake! We're now able to bring our pieces out with full force!",
+                                                                            "es": "Surprisingly, their last move is a big mistake! We're now able to bring our pieces out with full force!"
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bxh4+",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "g3",
+                                                                                  "comment": {
+                                                                                    "en": "The next move of ours shows why they had to push their pawn to f3 on move 8. Now, we're able to kick the bishop back with a tempo, allowing our rook to grab the h5-pawn!",
+                                                                                    "es": "The next move of ours shows why they had to push their pawn to f3 on move 8. Now, we're able to kick the bishop back with a tempo, allowing our rook to grab the h5-pawn!"
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Bg5",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Rxh5",
+                                                                                          "comment": {
+                                                                                            "en": "Let's grab the free pawn on h5.",
+                                                                                            "es": "Let's grab the free pawn on h5."
+                                                                                          },
+                                                                                          "children": []
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
                                             }
                                           ]
                                         }

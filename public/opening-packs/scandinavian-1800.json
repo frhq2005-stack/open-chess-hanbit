@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "scandinavian-1800",
-  "version": 2,
+  "version": 3,
   "name": "Scandinavian Defence",
   "eco": "B01",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess: masters for the repertoire, Lichess 1800 sample for the opponent",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-exd5",
@@ -202,6 +202,218 @@
                                         "score": 32
                                       },
                                       "children": []
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Qd6",
+                              "comment": {
+                                "en": "Most often, White develops the knight with tempo, and the queen comes under attack, forcing us to spend time retreating. In practice, many different replies have been tried in this",
+                                "es": "Most often, White develops the knight with tempo, and the queen comes under attack, forcing us to spend time retreating. In practice, many different replies have been tried in this"
+                              },
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "The main continuation for White’s development is usually the knight on f3. We continue with the most natural development. The subsequent plan depends on White’s piece setup.",
+                                        "es": "The main continuation for White’s development is usually the knight on f3. We continue with the most natural development. The subsequent plan depends on White’s piece setup."
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "d4",
+                                          "children": [
+                                            {
+                                              "san": "c6",
+                                              "comment": {
+                                                "en": "Most commonly, one of these structures arises by transposition. White gains central control and a slight spatial advantage, while we, in return, obtain a solid and resilient positi",
+                                                "es": "Most commonly, one of these structures arises by transposition. White gains central control and a slight spatial advantage, while we, in return, obtain a solid and resilient positi"
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Ne5",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nbd7",
+                                                      "comment": {
+                                                        "en": "This plan of transferring the knight to c4 is certainly an interesting idea. We, however, aim to exchange pieces whenever possible.",
+                                                        "es": "This plan of transferring the knight to c4 is certainly an interesting idea. We, however, aim to exchange pieces whenever possible."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Nc4",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qc7",
+                                                              "comment": {
+                                                                "en": "Of course, White’s main idea is precisely to bring the knight to c4 and then develop the bishop to f4.",
+                                                                "es": "Of course, White’s main idea is precisely to bring the knight to c4 and then develop the bishop to f4."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qf3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nb6",
+                                                                      "comment": {
+                                                                        "en": "White aims to develop his bishop. We continue to seek piece exchanges.",
+                                                                        "es": "White aims to develop his bishop. We continue to seek piece exchanges."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bf4",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Qd8",
+                                                                              "comment": {
+                                                                                "en": "Our queen is attacked and has to retreat.",
+                                                                                "es": "Our queen is attacked and has to retreat."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Be5",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Be6",
+                                                                                      "comment": {
+                                                                                        "en": "White reinforces the center, while we proceed with normal kingside development.",
+                                                                                        "es": "White reinforces the center, while we proceed with normal kingside development."
+                                                                                      },
+                                                                                      "children": []
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "Bf4",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nd5",
+                                                              "comment": {
+                                                                "en": "This bishop development allows a series of exchanges that are objectively favorable for us.",
+                                                                "es": "This bishop development allows a series of exchanges that are objectively favorable for us."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nxd5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Qxd5",
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "f4",
+                                                          "children": [
+                                                            {
+                                                              "san": "g6",
+                                                              "comment": {
+                                                                "en": "In my opinion, this plan does not promise White very much.",
+                                                                "es": "In my opinion, this plan does not promise White very much."
+                                                              },
+                                                              "children": []
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Be2",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bg4",
+                                                      "comment": {
+                                                        "en": "The most straightforward development. White places the pieces on natural central squares in a reliable way, controlling key squares and avoiding potential pins against the knight. ",
+                                                        "es": "The most straightforward development. White places the pieces on natural central squares in a reliable way, controlling key squares and avoiding potential pins against the knight. "
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "e6",
+                                                              "comment": {
+                                                                "en": "A similar structure arises in this variation as well.",
+                                                                "es": "A similar structure arises in this variation as well."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "h3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bxf3",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bxf3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nbd7",
+                                                                              "children": []
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "h3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Bxf3",
+                                                              "comment": {
+                                                                "en": "This move is frequently seen in practice. White may try to provoke an exchange of the bishop for a knight, reaching positions with the bishop pair.",
+                                                                "es": "This move is frequently seen in practice. White may try to provoke an exchange of the bishop for a knight, reaching positions with the bishop pair."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bxf3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "e6",
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
                                     }
                                   ]
                                 }

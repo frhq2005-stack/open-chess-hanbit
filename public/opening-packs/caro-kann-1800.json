@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "caro-kann-1800",
-  "version": 2,
+  "version": 3,
   "name": "Caro-Kann Defence",
   "eco": "B10",
   "color": "b",
@@ -50,7 +50,7 @@
     ]
   },
   "source": "Open Chess: masters for the repertoire, Lichess 1800 sample for the opponent",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-d4",
@@ -418,6 +418,289 @@
                                         "score": 27
                                       },
                                       "children": []
+                                    },
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Now there are two main options, bishop to f5 or knight to f6, and we are choosing the more interesting one!",
+                                        "es": "Now there are two main options, bishop to f5 or knight to f6, and we are choosing the more interesting one!"
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Ng3",
+                                          "comment": {
+                                            "en": "After White's knight takes on f6, we will capture with the e-pawn, continuing with bishop to d6 and castling short.",
+                                            "es": "After White's knight takes on f6, we will capture with the e-pawn, continuing with bishop to d6 and castling short."
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "h5",
+                                              "comment": {
+                                                "en": "White avoids the main line and the Tartakower Variation. Knight to g3 simply invites pawn to h5, as the knight is badly placed on g3.",
+                                                "es": "White avoids the main line and the Tartakower Variation. Knight to g3 simply invites pawn to h5, as the knight is badly placed on g3."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "h4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bg4",
+                                                      "comment": {
+                                                        "en": "White stops our pawn from going to h4. We simply develop with tempo.",
+                                                        "es": "White stops our pawn from going to h4. We simply develop with tempo."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Be2",
+                                                          "children": [
+                                                            {
+                                                              "san": "e6",
+                                                              "comment": {
+                                                                "en": "We are continuing with pawn to e6, as the bishop has come out of the pawn chain.",
+                                                                "es": "We are continuing with pawn to e6, as the bishop has come out of the pawn chain."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nf3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bd6",
+                                                                      "comment": {
+                                                                        "en": "The dark-squared bishop belongs on the most active square.",
+                                                                        "es": "The dark-squared bishop belongs on the most active square."
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Ng5",
+                                          "comment": {
+                                            "en": "After White's knight takes on f6, we will capture with the e-pawn, continuing with bishop to d6 and castling short.",
+                                            "es": "After White's knight takes on f6, we will capture with the e-pawn, continuing with bishop to d6 and castling short."
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "h6",
+                                              "comment": {
+                                                "en": "A weird-looking move, so we are simply forcing the knight to go back.",
+                                                "es": "A weird-looking move, so we are simply forcing the knight to go back."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Nxf7",
+                                                  "children": [
+                                                    {
+                                                      "san": "Kxf7",
+                                                      "comment": {
+                                                        "en": "A surprise! White goes for the Alien Gambit - a very tricky opening idea, but we will refute it very effectively.",
+                                                        "es": "A surprise! White goes for the Alien Gambit - a very tricky opening idea, but we will refute it very effectively."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Nf3",
+                                                          "children": [
+                                                            {
+                                                              "san": "c5",
+                                                              "comment": {
+                                                                "en": "Now, the key idea when we're up material and facing a flank attack is to strike in the center, so the best move is the pawn to c5!",
+                                                                "es": "Now, the key idea when we're up material and facing a flank attack is to strike in the center, so the best move is the pawn to c5!"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bc4+",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "e6",
+                                                                      "comment": {
+                                                                        "en": "Just blocking the check with a pawn. Be6 would be a huge blunder, as White has Ne5+ and Bxe6 in that case.",
+                                                                        "es": "Just blocking the check with a pawn. Be6 would be a huge blunder, as White has Ne5+ and Bxe6 in that case."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Ne5+",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Kg8",
+                                                                              "comment": {
+                                                                                "en": "The king has to go to safety, so g8 is the proper square.",
+                                                                                "es": "The king has to go to safety, so g8 is the proper square."
+                                                                              },
+                                                                              "children": []
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nd2",
+                          "children": [
+                            {
+                              "san": "dxe4",
+                              "comment": {
+                                "en": "We have to release the tension in the center to continue developing. The knight move to d2 is just a transposition, as playing the knight to c3 or the knight to d2 on move three le",
+                                "es": "We have to release the tension in the center to continue developing. The knight move to d2 is just a transposition, as playing the knight to c3 or the knight to d2 on move three le"
+                              },
+                              "children": [
+                                {
+                                  "san": "Nxe4",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Now there are two main options, bishop to f5 or knight to f6, and we are choosing the more interesting one!",
+                                        "es": "Now there are two main options, bishop to f5 or knight to f6, and we are choosing the more interesting one!"
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nxf6+",
+                                          "comment": {
+                                            "en": "After White's knight takes on f6, we will capture with the e-pawn, continuing with bishop to d6 and castling short.",
+                                            "es": "After White's knight takes on f6, we will capture with the e-pawn, continuing with bishop to d6 and castling short."
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "exf6",
+                                              "comment": {
+                                                "en": "White captures on f6, and now we capture with the e-pawn, opening our bishop and speeding up kingside development. Doubled pawns are good for us, as the kingside becomes safer, and",
+                                                "es": "White captures on f6, and now we capture with the e-pawn, opening our bishop and speeding up kingside development. Doubled pawns are good for us, as the kingside becomes safer, and"
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "c3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bd6",
+                                                      "comment": {
+                                                        "en": "We are bringing the bishop to the most active square!",
+                                                        "es": "We are bringing the bishop to the most active square!"
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Bd3",
+                                                          "children": [
+                                                            {
+                                                              "san": "O-O",
+                                                              "comment": {
+                                                                "en": "Castling is a priority in the opening.",
+                                                                "es": "Castling is a priority in the opening."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qc2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Re8+",
+                                                                      "comment": {
+                                                                        "en": "We have to deal with the h7 pawn, so first we are bringing a rook into the game with tempo.",
+                                                                        "es": "We have to deal with the h7 pawn, so first we are bringing a rook into the game with tempo."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Ne2",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "h5",
+                                                                              "comment": {
+                                                                                "en": "Now we have a few options, such as pawn to h6 or pawn to g6. Pawn to g6 seems logical, but that just invites White to break with pawn to h4. We are choosing the most active option!",
+                                                                                "es": "Now we have a few options, such as pawn to h6 or pawn to g6. Pawn to g6 seems logical, but that just invites White to break with pawn to h4. We are choosing the most active option!"
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Be3",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Nd7",
+                                                                                      "comment": {
+                                                                                        "en": "White is getting ready for queenside castling, and we are developing our knight towards the center.",
+                                                                                        "es": "White is getting ready for queenside castling, and we are developing our knight towards the center."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "O-O-O",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Nf8",
+                                                                                              "comment": {
+                                                                                                "en": "There is a saying: knight on f8, there is no mate!",
+                                                                                                "es": "There is a saying: knight on f8, there is no mate!"
+                                                                                              },
+                                                                                              "children": []
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                },
+                                                                                {
+                                                                                  "san": "O-O",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "h4",
+                                                                                      "comment": {
+                                                                                        "en": "White castles kingside and chooses a calmer game, but we are going to attack. Pawn to h4 comes with pawn to h3 as a threat.",
+                                                                                        "es": "White castles kingside and chooses a calmer game, but we are going to attack. Pawn to h4 comes with pawn to h3 as a threat."
+                                                                                      },
+                                                                                      "children": []
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
                                     }
                                   ]
                                 }

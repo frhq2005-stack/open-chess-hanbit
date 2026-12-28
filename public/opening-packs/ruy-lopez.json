@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "ruy-lopez",
-  "version": 3,
+  "version": 4,
   "name": "Ruy Lopez",
   "eco": "C60",
   "color": "w",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-a6",
@@ -393,6 +393,374 @@
                                                             "score": 56
                                                           },
                                                           "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "d4",
+                                          "comment": {
+                                            "en": "Here’s the move that makes this repertoire special. Instead of following the main Ruy Lopez paths, we immediately challenge Black’s center with pawn to d4. This energetic pawn brea",
+                                            "es": "Here’s the move that makes this repertoire special. Instead of following the main Ruy Lopez paths, we immediately challenge Black’s center with pawn to d4. This energetic pawn brea"
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "exd4",
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "comment": {
+                                                    "en": "Black chooses the most popular reply, taking on d4 with the pawn, and opens the center. This is exactly the kind of position we’re aiming for. Before worrying about the d4-pawn, we",
+                                                    "es": "Black chooses the most popular reply, taking on d4 with the pawn, and opens the center. This is exactly the kind of position we’re aiming for. Before worrying about the d4-pawn, we"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Be7",
+                                                      "children": [
+                                                        {
+                                                          "san": "e5",
+                                                          "comment": {
+                                                            "en": "Black follows the main line with bishop to e7. This is by far the most common continuation and you’ll see it played at every level, from amateur games all the way to elite tourname",
+                                                            "es": "Black follows the main line with bishop to e7. This is by far the most common continuation and you’ll see it played at every level, from amateur games all the way to elite tourname"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Ne4",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nxd4",
+                                                                  "comment": {
+                                                                    "en": "Black’s knight jumps into the center to e4, looking active and aggressive. However, appearances can be deceiving. The knight doesn’t create any immediate threats, so we can calmly ",
+                                                                    "es": "Black’s knight jumps into the center to e4, looking active and aggressive. However, appearances can be deceiving. The knight doesn’t create any immediate threats, so we can calmly "
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nf5",
+                                                                          "comment": {
+                                                                            "en": "Our knight has completed its job in the center and is ready for a new mission. By jumping to f5, we relocate it to a much more aggressive square, closer to Black’s king and key wea",
+                                                                            "es": "Our knight has completed its job in the center and is ready for a new mission. By jumping to f5, we relocate it to a much more aggressive square, closer to Black’s king and key wea"
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "d5",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nxe7+",
+                                                                                  "comment": {
+                                                                                    "en": "Black’s central break changes the character of the position. Our knight has done its job, and now it’s time to make a favorable exchange. By capturing on e7, we give up an active k",
+                                                                                    "es": "Black’s central break changes the character of the position. Our knight has done its job, and now it’s time to make a favorable exchange. By capturing on e7, we give up an active k"
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Nxe7",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "c3",
+                                                                                          "comment": {
+                                                                                            "en": "Black’s knight on e4 is active, but its most important idea is to jump to c5 and attack our bishop on a4. Since we’d like to preserve the bishop pair, we’ll prepare a safe retreat.",
+                                                                                            "es": "Black’s knight on e4 is active, but its most important idea is to jump to c5 and attack our bishop on a4. Since we’d like to preserve the bishop pair, we’ll prepare a safe retreat."
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Nc5",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Bc2",
+                                                                                                  "comment": {
+                                                                                                    "en": "As expected, Black improves the knight by moving it to c5 and attacks our bishop. This is exactly what we prepared for with pawn to c3 on the previous move. The bishop retreats com",
+                                                                                                    "es": "As expected, Black improves the knight by moving it to c5 and attacks our bishop. This is exactly what we prepared for with pawn to c3 on the previous move. The bishop retreats com"
+                                                                                                  },
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Bf5",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Na3",
+                                                                                                          "comment": {
+                                                                                                            "en": "Black’s 12th move, bishop to f5, has a clear idea behind it. Our bishop on c2 is one of the strongest pieces in the position, creating long-term pressure towards Black’s kingside. ",
+                                                                                                            "es": "Black’s 12th move, bishop to f5, has a clear idea behind it. Our bishop on c2 is one of the strongest pieces in the position, creating long-term pressure towards Black’s kingside. "
+                                                                                                          },
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Qd7",
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Be3",
+                                                                                                                  "comment": {
+                                                                                                                    "en": "Both sides have largely completed their development. With bishop to e3, we activate our last minor piece, connect the rooks, and strengthen control over the central squares. Having",
+                                                                                                                    "es": "Both sides have largely completed their development. With bishop to e3, we activate our last minor piece, connect the rooks, and strengthen control over the central squares. Having"
+                                                                                                                  },
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Ne6",
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "Qh5",
+                                                                                                                          "comment": {
+                                                                                                                            "en": "Our pieces are already well placed, so it’s time to think about active play. With queen to h5 we bring the queen closer to Black’s king, increase the pressure on the kingside, and ",
+                                                                                                                            "es": "Our pieces are already well placed, so it’s time to think about active play. With queen to h5 we bring the queen closer to Black’s king, increase the pressure on the kingside, and "
+                                                                                                                          },
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "Bxc2",
+                                                                                                                              "children": [
+                                                                                                                                {
+                                                                                                                                  "san": "Nxc2",
+                                                                                                                                  "comment": {
+                                                                                                                                    "en": "We simply recapture the bishop and keep the material balance.",
+                                                                                                                                    "es": "We simply recapture the bishop and keep the material balance."
+                                                                                                                                  },
+                                                                                                                                  "children": []
+                                                                                                                                }
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            },
+                                                                                                            {
+                                                                                                              "san": "Ne6",
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Bxf5",
+                                                                                                                  "comment": {
+                                                                                                                    "en": "Black wanted to exchange our strong bishop on c2. Now we get the chance to do the opposite and eliminate their active bishop first.",
+                                                                                                                    "es": "Black wanted to exchange our strong bishop on c2. Now we get the chance to do the opposite and eliminate their active bishop first."
+                                                                                                                  },
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Nxf5",
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "Nc2",
+                                                                                                                          "comment": {
+                                                                                                                            "en": "Re-route the knight to a more active square.",
+                                                                                                                            "es": "Re-route the knight to a more active square."
+                                                                                                                          },
+                                                                                                                          "children": []
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    },
+                                                                                    {
+                                                                                      "san": "Qxe7",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Qxd5",
+                                                                                          "comment": {
+                                                                                            "en": "This move would just give us a free pawn.\n",
+                                                                                            "es": "This move would just give us a free pawn.\n"
+                                                                                          },
+                                                                                          "children": []
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "san": "Nc5",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nf5",
+                                                                          "comment": {
+                                                                            "en": "Knight to c5 is one of Black's most popular and logical moves in this position. Rather than playing quietly, we respond in a principled and aggressive fashion, immediately asking B",
+                                                                            "es": "Knight to c5 is one of Black's most popular and logical moves in this position. Rather than playing quietly, we respond in a principled and aggressive fashion, immediately asking B"
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nxa4",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nxg7+",
+                                                                                  "comment": {
+                                                                                    "en": "This is the trap we’ve been waiting for. The natural-looking Na4 actually loses by force, so it’s important to remember the tactical punishment.",
+                                                                                    "es": "This is the trap we’ve been waiting for. The natural-looking Na4 actually loses by force, so it’s important to remember the tactical punishment."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Kf8",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Bh6",
+                                                                                          "comment": {
+                                                                                            "en": "With Black’s king still exposed, we keep the initiative and bring our bishop into the attack.",
+                                                                                            "es": "With Black’s king still exposed, we keep the initiative and bring our bishop into the attack."
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Kg8",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "f4",
+                                                                                                  "comment": {
+                                                                                                    "en": "It may be tempting to play queen to g4 immediately, but that would allow Black to take our e5-pawn with tempo. Instead, we make a quiet strengthening move, preparing queen to g4.",
+                                                                                                    "es": "It may be tempting to play queen to g4 immediately, but that would allow Black to take our e5-pawn with tempo. Instead, we make a quiet strengthening move, preparing queen to g4."
+                                                                                                  },
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "d6",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "e6",
+                                                                                                          "comment": {
+                                                                                                            "en": "A very sneaky move! By playing our pawn to e6, we cut off the bishop’s route to g4. That means our queen can jump to g4 on the next move, creating deadly threats against Black’s ki",
+                                                                                                            "es": "A very sneaky move! By playing our pawn to e6, we cut off the bishop’s route to g4. That means our queen can jump to g4 on the next move, creating deadly threats against Black’s ki"
+                                                                                                          },
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Bxe6",
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Nxe6",
+                                                                                                                  "comment": {
+                                                                                                                    "en": "The bishop on e6 is the only thing stopping our queen. By taking on e6 with our knight, we remove this defender and prepare queen to g4.",
+                                                                                                                    "es": "The bishop on e6 is the only thing stopping our queen. By taking on e6 with our knight, we remove this defender and prepare queen to g4."
+                                                                                                                  },
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "fxe6",
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "Qg4+",
+                                                                                                                          "comment": {
+                                                                                                                            "en": "Mission accomplished! The bishop can no longer stop our queen, and queen to g4 with check launches a decisive attack.",
+                                                                                                                            "es": "Mission accomplished! The bishop can no longer stop our queen, and queen to g4 with check launches a decisive attack."
+                                                                                                                          },
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "Kf7",
+                                                                                                                              "children": [
+                                                                                                                                {
+                                                                                                                                  "san": "Qg7+",
+                                                                                                                                  "comment": {
+                                                                                                                                    "en": "The point of queen to g7 with check is simple: we force the king to e8. Once the king steps there, the rook on h8 is left hanging, and we win it, reaching a completely winning posi",
+                                                                                                                                    "es": "The point of queen to g7 with check is simple: we force the king to e8. Once the king steps there, the rook on h8 is left hanging, and we win it, reaching a completely winning posi"
+                                                                                                                                  },
+                                                                                                                                  "children": []
+                                                                                                                                }
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "san": "O-O",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Qg4",
+                                                                                  "comment": {
+                                                                                    "en": "While Black is busy improving their pieces, we're starting to ask questions around the king.",
+                                                                                    "es": "While Black is busy improving their pieces, we're starting to ask questions around the king."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "g6",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Bxc6",
+                                                                                          "comment": {
+                                                                                            "en": "Black’s last move significantly weakens the dark squares around the king. We take advantage of this with a favorable exchanging operation: first we take on c6 with the bishop, then",
+                                                                                            "es": "Black’s last move significantly weakens the dark squares around the king. We take advantage of this with a favorable exchanging operation: first we take on c6 with the bishop, then"
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "dxc6",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Nxe7+",
+                                                                                                  "comment": {
+                                                                                                    "en": "The plan continues! We remove the bishop on e7 and complete our exchanging operation.",
+                                                                                                    "es": "The plan continues! We remove the bishop on e7 and complete our exchanging operation."
+                                                                                                  },
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Qxe7",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Qg3",
+                                                                                                          "comment": {
+                                                                                                            "en": "Let's simply play the queen to g3 and threaten to play bishop to g5 at some point.",
+                                                                                                            "es": "Let's simply play the queen to g3 and threaten to play bishop to g5 at some point."
+                                                                                                          },
+                                                                                                          "children": []
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
                                                         }
                                                       ]
                                                     }

@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "italian-1400",
-  "version": 2,
+  "version": 3,
   "name": "Italian Game",
   "eco": "C50",
   "color": "w",
@@ -50,7 +50,7 @@
     ]
   },
   "source": "Open Chess: masters for the repertoire, Lichess 1400 sample for the opponent",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-Nf6",
@@ -443,6 +443,351 @@
                                 "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
                                 "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
                               }
+                            },
+                            {
+                              "san": "Bc5",
+                              "children": [
+                                {
+                                  "san": "c3",
+                                  "comment": {
+                                    "en": "Strictly speaking, the position arising after Black's bishop to c5 is the traditional Italian. This bishop move is the oldest line, and it is also very natural and reasonable. With",
+                                    "es": "Strictly speaking, the position arising after Black's bishop to c5 is the traditional Italian. This bishop move is the oldest line, and it is also very natural and reasonable. With"
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "d4",
+                                          "comment": {
+                                            "en": "Facing our central threat, Black calmly continues with their own development.\n\nIn that case, what are we waiting for! Let's push!",
+                                            "es": "Facing our central threat, Black calmly continues with their own development.\n\nIn that case, what are we waiting for! Let's push!"
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "exd4",
+                                              "children": [
+                                                {
+                                                  "san": "cxd4",
+                                                  "comment": {
+                                                    "en": "Now we recapture the pawn and continue attacking the bishop on c5.",
+                                                    "es": "Now we recapture the pawn and continue attacking the bishop on c5."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Bb4+",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nbd2",
+                                                          "comment": {
+                                                            "en": "Bishop to b4 is Black's only reasonable choice. Black gives check instead of retreating, while still keeping up the threat against the e4 pawn. In fact, no matter how we play, Blac",
+                                                            "es": "Bishop to b4 is Black's only reasonable choice. Black gives check instead of retreating, while still keeping up the threat against the e4 pawn. In fact, no matter how we play, Blac"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Nxe4",
+                                                              "children": [
+                                                                {
+                                                                  "san": "d5",
+                                                                  "comment": {
+                                                                    "en": "By taking on e4, Black accepts the challenge, and we, in turn, need to occupy this important square before Black can push a pawn to d5.",
+                                                                    "es": "By taking on e4, Black accepts the challenge, and we, in turn, need to occupy this important square before Black can push a pawn to d5."
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nxd2",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bxd2",
+                                                                          "comment": {
+                                                                            "en": "Black decides to simplify twice on d2 in order to relieve the possible pressure from our pawn on d5. We accept Black's trade invitation and prepare to castle long!",
+                                                                            "es": "Black decides to simplify twice on d2 in order to relieve the possible pressure from our pawn on d5. We accept Black's trade invitation and prepare to castle long!"
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bxd2+",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Qxd2",
+                                                                                  "comment": {
+                                                                                    "en": "Just take on d2 again.",
+                                                                                    "es": "Just take on d2 again."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Ne7",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "h4",
+                                                                                          "comment": {
+                                                                                            "en": "Next, Black is preparing to stabilize the position by castling short and playing pawn to d6. With the dark-squared bishop off the board, it seems hard for us to do much more. But i",
+                                                                                            "es": "Next, Black is preparing to stabilize the position by castling short and playing pawn to d6. With the dark-squared bishop off the board, it seems hard for us to do much more. But i"
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "d6",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "h5",
+                                                                                                  "comment": {
+                                                                                                    "en": "We continue pushing our h-pawn.",
+                                                                                                    "es": "We continue pushing our h-pawn."
+                                                                                                  },
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Bg4",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "O-O-O",
+                                                                                                          "comment": {
+                                                                                                            "en": "At this point it is very hard for Black to castle long, and we can easily stop it.\nBut first, we can calmly castle long ourselves.",
+                                                                                                            "es": "At this point it is very hard for Black to castle long, and we can easily stop it.\nBut first, we can calmly castle long ourselves."
+                                                                                                          },
+                                                                                                          "children": []
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "san": "Qe7+",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Kf1",
+                                                                                  "comment": {
+                                                                                    "en": "Black's queen check on e7 is a losing move, because the black knight now has no suitable square to go to.\n\nWe don't need to retreat our pieces; instead, we move the king to f1. The",
+                                                                                    "es": "Black's queen check on e7 is a losing move, because the black knight now has no suitable square to go to.\n\nWe don't need to retreat our pieces; instead, we move the king to f1. The"
+                                                                                  },
+                                                                                  "children": []
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "san": "Bxd2+",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bxd2",
+                                                                          "comment": {
+                                                                            "en": "Besides 8...Ne7, trading on d2 first is also a noteworthy option for Black. The advantage of trading on d2 first is that, since the white king is still in the center, Black always ",
+                                                                            "es": "Besides 8...Ne7, trading on d2 first is also a noteworthy option for Black. The advantage of trading on d2 first is that, since the white king is still in the center, Black always "
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nxd2",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Qxd2",
+                                                                                  "comment": {
+                                                                                    "en": "Now we recapture with the queen and transpose the game into the 8...Nxd2 9.Bxd2 Bxd2+ line.",
+                                                                                    "es": "Now we recapture with the queen and transpose the game into the 8...Nxd2 9.Bxd2 Bxd2+ line."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Ne7",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "h4",
+                                                                                          "comment": {
+                                                                                            "en": "Next, Black is preparing to stabilize the position by castling short and playing pawn to d6. With the dark-squared bishop off the board, it seems hard for us to do much more. But i",
+                                                                                            "es": "Next, Black is preparing to stabilize the position by castling short and playing pawn to d6. With the dark-squared bishop off the board, it seems hard for us to do much more. But i"
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "O-O",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "h5",
+                                                                                                  "comment": {
+                                                                                                    "en": "Black's last move is imprecise. This move exposes the black king as a target too early.\nNow, we continue to pounce on it!",
+                                                                                                    "es": "Black's last move is imprecise. This move exposes the black king as a target too early.\nNow, we continue to pounce on it!"
+                                                                                                  },
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "h6",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "g4",
+                                                                                                          "comment": {
+                                                                                                            "en": "This reasonable-looking move actually leads to even bigger problems, although if Black plays pawn to d6 instead, then after our pawn to h6!, the black king is also in great danger.",
+                                                                                                            "es": "This reasonable-looking move actually leads to even bigger problems, although if Black plays pawn to d6 instead, then after our pawn to h6!, the black king is also in great danger."
+                                                                                                          },
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "d6",
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Rg1",
+                                                                                                                  "comment": {
+                                                                                                                    "en": "Now, pushing the pawn to g5 directly would be bad, because Black has the counterblow bishop to g4!\nTherefore, this move of ours not only guards the g4 square, but also makes the g5",
+                                                                                                                    "es": "Now, pushing the pawn to g5 directly would be bad, because Black has the counterblow bishop to g4!\nTherefore, this move of ours not only guards the g4 square, but also makes the g5"
+                                                                                                                  },
+                                                                                                                  "children": []
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "san": "Ne7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "O-O",
+                                                                          "comment": {
+                                                                            "en": "Now, if we want to create trouble for Black, we should first move the king to safety, while also activating the knight on d2.",
+                                                                            "es": "Now, if we want to create trouble for Black, we should first move the king to safety, while also activating the knight on d2."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nxd2",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nxd2",
+                                                                                  "comment": {
+                                                                                    "en": "Here, we leave the bishop on b4, hoping to create some trouble for Black by attacking it.",
+                                                                                    "es": "Here, we leave the bishop on b4, hoping to create some trouble for Black by attacking it."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "O-O",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "a3",
+                                                                                          "comment": {
+                                                                                            "en": "Now, following our previous idea, we attack Black's only piece that currently looks somewhat problematic — the bishop on b4.",
+                                                                                            "es": "Now, following our previous idea, we attack Black's only piece that currently looks somewhat problematic — the bishop on b4."
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bc5",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Ne4",
+                                                                                                  "comment": {
+                                                                                                    "en": "Black is unwilling to give up the dark-squared bishop, so we continue attacking it, and at the same time can improve the position of our minor pieces.",
+                                                                                                    "es": "Black is unwilling to give up the dark-squared bishop, so we continue attacking it, and at the same time can improve the position of our minor pieces."
+                                                                                                  },
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "d6",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Nxc5",
+                                                                                                          "comment": {
+                                                                                                            "en": "Black has no choice but to give up the dark-squared bishop. Now what we need to do is first secure the bishop pair, and then try to open up the position so that our two bishops (es",
+                                                                                                            "es": "Black has no choice but to give up the dark-squared bishop. Now what we need to do is first secure the bishop pair, and then try to open up the position so that our two bishops (es"
+                                                                                                          },
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "dxc5",
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "b4",
+                                                                                                                  "comment": {
+                                                                                                                    "en": "Right now, open up the position.",
+                                                                                                                    "es": "Right now, open up the position."
+                                                                                                                  },
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "cxb4",
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "axb4",
+                                                                                                                          "comment": {
+                                                                                                                            "en": "Let's recapture the pawn.",
+                                                                                                                            "es": "Let's recapture the pawn."
+                                                                                                                          },
+                                                                                                                          "children": []
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    },
+                                                                                                    {
+                                                                                                      "san": "Bb6",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "d6",
+                                                                                                          "comment": {
+                                                                                                            "en": "Black's losing move will cause their formation to collapse instantly. Of course we must seize this opportunity and shut in the bishop on c8!",
+                                                                                                            "es": "Black's losing move will cause their formation to collapse instantly. Of course we must seize this opportunity and shut in the bishop on c8!"
+                                                                                                          },
+                                                                                                          "children": []
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ],
                           "comment": {

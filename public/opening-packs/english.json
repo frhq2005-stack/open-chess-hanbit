@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "english",
-  "version": 3,
+  "version": 4,
   "name": "English Opening",
   "eco": "A10",
   "color": "w",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-Nf6",
@@ -669,6 +669,407 @@
                 "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
                 "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
               }
+            },
+            {
+              "san": "e5",
+              "children": [
+                {
+                  "san": "Nc3",
+                  "comment": {
+                    "en": "Black has occupied the center with pawn to e5. How should we continue development while increasing control over the important d5 square and keeping the option of building a strong ",
+                    "es": "Black has occupied the center with pawn to e5. How should we continue development while increasing control over the important d5 square and keeping the option of building a strong "
+                  },
+                  "children": [
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "g3",
+                          "comment": {
+                            "en": "Black develops naturally and contests the center. How should we continue to prepare the Botvinnik setup, develop the kingside efficiently, and get ready to place the bishop on its ",
+                            "es": "Black develops naturally and contests the center. How should we continue to prepare the Botvinnik setup, develop the kingside efficiently, and get ready to place the bishop on its "
+                          },
+                          "children": [
+                            {
+                              "san": "d5",
+                              "children": [
+                                {
+                                  "san": "cxd5",
+                                  "comment": {
+                                    "en": "Black has struck in the center. What is the most principled way for us to resolve the tension before continuing development?",
+                                    "es": "Black has struck in the center. What is the most principled way for us to resolve the tension before continuing development?"
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nxd5",
+                                      "children": [
+                                        {
+                                          "san": "Bg2",
+                                          "comment": {
+                                            "en": "Which developing move places the bishop on its most active diagonal and completes our kingside setup?\n",
+                                            "es": "Which developing move places the bishop on its most active diagonal and completes our kingside setup?\n"
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "Nxc3",
+                                              "children": [
+                                                {
+                                                  "san": "bxc3",
+                                                  "comment": {
+                                                    "en": "Which recapture strengthens our central presence and supports a future e4 pawn break?",
+                                                    "es": "Which recapture strengthens our central presence and supports a future e4 pawn break?"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Nc6",
+                                                      "children": [
+                                                        {
+                                                          "san": "d3",
+                                                          "comment": {
+                                                            "en": "We've established a solid queenside structure. What is the best way to stabilize the center, support a future e4 advance, and continue toward completing kingside development?",
+                                                            "es": "We've established a solid queenside structure. What is the best way to stabilize the center, support a future e4 advance, and continue toward completing kingside development?"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Bc5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nf3",
+                                                                  "comment": {
+                                                                    "en": "Which developing move prepares castling and brings us one step closer to completing the Botvinnik formation?",
+                                                                    "es": "Which developing move prepares castling and brings us one step closer to completing the Botvinnik formation?"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "O-O",
+                                                                          "comment": {
+                                                                            "en": "We make our king safe by castling. The next objective is to complete development and begin expanding on the queenside.",
+                                                                            "es": "We make our king safe by castling. The next objective is to complete development and begin expanding on the queenside."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bg4",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Rb1",
+                                                                                  "comment": {
+                                                                                    "en": "We've completed our kingside development and are ready to shift attention to the queenside. How can we make use of the semi-open b-file and begin preparing active queenside play wh",
+                                                                                    "es": "We've completed our kingside development and are ready to shift attention to the queenside. How can we make use of the semi-open b-file and begin preparing active queenside play wh"
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Bb6",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Qa4",
+                                                                                          "comment": {
+                                                                                            "en": "Which queen move increases pressure on Black's queenside and works together with the rook on b1?",
+                                                                                            "es": "Which queen move increases pressure on Black's queenside and works together with the rook on b1?"
+                                                                                          },
+                                                                                          "children": []
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "Be6",
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "comment": {
+                                                    "en": "This move challenges Black's center and helps us develop quickly, which suits the needs of the English Opening.",
+                                                    "es": "This move challenges Black's center and helps us develop quickly, which suits the needs of the English Opening."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Nc6",
+                                                      "children": [
+                                                        {
+                                                          "san": "d3",
+                                                          "comment": {
+                                                            "en": "We open the diagonal for the dark-squared bishop and prepare to continue developing the remaining pieces as quickly as possible.",
+                                                            "es": "We open the diagonal for the dark-squared bishop and prepare to continue developing the remaining pieces as quickly as possible."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Be7",
+                                                              "children": [
+                                                                {
+                                                                  "san": "O-O",
+                                                                  "comment": {
+                                                                    "en": "Castling secures the king's safety.",
+                                                                    "es": "Castling secures the king's safety."
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bd2",
+                                                                          "comment": {
+                                                                            "en": "d2 is the ideal square for the bishop. From there, it supports our position without interfering with the development of the other pieces, while also remaining difficult for the opp",
+                                                                            "es": "d2 is the ideal square for the bishop. From there, it supports our position without interfering with the development of the other pieces, while also remaining difficult for the opp"
+                                                                          },
+                                                                          "children": []
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bc5",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "comment": {
+                                    "en": "We complete the kingside fianchetto, placing the bishop on its ideal square. From g2, the bishop exerts long-range pressure on the center and queenside while supporting future cent",
+                                    "es": "We complete the kingside fianchetto, placing the bishop on its ideal square. From g2, the bishop exerts long-range pressure on the center and queenside while supporting future cent"
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nc6",
+                                      "children": [
+                                        {
+                                          "san": "e3",
+                                          "comment": {
+                                            "en": "We prepare to develop the kingside knight and support a future pawn advance to d4 if needed. The move also opens a path for the dark-squared bishop while maintaining a flexible cen",
+                                            "es": "We prepare to develop the kingside knight and support a future pawn advance to d4 if needed. The move also opens a path for the dark-squared bishop while maintaining a flexible cen"
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "Nge2",
+                                                  "comment": {
+                                                    "en": "The knight supports a future pawn break on d4. We intend to challenge the center and question the position of Black's bishop on c5.",
+                                                    "es": "The knight supports a future pawn break on d4. We intend to challenge the center and question the position of Black's bishop on c5."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "O-O",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "comment": {
+                                                            "en": "Castling as early as possible is usually important, as it secures the king and allows the rest of our development and subsequent play to proceed more smoothly.",
+                                                            "es": "Castling as early as possible is usually important, as it secures the king and allows the rest of our development and subsequent play to proceed more smoothly."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Bg4",
+                                                              "children": [
+                                                                {
+                                                                  "san": "h3",
+                                                                  "comment": {
+                                                                    "en": "We immediately question Black's bishop on g4. By forcing the bishop to decide, we reduce Black's control over key central squares and gain greater freedom for future central expans",
+                                                                    "es": "We immediately question Black's bishop on g4. By forcing the bishop to decide, we reduce Black's control over key central squares and gain greater freedom for future central expans"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bh5",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "g4",
+                                                                          "comment": {
+                                                                            "en": "We gain space on the kingside and drive the bishop away from its active post. With Black's bishop displaced, we can proceed with central expansion and development while enjoying gr",
+                                                                            "es": "We gain space on the kingside and drive the bishop away from its active post. With Black's bishop displaced, we can proceed with central expansion and development while enjoying gr"
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bg6",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "d4",
+                                                                                  "comment": {
+                                                                                    "en": "The central break with pawn to d4 challenges Black's bishop, forcing Black's pieces to retreat or reposition. This gives us greater activity and opens the door to a variety of dyna",
+                                                                                    "es": "The central break with pawn to d4 challenges Black's bishop, forcing Black's pieces to retreat or reposition. This gives us greater activity and opens the door to a variety of dyna"
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "exd4",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "exd4",
+                                                                                          "comment": {
+                                                                                            "en": "Recapturing with the pawn is preferable, as it forces the black bishop to retreat while opening the diagonal for our own dark-squared bishop, improving both development and piece a",
+                                                                                            "es": "Recapturing with the pawn is preferable, as it forces the black bishop to retreat while opening the diagonal for our own dark-squared bishop, improving both development and piece a"
+                                                                                          },
+                                                                                          "children": []
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "c6",
+                              "children": [
+                                {
+                                  "san": "d4",
+                                  "comment": {
+                                    "en": "We seize the opportunity to expand in the center with pawn to d4, gaining space and establishing a strong pawn presence before Black can challenge it effectively.",
+                                    "es": "We seize the opportunity to expand in the center with pawn to d4, gaining space and establishing a strong pawn presence before Black can challenge it effectively."
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "exd4",
+                                      "children": [
+                                        {
+                                          "san": "Qxd4",
+                                          "comment": {
+                                            "en": "The queen is well placed on this square, where it cannot be easily challenged by Black. If Black chooses to advance the pawn, it will leave behind a backward pawn on d7, or eventua",
+                                            "es": "The queen is well placed on this square, where it cannot be easily challenged by Black. If Black chooses to advance the pawn, it will leave behind a backward pawn on d7, or eventua"
+                                          },
+                                          "children": []
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "e4",
+                                      "children": [
+                                        {
+                                          "san": "d5",
+                                          "comment": {
+                                            "en": "We gain space and lock the center with pawn to d5, limiting Black's piece activity and obtaining a comfortable positional advantage.",
+                                            "es": "We gain space and lock the center with pawn to d5, limiting Black's piece activity and obtaining a comfortable positional advantage."
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "Bb4",
+                                              "children": [
+                                                {
+                                                  "san": "Bd2",
+                                                  "comment": {
+                                                    "en": "Bishop to d2 prevents a possible exchange on c3 that would double our pawns, allowing us to keep a healthy pawn structure.",
+                                                    "es": "Bishop to d2 prevents a possible exchange on c3 that would double our pawns, allowing us to keep a healthy pawn structure."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "O-O",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bg2",
+                                                          "comment": {
+                                                            "en": "Black's pawn on e4 now becomes a target, highlighting one of the drawbacks of advancing it so early.",
+                                                            "es": "Black's pawn on e4 now becomes a target, highlighting one of the drawbacks of advancing it so early."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Re8",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nxe4",
+                                                                  "comment": {
+                                                                    "en": "A nice tactical idea allows us to recapture on d2 with the knight, winning a pawn and demonstrating one of the drawbacks of Black's early pawn advance.",
+                                                                    "es": "A nice tactical idea allows us to recapture on d2 with the knight, winning a pawn and demonstrating one of the drawbacks of Black's early pawn advance."
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bxd2+",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nxd2",
+                                                                          "comment": {
+                                                                            "en": "We win a clear pawn while maintaining a stable and comfortable position.",
+                                                                            "es": "We win a clear pawn while maintaining a stable and comfortable position."
+                                                                          },
+                                                                          "children": []
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "comment": {

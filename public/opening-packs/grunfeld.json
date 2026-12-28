@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "grunfeld",
-  "version": 3,
+  "version": 4,
   "name": "Grünfeld Defence",
   "eco": "D80",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-cxd5",
@@ -269,6 +269,277 @@
                                                                   ]
                                                                 }
                                                               ]
+                                                            },
+                                                            {
+                                                              "san": "O-O",
+                                                              "comment": {
+                                                                "en": "Castle",
+                                                                "es": "Castle"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Ne2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "c5",
+                                                                      "comment": {
+                                                                        "en": "Let's make a key move!",
+                                                                        "es": "Let's make a key move!"
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Be3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nc6",
+                                                                              "comment": {
+                                                                                "en": "We need a new attacker to put on the pressure.",
+                                                                                "es": "We need a new attacker to put on the pressure."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "O-O",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Bg4",
+                                                                                      "comment": {
+                                                                                        "en": "The idea here is again connected with the center, and our light-squared bishop helps to remove the knight on e2.",
+                                                                                        "es": "The idea here is again connected with the center, and our light-squared bishop helps to remove the knight on e2."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "f3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Na5",
+                                                                                              "comment": {
+                                                                                                "en": "We have two options here: knight to a5 or bishop to d7. I don't like bishop to d7, since it would be really hard for us to play because White has a solid center and space control.\n",
+                                                                                                "es": "We have two options here: knight to a5 or bishop to d7. I don't like bishop to d7, since it would be really hard for us to play because White has a solid center and space control.\n"
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Bd3",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "cxd4",
+                                                                                                      "comment": {
+                                                                                                        "en": "pawn c5 is hanging if we move back our bishop, so first we'll take the pawn and attack their bishop too",
+                                                                                                        "es": "pawn c5 is hanging if we move back our bishop, so first we'll take the pawn and attack their bishop too"
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "cxd4",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Be6",
+                                                                                                              "comment": {
+                                                                                                                "en": "The idea of playing the bishop to e6 is to push White to advance the pawn to d5.",
+                                                                                                                "es": "The idea of playing the bishop to e6 is to push White to advance the pawn to d5."
+                                                                                                              },
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "d5",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Bxa1",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "If we play bishop to d7, White simply plays rook to c1, and they might gain more space while our pieces also end up worse placed compared to White's. That's why taking the rook and",
+                                                                                                                        "es": "If we play bishop to d7, White simply plays rook to c1, and they might gain more space while our pieces also end up worse placed compared to White's. That's why taking the rook and"
+                                                                                                                      },
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "Qxa1",
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "f6",
+                                                                                                                              "comment": {
+                                                                                                                                "en": "This variation is actually a bit crazy, and it usually happens at top level since the variation is really forcing. On move 25 it might still be part of the opening, where the two p",
+                                                                                                                                "es": "This variation is actually a bit crazy, and it usually happens at top level since the variation is really forcing. On move 25 it might still be part of the opening, where the two p"
+                                                                                                                              },
+                                                                                                                              "children": [
+                                                                                                                                {
+                                                                                                                                  "san": "Bh6",
+                                                                                                                                  "children": [
+                                                                                                                                    {
+                                                                                                                                      "san": "Re8",
+                                                                                                                                      "comment": {
+                                                                                                                                        "en": "Defending the rook",
+                                                                                                                                        "es": "Defending the rook"
+                                                                                                                                      },
+                                                                                                                                      "children": []
+                                                                                                                                    }
+                                                                                                                                  ]
+                                                                                                                                }
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                },
+                                                                                                {
+                                                                                                  "san": "Bxf7+",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Rxf7",
+                                                                                                      "comment": {
+                                                                                                        "en": "Of course taking with a king is not a good move, cause for no reason we're wasting tempos",
+                                                                                                        "es": "Of course taking with a king is not a good move, cause for no reason we're wasting tempos"
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "fxg4",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Rxf1+",
+                                                                                                              "comment": {
+                                                                                                                "en": "Trying to make White's king vulnerable",
+                                                                                                                "es": "Trying to make White's king vulnerable"
+                                                                                                              },
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Kxf1",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Qd6",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "Since the king moved to f1, we can target White's h2 pawn, which is left undefended",
+                                                                                                                        "es": "Since the king moved to f1, we can target White's h2 pawn, which is left undefended"
+                                                                                                                      },
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "e5",
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "Qd5",
+                                                                                                                              "comment": {
+                                                                                                                                "en": "The center is free, so let's occupy it",
+                                                                                                                                "es": "The center is free, so let's occupy it"
+                                                                                                                              },
+                                                                                                                              "children": []
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                          "san": "Kg1",
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "Qe6",
+                                                                                                                              "comment": {
+                                                                                                                                "en": "The h2 pawn is now defended, and we'll continue targeting the center",
+                                                                                                                                "es": "The h2 pawn is now defended, and we'll continue targeting the center"
+                                                                                                                              },
+                                                                                                                              "children": [
+                                                                                                                                {
+                                                                                                                                  "san": "Ng3",
+                                                                                                                                  "children": [
+                                                                                                                                    {
+                                                                                                                                      "san": "cxd4",
+                                                                                                                                      "comment": {
+                                                                                                                                        "en": "Making d4 vulnerable by exchanging the pawns",
+                                                                                                                                        "es": "Making d4 vulnerable by exchanging the pawns"
+                                                                                                                                      },
+                                                                                                                                      "children": [
+                                                                                                                                        {
+                                                                                                                                          "san": "cxd4",
+                                                                                                                                          "children": [
+                                                                                                                                            {
+                                                                                                                                              "san": "Rd8",
+                                                                                                                                              "comment": {
+                                                                                                                                                "en": "The target remains the same",
+                                                                                                                                                "es": "The target remains the same"
+                                                                                                                                              },
+                                                                                                                                              "children": []
+                                                                                                                                            }
+                                                                                                                                          ]
+                                                                                                                                        }
+                                                                                                                                      ]
+                                                                                                                                    }
+                                                                                                                                  ]
+                                                                                                                                }
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "san": "Qxf1",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Nc4",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "Can't do anything with the knight on e2, but with the bishop, yessss",
+                                                                                                                        "es": "Can't do anything with the knight on e2, but with the bishop, yessss"
+                                                                                                                      },
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "Bf2",
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "Nd2",
+                                                                                                                              "comment": {
+                                                                                                                                "en": "Plan A was to win the d4 pawn, but the opponent defended it well, and now plan B is to go for the e4 pawn.",
+                                                                                                                                "es": "Plan A was to win the d4 pawn, but the opponent defended it well, and now plan B is to go for the e4 pawn."
+                                                                                                                              },
+                                                                                                                              "children": [
+                                                                                                                                {
+                                                                                                                                  "san": "Qd1",
+                                                                                                                                  "children": [
+                                                                                                                                    {
+                                                                                                                                      "san": "Nxe4",
+                                                                                                                                      "comment": {
+                                                                                                                                        "en": "Free pawn in the center",
+                                                                                                                                        "es": "Free pawn in the center"
+                                                                                                                                      },
+                                                                                                                                      "children": []
+                                                                                                                                    }
+                                                                                                                                  ]
+                                                                                                                                }
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
                                                             }
                                                           ]
                                                         },
@@ -314,6 +585,98 @@
                                                                     "score": 30
                                                                   },
                                                                   "children": []
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "san": "O-O",
+                                                              "comment": {
+                                                                "en": "Please check the pawn takes on d5 on move 4 and knight to f3 on move 7 - it will transpose to that variation",
+                                                                "es": "Please check the pawn takes on d5 on move 4 and knight to f3 on move 7 - it will transpose to that variation"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Be2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "c5",
+                                                                      "comment": {
+                                                                        "en": "The key move of this opening, pawn to c5! Without it, it's hard to challenge the center.",
+                                                                        "es": "The key move of this opening, pawn to c5! Without it, it's hard to challenge the center."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "O-O",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nc6",
+                                                                              "comment": {
+                                                                                "en": "We'll keep challenging the center by adding another attacker",
+                                                                                "es": "We'll keep challenging the center by adding another attacker"
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Be3",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "cxd4",
+                                                                                      "comment": {
+                                                                                        "en": "We have to take the pawn.",
+                                                                                        "es": "We have to take the pawn."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "cxd4",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bg4",
+                                                                                              "comment": {
+                                                                                                "en": "The defender of the d4 pawn that we can remove is the knight",
+                                                                                                "es": "The defender of the d4 pawn that we can remove is the knight"
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "e5",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Rc8",
+                                                                                                      "comment": {
+                                                                                                        "en": "Adding another fighter to the game",
+                                                                                                        "es": "Adding another fighter to the game"
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "h3",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Be6",
+                                                                                                              "comment": {
+                                                                                                                "en": "Of course, taking the knight doesn't make sense, since we won't win a pawn after that, so it's better to retreat.",
+                                                                                                                "es": "Of course, taking the knight doesn't make sense, since we won't win a pawn after that, so it's better to retreat."
+                                                                                                              },
+                                                                                                              "children": []
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
                                                                 }
                                                               ]
                                                             }
