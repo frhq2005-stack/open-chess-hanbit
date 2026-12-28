@@ -33,7 +33,7 @@ if [ ! -f "$SHELL_APK" ]; then
   [ -n "$f" ] || die "no shell APK found. Push branch web/best so 'APK shell' runs, or set HANBIT_SHELL=/path/to/app.apk"
   cp "$f" "$SHELL_APK"
 fi
-unzip -l "$SHELL_APK" | grep -q 'assets/public/index.html' || die "$SHELL_APK is not a Capacitor APK"
+unzip -l "$SHELL_APK" 2>/dev/null | grep -F 'assets/public/index.html' >/dev/null || die "$SHELL_APK is not a Capacitor APK"
 
 # A shell with the real app ID cannot update the installed app (different key). Removing that app erases its data.
 if command -v aapt >/dev/null; then
