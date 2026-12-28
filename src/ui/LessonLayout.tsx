@@ -30,10 +30,10 @@ export function LessonLayout({
           {board}
         </div>
         {meta && <div className="w-full shrink-0" style={{ maxWidth: 'min(100vw - 1rem, 100dvh - 260px)' }}>{meta}</div>}
-        <div className="w-full min-h-0 flex-1 overflow-auto" style={{ maxWidth: 'min(100vw - 1rem, 100dvh - 260px)' }}>
+        <div className="w-full min-h-0 flex-1 overflow-auto rounded-xl" style={{ maxWidth: 'min(100vw - 1rem, 100dvh - 260px)' }}>
           {comment}
         </div>
-        <div className="w-full shrink-0" style={{ maxWidth: 'min(100vw - 1rem, 100dvh - 260px)' }}>
+        <div className="w-full shrink-0 pt-1" style={{ maxWidth: 'min(100vw - 1rem, 100dvh - 260px)' }}>
           {actions}
         </div>
       </div>

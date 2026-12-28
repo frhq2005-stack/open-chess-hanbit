@@ -290,7 +290,7 @@ function BoardView({
   const spotlightActive = !!spotlight && spotlight.length > 0
   return (
     <div className={`w-full ${className} ${spotlightActive ? 'board-spotlight' : ''}`} onClick={spotlightActive ? onSpotlightDismiss : undefined}>
-      <div className="relative aspect-square w-full select-none">
+      <div className="relative aspect-square w-full select-none overflow-hidden rounded-[14px] border-[2.5px] border-[#23262F] shadow-[4px_4px_0_0_#23262F]">
         {/* chessground rounds the board down to whole pixels per square: centre it so the spare pixels split on both sides */}
         <div ref={el} style={{ position: 'absolute', inset: 0 }} className="[&_cg-container]:left-1/2 [&_cg-container]:-translate-x-1/2" />
         {badge && badgePos && <QualityBadge quality={badge.quality} style={badgePos} />}
