@@ -3,8 +3,7 @@ import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
-import { BoardLayout } from '../../board/BoardLayout'
-import { PageHeader, Panel } from '../../ui/kit'
+import { LessonLayout } from '../../ui/LessonLayout'
 import { play, playMoveSound } from '../../chess/sounds'
 import { uciArrow } from '../../board/shapes'
 import { loadTraps, type Trap } from './trapsData'
@@ -40,11 +39,11 @@ function sameMove(uci: string, step: Step) {
 
 function MascotBubble({ text, label }: { text: string; label: string }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-raise p-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-lg" aria-hidden>♞</div>
+    <div className="flex items-start gap-3 rounded-xl border border-line bg-panel p-3 shadow-sm">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-xl text-bg" aria-hidden>♞</div>
       <div className="min-w-0">
-        <div className="text-[11px] font-bold uppercase tracking-wide text-fg-3">{label}</div>
-        <p className="mt-0.5 text-sm leading-relaxed text-fg">{text}</p>
+        <div className="text-[11px] font-bold uppercase tracking-wide text-accent-mark">{label}</div>
+        <p className="mt-0.5 text-[15px] font-medium leading-snug text-fg">{text}</p>
       </div>
     </div>
   )
@@ -139,54 +138,46 @@ export default function TrapLesson() {
 
   const restart = () => { clearTimer(); setStepIdx(0); setWrong(null); setDone(false) }
 
-  const controls = (
+  const comment = (
     <div className="grid gap-2">
       <MascotBubble text={explanation} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
       {wrong && <p className="text-sm font-semibold text-bad">{wrong}</p>}
-      <div className="flex items-center justify-between gap-2 text-xs text-fg-3">
-        <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
-        <span>{showRefutation ? t('traps.refutation', 'Refutation') : (trap.side === 'w' ? t('common.white') : t('common.black'))}</span>
-      </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-raise-2">
-        <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
-        <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
-        <button className="btn" onClick={restart}>{t('common.reset', 'Restart')}</button>
-        {lesson.refutation.length > 0 && (
-          <button className={`btn ${showRefutation ? 'btn-primary' : ''}`} onClick={() => setShowRefutation((v) => !v)}>{t('traps.refutation', 'Refutation')}</button>
-        )}
-        {done && <button className="btn btn-primary" onClick={restart}>{t('common.again', 'Again')}</button>}
-      </div>
+      {!showRefutation && !isCritical && !done && trap.why && (
+        <p className="text-xs leading-relaxed text-fg-3">{trap.why}</p>
+      )}
+    </div>
+  )
+
+  const actions = (
+    <div className="flex flex-wrap gap-2">
+      <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
+      <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
+      <button className="btn" onClick={restart}>{t('common.reset', 'Restart')}</button>
+      {lesson.refutation.length > 0 && (
+        <button className={`btn ${showRefutation ? 'btn-primary' : ''}`} onClick={() => setShowRefutation((v) => !v)}>{t('traps.refutation', 'Refutation')}</button>
+      )}
+      {done && <button className="btn btn-primary" onClick={restart}>{t('common.again', 'Again')}</button>}
     </div>
   )
 
   return (
-    <div className="mx-auto max-w-6xl pb-8">
-      <PageHeader title={trap.name} back="/traps" />
-      <BoardLayout
-        above={<div className="grid gap-2">{controls}</div>}
-        board={<Board fen={fen} orientation={trap.side === 'w' ? 'w' : 'b'} lastMove={lastMove} movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} shapes={shapes} />}
-        side={
-          <div className="grid gap-3 p-4">
-            <Panel className="p-4">
-              <div className="flex items-center gap-2">
-                <span className={`inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-[10px] font-bold ${trap.side === 'w' ? 'bg-raise-2 text-fg' : 'bg-fg text-bg'}`}>
-                  {trap.side === 'w' ? 'W' : 'B'}
-                </span>
-                <div className="text-sm font-bold">{trap.opening} <span className="text-fg-3">{trap.eco}</span></div>
-              </div>
-              <div className="mt-1 text-xs text-fg-3">
-                {trap.side === 'w' ? t('common.white') : t('common.black')} · {trap.level} · {trap.result}
-                {trap.materialDelta ? ` · ${trap.materialDelta}` : ''}
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-fg-2">{trap.why}</p>
-            </Panel>
-            <div className="hidden lg:block">{controls}</div>
+    <LessonLayout
+      title={trap.name}
+      back="/traps"
+      board={<Board fen={fen} orientation={trap.side === 'w' ? 'w' : 'b'} lastMove={lastMove} movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} shapes={shapes} />}
+      meta={
+        <div className="grid gap-1">
+          <div className="flex items-center justify-between gap-2 text-xs text-fg-3">
+            <span>{trap.opening} · {trap.side === 'w' ? t('common.white') : t('common.black')}</span>
+            <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
           </div>
-        }
-      />
-    </div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-raise-2">
+            <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
+          </div>
+        </div>
+      }
+      comment={comment}
+      actions={actions}
+    />
   )
 }

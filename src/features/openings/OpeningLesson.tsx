@@ -3,9 +3,8 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
-import { BoardLayout } from '../../board/BoardLayout'
-import { PageHeader, Panel } from '../../ui/kit'
-import { loadCatalog, loadPack, localized, type OpeningPack, type PackEntry, type TreeNode, type LocalizedText } from './packCatalog'
+import { LessonLayout } from '../../ui/LessonLayout'
+import { loadCatalog, loadPack, type OpeningPack, type PackEntry, type TreeNode, type LocalizedText } from './packCatalog'
 import { useSettings } from '../../settings'
 
 import { play, playMoveSound } from '../../chess/sounds'
@@ -168,17 +167,15 @@ export function CourseSession({
             ? (step.comment || t('openings.opponentMove', 'Opponent plays...'))
             : t('openings.opponentMove', 'Opponent plays...'))
 
-  const controls = (
+  const comment = (
     <div className="grid gap-2">
       <MascotBubble text={prompt} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
       {wrong && <p className="text-sm font-semibold text-bad">{wrong}</p>}
-      <div className="flex items-center justify-between gap-2 text-xs text-fg-3">
-        <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
-        <span>{practiceSide === 'w' ? t('common.white') : t('common.black')}</span>
-      </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-raise-2">
-        <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
-      </div>
+    </div>
+  )
+
+  const actions = (
+    <div className="grid gap-2">
       <div className="flex flex-wrap gap-2">
         <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
         <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
@@ -187,45 +184,44 @@ export function CourseSession({
           <button className="btn btn-primary" onClick={() => { setChapterIdx((i) => i + 1) }}>{t('review.next', 'Next')}</button>
         )}
       </div>
+      {chapters.length > 1 && (
+        <div className="flex flex-wrap gap-1.5">
+          {chapters.map((c, i) => (
+            <button key={c.id} className={`btn btn-sm ${i === chapterIdx ? 'btn-primary' : ''}`} onClick={() => setChapterIdx(i)}>{c.title}</button>
+          ))}
+        </div>
+      )}
     </div>
   )
 
   return (
-    <div className="mx-auto max-w-6xl pb-8">
-      <PageHeader title={entry.name} back={back} />
-      <BoardLayout
-        above={<div className="grid gap-2">{controls}</div>}
-        board={
-          <Board
-            fen={fen}
-            orientation={practiceSide}
-            lastMove={lastMove}
-            movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'}
-            onMove={onMove}
-            shapes={shapes}
-          />
-        }
-        side={
-          <div className="grid gap-3 p-4">
-            <Panel className="p-4">
-              <div className="text-sm font-bold">{entry.name} <span className="text-fg-3">{entry.eco}</span></div>
-              <p className="mt-1 text-xs text-fg-3 line-clamp-2">{localized(pack.summary, lang)}</p>
-            </Panel>
-            <div className="hidden lg:block">{controls}</div>
-            {chapters.length > 1 && (
-              <Panel className="p-3">
-                <div className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-3">{t('openingLib.chapters', 'Chapters')}</div>
-                <div className="flex flex-wrap gap-1.5">
-                  {chapters.map((c, i) => (
-                    <button key={c.id} className={`btn btn-sm ${i === chapterIdx ? 'btn-primary' : ''}`} onClick={() => setChapterIdx(i)}>{c.title}</button>
-                  ))}
-                </div>
-              </Panel>
-            )}
+    <LessonLayout
+      title={entry.name}
+      back={back}
+      board={
+        <Board
+          fen={fen}
+          orientation={practiceSide}
+          lastMove={lastMove}
+          movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'}
+          onMove={onMove}
+          shapes={shapes}
+        />
+      }
+      meta={
+        <div className="grid gap-1">
+          <div className="flex items-center justify-between gap-2 text-xs text-fg-3">
+            <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
+            <span>{practiceSide === 'w' ? t('common.white') : t('common.black')}</span>
           </div>
-        }
-      />
-    </div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-raise-2">
+            <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
+          </div>
+        </div>
+      }
+      comment={comment}
+      actions={actions}
+    />
   )
 }
 
