@@ -34,7 +34,7 @@ import { useAssist } from '../play/useAssist'
 import { customStartFen } from '../play/startPosition'
 import { readJson, writeJson } from '../../storage'
 
-const RATE_ONLY = { eval: false, threats: false, suggest: false, feedback: true, engine: false }
+const RATE_ONLY = { eval: false, threats: false, suggest: false, feedback: true, engine: false, coach: false, coachLevel: 1 }
 const RATE_OFF = { ...RATE_ONLY, feedback: false }
 
 const SAVE_KEY = 'oc-analysis'

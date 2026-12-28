@@ -504,9 +504,19 @@ function PlayBotGame({ bot }: { bot: Bot }) {
               </BotCard>
             }
             extra={
-              assist.engine && (
+              (assist.engine || (assist.coach && userTurn && !end)) && (
                 <div className="border-b border-line py-1 max-lg:order-5">
-                  {[0, 1, 2].map((i) => {
+                  {assist.coach && userTurn && !end && (
+                    <div className="mx-3 my-2 rounded-lg bg-panel-2 px-3 py-2 text-sm text-fg-2">
+                      <span className="font-semibold text-fg">{t('play.coachTitle', 'Coach')}:</span>{' '}
+                      {assist.coachLevel >= 3 && suggestion
+                        ? t('play.coachHintStrong', 'Try to spot the best move. Hint: look at the most forcing move.')
+                        : assist.coachLevel >= 2
+                          ? t('play.coachHintMedium', 'Before moving: checks, captures, threats. What changed after the last move?')
+                          : t('play.coachHintGentle', 'Take a breath. What is your opponent threatening?')}
+                    </div>
+                  )}
+                  {assist.engine && [0, 1, 2].map((i) => {
                     const l = help.lines[i]
                     return (
                       <div key={i} className="flex items-baseline gap-2 px-3 py-1 text-sm">

@@ -37,6 +37,8 @@ export interface AssistSettings {
   suggest: boolean
   feedback: boolean
   engine: boolean
+  coach: boolean
+  coachLevel: number
 }
 
 export interface Settings {
@@ -86,7 +88,7 @@ export const useSettings = create<Settings>()(
       highContrast: false,
       haptics: true,
       reviewDepth: 14,
-      assist: { eval: true, threats: false, suggest: false, feedback: true, engine: false },
+      assist: { eval: true, threats: false, suggest: false, feedback: true, engine: false, coach: false, coachLevel: 1 },
       lichessToken: '',
       set: (patch) => set(patch),
     }),
