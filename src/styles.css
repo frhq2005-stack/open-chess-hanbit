@@ -7,32 +7,33 @@
 /* Tokens. Dark is the default; light follows the same hierarchy. */
 :root {
   color-scheme: dark;
-  --bg: #0b0910;
-  --bg-rail: #100d17;
-  --panel: #15111f;
-  --panel-2: #1b1627;
-  --raise: #241c33;
-  --raise-2: #302441;
-  --line: #352a45;
+  --bg: #191C33;
+  --bg-rail: #12152a;
+  --panel: #262A48;
+  --panel-2: #1f2340;
+  --raise: #2e3252;
+  --raise-2: #3a3f62;
+  --line: #2E3252;
   /* borders of fields and the off switch track: at least 3:1 against --panel-2, --panel and --bg */
-  --line-strong: #75648d;
-  --text: #f0edf5;
-  --text-2: #c0b8cc;
-  --text-3: #a39aaf;
-  --accent: #8b5cf6;
-  --accent-hi: #a078ff;
-  --accent-lo: #7042d8;
-  --on-accent: #ffffff;
-  --danger: #e47783;
+  --line-strong: #8a90b8;
+  --text: #FFFCF5;
+  --text-2: #B7BCDA;
+  --text-3: #9aa0c4;
+  --accent: #3560DA;
+  --sun: #FFC93C;
+  --accent-hi: #4F7CF0;
+  --accent-lo: #2F56C4;
+  --on-accent: #FFFFFF;
+  --danger: #FF5A36;
   /* backgrounds behind white text that must stay readable (toasts): >= 4.5:1 */
   --success-strong: #3e8f67;
-  --danger-strong: #b94b5a;
+  --danger-strong: #d94a2d;
   --warn: #e6b86c;
   /* result labels on a tinted background: >= 4.5:1 */
   --win-text: #86d7aa;
   --loss-text: #f09aa4;
   /* marks that carry meaning (chart lines, progress fills): >= 3:1 on the panels */
-  --accent-mark: #a078ff;
+  --accent-mark: #FFC93C;
   /* text that names a move quality: >= 4.5:1 on the panels */
   --q-brilliant-text: #d0b8ff;
   --q-great-text: #9cc0ff;
@@ -66,15 +67,15 @@
   --sq-check: #d65b70d9;
 
   /* The two sides, as chess shows them whatever the theme: clocks, eval bars and chips, accuracy */
-  --side-white: #f0edf5;
-  --side-white-fg: #1b1627;
-  --side-black: #1b1627;
-  --eval-track: #302441;
+  --side-white: #FFFCF5;
+  --side-white-fg: #23262F;
+  --side-black: #23262F;
+  --eval-track: #3a3f62;
   /* a drawn result: the draw segment of result bars */
   --side-draw: #898095;
   /* old name, still read by a few components */
   /* the promotion picker sits on the board, so it keeps a light ground in both themes */
-  --promo-bg: #f0edf5;
+  --promo-bg: #FFFCF5;
   --promo-hover: #ddd6ea;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -100,17 +101,17 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f6f4fa;
-  --bg-rail: #ffffff;
-  --panel: #ffffff;
-  --panel-2: #f2eff7;
-  --raise: #e8e2f2;
-  --raise-2: #ddd4ea;
-  --line: #d8d0e4;
-  --line-strong: #7a6a90;
+  --bg: #FFFCF5;
+  --bg-rail: #FFFFFF;
+  --panel: #FFFFFF;
+  --panel-2: #F7F4EC;
+  --raise: #F2EDE2;
+  --raise-2: #E9E3D6;
+  --line: #EDE9DF;
+  --line-strong: #23262F;
   --win-text: #2f7a57;
   --loss-text: #b94b5a;
-  --accent-mark: #7042d8;
+  --accent-mark: #D49A00;
   --q-brilliant-text: #6d42c2;
   --q-great-text: #2f66b8;
   --q-best-text: #2f7a57;
@@ -123,13 +124,13 @@
   --q-blunder-text: #c24a59;
   --q-forced-text: #5f6874;
   --w-heavy: 800;
-  --text: #1e1828;
-  --text-2: #4a4258;
-  --text-3: #6e657c;
-  --side-white: #f7f5fb;
-  --side-white-fg: #1e1828;
-  --side-black: #2a2236;
-  --eval-track: #ddd4ea;
+  --text: #23262F;
+  --text-2: #5F6370;
+  --text-3: #6E7280;
+  --side-white: #FFFCF5;
+  --side-white-fg: #23262F;
+  --side-black: #23262F;
+  --eval-track: #E9E3D6;
   --side-draw: #8a8296;
 }
 
@@ -437,17 +438,18 @@ h1[tabindex='-1']:focus,
   white-space: nowrap;
   background: var(--raise);
   color: var(--text);
-  box-shadow: 0 3px 0 0 var(--panel-2);
+  border: 2.5px solid var(--line-strong);
+  box-shadow: 4px 4px 0 0 color-mix(in srgb, var(--line-strong) 60%, transparent);
   /* hover colours change at once; only the press moves */
   transition:
-    transform 140ms var(--ease-out),
-    box-shadow 140ms var(--ease-out);
+    transform 80ms var(--ease-out),
+    box-shadow 80ms var(--ease-out);
   cursor: pointer;
   user-select: none;
 }
 .btn:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 var(--panel-2);
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 transparent;
 }
 .btn:disabled {
   opacity: 0.45;
@@ -456,19 +458,27 @@ h1[tabindex='-1']:focus,
 .btn-primary {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 4px 0 0 var(--accent-lo);
-  text-shadow: 0 1px 0 rgb(0 0 0 / 0.18);
+  border: 2.5px solid #23262F;
+  box-shadow: 4px 4px 0 0 #23262F;
+  text-shadow: none;
 }
 .btn-primary:active:not(:disabled) {
-  box-shadow: 0 2px 0 0 var(--accent-lo);
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 #23262F;
 }
 .btn-danger {
   background: var(--danger-strong);
   color: var(--on-accent);
-  box-shadow: 0 4px 0 0 color-mix(in oklch, var(--danger-strong) 62%, black);
+  border: 2.5px solid #23262F;
+  box-shadow: 4px 4px 0 0 #23262F;
 }
 .btn-danger:active:not(:disabled) {
-  box-shadow: 0 2px 0 0 color-mix(in oklch, var(--danger-strong) 62%, black);
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 #23262F;
+}
+.btn-ghost {
+  border-color: transparent;
+  box-shadow: none;
 }
 .btn-lg {
   min-height: 3.5rem;
