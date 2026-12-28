@@ -38,7 +38,7 @@ export function PageHeader({ title, back, right }: { title: string; back?: boole
 }
 
 export function Panel({ children, className = '', as: Tag = 'section' }: { children: ReactNode; className?: string; as?: 'section' | 'div' | 'li' }) {
-  return <Tag className={`rounded-ui-lg bg-panel ${className}`}>{children}</Tag>
+  return <Tag className={`rounded-ui-lg border border-line bg-panel shadow-[4px_4px_0_0_rgba(35,38,47,0.10)] ${className}`}>{children}</Tag>
 }
 
 /** The title of a section or panel (an h2): one size and weight on every page. Spacing comes from `className`. */
@@ -101,14 +101,14 @@ export function LinkCard({ to, className = '', children }: { to: string; classNa
 const LINK_ROW = {
   hero: {
     card: 'gap-4 p-5',
-    box: 'grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-accent shadow-[0_3px_0_0_var(--accent-lo)]',
+    box: 'grid h-16 w-16 shrink-0 place-items-center rounded-xl border-2 border-[#23262F] bg-accent shadow-[4px_4px_0_0_#23262F]',
     title: 'text-xl font-extrabold',
     sub: 'text-fg-2',
     caret: 24,
   },
   row: {
     card: 'gap-4 p-4',
-    box: 'grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-raise text-accent-mark',
+    box: 'grid h-12 w-12 shrink-0 place-items-center rounded-lg border-2 border-line-strong/20 bg-raise text-accent-mark',
     title: 'text-lg font-extrabold',
     sub: 'text-ui text-fg-2',
     caret: 22,

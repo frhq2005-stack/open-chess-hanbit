@@ -28,6 +28,6 @@ TASKS
 7. LOOK (MASTER section 6). CSS variables: bg #FFFCF5, ink #23262F, sun #FFC93C, primary #3F6FF0, alert #FF5A36; dark bg #191C33, surface #262A48, ink #FFFCF5. Cards and main buttons: 2.5px solid border, hard shadow 4px 4px 0, press moves into the shadow. Do one screen per commit: Home, lesson, openings, puzzles, the rest.
 8. NAVIGATION (MASTER section 7). Five tabs: Today, Learn, Play, Review, Me. No More page. List every old route and its new home first. Old links still work.
 9. CORRECT LESSONS. Script that replays every lesson, pack, trap and endgame with chess.js and lists illegal positions or moves in docs/agent/CONTENT-REPORT.md. Fix clear errors; label the rest "needs review". Do not delete.
-10. DEPTH. Catalan, Caro-Kann, then Queen's Gambit Declined: extend lines to the middlegame with a short reason per move and a plan card (MASTER section 11). Check every move with chess.js and the engine. Do not copy text from Ochess or books.
+10. DEPTH. For every opening (not just Catalan/Caro-Kann/QGD): extend lines to the middlegame with a short reason per move and a plan card (MASTER section 11). Check every move with chess.js and the engine. Do not copy text from Ochess or books. Start with Catalan, Caro-Kann, Queen's Gambit Declined, then cover all remaining openings.
 
 When all tasks are done or blocked, write a summary of 10 lines: what changed, the latest APK path, what the owner should try.
