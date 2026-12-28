@@ -1,0 +1,139 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { ArrowRight, CheckCircle } from '@phosphor-icons/react'
+import { PageHeader, Panel } from '../../ui/kit'
+import { loadCatalog, groupByFamily, type PackEntry } from '../openings/packCatalog'
+import { loadTraps, trapsForOpeningSide, type Trap } from '../traps/trapsData'
+import { loadMiddlegame, puzzlesForOpening, type MiddlegamePuzzle } from '../openings/middlegameData'
+import { loadOpeningReview, type OpeningReviewMap } from '../openings/openingReview'
+import { ENDGAMES } from '../endgames/endgamesData'
+import { db } from '../../db/db'
+import { useSettings } from '../../settings'
+import { localize } from '../../i18n/content'
+
+type Unit = { id: string; kind: 'opening' | 'traps' | 'middlegame' | 'endgame'; title: string; href: string; progressKeys: string[] }
+type Track = { id: string; kind: Unit['kind']; level: 1 | 2 | 3; title: string; side?: 'w' | 'b'; units: Unit[] }
+
+function buildOpeningTrack(family: { key: string; family: string; color: 'w' | 'b'; entries: PackEntry[] }, traps: Trap[], middlegame: Record<string, MiddlegamePuzzle[]>): Track {
+  const first = family.entries[0]
+  const units: Unit[] = [{
+    id: `opening-${family.key}`,
+    kind: 'opening',
+    title: family.family,
+    href: `/openings/lesson/${first.id}`,
+    progressKeys: [first.id],
+  }]
+  for (const trap of trapsForOpeningSide(traps, family.family, family.color).slice(0, 2)) {
+    units.push({ id: `trap-${family.key}-${trap.id}`, kind: 'traps', title: trap.name, href: `/traps/${trap.id}`, progressKeys: [`trap-${trap.id}`] })
+  }
+  for (const pz of puzzlesForOpening(middlegame, family.family).slice(0, 3)) {
+    units.push({ id: `puzzle-${family.key}-${pz.id}`, kind: 'middlegame', title: `${pz.opening} · ${pz.rating}`, href: `/middlegame/${pz.id}`, progressKeys: [`puzzle-${pz.id}`] })
+  }
+  return { id: `track-${first.id}`, kind: 'opening', level: 1, title: family.family, side: family.color, units }
+}
+
+function buildTracks(catalog: PackEntry[], traps: Trap[], middlegame: Record<string, MiddlegamePuzzle[]>): Track[] {
+  const openingTracks = groupByFamily(catalog)
+    .map((f) => ({ f, track: buildOpeningTrack(f, traps, middlegame) }))
+    .sort((a, b) => (a.f.entries[0]?.stats.lines ?? 0) - (b.f.entries[0]?.stats.lines ?? 0))
+    .map(({ track }, i) => ({ ...track, level: (i < 7 ? 1 : i < 14 ? 2 : 3) as 1 | 2 | 3 }))
+
+  const endgameTracks: Track[] = ENDGAMES.map((e, i) => ({
+    id: `endgame-${e.id}`,
+    kind: 'endgame',
+    level: (i < 9 ? 1 : i < 18 ? 2 : 3) as 1 | 2 | 3,
+    title: e.title.en,
+    units: [{ id: `endgame-${e.id}`, kind: 'endgame', title: e.title.en, href: `/endgames/${e.id}`, progressKeys: [`endgame:${e.id}`] }],
+  }))
+
+  return [1, 2, 3].flatMap((level) => [
+    ...endgameTracks.filter((t) => t.level === level),
+    ...openingTracks.filter((t) => t.level === level),
+  ])
+}
+
+function unitDone(unit: Unit, review: OpeningReviewMap, doneLessons: Set<string>): boolean {
+  if (unit.kind === 'endgame') return unit.progressKeys.some((k) => doneLessons.has(k.replace('endgame:', '')))
+  if (unit.kind === 'opening') return unit.progressKeys.some((k) => Object.keys(review[k] ?? {}).length > 0)
+  return unit.progressKeys.some((k) => Object.keys(review[k] ?? {}).length > 0)
+}
+
+export default function Curriculum() {
+  const { t } = useTranslation()
+  const lang = useSettings((s) => s.lang)
+  const [catalog, setCatalog] = useState<PackEntry[] | null>(null)
+  const [traps, setTraps] = useState<Trap[] | null>(null)
+  const [middlegame, setMiddlegame] = useState<Record<string, MiddlegamePuzzle[]> | null>(null)
+  const [review, setReview] = useState<OpeningReviewMap | null>(null)
+
+  useEffect(() => { loadCatalog().then(setCatalog).catch(() => setCatalog([])) }, [])
+  useEffect(() => { loadTraps().then(setTraps).catch(() => setTraps([])) }, [])
+  useEffect(() => { loadMiddlegame().then(setMiddlegame).catch(() => setMiddlegame({})) }, [])
+  useEffect(() => { loadOpeningReview().then(setReview).catch(() => setReview({})) }, [])
+
+  const lessonProgress = useLiveQuery(() => db.lessonProgress.filter((p) => !p.deleted).toArray(), [])
+  const doneLessons = useMemo(() => new Set((lessonProgress ?? []).filter((p) => p.completed).map((p) => p.lessonId)), [lessonProgress])
+
+  const tracks = useMemo(() => (catalog && traps && middlegame ? buildTracks(catalog, traps, middlegame) : []), [catalog, traps, middlegame])
+
+  const next = useMemo(() => {
+    if (!review) return null
+    for (const track of tracks) for (const unit of track.units) if (!unitDone(unit, review, doneLessons)) return { track, unit }
+    return null
+  }, [tracks, review, doneLessons])
+
+  if (!catalog || !traps || !middlegame || !review) return <div className="mx-auto max-w-4xl p-4"><Panel className="p-4">{t('common.loading', 'Loading...')}</Panel></div>
+
+  const levels = [1, 2, 3] as const
+
+  return (
+    <div className="mx-auto max-w-4xl pb-8">
+      <PageHeader title={t('curriculum.title', 'Learn path')} />
+      <div className="grid gap-4 px-4 lg:px-6">
+        <p className="text-sm text-fg-2">{t('curriculum.intro', 'A path through openings, traps and endgames, from the first idea to instinct.')}</p>
+        {next && (
+          <Panel className="grid gap-2 p-4">
+            <div className="text-xs font-bold uppercase tracking-wide text-fg-3">{t('curriculum.upNext', 'Up next')}</div>
+            <div className="min-w-0">
+              <div className="truncate text-xs font-semibold text-fg-3">{next.track.title}</div>
+              <div className="truncate font-bold">{next.unit.title}</div>
+            </div>
+            <Link to={next.unit.href} className="btn btn-primary w-fit">{t('curriculum.start', 'Start')} <ArrowRight size={18} weight="bold" /></Link>
+          </Panel>
+        )}
+        {levels.map((level) => {
+          const levelTracks = tracks.filter((tr) => tr.level === level)
+          if (levelTracks.length === 0) return null
+          return (
+            <section key={level} className="grid gap-2">
+              <div className="text-xs font-bold uppercase tracking-wide text-fg-3">
+                {t(level === 1 ? 'curriculum.level.foundations' : level === 2 ? 'curriculum.level.developing' : 'curriculum.level.advanced', level === 1 ? 'Foundations' : level === 2 ? 'Developing' : 'Advanced')}
+              </div>
+              {levelTracks.map((track) => (
+                <Panel key={track.id} className="p-4">
+                  <div className="font-bold">{localize(track.kind === 'endgame' ? (ENDGAMES.find((e) => `endgame-${e.id}` === track.id)?.title ?? { en: track.title, es: track.title }) : { en: track.title, es: track.title }, lang, '') || track.title}</div>
+                  <ul className="mt-2 divide-y divide-line">
+                    {track.units.map((unit) => {
+                      const done = review ? unitDone(unit, review, doneLessons) : false
+                      return (
+                        <li key={unit.id}>
+                          <Link to={unit.href} className="row-link flex items-center gap-3 py-2 hover:bg-raise">
+                            {done ? <CheckCircle size={20} weight="fill" className="shrink-0 text-accent-mark" /> : <span className="h-5 w-5 shrink-0 rounded-full border-2 border-raise-2" />}
+                            <span className="min-w-0 flex-1 truncate text-sm font-semibold">{unit.title}</span>
+                            <span className="text-xs text-fg-3">{t(`curriculum.kind.${unit.kind}`, unit.kind)}</span>
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </Panel>
+              ))}
+            </section>
+          )
+        })}
+      </div>
+    </div>
+  )
+}

@@ -171,6 +171,35 @@ export function localized(text: LocalizedText | undefined, lang: Lang): string {
 }
 
 /** One study line per leaf, with the chapter's moves and comments preserved in order. */
+
+export interface OpeningFamily {
+  key: string
+  family: string
+  color: PackColor
+  eco: string
+  summary: PackEntry['summary']
+  entries: PackEntry[]
+}
+
+export function groupByFamily(entries: PackEntry[]): OpeningFamily[] {
+  const map = new Map<string, OpeningFamily>()
+  for (const entry of entries) {
+    const key = entry.family || entry.name
+    const family = map.get(key) ?? {
+      key,
+      family: key,
+      color: entry.color,
+      eco: entry.eco,
+      summary: entry.summary,
+      entries: [],
+    }
+    family.entries.push(entry)
+    map.set(key, family)
+  }
+  return [...map.values()]
+    .map((f) => ({ ...f, entries: [...f.entries].sort((a, b) => (a.name > b.name ? 1 : -1)) }))
+    .sort((a, b) => a.family.localeCompare(b.family))
+}
 export function packLines(pack: OpeningPack, lang: Lang): PackLine[] {
   const out: PackLine[] = []
   for (const chapter of pack.chapters) {

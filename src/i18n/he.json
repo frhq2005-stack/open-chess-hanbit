@@ -16,5 +16,22 @@
     "count": "{{count}} traps",
     "notFound": "Trap not found",
     "refutation": "Refutation"
+  },
+  "curriculum": {
+    "title": "Learn path",
+    "intro": "A path through openings, traps and endgames, from the first idea to instinct.",
+    "upNext": "Up next",
+    "start": "Start",
+    "level": {
+      "foundations": "Foundations",
+      "developing": "Developing",
+      "advanced": "Advanced"
+    },
+    "kind": {
+      "opening": "Opening",
+      "traps": "Trap",
+      "middlegame": "Middlegame",
+      "endgame": "Endgame"
+    }
   }
 }

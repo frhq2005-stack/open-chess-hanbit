@@ -21,11 +21,14 @@ const PuzzleRush = lazy(() => import('../features/puzzles/PuzzleRush'))
 const PuzzleMistakes = lazy(() => import('../features/puzzles/PuzzleMistakes'))
 const Openings = lazy(() => import('../features/openings/Openings'))
 const OpeningTrainer = lazy(() => import('../features/openings/OpeningTrainer'))
+const OpeningLesson = lazy(() => import('../features/openings/OpeningLesson'))
 const Lessons = lazy(() => import('../features/lessons/Lessons'))
 const Endgames = lazy(() => import('../features/endgames/Endgames'))
 const EndgamePlayer = lazy(() => import('../features/endgames/EndgamePlayer'))
 const Traps = lazy(() => import('../features/traps/Traps'))
 const TrapLesson = lazy(() => import('../features/traps/TrapLesson'))
+const Curriculum = lazy(() => import('../features/curriculum/Curriculum'))
+const MiddlegamePuzzle = lazy(() => import('../features/curriculum/MiddlegamePuzzle'))
 const LessonPlayer = lazy(() => import('../features/lessons/LessonPlayer'))
 const Analysis = lazy(() => import('../features/analysis/Analysis'))
 const Games = lazy(() => import('../features/profile/Games'))
@@ -77,6 +80,7 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'league', element: page(League), title: 'league.title', skeleton: 'hub', nav: { label: 'league.title', icon: 'league', group: 'play', mobile: 'more' } },
   { path: 'variants', element: page(VariantsHub), title: 'variants.title', skeleton: 'hub', nav: { label: 'variants.title', icon: 'variants', group: 'play', mobile: 'more' } },
   { path: 'puzzles', element: page(PuzzlesHub), title: 'nav.puzzles', skeleton: 'hub', nav: { label: 'nav.puzzles', icon: 'puzzles', group: 'progress', mobile: 'bar' } },
+  { path: 'curriculum', element: page(Curriculum), title: 'curriculum.title', skeleton: 'hub', nav: { label: 'curriculum.title', icon: 'curriculum', group: 'learn', mobile: 'more' } },
   { path: 'lessons', element: page(Lessons), title: 'nav.learn', skeleton: 'hub', nav: { label: 'nav.learn', icon: 'learn', group: 'learn', mobile: 'bar' } },
   { path: 'openings', element: page(Openings), title: 'nav.openings', skeleton: 'board', nav: { label: 'nav.openings', icon: 'openings', group: 'learn', mobile: 'more' } },
   { path: 'endgames', element: page(Endgames), title: 'endgames.title', skeleton: 'hub', nav: { label: 'endgames.title', icon: 'trophy', group: 'learn', mobile: 'more' } },
@@ -115,6 +119,8 @@ export const APP_ROUTES: AppRoute[] = [
   },
   { path: 'puzzles/mistakes', element: page(PuzzleMistakes), title: 'puzzles.mistakes', section: '/puzzles', skeleton: 'board' },
   { path: 'openings/trainer/:color', element: page(OpeningTrainer), title: 'openings.trainer', section: '/openings', skeleton: 'board' },
+  { path: 'openings/lesson/:packId', element: page(OpeningLesson), title: 'openingLib.tab', section: '/openings', skeleton: 'board' },
+  { path: 'middlegame/:puzzleId', element: page(MiddlegamePuzzle), title: 'curriculum.kind.middlegame', section: '/curriculum', skeleton: 'board' },
   // the lesson's name is in lessonData, which stays in the lesson chunk: the shell reads it from the h1
   { path: 'lessons/:id', element: page(LessonRoute), title: 'nav.learn', titleFromHeading: true, section: '/lessons', skeleton: 'board' },
   { path: 'endgames/:id', element: page(EndgamePlayer), title: 'endgames.title', titleFromHeading: true, section: '/endgames', skeleton: 'board' },
