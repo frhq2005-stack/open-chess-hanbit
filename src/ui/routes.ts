@@ -1,5 +1,5 @@
 import { createElement, lazy, type ComponentType, type ReactElement } from 'react'
-import { matchPath, useParams, type Params } from 'react-router-dom'
+import { Navigate, matchPath, useParams, type Params } from 'react-router-dom'
 import type { AppIconName } from './AppIcon'
 import { NotFound } from './NotFound'
 import { Home } from '../features/home/Home'
@@ -84,10 +84,11 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'variants', element: page(VariantsHub), title: 'variants.title', skeleton: 'hub', nav: { label: 'variants.title', icon: 'variants', group: 'play' } },
   { path: 'puzzles', element: page(PuzzlesHub), title: 'nav.puzzles', skeleton: 'hub', nav: { label: 'nav.puzzles', icon: 'puzzles', group: 'progress' } },
   { path: 'curriculum', element: page(Curriculum), title: 'curriculum.title', skeleton: 'hub', nav: { label: 'curriculum.title', icon: 'curriculum', group: 'learn' } },
+  { path: 'study', element: () => createElement(Navigate, { to: '/lessons', replace: true }), skeleton: 'hub' },
   { path: 'lessons', element: page(Lessons), title: 'nav.study', skeleton: 'hub', nav: { label: 'nav.study', icon: 'learn', group: 'learn', mobile: 'bar' } },
   { path: 'openings', element: page(Openings), title: 'nav.openings', skeleton: 'board', nav: { label: 'nav.openings', icon: 'openings', group: 'learn' } },
   { path: 'endgames', element: page(Endgames), title: 'endgames.title', skeleton: 'hub', nav: { label: 'endgames.title', icon: 'trophy', group: 'learn' } },
-  { path: 'traps', element: page(Traps), title: 'traps.title', skeleton: 'hub', nav: { label: 'traps.title', icon: 'traps', group: 'learn' } },
+  { path: 'traps', element: page(Traps), title: 'traps.title', skeleton: 'hub' },
   { path: 'traps/:trapId', element: page(TrapLesson), title: 'traps.title', section: '/traps', skeleton: 'board' },
   { path: 'analysis', element: page(Analysis), title: 'nav.analysis', skeleton: 'board', nav: { label: 'nav.analysis', icon: 'analysis', group: 'play' } },
   { path: 'games', element: page(Games), title: 'nav.games', skeleton: 'hub', nav: { label: 'nav.games', icon: 'games', group: 'progress', mobile: 'bar' } },
@@ -109,7 +110,8 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'variants/:id/play', element: page(VariantPlay), title: (p) => `variants.v.${p.id}.name`, section: '/variants', skeleton: 'board' },
   { path: 'review/:id', element: page(Review), title: 'review.title', section: '/games', skeleton: 'board' },
   { path: 'training', element: page(Training), title: 'training.title', section: '/', skeleton: 'hub' },
-  { path: 'review', element: page(ReviewDue), title: 'training.reviewDue', section: '/training', skeleton: 'hub' },
+  { path: 'review-due', element: page(ReviewDue), title: 'training.reviewDue', section: '/training', skeleton: 'hub' },
+  { path: 'review', element: () => createElement(Navigate, { to: '/games', replace: true }), skeleton: 'hub' },
   { path: 'goals', element: page(Goals), title: 'goals.title', section: '/', skeleton: 'hub' },
   { path: 'clones', element: page(CloneManager), title: 'clone.title', section: '/play', skeleton: 'hub' },
   { path: 'puzzles/rated', element: page(PuzzleRated), title: 'nav.puzzles', section: '/puzzles', skeleton: 'board' },

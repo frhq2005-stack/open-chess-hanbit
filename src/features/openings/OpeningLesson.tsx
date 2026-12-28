@@ -74,17 +74,19 @@ export function CourseSession({
   entry,
   pack,
   mode: initialMode,
+  chapter: initialChapter = 0,
   back = '/openings?tab=library',
 }: {
   entry: Pick<PackEntry, 'id' | 'name' | 'eco' | 'color' | 'family'>
   pack: Pick<OpeningPack, 'summary' | 'chapters'> & Partial<Pick<OpeningPack, 'traps'>>
   mode?: Mode
+  chapter?: number
   back?: string
 }) {
   const { t } = useTranslation()
   const lang = useSettings((s) => s.lang)
   const [mode, setMode] = useState<Mode>(initialMode ?? 'learn')
-  const [chapterIdx, setChapterIdx] = useState(0)
+  const [chapterIdx, setChapterIdx] = useState(initialChapter)
   const [stepIdx, setStepIdx] = useState(0)
   const [wrong, setWrong] = useState<string | null>(null)
   const [done, setDone] = useState(false)
@@ -192,14 +194,14 @@ export function CourseSession({
 
   const actions = (
     <div className="grid gap-2">
-      <div className="flex flex-wrap gap-2">
-        <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
-        <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
-        <button className="btn" onClick={restart}>{t('common.reset', 'Restart')}</button>
-        {done && chapterIdx < chapters.length - 1 && (
-          <button className="btn btn-primary" onClick={() => { setChapterIdx((i) => i + 1) }}>{t('review.next', 'Next')}</button>
-        )}
+      <div className="grid grid-cols-3 gap-2">
+        <button className={`btn !min-w-0 ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
+        <button className={`btn !min-w-0 ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
+        <button className="btn !min-w-0" onClick={restart}>{t('common.reset', 'Reset')}</button>
       </div>
+      {done && chapterIdx < chapters.length - 1 && (
+        <button className="btn btn-primary w-full" onClick={() => { setChapterIdx((i) => i + 1) }}>{t('review.next', 'Next')}</button>
+      )}
       {chapters.length > 1 && (
         <div className="flex flex-wrap gap-1.5">
           {chapters.map((c, i) => (
@@ -269,5 +271,6 @@ export default function OpeningLesson() {
   if (!entry || !pack) return <div className="p-4 text-sm text-fg-2">{t('common.loading', 'Loading...')}</div>
 
   const mode = sp.get('mode') === 'practice' ? 'practice' : 'learn'
-  return <CourseSession entry={entry} pack={pack} mode={mode} back="/openings?tab=library" />
+  const chapter = Math.max(0, parseInt(sp.get('chapter') || '0', 10) || 0)
+  return <CourseSession entry={entry} pack={pack} mode={mode} chapter={chapter} back="/openings?tab=library" />
 }

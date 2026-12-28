@@ -156,15 +156,18 @@ export default function TrapLesson() {
 
   const restart = () => { clearTimer(); setStepIdx(0); setWrong(null); setDone(false) }
 
+  // State-sync guard: fen/lastMove/arrow/stepIndex must belong to the current trap+mode.
+  const expectedFen = done && step ? step.fenAfter : step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen())
+  const synced = fen === expectedFen && stepIdx >= 0 && stepIdx <= steps.length && (!lastMove || (step || prevStep))
+
   const strip = (
-    <div className="grid gap-2 px-2 py-1">
-      <div className="flex items-center gap-2">
+    <div className="grid gap-1.5 px-2 py-1 min-h-0">
+      <div className="flex items-center gap-2 min-w-0">
         <span className="min-w-0 flex-1 truncate text-xs font-bold text-fg-2">{trap.name}</span>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${userColor==='w' ? 'bg-raise border border-line text-fg' : 'bg-fg text-bg'}`}>{userColor === 'w' ? t('common.white') : t('common.black')} · {lessonMode === 'refute' ? t('traps.youDefend', 'You defend') : t('traps.youAttack', 'You set trap')}</span>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${userColor==='w' ? 'bg-raise border border-line text-fg' : 'bg-fg text-bg'}`}>{lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('traps.learnTrap', 'Learn trap')}</span>
       </div>
-      {refuteWarning && <div className="rounded-lg border border-danger/40 bg-danger/5 px-3 py-2 text-sm font-semibold text-danger">{refuteWarning}</div>}
+      {refuteWarning && <div className="rounded-lg border border-danger/40 bg-danger/5 px-2 py-1.5 text-xs font-semibold text-danger">{refuteWarning}</div>}
       <MascotBubble text={explanation} label={lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('lessons.lesson', 'Learn')} tone={refuteWarning ? 'warn' : 'normal'} />
-      {lessonMode === 'refute' && !done && trap.why && <p className="text-xs leading-relaxed text-fg-3 line-clamp-2">{trap.why}</p>}
     </div>
   )
 
@@ -189,12 +192,11 @@ export default function TrapLesson() {
       title={trap.opening}
       back="/openings"
       strip={strip}
-      board={<Board fen={fen} orientation={orientation === 'w' ? 'white' : 'black'} lastMove={lastMove} shapes={shapes} highlights={highlightSquares.length ? new Map(highlightSquares.map(sq => [sq, 'rgba(255,200,0,0.35)'])) : undefined} movable={isUserTurn ? (userColor === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} />}
+      board={synced ? <Board fen={fen} orientation={orientation === 'w' ? 'white' : 'black'} lastMove={lastMove} shapes={shapes} highlights={highlightSquares.length ? new Map(highlightSquares.map(sq => [sq, 'rgba(255,200,0,0.35)'])) : undefined} movable={isUserTurn ? (userColor === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} /> : <div className="aspect-square w-full rounded-xl bg-panel-2" />}
       context={context}
       actions={actions}
       sheet={sheetApi.sheet}
       onSheetClose={sheetApi.close}
-    >
-    </BoardShell>
+    />
   )
 }

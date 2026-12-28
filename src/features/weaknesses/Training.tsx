@@ -46,7 +46,7 @@ export default function Training() {
           <Panel className="p-4">
             <div className="flex items-center justify-between gap-2">
               <SectionTitle>{t('training.reviewDue', 'Due for review')}</SectionTitle>
-              <Link to="/review" className="btn btn-sm">{t('common.open', 'Open')}</Link>
+              <Link to="/review-due" className="btn btn-sm">{t('common.open', 'Open')}</Link>
             </div>
             <div className="mt-2 flex flex-wrap gap-2 text-sm text-fg-2">
                {puzzleSrs && puzzleSrs.due > 0 && <Link to="/puzzles/review" className="btn btn-sm">{t('training.puzzlesDue', 'Puzzles')}: {puzzleSrs.due}</Link>}

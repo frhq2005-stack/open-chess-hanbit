@@ -292,55 +292,60 @@ function PackDetail({
             <p className="text-sm text-fg-2">{(pack as any).middlegamePlan.pawnBreak}</p>
           </div>
         )}
-        <div className="flex flex-wrap gap-2">
-          <button className="btn btn-sm" onClick={() => navigate(`/openings/drills/${entry.id}/middlegame`)}>{t('openings.middlegameDrills', 'Middlegame drills')}</button>
-          <button className="btn btn-sm" onClick={() => navigate(`/openings/drills/${entry.id}/endgame`)}>{t('openings.endgameDrills', 'Endgame drills')}</button>
-          <button className="btn btn-sm" onClick={() => navigate('/play')}>{t('openings.practiceVsBot', 'Play vs bot')}</button>
-        </div>
-        {pack.guide && (
-          <div className="rounded-ui-lg bg-panel-2 p-3">
-            <div className="text-xs font-bold text-fg-3">{t('openingLib.goal')}</div>
-            <p className="mt-1 text-ui">{localized(pack.guide.goal, lang)}</p>
-            <div className="mt-2 text-xs font-bold text-fg-3">{t('openingLib.strengths')}</div>
-            <p className="text-sm">{pack.guide.strengths.map((s) => localized(s, lang)).join(' · ')}</p>
-            <div className="mt-2 text-xs font-bold text-fg-3">{t('openingLib.weaknesses')}</div>
-            <p className="text-sm">{pack.guide.weaknesses.map((s) => localized(s, lang)).join(' · ')}</p>
-          </div>
-        )}
-        {pack.ideas.length > 0 && (
-          <div>
-            <div className="text-xs font-bold text-fg-3">{t('openingLib.idea')}</div>
-            <ul className="mt-1 list-disc pl-5 text-sm text-fg-2">
-              {pack.ideas.map((idea, i) => <li key={i}>{localized(idea, lang)}</li>)}
-            </ul>
-          </div>
-        )}
-        <div className="flex flex-wrap gap-2">
-          <button className="btn btn-primary min-h-9 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${entry.id}`)}>
-            <BookOpen size={16} weight="bold" /> {t('lessons.lesson', 'Learn')}
+        <div className="grid grid-cols-2 gap-2">
+          <button className="btn btn-primary min-h-11 !min-w-0 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${entry.id}`)}>
+            <BookOpen size={16} weight="bold" /> {t('lessons.lesson', 'Study')}
           </button>
-          <button className="btn min-h-9 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${entry.id}?mode=practice`)}>
+          <button className="btn min-h-11 !min-w-0 px-3 text-ui" onClick={() => navigate(`/openings/lesson/${entry.id}?mode=practice`)}>
             {t('lessons.practice', 'Practice')}
           </button>
-          <button className="btn min-h-9 px-3 text-ui" disabled={busy} onClick={onAdd}>
-            <Plus size={16} weight="bold" /> {t('openingLib.practiceAll')}
-          </button>
-          <button className="btn min-h-9 px-3 text-ui" onClick={onPgn}>
-            <Download size={16} weight="bold" /> {t('openingLib.download')}
-          </button>
         </div>
-        <div className="text-xs font-bold text-fg-3">{t('openingLib.sectionLibrary')}</div>
-        <ul className="divide-y divide-line">
-          {lines.map((line) => (
-            <li key={line.id} className="py-2">
-              <button className="w-full text-left" onClick={() => onStudy(line.sans)}>
-                <div className="text-sm font-semibold text-accent underline underline-offset-2">{line.chapter}</div>
-                <div className="mt-0.5 break-words font-mono text-xs text-fg-2 [overflow-wrap:anywhere]">{line.sans.join(' ')}</div>
-                {line.comments.map((c, i) => <p key={i} className="mt-1 text-xs text-fg-3">{c}</p>)}
-              </button>
-            </li>
+        <details className="rounded-ui-lg border border-line bg-panel-2 p-3">
+          <summary className="cursor-pointer text-sm font-semibold text-fg">{t('openings.notesAndDrills', 'Notes, drills & options')}</summary>
+          <div className="mt-3 grid gap-3">
+            <div className="flex flex-wrap gap-2">
+              <button className="btn btn-sm" onClick={() => navigate(`/openings/drills/${entry.id}/middlegame`)}>{t('openings.middlegameDrills', 'Middlegame drills')}</button>
+              <button className="btn btn-sm" onClick={() => navigate(`/openings/drills/${entry.id}/endgame`)}>{t('openings.endgameDrills', 'Endgame drills')}</button>
+              <button className="btn btn-sm" onClick={() => navigate('/play')}>{t('openings.practiceVsBot', 'Play vs bot')}</button>
+              <button className="btn btn-sm" disabled={busy} onClick={onAdd}><Plus size={16} weight="bold" /> {t('openingLib.practiceAll')}</button>
+              <button className="btn btn-sm" onClick={onPgn}><Download size={16} weight="bold" /> {t('openingLib.download')}</button>
+            </div>
+            {pack.guide && (
+              <div>
+                <div className="text-xs font-bold text-fg-3">{t('openingLib.goal')}</div>
+                <p className="mt-1 text-ui">{localized(pack.guide.goal, lang)}</p>
+                <div className="mt-2 text-xs font-bold text-fg-3">{t('openingLib.strengths')}</div>
+                <p className="text-sm">{pack.guide.strengths.map((s) => localized(s, lang)).join(' · ')}</p>
+                <div className="mt-2 text-xs font-bold text-fg-3">{t('openingLib.weaknesses')}</div>
+                <p className="text-sm">{pack.guide.weaknesses.map((s) => localized(s, lang)).join(' · ')}</p>
+              </div>
+            )}
+            {pack.ideas.length > 0 && (
+              <div>
+                <div className="text-xs font-bold text-fg-3">{t('openingLib.idea')}</div>
+                <ul className="mt-1 list-disc pl-5 text-sm text-fg-2">
+                  {pack.ideas.map((idea, i) => <li key={i}>{localized(idea, lang)}</li>)}
+                </ul>
+              </div>
+            )}
+          </div>
+        </details>
+        <div className="text-xs font-bold text-fg-3">{t('openingLib.sectionLibrary', 'Variations')}</div>
+        <div className="grid gap-2">
+          {lines.map((line, idx) => (
+            <button
+              key={line.id}
+              className="w-full rounded-xl border border-line bg-panel-2 px-3 py-3 text-left hover:bg-raise active:translate-y-[1px]"
+              onClick={() => navigate(`/openings/lesson/${entry.id}?mode=learn&chapter=${idx}`)}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="min-w-0 font-semibold text-fg [overflow-wrap:anywhere]">{line.chapter}</span>
+                <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-fg-3 tabular-nums">{line.sans.length} {t('common.moves', 'moves')}</span>
+              </div>
+              <div className="mt-1 text-xs text-fg-3">{t('openings.startAtStep1', 'Start at step 1 · interactive lesson')}</div>
+            </button>
           ))}
-        </ul>
+        </div>
         {linkedTraps.length > 0 && (
           <>
             <div className="mt-2 text-xs font-bold text-fg-3">{t('traps.commonInOpening', 'Common traps in this opening')}</div>
