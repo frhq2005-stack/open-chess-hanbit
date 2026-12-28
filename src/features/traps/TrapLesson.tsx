@@ -107,11 +107,13 @@ export default function TrapLesson() {
     if (sameMove(uci, step)) {
       playMoveSound(m)
       setWrong(null)
+      void recordSrsResult('trap', `${trap?.id ?? 'trap'}:${stepIdx}:${step.uci}`, true).catch(() => {})
       if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('trap', trap?.id ?? 'trap', true).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
       return
     }
     play('wrong')
+    if (mode === 'practice') void recordSrsResult('trap', `${trap?.id ?? 'trap'}:${stepIdx}:${step.uci}`, false).catch(() => {})
     setWrong(mode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
   }, [step, practiceSide, done, stepIdx, steps.length, mode, t])
 

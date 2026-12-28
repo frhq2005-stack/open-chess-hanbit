@@ -149,6 +149,7 @@ export function CourseSession({
     if (sameMove(uci, step)) {
       playMoveSound(m)
       setWrong(null)
+      void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}:${stepIdx}:${step.uci}`, true).catch(() => {})
       if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}`, true).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
       return
@@ -156,6 +157,7 @@ export function CourseSession({
 
     // allow insignificant transposition? keep strict but friendly
     play('wrong')
+    if (mode === 'practice') void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}:${stepIdx}:${step.uci}`, false).catch(() => {})
     setWrong(mode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
   }, [step, isUserTurn, stepIdx, steps.length, mode, t])
 
