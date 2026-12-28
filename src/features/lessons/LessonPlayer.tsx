@@ -13,6 +13,7 @@ import { fenTurn, parseUci, playUci } from '../../chess/util'
 import { play, playMoveSound } from '../../chess/sounds'
 import { sharedEngine } from '../../engine/engine'
 import { db, put, type LessonProgressRow } from '../../db/db'
+import { recordSrsResult } from '../../srs/scheduler'
 import { localize } from '../../i18n/content'
 import { usePuzzle, type PuzzleStatus } from '../puzzles/usePuzzle'
 import { TrainerStatus } from '../puzzles/TrainerStatus'
@@ -78,7 +79,10 @@ export default function LessonPlayer() {
     [lesson],
   )
 
-  const saveStep = () => void saveProgress(stepIdx + 1, stepIdx === lesson!.steps.length - 1)
+  const saveStep = () => {
+    void saveProgress(stepIdx + 1, stepIdx === lesson!.steps.length - 1)
+    void recordSrsResult('lesson', `${lesson!.id}:${stepIdx}`, true).catch(() => {})
+  }
 
   const stepComplete = () => {
     play('correct')

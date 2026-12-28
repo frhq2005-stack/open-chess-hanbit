@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { ArrowsClockwise, CheckCircle, Target, TrendDown, TrendUp } from '@phosphor-icons/react'
 import { EmptyState, PageHeader, Panel, ProgressBar, RowChevron, SectionTitle, SkeletonText } from '../../ui/kit'
 import { db, kvGet, kvSet } from '../../db/db'
+import { srsStats } from '../../srs/scheduler'
 import { reviewedUserGames } from '../../db/games'
 import { dayFromKey, fmtDecimal, localDay } from '../../i18n/format'
 import { useSettings } from '../../settings'
@@ -22,6 +23,9 @@ export default function Training() {
   const ready = !!profile && profile.games >= MIN_GAMES
   const form = useMemo(() => (games ? recentForm(games) : undefined), [games])
 
+  const puzzleSrs = useLiveQuery(() => srsStats('puzzle'), [])
+  const lessonSrs = useLiveQuery(() => srsStats('lesson'), [])
+
   // the stored plan, live (a sync pull or another tab may write it) and only while it is this week's;
   // a new one is made once the profile can back it
   const stored = useLiveQuery(() => kvGet<WeeklyPlan | null>(PLAN_KEY, null), [])
@@ -35,6 +39,15 @@ export default function Training() {
     <div className="mx-auto max-w-4xl pb-8">
       <PageHeader title={t('training.title')} back="/" />
       <div className="grid gap-4 px-4 lg:px-6">
+        {(puzzleSrs?.due || lessonSrs?.due) ? (
+          <Panel className="p-4">
+            <SectionTitle>{t('training.reviewDue', 'Due for review')}</SectionTitle>
+            <div className="mt-2 flex flex-wrap gap-2 text-sm text-fg-2">
+              {puzzleSrs && puzzleSrs.due > 0 && <Link to="/puzzles" className="btn btn-sm">{t('training.puzzlesDue', 'Puzzles')}: {puzzleSrs.due}</Link>}
+              {lessonSrs && lessonSrs.due > 0 && <Link to="/lessons" className="btn btn-sm">{t('training.lessonsDue', 'Lessons')}: {lessonSrs.due}</Link>}
+            </div>
+          </Panel>
+        ) : null}
         {!profile ? (
           <Panel className="space-y-3 p-4">
             <SkeletonText width="60%" />

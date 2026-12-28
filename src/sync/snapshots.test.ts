@@ -3,7 +3,7 @@ import { SYNC_TABLES, type SyncTable } from '../db/db'
 import { buildSnapshot, canonicalize, isSameSnapshot, keepNewest, missingData, snapshotChecksum } from './snapshots'
 import type { SnapshotData } from './snapshots'
 
-const zeroCounts = (): Record<SyncTable, number> => ({ games: 0, puzzleAttempts: 0, repertoire: 0, lessonProgress: 0, kv: 0 })
+const zeroCounts = (): Record<SyncTable, number> => ({ games: 0, puzzleAttempts: 0, repertoire: 0, lessonProgress: 0, kv: 0, srs: 0 })
 
 const row = (id: string) => ({ id, updatedAt: 1, deleted: false })
 

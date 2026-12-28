@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { HubTabs } from '../../ui/HubTabs'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { DownloadSimple, GithubLogo } from '@phosphor-icons/react'
 import { PieceIcon } from '../../board/PieceIcon'
@@ -69,6 +70,16 @@ export function Home() {
         <span className="text-xl font-extrabold tracking-tight">Open Chess</span>
       </div>
       <h1 className="mb-4 text-xl font-extrabold tracking-tight text-balance lg:text-2xl">{t('home.greeting')}</h1>
+      <HubTabs
+        ariaLabel={t('nav.home')}
+        tabs={[
+          { to: '/', label: t('nav.home', 'Today'), end: true },
+          { to: '/training', label: t('training.title', 'Training') },
+          { to: '/goals', label: t('goals.title', 'Goals') },
+          { to: '/openings', label: t('nav.openings', 'Openings') },
+          { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
+        ]}
+      />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="grid content-start gap-3">

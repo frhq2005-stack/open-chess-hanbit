@@ -13,6 +13,7 @@ import { sharedEngine } from '../../engine/engine'
 import { localize } from '../../i18n/content'
 import { usePuzzle, type PuzzleStatus } from '../puzzles/usePuzzle'
 import { ENDGAMES, type EndgameStep } from './endgamesData'
+import { recordSrsResult } from '../../srs/scheduler'
 
 type State = 'playing' | 'wrong' | 'stepDone' | 'failed' | 'thinking'
 type Mode = 'learn' | 'practice'
@@ -78,6 +79,7 @@ export default function EndgamePlayer() {
   const stepComplete = () => {
     play('correct')
     setState('stepDone')
+    void recordSrsResult('endgame', `${lesson?.id ?? 'endgame'}:${stepIdx}`, true).catch(() => {})
   }
 
   const line = useMemo(() => {

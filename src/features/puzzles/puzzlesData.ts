@@ -1,6 +1,7 @@
 import { Chess } from 'chess.js'
 import type { TFunction } from 'i18next'
 import { db, kvGet, kvSet, put, type PuzzleAttemptRow } from '../../db/db'
+import { recordSrsResult } from '../../srs/scheduler'
 import { playUci, uid } from '../../chess/util'
 import { DEFAULT_GLICKO, updateGlicko, type Glicko } from './glicko'
 
@@ -232,6 +233,7 @@ export async function recordAttempt(p: Puzzle, solved: boolean, mode: PuzzleAtte
       date: Date.now(),
       ratingAfter,
     })
+    void recordSrsResult('puzzle', p.id, solved).catch(() => {})
     return ratingAfter
   })
 }
