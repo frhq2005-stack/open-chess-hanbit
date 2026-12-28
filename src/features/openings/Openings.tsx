@@ -237,7 +237,7 @@ export default function Openings() {
                 }}
               />
             ) : tab === 'traps' ? (
-              <div className="min-h-0 flex-1 overflow-y-auto p-3"><TrapsPanel /></div>
+              <div className="min-h-0 flex-1 overflow-y-auto p-3" style={{ paddingBottom: 'calc(var(--dock-height, 72px) + env(safe-area-inset-bottom) + 24px)' }}><TrapsPanel /></div>
             ) : (
               <OpeningLibrary
                 initialColor={tab === 'white' ? 'w' : tab === 'black' ? 'b' : 'all'}
