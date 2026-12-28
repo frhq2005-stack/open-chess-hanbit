@@ -1,20 +1,12 @@
 Ticket: AUTOPILOT-7 (LOOK)
-Step: 1 (token/variable pass)
+Step: 2 (per-screen styling; cards/panels; then Home commit)
 Branch: web/best
-Last green: 41aee59 (typecheck pass, arrowPath+throttle tests pass, APK built: /sdcard/Download/hanbit-test-41aee59.apk)
+Last green: 193270e (typecheck+build pass, APK built on device earlier for 41aee59; build new APK after next code change)
 Resume by: Read docs/agent/AUTOPILOT.md and docs/agent/PROGRESS.md. Continue AUTOPILOT-7.
 Waiting for owner: none
 
-What is done (autopilot 1-6):
-- 1 SPEED: useAnalysis 120ms->250ms, deferred startSync/requestPersistentStorage (182d904)
-- 2 LESSON SCREEN: LessonLayout 100dvh, no-scroll 360x640 for openings/traps (a6abac7)
-- 3 ENDGAMES: /endgames/:id uses LessonLayout + Learn/Practice (1549d31)
-- 4 KNIGHT ARROWS: already implemented+tested (8498b66)
-- 5 DRAW TOOL: undo added, draw mode fixed, shared Board (20dae46)
-- 6 SPOTLIGHT: dim non-lit squares in learn mode, tap to dismiss (41aee59)
+Done (autopilot 1-6): see PROGRESS.md (182d904, a6abac7, 1549d31, 8498b66, 20dae46, 41aee59).
+In progress: AUTOPILOT-7 LOOK (193270e) - tokens/buttons started; still need card/panel hard-shadow treatment and per-screen passes (Home, lesson, openings, puzzles, rest).
+Then: AUTOPILOT-8 NAVIGATION, 9 CORRECT LESSONS, 10 DEPTH.
 
-Next (AUTOPILOT-7 LOOK, MASTER section 6):
-- Apply CSS variables: light bg #FFFCF5, ink #23262F, sun #FFC93C, primary #3F6FF0, alert #FF5A36; dark bg #191C33, surface #262A48, ink #FFFCF5.
-- Cards/main buttons: 2.5px solid border, hard shadow 4px 4px 0, press moves into shadow.
-- Do one screen per commit: Home, lesson, openings, puzzles, the rest.
-- Then AUTOPILOT-8 NAVIGATION (5 tabs Today/Learn/Play/Review/Me, no More page), AUTOPILOT-9 CORRECT LESSONS, AUTOPILOT-10 DEPTH.
+Latest APK on device: /sdcard/Download/hanbit-test-41aee59.apk (pre-7 token pass). Build new APK after next code commit.
