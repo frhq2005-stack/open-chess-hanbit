@@ -1,54 +1,242 @@
 {
   "format": "open-chess-opening-pack",
   "id": "royal-english",
-  "version": 1,
-  "name": "Royal English Opening",
-  "family": "English Openings",
+  "version": 2,
+  "name": "English Opening",
   "eco": "A20",
   "color": "w",
   "summary": {
-    "en": "1. c4: A solid flank opening controlling the d5 square and preparing a flexible setup.",
-    "es": "1. c4: Una apertura flank sólida que controla el cuadrado d5 y prepara una configuración flexible."
+    "en": "A flexible flank opening: White controls d5 and develops with a fianchetto.",
+    "es": "Una apertura flexible de flanco: las blancas controlan d5 y desarrollan con fianchetto."
   },
   "ideas": [
     {
-      "en": "Control the d5 square",
-      "es": "Controlar el cuadrado d5"
-    },
-    {
-      "en": "Develop the knight to f3",
-      "es": "Desarrollar el caballo a f3"
+      "en": "Control d5 with c4 and the g2 bishop.",
+      "es": "Controla d5 con c4 y el alfil de g2."
     }
   ],
-  "updated": "2026-12-17",
+  "guide": {
+    "goal": {
+      "en": "Reach a flexible English middlegame with queenside space and pressure on d5.",
+      "es": "Llegar a un medio juego flexible de la Inglesa con espacio en el flanco de dama y presión sobre d5."
+    },
+    "plans": [
+      {
+        "en": "Fianchetto, castle, then expand with b4 or d4.",
+        "es": "Fianchetto, enroque y luego expande con b4 o d4."
+      }
+    ],
+    "strengths": [
+      {
+        "en": "Flexible pawn structure.",
+        "es": "Estructura de peones flexible."
+      }
+    ],
+    "weaknesses": [
+      {
+        "en": "Can concede early central space.",
+        "es": "Puede ceder espacio central temprano."
+      }
+    ]
+  },
+  "source": {
+    "name": "Starter line (original)",
+    "url": "",
+    "license": "Original content"
+  },
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "chapter-1",
-      "title": "Main line",
+      "title": "Reversed Sicilian Setup",
+      "default": true,
+      "startFen": "start",
       "tree": [
         {
           "san": "c4",
           "comment": {
-            "en": "Start with the flank move",
-            "es": "Comienza con el movimiento de flanco"
+            "en": "White controls d5 from the flank and starts the English Opening.",
+            "es": "Las blancas controlan d5 desde el flanco y comienzan la Apertura Inglesa."
           },
-          "children": []
-        },
-        {
-          "san": "e4",
-          "comment": {
-            "en": "Double pawn advance",
-            "es": "Avance de peones doble"
-          },
-          "children": []
+          "children": [
+            {
+              "san": "e5",
+              "comment": {
+                "en": "Black claims central space and meets the English directly.",
+                "es": "Las negras ocupan el centro y responden directamente a la Inglesa."
+              },
+              "children": [
+                {
+                  "san": "Nc3",
+                  "comment": {
+                    "en": "White develops and pressures d5/e4 squares.",
+                    "es": "Las blancas desarrollan y presionan las casillas d5/e4."
+                  },
+                  "children": [
+                    {
+                      "san": "Nf6",
+                      "comment": {
+                        "en": "Black develops and controls d5.",
+                        "es": "Las negras desarrollan y controlan d5."
+                      },
+                      "children": [
+                        {
+                          "san": "g3",
+                          "comment": {
+                            "en": "White prepares to fianchetto the king bishop.",
+                            "es": "Las blancas preparan el fianchetto del alfil de rey."
+                          },
+                          "children": [
+                            {
+                              "san": "d5",
+                              "comment": {
+                                "en": "Black strikes in the center.",
+                                "es": "Las negras golpean en el centro."
+                              },
+                              "children": [
+                                {
+                                  "san": "cxd5",
+                                  "comment": {
+                                    "en": "White captures to clarify the central tension.",
+                                    "es": "Las blancas capturan para aclarar la tensión central."
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nxd5",
+                                      "comment": {
+                                        "en": "Black recaptures with the knight.",
+                                        "es": "Las negras recapturan con el caballo."
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Bg2",
+                                          "comment": {
+                                            "en": "White completes the fianchetto and pressures the long diagonal.",
+                                            "es": "Las blancas completan el fianchetto y presionan la gran diagonal."
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "Nb6",
+                                              "comment": {
+                                                "en": "The knight retreats, keeping flexibility.",
+                                                "es": "El caballo se retira y mantiene flexibilidad."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "comment": {
+                                                    "en": "White develops and attacks e5.",
+                                                    "es": "Las blancas desarrollan y atacan e5."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Nc6",
+                                                      "comment": {
+                                                        "en": "Black defends e5 and develops.",
+                                                        "es": "Las negras defienden e5 y desarrollan."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "comment": {
+                                                            "en": "White castles and brings the king to safety.",
+                                                            "es": "Las blancas se enrocan y ponen el rey a salvo."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Be7",
+                                                              "comment": {
+                                                                "en": "Black develops and prepares castling.",
+                                                                "es": "Las negras desarrollan y preparan el enroque."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "d3",
+                                                                  "comment": {
+                                                                    "en": "White reinforces the center and opens the dark-square bishop.",
+                                                                    "es": "Las blancas refuerzan el centro y abren el alfil de casillas oscuras."
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "comment": {
+                                                                        "en": "Black castles into a standard English middlegame.",
+                                                                        "es": "Las negras se enrocan y entran en un medio juego estándar de la Inglesa."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "a3",
+                                                                          "comment": {
+                                                                            "en": "White makes a useful waiting move and controls b4.",
+                                                                            "es": "Las blancas hacen una jugada útil de espera y controlan b4."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Be6",
+                                                                              "comment": {
+                                                                                "en": "Black develops and coordinates pieces for queenside play.",
+                                                                                "es": "Las negras desarrollan y coordinan piezas para juego en el flanco de dama."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "b4",
+                                                                                  "comment": {
+                                                                                    "en": "White gains queenside space.",
+                                                                                    "es": "Las blancas ganan espacio en el flanco de dama."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "a5",
+                                                                                      "comment": {
+                                                                                        "en": "Black challenges White's queenside expansion, reaching a playable middlegame.",
+                                                                                        "es": "Las negras desafían la expansión en el flanco de dama y se llega a un medio juego jugable."
+                                                                                      },
+                                                                                      "children": []
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "plan": {
-        "en": "Main line: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
-        "es": "Main line: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+        "en": "English setup: White fianchettos, keeps the center flexible, then expands on the queenside.",
+        "es": "Esquema inglés: las blancas hacen fianchetto, mantienen el centro flexible y luego se expanden por el flanco de dama."
       }
     }
   ],
-  "ratingIndex": {},
   "traps": []
 }
