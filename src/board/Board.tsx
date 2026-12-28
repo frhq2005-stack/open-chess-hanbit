@@ -327,6 +327,15 @@ function BoardView({
             <button
               type="button"
               className="btn btn-sm px-2 text-xs"
+              onClick={() => setUserShapes((cur) => cur.slice(0, -1))}
+              disabled={userShapes.length === 0}
+              title={t('common.undo', 'Undo')}
+            >
+              {t('common.undo', 'Undo')}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm px-2 text-xs"
               onClick={() => { setUserShapes([]); setArrowFrom(null) }}
               title={t('common.clear', 'Clear')}
             >
@@ -335,14 +344,24 @@ function BoardView({
           </>
         )}
         {!drawColor && userShapes.length > 0 && (
-          <button
-            type="button"
-            className="btn btn-sm px-2 text-xs"
-            onClick={() => { setUserShapes([]); setArrowFrom(null) }}
-            title={t('common.clear', 'Clear')}
-          >
-            {t('common.clear', 'Clear')}
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              className="btn btn-sm px-2 text-xs"
+              onClick={() => setUserShapes((cur) => cur.slice(0, -1))}
+              title={t('common.undo', 'Undo')}
+            >
+              {t('common.undo', 'Undo')}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm px-2 text-xs"
+              onClick={() => { setUserShapes([]); setArrowFrom(null) }}
+              title={t('common.clear', 'Clear')}
+            >
+              {t('common.clear', 'Clear')}
+            </button>
+          </div>
         )}
       </div>
     </div>
