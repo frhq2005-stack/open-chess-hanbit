@@ -130,6 +130,7 @@ function BoardView({
       },
       premovable: { enabled: queueOn && !drawColor },
       draggable: { enabled: !drawColor, showGhost: true },
+      selectable: { enabled: !drawColor },
       drawable: { enabled: true, autoShapes: mergedShapes, brushes: BRUSHES, defaultBrush: drawColor ?? 'green' },
     }
   }, [boardFen, orientation, movable, lastMove, settings.coords, settings.animation, settings.showDests, mergedShapes, queued, chess, queueOn, drawColor])
@@ -203,15 +204,21 @@ function BoardView({
     const root = el.current
     if (!root || !drawColor) return
     let from: Key | null = null
-    const keyAt = (e: PointerEvent) => api.current?.getKeyAtDomPos([e.clientX, e.clientY]) ?? null
+    let drawing = false
+    const keyAt = (clientX: number, clientY: number) => api.current?.getKeyAtDomPos([clientX, clientY]) ?? null
     const down = (e: PointerEvent) => {
       if (e.button !== 0) return
-      from = keyAt(e)
+      const k = keyAt(e.clientX, e.clientY)
+      if (!k) return
+      from = k
+      drawing = true
+      e.preventDefault()
+      e.stopPropagation()
+      try { (e.target as HTMLElement).setPointerCapture?.(e.pointerId) } catch {}
     }
     const up = (e: PointerEvent) => {
-      if (e.button !== 0 || !from) return
-      const to = keyAt(e)
-      if (!to) { from = null; return }
+      if (!drawing || e.button !== 0 || !from) return
+      const to = keyAt(e.clientX, e.clientY) ?? from
       const brush = drawColor
       if (from === to) {
         setUserShapes((cur) => {
@@ -227,12 +234,15 @@ function BoardView({
         })
       }
       from = null
+      drawing = false
+      e.preventDefault()
+      e.stopPropagation()
     }
-    root.addEventListener('pointerdown', down, true)
-    window.addEventListener('pointerup', up, true)
+    root.addEventListener('pointerdown', down, { capture: true })
+    window.addEventListener('pointerup', up, { capture: true })
     return () => {
-      root.removeEventListener('pointerdown', down, true)
-      window.removeEventListener('pointerup', up, true)
+      root.removeEventListener('pointerdown', down, { capture: true } as any)
+      window.removeEventListener('pointerup', up, { capture: true } as any)
     }
   }, [drawColor])
 
