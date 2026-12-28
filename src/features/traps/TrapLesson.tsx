@@ -5,6 +5,7 @@ import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
 import { BoardLayout } from '../../board/BoardLayout'
 import { PageHeader, Panel } from '../../ui/kit'
+import { play, playMoveSound } from '../../chess/sounds'
 import { loadTraps, type Trap } from './trapsData'
 import { buildTrapLesson } from './trapCourse'
 
@@ -15,6 +16,9 @@ export default function TrapLesson() {
   const [all, setAll] = useState<Trap[] | null>(null)
   const [ply, setPly] = useState(0)
   const [showRefutation, setShowRefutation] = useState(false)
+  const [exploreFen, setExploreFen] = useState<string | null>(null)
+  const [exploreLast, setExploreLast] = useState<[string, string] | null>(null)
+  const [note, setNote] = useState<string | null>(null)
 
   useEffect(() => {
     loadTraps().then((list) => {
@@ -29,7 +33,7 @@ export default function TrapLesson() {
     [showRefutation, lesson],
   )
 
-  const view = useMemo(() => {
+  const base = useMemo(() => {
     const game = new Chess()
     const shown = line.slice(0, ply)
     for (const san of shown) {
@@ -45,12 +49,41 @@ export default function TrapLesson() {
 
   const atEnd = ply >= line.length
   const atStart = ply <= 0
+  const expected = line[ply]
+  const fen = exploreFen ?? base.fen
+  const lastMove = exploreFen ? exploreLast : base.lastMove
+
+  function resetExplore() { setExploreFen(null); setExploreLast(null); setNote(null) }
+
+  function onMove(from: string, to: string, promotion?: string) {
+    const g = new Chess(exploreFen ?? base.fen)
+    let m
+    try { m = g.move({ from, to, promotion }) } catch { return }
+    if (!m) return
+    playMoveSound(m)
+
+    if (!exploreFen && expected && m.san === expected) {
+      setPly((p) => p + 1)
+      setNote(null)
+      if (ply + 1 >= line.length) play('correct')
+      return
+    }
+
+    // free exploration / wrong attempt
+    setExploreFen(g.fen())
+    setExploreLast([from, to])
+    if (!exploreFen && expected) {
+      setNote(`${t('traps.expectedMove', 'Expected move')}: ${expected}. ${t('traps.keepExploring', 'Keep exploring or reset to the line.')}`)
+    } else {
+      setNote(t('openings.exploring', 'Exploring — reset to return to the line.'))
+    }
+  }
 
   return (
     <div className="mx-auto max-w-6xl pb-8">
       <PageHeader title={trap.name} back="/traps" />
       <BoardLayout
-        board={<Board fen={view.fen} orientation={trap.side === 'w' ? 'w' : 'b'} lastMove={view.lastMove} />}
+        board={<Board fen={fen} orientation={trap.side === 'w' ? 'w' : 'b'} lastMove={lastMove} movable="both" onMove={onMove} />}
         side={
           <div className="grid gap-3 p-4">
             <Panel className="p-4">
@@ -81,15 +114,23 @@ export default function TrapLesson() {
 
             <Panel className="p-4">
               <div className="flex flex-wrap gap-2">
-                <button className="btn" onClick={() => setPly((p) => Math.max(0, p - 1))} disabled={atStart}>{t('review.prev')}</button>
-                <button className="btn btn-primary" onClick={() => setPly((p) => Math.min(line.length, p + 1))} disabled={atEnd}>{t('review.next')}</button>
-                <button className="btn" onClick={() => { setPly(0); setShowRefutation(false) }}>{t('review.start')}</button>
+                <button className="btn" onClick={() => { resetExplore(); setPly((p) => Math.max(0, p - 1)) }} disabled={atStart && !exploreFen}>{t('review.prev')}</button>
+                <button className="btn btn-primary" onClick={() => { resetExplore(); setPly((p) => Math.min(line.length, p + 1)) }} disabled={atEnd}>{t('review.next')}</button>
+                <button className="btn" onClick={() => { resetExplore(); setPly(0); setShowRefutation(false) }}>{t('review.start')}</button>
                 {lesson.refutation.length > 0 && (
-                  <button className={`btn ${showRefutation ? 'btn-primary' : ''}`} onClick={() => { setShowRefutation((v) => !v); setPly(0) }}>
+                  <button className={`btn ${showRefutation ? 'btn-primary' : ''}`} onClick={() => { resetExplore(); setShowRefutation((v) => !v); setPly(0) }}>
                     {t('traps.refutation')}
                   </button>
                 )}
+                {exploreFen && <button className="btn" onClick={resetExplore}>{t('common.reset', 'Reset')}</button>}
               </div>
+
+              {!exploreFen && expected && (
+                <p className="mt-3 text-sm text-fg-2">
+                  {t('traps.playMove', 'Play the next move on the board (or step through).')}
+                  <span className="ml-1 font-semibold text-fg">{expected}</span>
+                </p>
+              )}
 
               <div className="mt-3 flex flex-wrap gap-x-1 gap-y-0.5 font-mono text-xs text-fg-2">
                 {line.map((san, i) => {
@@ -104,6 +145,7 @@ export default function TrapLesson() {
                 })}
               </div>
 
+              {note && <p className="mt-3 text-sm text-warn">{note}</p>}
               {showRefutation && trap.refutation && (
                 <div className="mt-3 rounded bg-raise p-3 text-sm text-fg-2">
                   <div className="mb-1 text-xs font-bold uppercase tracking-wide text-fg-3">{t('traps.refutation')}</div>
