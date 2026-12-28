@@ -24,7 +24,7 @@ import { PencilSimple } from '@phosphor-icons/react'
 
 const DRAW_COLORS = ['green', 'red', 'blue', 'yellow'] as const
 type DrawColor = (typeof DRAW_COLORS)[number]
-const DRAW_HEX: Record<DrawColor, string> = { green: '#15781b', red: '#882020', blue: '#003088', yellow: '#e68f00' }
+const DRAW_HEX: Record<DrawColor, string> = { green: '#00E676', red: '#FF1744', blue: '#00B0FF', yellow: '#FFEA00' }
 
 export interface BoardProps {
   fen: string
@@ -71,6 +71,7 @@ function BoardView({
 }: BoardProps) {
   const { t } = useTranslation()
   const el = useRef<HTMLDivElement>(null)
+  const drawLayer = useRef<HTMLDivElement>(null)
   const api = useRef<Api | null>(null)
   const onMoveRef = useRef(onMove)
   onMoveRef.current = onMove
@@ -87,7 +88,6 @@ function BoardView({
   const queueOn = premoves && (movable === 'white' || movable === 'black')
   const [drawColor, setDrawColor] = useState<DrawColor | null>(null)
   const [userShapes, setUserShapes] = useState<DrawShape[]>([])
-  const [, setArrowFrom] = useState<Key | null>(null)
 
   const chess = useMemo(() => {
     try {
@@ -115,7 +115,9 @@ function BoardView({
     return base.size > 0 ? base : highlights
   }, [shown, highlights, spotlight])
 
-  const mergedShapes = useMemo(() => [...(shapes ?? []), ...userShapes], [shapes, userShapes])
+  const arrowShapes = useMemo(() => userShapes.filter((s) => s.dest), [userShapes])
+  const highlightShapes = useMemo(() => userShapes.filter((s) => !s.dest), [userShapes])
+  const mergedShapes = useMemo(() => [...(shapes ?? []), ...arrowShapes], [shapes, arrowShapes])
 
   const config: Config = useMemo(() => {
     const turn = chess?.turn() === 'b' ? 'black' : 'white'
@@ -210,7 +212,7 @@ function BoardView({
 
   // draw mode: drag to draw arrows, tap to highlight squares
   useEffect(() => {
-    const root = el.current
+    const root = drawLayer.current
     if (!root || !drawColor) return
     let from: Key | null = null
     let drawing = false
@@ -278,7 +280,6 @@ function BoardView({
     }
   }, [queue.length])
 
-  useEffect(() => { if (!drawColor) setArrowFrom(null) }, [drawColor])
 
   // clear user drawings when board position context fully resets? no - keep them.
   // Badge position as a percentage of the board
@@ -290,9 +291,22 @@ function BoardView({
   const spotlightActive = !!spotlight && spotlight.length > 0
   return (
     <div className={`w-full ${className} ${spotlightActive ? 'board-spotlight' : ''}`} onClick={spotlightActive ? onSpotlightDismiss : undefined}>
-      <div className="relative aspect-square w-full select-none overflow-hidden rounded-[14px] border-[2.5px] border-[#23262F] shadow-[4px_4px_0_0_#23262F]">
+      <div className={`relative aspect-square w-full select-none overflow-hidden rounded-[14px] border-[2.5px] border-[#23262F] shadow-[4px_4px_0_0_#23262F] ${drawColor ? 'touch-none' : ''}`}>
         {/* chessground rounds the board down to whole pixels per square: centre it so the spare pixels split on both sides */}
         <div ref={el} style={{ position: 'absolute', inset: 0 }} className="[&_cg-container]:left-1/2 [&_cg-container]:-translate-x-1/2" />
+        {highlightShapes.length > 0 && (
+          <svg viewBox="0 0 8 8" className="pointer-events-none absolute inset-0 z-20 h-full w-full" aria-hidden>
+            {highlightShapes.map((s, i) => {
+              const file = s.orig.charCodeAt(0) - 97
+              const rank = Number(s.orig[1]) - 1
+              const x = side === 'w' ? file : 7 - file
+              const y = side === 'w' ? 7 - rank : rank
+              const color = DRAW_HEX[(s.brush as DrawColor)] ?? '#00E676'
+              return <rect key={`${s.orig}-${s.brush}-${i}`} x={x} y={y} width={1} height={1} fill={color} opacity={0.45} />
+            })}
+          </svg>
+        )}
+        {drawColor && <div ref={drawLayer} className="absolute inset-0 z-30 touch-none cursor-crosshair" aria-hidden />}
         {badge && badgePos && <QualityBadge quality={badge.quality} style={badgePos} />}
         {outcome && kings && <OutcomeMarks kings={kings} outcome={outcome} orientation={side} />}
         {promo && (
@@ -309,14 +323,14 @@ function BoardView({
           />
         )}
       </div>
-      <div className="mt-1 flex items-center justify-center gap-2">
+      <div className="mt-1 flex items-center justify-start gap-2">
         <button
           type="button"
           className={`btn btn-sm btn-icon ${drawColor ? 'btn-primary' : ''}`}
           aria-label={t('common.draw', 'Draw')}
           aria-pressed={!!drawColor}
           title={t('common.draw', 'Draw')}
-          onClick={() => { setDrawColor((cur) => (cur ? null : 'green')); setArrowFrom(null) }}
+          onClick={() => setDrawColor((cur) => (cur ? null : 'green'))}
         >
           <PencilSimple size={18} weight="bold" />
         </button>
@@ -346,7 +360,7 @@ function BoardView({
             <button
               type="button"
               className="btn btn-sm px-2 text-xs"
-              onClick={() => { setUserShapes([]); setArrowFrom(null) }}
+              onClick={() => setUserShapes([])}
               title={t('common.clear', 'Clear')}
             >
               {t('common.clear', 'Clear')}
@@ -366,7 +380,7 @@ function BoardView({
             <button
               type="button"
               className="btn btn-sm px-2 text-xs"
-              onClick={() => { setUserShapes([]); setArrowFrom(null) }}
+              onClick={() => setUserShapes([])}
               title={t('common.clear', 'Clear')}
             >
               {t('common.clear', 'Clear')}
