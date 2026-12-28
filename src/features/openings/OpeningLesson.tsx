@@ -3,7 +3,7 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
-import { LessonLayout } from '../../ui/LessonLayout'
+import { BoardShell, useSheet } from '../../ui/BoardShell'
 import { loadCatalog, loadPack, type OpeningPack, type PackEntry, type TreeNode, type LocalizedText } from './packCatalog'
 import { useSettings } from '../../settings'
 
@@ -90,12 +90,14 @@ export function CourseSession({
   const [stepIdx, setStepIdx] = useState(0)
   const [wrong, setWrong] = useState<string | null>(null)
   const [done, setDone] = useState(false)
+  const [selectedNode, setSelectedNode] = useState<TreeNode | null>(null)
+  const sheetApi = useSheet()
   const recorded = useRef(false)
   const timer = useRef<number | null>(null)
 
   const chapters = pack.chapters ?? []
   const chapter = chapters[chapterIdx]
-  const line = useMemo(() => flattenLine(chapter?.tree ?? [], lang), [chapter, lang])
+  const line = useMemo(() => flattenLine(selectedNode ? [selectedNode] : chapter?.tree ?? [], lang), [chapter, lang, selectedNode])
   const steps = useMemo(() => buildSteps('start', line), [line])
 
   const practiceSide = entry.color ?? 'w'
@@ -105,7 +107,7 @@ export function CourseSession({
   const clearTimer = () => { if (timer.current) { window.clearTimeout(timer.current); timer.current = null } }
 
   useEffect(() => () => clearTimer(), [])
-  useEffect(() => { recorded.current=false; setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [chapterIdx, mode])
+  useEffect(() => { recorded.current=false; setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [chapterIdx, mode, selectedNode])
 
   // auto-play opponent moves at the start / after user's correct move
   useEffect(() => {
@@ -159,7 +161,7 @@ export function CourseSession({
 
     // allow insignificant transposition? keep strict but friendly
     play('wrong')
-    if (mode === 'practice') void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}:${stepIdx}:${step.uci}`, false).catch(() => {})
+    if (mode === 'practice') void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}:${stepIdx}:${step.uci}`, false, Date.now(), { openingId: entry?.id }).catch(() => {})
     setWrong(mode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
   }, [step, isUserTurn, stepIdx, steps.length, mode, t])
 
@@ -212,35 +214,100 @@ export function CourseSession({
     </div>
   )
 
-  return (
-    <LessonLayout
-      title={entry.name}
-      back={back}
-      board={
-        <Board
-          fen={fen}
-          orientation={practiceSide}
-          lastMove={lastMove}
-          movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'}
-          onMove={onMove}
-          shapes={shapes}
-          spotlight={spotlightSquares}
-          onSpotlightDismiss={() => setSpotlightOff(true)}
-        />
-      }
-      meta={
-        <div className="grid gap-1">
-          <div className="flex items-center justify-between gap-2 text-xs text-fg-3">
-            <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
-            <span>{practiceSide === 'w' ? t('common.white') : t('common.black')}</span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-raise-2">
-            <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
+  const roots = chapter?.tree ?? []
+  const trapSans = new Set((pack.traps ?? []).map((trap) => trap.move))
+  const sidelines = roots.slice(1)
+  const chooseNode = (node: TreeNode | null) => {
+    setSelectedNode(node)
+    setMode('learn')
+    setStepIdx(0)
+    setWrong(null)
+    setDone(false)
+    sheetApi.close()
+  }
+  const treeContent = (
+    <div className="grid gap-4">
+      <div>
+        <div className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-3">Main Line</div>
+        <button className={`btn w-full justify-start ${selectedNode === null ? 'btn-primary' : ''}`} onClick={() => chooseNode(null)}>Main line</button>
+      </div>
+      <div>
+        <div className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-3">Sidelines</div>
+        <div className="grid gap-2">
+          {sidelines.map((node) => (
+            <button key={node.san} className={`btn w-full justify-start ${selectedNode === node ? 'btn-primary' : ''}`} onClick={() => chooseNode(node)}>
+              {node.san}
+            </button>
+          ))}
+          {sidelines.length === 0 && <p className="text-sm text-fg-3">No sidelines in this chapter.</p>}
+        </div>
+      </div>
+      <div>
+        <div className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-3">Traps</div>
+        <div className="grid gap-2">
+          {roots.flatMap((root) => root.children ?? []).filter((node) => trapSans.has(node.san)).map((node) => (
+            <button key={node.san} className="btn w-full justify-start border-danger/50" onClick={() => chooseNode(node)}>
+              <span className="mr-2 h-2 w-2 rounded-full bg-danger" />{node.san}
+            </button>
+          ))}
+        </div>
+      </div>
+      {chapters.length > 1 && (
+        <div>
+          <div className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-3">Chapters</div>
+          <div className="grid grid-cols-2 gap-2">
+            {chapters.map((c, i) => (
+              <button key={c.id} className={`btn ${i === chapterIdx ? 'btn-primary' : ''}`} onClick={() => { setChapterIdx(i); setSelectedNode(null); sheetApi.close() }}>{c.title}</button>
+            ))}
           </div>
         </div>
+      )}
+    </div>
+  )
+
+  const synced = fen === (done && step ? step.fenAfter : step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen()))
+    && stepIdx >= 0
+    && stepIdx <= steps.length
+    && (practiceSide === 'w' || practiceSide === 'b')
+    && (!step || typeof step.uci === 'string')
+  const strip = (
+    <div className="grid gap-1.5">
+      {comment}
+      <div className="flex items-center gap-2 text-xs text-fg-3">
+        <span className="min-w-0 flex-1">{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
+        <button className="btn btn-sm shrink-0" onClick={() => sheetApi.open('Lines / Tree', treeContent)}>Lines / Tree</button>
+      </div>
+    </div>
+  )
+  const context = (
+    <div className="h-1.5 overflow-hidden rounded-full bg-raise-2">
+      <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
+    </div>
+  )
+
+  return (
+    <BoardShell
+      title={entry.name}
+      back={back}
+      strip={strip}
+      board={
+        synced
+          ? <Board
+              fen={fen}
+              orientation={practiceSide}
+              lastMove={lastMove}
+              movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'}
+              onMove={onMove}
+              shapes={shapes}
+              spotlight={spotlightSquares}
+              onSpotlightDismiss={() => setSpotlightOff(true)}
+            />
+          : <div className="aspect-square w-full rounded-xl bg-panel-2" />
       }
-      comment={comment}
+      context={context}
       actions={actions}
+      sheet={sheetApi.sheet}
+      onSheetClose={sheetApi.close}
     />
   )
 }

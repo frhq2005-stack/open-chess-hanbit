@@ -20,6 +20,14 @@ export function Home() {
   const games = useRecentGames(1)
   const now = Date.now()
   const due = useLiveQuery(() => db.repertoire.where('due').below(now).filter((r) => !r.deleted).count(), [now])
+  const openingLeaks = useLiveQuery(async () => {
+    const rows = await db.srs.where('kind').equals('opening').toArray()
+    return rows.filter((r) => !r.deleted && r.due <= now).length
+  }, [now]) ?? 0
+  const trapLeaks = useLiveQuery(async () => {
+    const rows = await db.srs.where('kind').equals('trap').toArray()
+    return rows.filter((r) => !r.deleted && r.due <= now).length
+  }, [now]) ?? 0
   const goalsMet = useLiveQuery(async () => {
     const midnight = new Date().setHours(0, 0, 0, 0)
     const [attempts, played, lessons] = await Promise.all([
@@ -60,7 +68,7 @@ export function Home() {
         tabs={[
           { to: '/', label: t('nav.home', 'Today'), end: true },
           { to: '/openings', label: t('nav.openings', 'Openings') },
-          { to: '/traps', label: t('traps.title', 'Traps') },
+          { to: '/openings?tab=traps', label: t('traps.title', 'Traps') },
           { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
           { to: '/goals', label: t('goals.title', 'Goals') },
         ]}
@@ -113,7 +121,7 @@ export function Home() {
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-raise text-[11px] font-bold text-fg-2">♞</span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-ui font-semibold">{t('nav.openings')}</span>
-                  <span className="block text-sm text-fg-3">{due ? t('home.due', { count: due }) : t('traps.title', 'Traps & openings')}</span>
+                  <span className="block text-sm text-fg-3">{((due ?? 0) + openingLeaks + trapLeaks) ? t('home.due', { count: (due ?? 0) + openingLeaks + trapLeaks }) : t('traps.title', 'Traps & openings')}</span>
                 </span>
                 <RowChevron />
               </Link>

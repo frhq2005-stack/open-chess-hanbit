@@ -101,6 +101,9 @@ export interface SrsRow extends SyncRow {
   kind: SrsKind
   /** domain id (puzzleId, lessonId, endgameId, packId:nodeKey, trapId) */
   refId: string
+  /** optional leak tags for opening/trap/review practice */
+  openingId?: string
+  trapId?: string
   due: number
   stability: number
   difficulty: number

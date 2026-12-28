@@ -63,6 +63,9 @@ zipalign -p -f 4 "$work/app.apk" "$work/aligned.apk"
 out="$STORE/hanbit-test-$(git rev-parse --short HEAD 2>/dev/null || date +%s).apk"
 apksigner sign --ks "$KEY" --ks-pass pass:android --key-pass pass:android --ks-key-alias test --out "$out" "$work/aligned.apk"
 apksigner verify "$out" || die "signature check failed"
+echo "SHA-256: $(sha256sum "$out" | awk '{print $1}')"
+echo "RES ENTRIES:"
+unzip -l "$out" | grep -E 'res/(mipmap|drawable[^/]*/splash)' || true
 
 for dir in "$HOME/storage/downloads" /sdcard/Download; do
   if [ -d "$dir" ] && cp "$out" "$dir/" 2>/dev/null; then out="$dir/$(basename "$out")"; break; fi

@@ -17,10 +17,19 @@ export default function Lessons() {
   const total = LESSONS.length
   const completed = LESSONS.filter((l) => done.has(l.id)).length
   const next = LESSONS.find((l) => !done.has(l.id))
+  const now = Date.now()
+  const openingLeaks = useLiveQuery(async () => {
+    const rows = await db.srs.where('kind').equals('opening').toArray()
+    return rows.filter((r) => !r.deleted && r.due <= now).length
+  }, [now]) ?? 0
+  const trapLeaks = useLiveQuery(async () => {
+    const rows = await db.srs.where('kind').equals('trap').toArray()
+    return rows.filter((r) => !r.deleted && r.due <= now).length
+  }, [now]) ?? 0
 
   return (
     <div className="mx-auto max-w-5xl pb-8">
-      <PageHeader title={t('nav.study')} right={<span className="tabular text-ui font-semibold text-fg-3">{completed}/{total}</span>} />
+      <PageHeader title={t('nav.study')} right={<span className="tabular text-ui font-semibold text-fg-3">{openingLeaks + trapLeaks > 0 ? `${openingLeaks + trapLeaks} due` : `${completed}/${total}`}</span>} />
       <div className="px-4 lg:px-6">
         <HubTabs
           ariaLabel={t('nav.study')}

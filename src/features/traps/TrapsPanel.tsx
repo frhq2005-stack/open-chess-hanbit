@@ -84,17 +84,19 @@ function GroupCard({ group, t }: { group: TrapGroup; t: TFunction }) {
         <ul className="divide-y divide-line border-t border-line">
           {group.traps.map((trap) => (
             <li key={trap.id}>
-              <Link to={`/traps/${trap.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-raise">
+              <div className="flex items-center gap-3 px-4 py-3">
                 <div className="min-w-0 flex-1">
                   <div className="font-semibold">{trap.name}</div>
                   <div className="mt-0.5 flex flex-wrap gap-1.5 text-xs text-fg-3">
-                    <span>{sideLabel(trap.side, t)}</span>
+                    <span className="rounded-full border border-line px-2 py-0.5 font-semibold">{t('traps.defendAs', 'Defend as')} {sideLabel(trap.side, t)}</span>
                     <span className="rounded-full border border-line px-1.5 py-0.5">{['','Safe','Balanced','Positional','Sharp','Aggressive'][trap.riskScore ?? 4] ?? 'Sharp'}</span>
                   </div>
-                  <p className="mt-1 text-xs text-fg-3 line-clamp-2">{trap.why}</p>
+                  <p className="mt-1 truncate text-xs text-fg-3">{trap.why}</p>
                 </div>
-                <span className="text-fg-3">›</span>
-              </Link>
+                <Link to={`/traps/${trap.id}`} className="btn btn-sm shrink-0 border-danger/50 text-danger">
+                  {t('traps.refute', 'Refute')}
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

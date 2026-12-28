@@ -30,7 +30,7 @@ function rowToCard(row: SrsRow): Card {
   }
 }
 
-function cardToRow(kind: SrsKind, refId: string, card: Card, rating: Grade, now: number, existingId?: string): Omit<SrsRow, 'updatedAt'> {
+function cardToRow(kind: SrsKind, refId: string, card: Card, rating: Grade, now: number, existingId?: string, tags?: { openingId?: string; trapId?: string }): Omit<SrsRow, 'updatedAt'> {
   return {
     id: existingId ?? srsId(kind, refId),
     kind,
@@ -43,6 +43,7 @@ function cardToRow(kind: SrsKind, refId: string, card: Card, rating: Grade, now:
     state: card.state as number,
     lastReview: now,
     lastRating: rating as number,
+    ...tags,
   }
 }
 
@@ -51,18 +52,18 @@ export async function getSrs(kind: SrsKind, refId: string): Promise<SrsRow | und
   return row && !row.deleted ? row : undefined
 }
 
-export async function gradeSrs(kind: SrsKind, refId: string, rating: SrsRating, now = Date.now()): Promise<SrsRow> {
+export async function gradeSrs(kind: SrsKind, refId: string, rating: SrsRating, now = Date.now(), tags?: { openingId?: string; trapId?: string }): Promise<SrsRow> {
   const existing = await getSrs(kind, refId)
   const card = existing ? rowToCard(existing) : createEmptyCard(new Date(now))
   const grade = RATING[rating]
   const result = f.next(card, new Date(now), grade)
-  const row = cardToRow(kind, refId, result.card, grade, now, existing?.id)
+  const row = cardToRow(kind, refId, result.card, grade, now, existing?.id, tags)
   return await put<SrsRow>('srs', row)
 }
 
 /** Record a binary result (correct/incorrect) as Good/Again. */
-export async function recordSrsResult(kind: SrsKind, refId: string, correct: boolean, now = Date.now()): Promise<SrsRow> {
-  return gradeSrs(kind, refId, correct ? 'good' : 'again', now)
+export async function recordSrsResult(kind: SrsKind, refId: string, correct: boolean, now = Date.now(), tags?: { openingId?: string; trapId?: string }): Promise<SrsRow> {
+  return gradeSrs(kind, refId, correct ? 'good' : 'again', now, tags)
 }
 
 export async function dueSrsItems(kind: SrsKind, now = Date.now(), limit = 50): Promise<SrsRow[]> {

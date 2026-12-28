@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { DrawShape } from '@lichess-org/chessground/draw'
 import { ArrowRight, Brain } from '@phosphor-icons/react'
 import { Board } from '../../board/Board'
-import { BoardLayout } from '../../board/BoardLayout'
-import { EmptyState, Panel } from '../../ui/kit'
+import { BoardShell } from '../../ui/BoardShell'
 import { answerQuality, cardCount, dueCards, grade, nextInSession, previousMove } from './repertoire'
 import type { RepertoireRow } from '../../db/db'
 import { START_FEN } from '../../chess/util'
@@ -98,8 +97,42 @@ function Trainer({ side }: { side: 'w' | 'b' }) {
   const canMove = card && pz.status === 'playing'
   // before the first card the board waits on the starting position
 
+  const strip = (
+    <div className="flex items-center gap-2 px-2 py-1">
+      <Brain size={20} weight="fill" className="shrink-0 text-[var(--q-book)]" />
+      <span className="min-w-0 flex-1 truncate text-sm font-bold">{side === 'w' ? t('openings.repertoireWhite') : t('openings.repertoireBlack')}</span>
+      {queue && <span className="tabular shrink-0 text-xs text-fg-3">{t('openings.dueCount', { count: queue.length })}</span>}
+    </div>
+  )
+  const context = (
+    <div className="px-2 py-1 text-xs text-fg-3">{card ? card.line : t('openings.allDone')}</div>
+  )
+  const actions = (
+    <div className="grid gap-2">
+      {card && !result && <p className="text-sm font-bold">{t('openings.yourMove')}</p>}
+      <div role="status">
+        {card && result === 'right' && <TrainerStatus size="md" tone="right" title={t('openings.rightRep')} />}
+        {card && (result === 'wrong' || result === 'fixed') && (
+          <TrainerStatus size="md" tone="wrong" motion={result === 'wrong' ? 'shake' : null} title={t('openings.wrongRep', { san: card.san })} sub={result === 'wrong' && t('openings.playShown')} />
+        )}
+      </div>
+      {(result === 'right' || result === 'fixed') && (
+        <button className="btn btn-primary btn-lg w-full" onClick={() => void next()}>{t('common.next')} <ArrowRight size={20} weight="bold" /></button>
+      )}
+      {queue && !card && total === 0 && (
+        <Link to="/openings" className="btn btn-primary w-full">{t('openings.openExplorer')}</Link>
+      )}
+      {queue && !card && total !== 0 && (
+        <button className="btn w-full" onClick={() => nav('/openings?tab=repertoire')}>{t('common.back')}</button>
+      )}
+    </div>
+  )
+
   return (
-    <BoardLayout
+    <BoardShell
+      title={side === 'w' ? t('openings.repertoireWhite') : t('openings.repertoireBlack')}
+      back="/openings"
+      strip={strip}
       board={
         <Board
           fen={shown ? pz.fen : START_FEN}
@@ -111,54 +144,8 @@ function Trainer({ side }: { side: 'w' | 'b' }) {
           onMove={pz.onMove}
         />
       }
-      side={
-        <Panel className="overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-line p-4">
-            <Brain size={22} weight="fill" className="text-[var(--q-book)]" />
-            <h1 className="text-lg font-extrabold">{side === 'w' ? t('openings.repertoireWhite') : t('openings.repertoireBlack')}</h1>
-            {queue && <span className="tabular ml-auto text-sm text-fg-3">{t('openings.dueCount', { count: queue.length })}</span>}
-          </div>
-          {queue && !card && total === 0 && (
-            <EmptyState icon={<Brain size={28} weight="bold" />} text={t('openings.trainerEmpty')}>
-              <Link to="/openings" className="btn btn-primary">
-                {t('openings.openExplorer')}
-              </Link>
-            </EmptyState>
-          )}
-          <div className={`min-h-[140px] p-4 ${queue && !card && total === 0 ? 'hidden' : ''}`}>
-            {queue && !card && total !== 0 && (
-              <div className="pop">
-                <p className="mb-4 text-lg font-bold">{t('openings.allDone')}</p>
-                {/* back to the tab the trainer is opened from */}
-                <button className="btn w-full" onClick={() => nav('/openings?tab=repertoire')}>
-                  {t('common.back')}
-                </button>
-              </div>
-            )}
-            {card && !result && <p className="text-lg font-bold">{t('openings.yourMove')}</p>}
-            <div role="status">
-              {card && result === 'right' && <TrainerStatus size="md" tone="right" title={t('openings.rightRep')} />}
-              {card && (result === 'wrong' || result === 'fixed') && (
-                <TrainerStatus
-                  size="md"
-                  tone="wrong"
-                  motion={result === 'wrong' ? 'shake' : null}
-                  title={t('openings.wrongRep', { san: card.san })}
-                  sub={result === 'wrong' && t('openings.playShown')}
-                />
-              )}
-            </div>
-            {card && <p className="mt-3 truncate text-sm text-fg-3">{card.line}</p>}
-          </div>
-          {(result === 'right' || result === 'fixed') && (
-            <div className="border-t border-line p-3">
-              <button className="btn btn-primary btn-lg w-full" onClick={() => void next()}>
-                {t('common.next')} <ArrowRight size={20} weight="bold" />
-              </button>
-            </div>
-          )}
-        </Panel>
-      }
+      context={context}
+      actions={actions}
     />
   )
 }

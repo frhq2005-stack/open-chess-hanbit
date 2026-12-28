@@ -104,8 +104,8 @@ export default defineConfig({
         name: 'Hanbit Chess',
         short_name: 'Hanbit',
         description: 'Entrena ajedrez gratis: bots, revisión de partidas, puzzles, aperturas y lecciones.',
-        theme_color: '#0b0910',
-        background_color: '#0b0910',
+        theme_color: '#191C33',
+        background_color: '#191C33',
         display: 'standalone',
         // the manifest text is Spanish; the app itself follows the user's language
         lang: 'es',

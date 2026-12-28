@@ -56,7 +56,7 @@ export default function TrapLesson() {
   const [trap, setTrap] = useState<Trap | null>(null)
   const [all, setAll] = useState<Trap[] | null>(null)
   const [lessonMode, setLessonMode] = useState<TrapLessonMode>('refute')
-  const [stepMode] = useState<StepMode>('learn')
+  const [stepMode, setStepMode] = useState<StepMode>('learn')
   const [stepIdx, setStepIdx] = useState(0)
   const [wrong, setWrong] = useState<string | null>(null)
   const [done, setDone] = useState(false)
@@ -119,7 +119,7 @@ export default function TrapLesson() {
       return
     }
     play('wrong')
-    if (stepMode === 'practice') void recordSrsResult('trap', `${trap?.id ?? 'trap'}:${stepIdx}:${step.uci}`, false).catch(() => {})
+    if (stepMode === 'practice') void recordSrsResult('trap', `${trap?.id ?? 'trap'}:${stepIdx}:${step.uci}`, false, Date.now(), { trapId: trap?.id }).catch(() => {})
     setWrong(stepMode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
   }, [step, userColor, done, stepIdx, steps.length, stepMode, t, trap?.id])
 
@@ -182,7 +182,7 @@ export default function TrapLesson() {
     <div className="grid grid-cols-4 gap-2">
       <button className="btn" onClick={restart}>{t('common.retry', 'Retry')}</button>
       <button className={`btn ${lessonMode === 'refute' ? 'btn-primary' : ''}`} onClick={() => setLessonMode('refute')}>{t('traps.refute', 'Refute')}</button>
-      <button className={`btn ${lessonMode === 'learn_trap' ? 'btn-primary' : ''}`} onClick={() => setLessonMode('learn_trap')}>{t('traps.learnTrap', 'Learn')}</button>
+      <button className={`btn ${stepMode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setStepMode((mode) => mode === 'practice' ? 'learn' : 'practice')}>{stepMode === 'practice' ? t('lessons.practice', 'Practice') : t('lessons.lesson', 'Learn')}</button>
       <button className="btn" onClick={() => sheetApi.open(t('traps.whyTitle', 'Why this works'), <div className="space-y-3 text-sm text-fg-2"><p className="font-semibold text-fg">{trap.name}</p><p>{trap.why}</p>{trap.refutation && <><p className="font-semibold text-fg">{t('traps.refutation', 'Refutation')}</p><p>{trap.refutation}</p></>}<p className="text-xs text-fg-3">{t('traps.yourSide', 'Your side')}: {userColor === 'w' ? t('common.white') : t('common.black')} ({lessonMode === 'refute' ? t('traps.defendingSide', 'defending side') : t('traps.settingTrap', 'setting the trap')})</p></div>)}>{t('common.notes', 'Notes')}</button>
     </div>
   )

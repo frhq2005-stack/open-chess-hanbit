@@ -28,7 +28,6 @@ const OpeningDrills = lazy(() => import('../features/openings/OpeningDrills'))
 const Lessons = lazy(() => import('../features/lessons/Lessons'))
 const Endgames = lazy(() => import('../features/endgames/Endgames'))
 const EndgamePlayer = lazy(() => import('../features/endgames/EndgamePlayer'))
-const Traps = lazy(() => import('../features/traps/Traps'))
 const TrapLesson = lazy(() => import('../features/traps/TrapLesson'))
 const Curriculum = lazy(() => import('../features/curriculum/Curriculum'))
 const MiddlegamePuzzle = lazy(() => import('../features/curriculum/MiddlegamePuzzle'))
@@ -86,9 +85,9 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'curriculum', element: page(Curriculum), title: 'curriculum.title', skeleton: 'hub', nav: { label: 'curriculum.title', icon: 'curriculum', group: 'learn' } },
   { path: 'study', element: () => createElement(Navigate, { to: '/lessons', replace: true }), skeleton: 'hub' },
   { path: 'lessons', element: page(Lessons), title: 'nav.study', skeleton: 'hub', nav: { label: 'nav.study', icon: 'learn', group: 'learn', mobile: 'bar' } },
-  { path: 'openings', element: page(Openings), title: 'nav.openings', skeleton: 'board', nav: { label: 'nav.openings', icon: 'openings', group: 'learn' } },
+  { path: 'openings', element: page(Openings), title: 'nav.openings', skeleton: 'hub', nav: { label: 'nav.openings', icon: 'openings', group: 'learn' } },
   { path: 'endgames', element: page(Endgames), title: 'endgames.title', skeleton: 'hub', nav: { label: 'endgames.title', icon: 'trophy', group: 'learn' } },
-  { path: 'traps', element: page(Traps), title: 'traps.title', skeleton: 'hub' },
+  { path: 'traps', element: () => createElement(Navigate, { to: '/openings?tab=traps', replace: true }), title: 'traps.title', skeleton: 'hub' },
   { path: 'traps/:trapId', element: page(TrapLesson), title: 'traps.title', section: '/traps', skeleton: 'board' },
   { path: 'analysis', element: page(Analysis), title: 'nav.analysis', skeleton: 'board', nav: { label: 'nav.analysis', icon: 'analysis', group: 'play' } },
   { path: 'games', element: page(Games), title: 'nav.games', skeleton: 'hub', nav: { label: 'nav.games', icon: 'games', group: 'progress', mobile: 'bar' } },
