@@ -100,6 +100,7 @@ export default function PuzzlesHub() {
             { to: '/puzzles/rated', label: t('puzzles.rated', 'Rated') },
             { to: '/puzzles/daily', label: t('puzzles.daily', 'Daily') },
             { to: '/puzzles/mistakes', label: t('puzzles.mistakes', 'Mistakes') },
+            { to: '/puzzles/review', label: t('puzzles.review', 'Review') },
           ]}
         />
         <ModeRow

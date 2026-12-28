@@ -46,7 +46,7 @@ export default function Training() {
           <Panel className="p-4">
             <SectionTitle>{t('training.reviewDue', 'Due for review')}</SectionTitle>
             <div className="mt-2 flex flex-wrap gap-2 text-sm text-fg-2">
-              {puzzleSrs && puzzleSrs.due > 0 && <Link to="/puzzles" className="btn btn-sm">{t('training.puzzlesDue', 'Puzzles')}: {puzzleSrs.due}</Link>}
+               {puzzleSrs && puzzleSrs.due > 0 && <Link to="/puzzles/review" className="btn btn-sm">{t('training.puzzlesDue', 'Puzzles')}: {puzzleSrs.due}</Link>}
               {lessonSrs && lessonSrs.due > 0 && <Link to="/lessons" className="btn btn-sm">{t('training.lessonsDue', 'Lessons')}: {lessonSrs.due}</Link>}
               {endgameSrs && endgameSrs.due > 0 && <Link to="/endgames" className="btn btn-sm">{t('training.endgamesDue', 'Endgames')}: {endgameSrs.due}</Link>}
               {trapSrs && trapSrs.due > 0 && <Link to="/traps" className="btn btn-sm">{t('training.trapsDue', 'Traps')}: {trapSrs.due}</Link>}

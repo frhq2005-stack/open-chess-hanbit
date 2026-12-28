@@ -19,6 +19,7 @@ const CloneManager = lazy(() => import('../features/clone/CloneManager'))
 const PuzzleRated = lazy(() => import('../features/puzzles/PuzzleRated'))
 const PuzzleRush = lazy(() => import('../features/puzzles/PuzzleRush'))
 const PuzzleMistakes = lazy(() => import('../features/puzzles/PuzzleMistakes'))
+const PuzzleReview = lazy(() => import('../features/puzzles/PuzzleReview'))
 const Openings = lazy(() => import('../features/openings/Openings'))
 const OpeningTrainer = lazy(() => import('../features/openings/OpeningTrainer'))
 const OpeningLesson = lazy(() => import('../features/openings/OpeningLesson'))
@@ -118,6 +119,7 @@ export const APP_ROUTES: AppRoute[] = [
     skeleton: 'board',
   },
   { path: 'puzzles/mistakes', element: page(PuzzleMistakes), title: 'puzzles.mistakes', section: '/puzzles', skeleton: 'board' },
+  { path: 'puzzles/review', element: page(PuzzleReview), title: 'puzzles.review', section: '/puzzles', skeleton: 'board' },
   { path: 'openings/trainer/:color', element: page(OpeningTrainer), title: 'openings.trainer', section: '/openings', skeleton: 'board' },
   { path: 'openings/lesson/:packId', element: page(OpeningLesson), title: 'openingLib.tab', section: '/openings', skeleton: 'board' },
   { path: 'middlegame/:puzzleId', element: page(MiddlegamePuzzle), title: 'curriculum.kind.middlegame', section: '/curriculum', skeleton: 'board' },

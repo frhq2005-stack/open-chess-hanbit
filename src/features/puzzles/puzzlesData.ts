@@ -1,7 +1,7 @@
 import { Chess } from 'chess.js'
 import type { TFunction } from 'i18next'
 import { db, kvGet, kvSet, put, type PuzzleAttemptRow } from '../../db/db'
-import { recordSrsResult } from '../../srs/scheduler'
+import { dueSrsItems, recordSrsResult } from '../../srs/scheduler'
 import { playUci, uid } from '../../chess/util'
 import { DEFAULT_GLICKO, updateGlicko, type Glicko } from './glicko'
 
@@ -201,6 +201,27 @@ export async function runPuzzle(target: number, run: Set<string>): Promise<Puzzl
 /** Rush ladder: puzzles get harder as the score grows. */
 export async function rushPuzzle(n: number, run: Set<string>): Promise<Puzzle | null> {
   return runPuzzle(600 + n * 70, run)
+}
+
+/** Puzzles due for spaced-repetition review. */
+export async function dueReviewPuzzles(limit = 30): Promise<Puzzle[]> {
+  const due = await dueSrsItems('puzzle', Date.now(), limit)
+  const ids = due.map((r) => r.refId)
+  if (ids.length === 0) return []
+  const idx = await loadIndex()
+  if (!idx) return []
+  const wanted = new Set(ids)
+  const found = new Map<string, Puzzle>()
+  // scan buckets from low to high until all found (bounded)
+  const buckets = Object.keys(idx.buckets).map(Number).sort((a, b) => a - b)
+  for (const b of buckets) {
+    if (found.size >= wanted.size) break
+    const list = await loadBucket(b).catch(() => [] as Puzzle[])
+    for (const p of list) {
+      if (wanted.has(p.id)) found.set(p.id, p)
+    }
+  }
+  return ids.map((id) => found.get(id)).filter((p): p is Puzzle => !!p)
 }
 
 /** Whether this puzzle was already tried in a mode, e.g. today's daily puzzle on a second visit. */
