@@ -71,7 +71,6 @@ function BoardView({
 }: BoardProps) {
   const { t } = useTranslation()
   const el = useRef<HTMLDivElement>(null)
-  const drawLayer = useRef<HTMLDivElement>(null)
   const api = useRef<Api | null>(null)
   const onMoveRef = useRef(onMove)
   onMoveRef.current = onMove
@@ -211,51 +210,39 @@ function BoardView({
   }, [fen, myTurn, queueOn, queue.length])
 
   // draw mode: drag to draw arrows, tap to highlight squares
-  useEffect(() => {
-    const root = drawLayer.current
-    if (!root || !drawColor) return
-    let from: Key | null = null
-    let drawing = false
-    const keyAt = (clientX: number, clientY: number) => api.current?.getKeyAtDomPos([clientX, clientY]) ?? null
-    const down = (e: PointerEvent) => {
-      if (e.button !== 0) return
-      const k = keyAt(e.clientX, e.clientY)
-      if (!k) return
-      from = k
-      drawing = true
-      e.preventDefault()
-      e.stopPropagation()
-      try { (e.target as HTMLElement).setPointerCapture?.(e.pointerId) } catch {}
+  const drawDrag = useRef<{ from: Key | null; drawing: boolean }>({ from: null, drawing: false })
+  const keyAt = (clientX: number, clientY: number) => api.current?.getKeyAtDomPos([clientX, clientY]) ?? null
+  const onDrawDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!drawColor || e.button !== 0) return
+    const k = keyAt(e.clientX, e.clientY)
+    if (!k) return
+    drawDrag.current = { from: k, drawing: true }
+    e.preventDefault()
+    e.stopPropagation()
+    try { (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId) } catch {}
+  }
+  const onDrawUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const { from, drawing } = drawDrag.current
+    if (!drawColor || !drawing || e.button !== 0 || !from) return
+    const to = keyAt(e.clientX, e.clientY) ?? from
+    const brush = drawColor
+    if (from === to) {
+      setUserShapes((cur) => {
+        const exists = cur.findIndex((s) => !s.dest && s.orig === to && s.brush === brush)
+        if (exists >= 0) return cur.filter((_, i) => i !== exists)
+        return [...cur, { orig: to, brush }]
+      })
+    } else {
+      setUserShapes((cur) => {
+        const exists = cur.findIndex((s) => s.orig === from && s.dest === to && s.brush === brush)
+        if (exists >= 0) return cur.filter((_, i) => i !== exists)
+        return [...cur, { orig: from as Key, dest: to, brush }]
+      })
     }
-    const up = (e: PointerEvent) => {
-      if (!drawing || e.button !== 0 || !from) return
-      const to = keyAt(e.clientX, e.clientY) ?? from
-      const brush = drawColor
-      if (from === to) {
-        setUserShapes((cur) => {
-          const exists = cur.findIndex((s) => !s.dest && s.orig === to && s.brush === brush)
-          if (exists >= 0) return cur.filter((_, i) => i !== exists)
-          return [...cur, { orig: to, brush }]
-        })
-      } else {
-        setUserShapes((cur) => {
-          const exists = cur.findIndex((s) => s.orig === from && s.dest === to && s.brush === brush)
-          if (exists >= 0) return cur.filter((_, i) => i !== exists)
-          return [...cur, { orig: from as Key, dest: to, brush }]
-        })
-      }
-      from = null
-      drawing = false
-      e.preventDefault()
-      e.stopPropagation()
-    }
-    root.addEventListener('pointerdown', down, { capture: true })
-    window.addEventListener('pointerup', up, { capture: true })
-    return () => {
-      root.removeEventListener('pointerdown', down, { capture: true } as any)
-      window.removeEventListener('pointerup', up, { capture: true } as any)
-    }
-  }, [drawColor])
+    drawDrag.current = { from: null, drawing: false }
+    e.preventDefault()
+    e.stopPropagation()
+  }
 
   // a right-click, tapping an empty or enemy square with nothing selected, or Escape cancels the queue
   useEffect(() => {
@@ -306,7 +293,7 @@ function BoardView({
             })}
           </svg>
         )}
-        {drawColor && <div ref={drawLayer} className="absolute inset-0 z-30 touch-none cursor-crosshair" aria-hidden />}
+        {drawColor && <div className="absolute inset-0 z-30 touch-none cursor-crosshair" aria-hidden onPointerDown={onDrawDown} onPointerUp={onDrawUp} onPointerMove={(e)=>{ if(drawDrag.current.drawing) e.preventDefault() }} onPointerCancel={()=>{ drawDrag.current = {from:null,drawing:false} }} />}
         {badge && badgePos && <QualityBadge quality={badge.quality} style={badgePos} />}
         {outcome && kings && <OutcomeMarks kings={kings} outcome={outcome} orientation={side} />}
         {promo && (
