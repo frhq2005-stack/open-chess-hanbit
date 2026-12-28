@@ -68,7 +68,15 @@ export default function Goals() {
                   )
                 })}
               </Panel>
-              <p className="mt-2 text-sm text-fg-3">{t('goals.streakHelp')}</p>
+              <p className="mt-2 text-sm text-fg-3">
+                {t('goals.streakHelp')} {progress.longestStreak > 0 ? t('goals.bestStreak', { count: progress.longestStreak, defaultValue: `Best streak: ${progress.longestStreak} days.` }) : ''}
+              </p>
+              <p className="mt-1 text-sm text-fg-3">{t('goals.humaneStreak', 'Missed a day? No stress — your longest streak stays with you.')}</p>
+              {progress.today.met === total && (
+                <div className="mt-3 rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-sm font-semibold text-fg">
+                  {t('goals.allDone', 'All goals done today. Solid work — that is real progress.')}
+                </div>
+              )}
             </section>
 
             <section>
@@ -93,7 +101,16 @@ export default function Goals() {
             </section>
 
             <section>
-              <SectionTitle className="mb-2">{t('goals.badges')}</SectionTitle>
+              <SectionTitle className="mb-2">{t('goals.story', 'Your story')}</SectionTitle>
+              <Panel className="grid gap-3 p-4 sm:grid-cols-3">
+                <div><div className="text-xs font-semibold uppercase tracking-wide text-fg-3">{t('goals.xp', 'XP (proof)')}</div><div className="mt-1 text-2xl font-extrabold tabular-nums">{progress.badges.filter(b=>b.earned).length * 100 + progress.streak * 10}</div><div className="text-xs text-fg-3">{t('goals.xpHint', 'Earned from medals and streak days.')}</div></div>
+                <div><div className="text-xs font-semibold uppercase tracking-wide text-fg-3">{t('goals.medalsEarned', 'Medals earned')}</div><div className="mt-1 text-2xl font-extrabold tabular-nums">{progress.badges.filter(b=>b.earned).length} / {progress.badges.length}</div><div className="text-xs text-fg-3">{t('goals.medalsHint', 'Real milestones from your history.')}</div></div>
+                <div><div className="text-xs font-semibold uppercase tracking-wide text-fg-3">{t('goals.bestStreakLabel', 'Best streak')}</div><div className="mt-1 text-2xl font-extrabold tabular-nums">{progress.longestStreak}</div><div className="text-xs text-fg-3">{t('goals.bestStreakHint', 'Your record stays even if you miss a day.')}</div></div>
+              </Panel>
+            </section>
+
+            <section>
+              <SectionTitle className="mb-2">{t('goals.badges', 'Medals')}</SectionTitle>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {progress.badges.map((b) => (
                   <li key={b.id}>
