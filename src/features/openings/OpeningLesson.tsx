@@ -1,165 +1,200 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
 import { BoardLayout } from '../../board/BoardLayout'
 import { PageHeader, Panel } from '../../ui/kit'
-import { loadCatalog, loadPack, localized, type OpeningPack, type PackEntry, type TreeNode } from './packCatalog'
+import { loadCatalog, loadPack, localized, type OpeningPack, type PackEntry, type TreeNode, type LocalizedText } from './packCatalog'
 import { useSettings } from '../../settings'
+
 import { play, playMoveSound } from '../../chess/sounds'
+import { uciArrow } from '../../board/shapes'
 
-type Mode = 'learn' | 'practice' | 'explore'
+type Mode = 'learn' | 'practice'
 
-export interface CourseTree {
+interface Step {
   san: string
   uci: string
-  fen: string
-  children: CourseTree[]
+  fenAfter: string
+  fenBefore: string
+  color: 'w' | 'b'
   comment?: string
 }
 
-export function buildTree(startFen: string, sans: string[], comment?: string): CourseTree {
-  const game = new Chess(startFen)
-  const root: CourseTree = { san: '', uci: '', fen: game.fen(), children: [] }
-  let cursor = root.children
-  sans.forEach((san, i) => {
-    const move = game.move(san)
-    const node: CourseTree = {
-      san: move.san,
-      uci: move.from + move.to + (move.promotion ?? ''),
-      fen: game.fen(),
-      children: [],
-    }
-    if (i === sans.length - 1 && comment) node.comment = comment
-    cursor.push(node)
-    cursor = node.children
-  })
-  return root
-}
-
-function countMoves(nodes: CourseTree[]): number {
-  return nodes.reduce((n, node) => n + 1 + countMoves(node.children), 0)
-}
-
-function flattenLine(nodes: TreeNode[]): { san: string; comment?: string }[] {
+function flattenLine(nodes: TreeNode[], lang: string): { san: string; comment?: string }[] {
   const out: { san: string; comment?: string }[] = []
   let cur: TreeNode | undefined = nodes[0]
   while (cur) {
-    out.push({ san: cur.san, comment: cur.comment ? String(cur.comment.en ?? cur.comment.es ?? '') : undefined })
+    const raw = cur.comment as LocalizedText | undefined
+    const comment = raw ? ((raw as Record<string, string | undefined>)[lang] || raw.en || undefined) : undefined
+    out.push({ san: cur.san, comment })
     cur = cur.children?.[0]
   }
   return out
 }
 
-export { countMoves as n, buildTree as r }
+function buildSteps(startFen: string, moves: { san: string; comment?: string }[]): Step[] {
+  const game = new Chess(startFen === 'start' || !startFen ? undefined : startFen)
+  const steps: Step[] = []
+  for (const mv of moves) {
+    const fenBefore = game.fen()
+    const color = game.turn()
+    const m = game.move(mv.san)
+    if (!m) break
+    steps.push({
+      san: m.san,
+      uci: m.from + m.to + (m.promotion ?? ''),
+      fenAfter: game.fen(),
+      fenBefore,
+      color,
+      comment: mv.comment,
+    })
+  }
+  return steps
+}
+
+function sameMove(uci: string, step: Step) {
+  return uci === step.uci || uci.slice(0, 4) === step.uci.slice(0, 4)
+}
+
+function MascotBubble({ text, label }: { text: string; label: string }) {
+  return (
+    <div className="flex items-start gap-3 rounded-xl bg-raise p-3">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-lg" aria-hidden>♞</div>
+      <div className="min-w-0">
+        <div className="text-[11px] font-bold uppercase tracking-wide text-fg-3">{label}</div>
+        <p className="mt-0.5 text-sm leading-relaxed text-fg">{text}</p>
+      </div>
+    </div>
+  )
+}
 
 export function CourseSession({
   entry,
   pack,
-  tree: _tree,
-  side,
   mode: initialMode,
   back = '/openings?tab=library',
 }: {
   entry: Pick<PackEntry, 'id' | 'name' | 'eco' | 'color' | 'family'>
   pack: Pick<OpeningPack, 'summary' | 'chapters'> & Partial<Pick<OpeningPack, 'traps'>>
-  tree: CourseTree
-  side?: 'w' | 'b'
-  onSide?: (s: 'w' | 'b') => void
   mode?: Mode
-  onMode?: (m: Mode) => void
-  fromPath?: string[]
-  scope?: string | null
   back?: string
 }) {
   const { t } = useTranslation()
   const lang = useSettings((s) => s.lang)
   const [mode, setMode] = useState<Mode>(initialMode ?? 'learn')
   const [chapterIdx, setChapterIdx] = useState(0)
-  const [ply, setPly] = useState(0)
-  const [exploreFen, setExploreFen] = useState<string | null>(null)
-  const [exploreLast, setExploreLast] = useState<[string, string] | null>(null)
-  const [note, setNote] = useState<string | null>(null)
+  const [stepIdx, setStepIdx] = useState(0)
+  const [wrong, setWrong] = useState<string | null>(null)
+  const [done, setDone] = useState(false)
+  const timer = useRef<number | null>(null)
 
   const chapters = pack.chapters ?? []
   const chapter = chapters[chapterIdx]
-  const line = useMemo(() => flattenLine(chapter?.tree ?? []), [chapter])
-  const shown = line.slice(0, ply)
-  const view = useMemo(() => {
-    const game = new Chess()
-    for (const node of shown) {
-      try { game.move(node.san) } catch { break }
-    }
-    const hist = game.history({ verbose: true })
-    const last = hist[hist.length - 1]
-    return { fen: game.fen(), lastMove: last ? [last.from, last.to] as [string, string] : null, turn: game.turn() }
-  }, [shown])
+  const line = useMemo(() => flattenLine(chapter?.tree ?? [], lang), [chapter, lang])
+  const steps = useMemo(() => buildSteps('start', line), [line])
 
-  useEffect(() => { setPly(0); setExploreFen(null); setExploreLast(null); setNote(null) }, [chapterIdx, mode])
+  const practiceSide = entry.color ?? 'w'
+  const step = steps[stepIdx]
+  const prevStep = steps[stepIdx - 1]
 
-  const atEnd = ply >= line.length
-  const atStart = ply <= 0
-  const comment = line[ply - 1]?.comment
-  const expected = line[ply]?.san
+  const clearTimer = () => { if (timer.current) { window.clearTimeout(timer.current); timer.current = null } }
 
-  const fen = exploreFen ?? view.fen
-  const lastMove = exploreFen ? exploreLast : view.lastMove
-  const orientation = side ?? entry.color ?? 'w'
+  useEffect(() => () => clearTimer(), [])
+  useEffect(() => { setStepIdx(0); setWrong(null); setDone(false); clearTimer() }, [chapterIdx, mode])
 
-  function resetExplore() {
-    setExploreFen(null)
-    setExploreLast(null)
-    setNote(null)
-  }
+  // auto-play opponent moves at the start / after user's correct move
+  useEffect(() => {
+    clearTimer()
+    if (done || !step) return
+    const isOpponentTurn = step.color !== practiceSide
+    if (!isOpponentTurn) return
+    // in learn mode, show opponent move after a short pause; in practice, also auto-play
+    const delay = mode === 'learn' ? 650 : 450
+    timer.current = window.setTimeout(() => {
+      const g = new Chess(step.fenBefore)
+      const m = g.move(step.san)
+      if (m) playMoveSound(m)
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct') }
+      else setStepIdx((i) => i + 1)
+    }, delay)
+    return clearTimer
+  }, [stepIdx, mode, done, steps, step, practiceSide])
 
-  function onMove(from: string, to: string, promotion?: string) {
-    // in learn mode, accept the expected move to advance; otherwise go into explore
-    const baseFen = exploreFen ?? view.fen
-    const g = new Chess(baseFen)
+  const fen = step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen())
+  const lastMove = prevStep ? [prevStep.uci.slice(0, 2), prevStep.uci.slice(2, 4)] as [string, string] : null
+
+  const isUserTurn = !!step && step.color === practiceSide && !done
+  const showArrow = mode === 'learn' && !!step && !done
+
+  const shapes = useMemo(() => {
+    if (!showArrow || !step) return []
+    return [uciArrow(step.uci, 'green')]
+  }, [showArrow, step])
+
+  const onMove = useCallback((from: string, to: string, promotion?: string) => {
+    if (!step || !isUserTurn) return
+    const uci = from + to + (promotion ?? '')
+    const g = new Chess(step.fenBefore)
     let m
     try { m = g.move({ from, to, promotion }) } catch { return }
     if (!m) return
-    playMoveSound(m)
 
-    if (!exploreFen && mode !== 'explore' && expected) {
-      // accept the expected move by SAN
-      if (m.san === expected) {
-        setPly((p) => p + 1)
-        setNote(null)
-        if (ply + 1 >= line.length) play('correct')
-        return
-      }
-      // wrong move in practice mode: show it but mark as exploration/wrong
-      if (mode === 'practice') {
-        setExploreFen(g.fen())
-        setExploreLast([from, to])
-        setNote(t('lessons.wrongMove', 'Not the expected move. Try again or explore.'))
-        play('wrong')
-        return
-      }
+    if (sameMove(uci, step)) {
+      playMoveSound(m)
+      setWrong(null)
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct') }
+      else setStepIdx((i) => i + 1)
+      return
     }
 
-    // explore mode / free move
-    setExploreFen(g.fen())
-    setExploreLast([from, to])
-    setNote(mode === 'explore' ? null : t('openings.exploring', 'Exploring — reset to return to the line.'))
-  }
+    // allow insignificant transposition? keep strict but friendly
+    play('wrong')
+    setWrong(mode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
+  }, [step, isUserTurn, stepIdx, steps.length, mode, t])
+
+  const restart = () => { clearTimer(); setStepIdx(0); setWrong(null); setDone(false) }
+
+  const prompt = done
+    ? t('lessons.completed', 'Lesson complete!')
+    : !step
+      ? (steps.length === 0 ? t('common.noResults', 'No moves in this lesson.') : t('common.loading', 'Loading...'))
+      : isUserTurn
+        ? (mode === 'learn'
+            ? (step.comment || t('openings.playMovePrompt', 'Play the move shown.'))
+            : t('openings.findMove', 'Find the best move.'))
+        : (mode === 'learn'
+            ? (step.comment || t('openings.opponentMove', 'Opponent plays...'))
+            : t('openings.opponentMove', 'Opponent plays...'))
 
   return (
     <div className="mx-auto max-w-6xl pb-8">
       <PageHeader title={entry.name} back={back} />
       <BoardLayout
-        board={<Board fen={fen} orientation={orientation} lastMove={lastMove} movable="both" onMove={onMove} />}
+        board={
+          <Board
+            fen={fen}
+            orientation={practiceSide}
+            lastMove={lastMove}
+            movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'}
+            onMove={onMove}
+            shapes={shapes}
+          />
+        }
         side={
           <div className="grid gap-3 p-4">
             <Panel className="p-4">
-              <div className="text-sm font-bold">{entry.name} <span className="text-fg-3">{entry.eco}</span></div>
-              <p className="mt-1 text-sm text-fg-2">{localized(pack.summary, lang)}</p>
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="text-sm font-bold">{entry.name} <span className="text-fg-3">{entry.eco}</span></div>
+                  <p className="mt-1 text-xs text-fg-3">{localized(pack.summary, lang)}</p>
+                </div>
+              </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
-                <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => { setMode('practice'); setPly(0); resetExplore() }}>{t('lessons.practice', 'Practice')}</button>
-                <button className={`btn ${mode === 'explore' ? 'btn-primary' : ''}`} onClick={() => { setMode('explore'); resetExplore() }}>{t('analysis.explore', 'Explore')}</button>
+                <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
+                <button className="btn" onClick={restart}>{t('common.reset', 'Restart')}</button>
               </div>
             </Panel>
 
@@ -167,38 +202,36 @@ export function CourseSession({
               {chapters.length > 1 && (
                 <div className="mb-3 flex flex-wrap gap-1.5">
                   {chapters.map((c, i) => (
-                    <button key={c.id} className={`btn btn-sm ${i === chapterIdx ? 'btn-primary' : ''}`} onClick={() => { setChapterIdx(i); setPly(0) }}>{c.title}</button>
+                    <button key={c.id} className={`btn btn-sm ${i === chapterIdx ? 'btn-primary' : ''}`} onClick={() => setChapterIdx(i)}>{c.title}</button>
                   ))}
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-2">
-                <button className="btn" onClick={() => { resetExplore(); setPly((p) => Math.max(0, p - 1)) }} disabled={atStart && !exploreFen}>{t('review.prev')}</button>
-                <button className="btn btn-primary" onClick={() => { resetExplore(); setPly((p) => Math.min(line.length, p + 1)) }} disabled={atEnd}>{t('review.next')}</button>
-                <button className="btn" onClick={() => { resetExplore(); setPly(0) }}>{t('review.start')}</button>
-                {exploreFen && <button className="btn" onClick={resetExplore}>{t('common.reset', 'Reset')}</button>}
+              <MascotBubble text={prompt} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
+
+              {wrong && <p className="mt-3 text-sm font-semibold text-bad">{wrong}</p>}
+
+              <div className="mt-3 flex items-center justify-between gap-2 text-xs text-fg-3">
+                <span>{t('lessons.progress', 'Progress')}: {Math.min(stepIdx, steps.length)} / {steps.length}</span>
+                <span>{practiceSide === 'w' ? t('common.white') : t('common.black')}</span>
+              </div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-raise-2">
+                <div className="h-full rounded-full bg-accent-mark transition-all" style={{ width: `${steps.length ? (Math.min(stepIdx, steps.length) / steps.length) * 100 : 0}%` }} />
               </div>
 
-              {mode === 'practice' && expected && !exploreFen && (
-                <p className="mt-3 text-sm text-fg-2">{t('openings.yourMove', 'Play the next move on the board.')} <span className="font-semibold text-fg">({orientation === 'w' ? t('common.white') : t('common.black')})</span></p>
+              {done && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button className="btn btn-primary" onClick={restart}>{t('common.again', 'Again')}</button>
+                  {chapterIdx < chapters.length - 1 && (
+                    <button className="btn" onClick={() => { setChapterIdx((i) => i + 1) }}>{t('review.next', 'Next')}</button>
+                  )}
+                </div>
               )}
-
-              <div className="mt-3 flex flex-wrap gap-x-1 gap-y-0.5 font-mono text-xs text-fg-2">
-                {line.map((n, i) => {
-                  const moveNo = Math.floor(i / 2) + 1
-                  const isWhite = i % 2 === 0
-                  const active = i === ply - 1
-                  return (
-                    <span key={i} className={active ? 'rounded bg-accent-soft px-1 font-bold text-accent-mark' : ''}>
-                      {isWhite ? `${moveNo}. ` : ''}{n.san}
-                    </span>
-                  )
-                })}
-              </div>
-
-              {note && <p className="mt-3 text-sm text-warn">{note}</p>}
-              {comment && <p className="mt-3 text-sm text-fg-2">{comment}</p>}
             </Panel>
+
+            <div className="text-xs text-fg-3">
+              {mode === 'learn' ? t('openings.learnHint', 'Follow the arrows and play the moves for your side.') : t('openings.practiceHint', 'Play the correct moves. Opponent replies automatically.')}
+            </div>
           </div>
         }
       />
@@ -232,9 +265,5 @@ export default function OpeningLesson() {
   if (!entry || !pack) return <div className="p-4 text-sm text-fg-2">{t('common.loading', 'Loading...')}</div>
 
   const mode = sp.get('mode') === 'practice' ? 'practice' : 'learn'
-  const root: CourseTree = { san: '', uci: '', fen: '', children: [] }
-  for (const ch of pack.chapters) {
-    if (ch.tree?.length) root.children.push(...(ch.tree as unknown as CourseTree[]))
-  }
-  return <CourseSession entry={entry} pack={pack} tree={root} side={entry.color} mode={mode} back="/openings?tab=library" />
+  return <CourseSession entry={entry} pack={pack} mode={mode} back="/openings?tab=library" />
 }

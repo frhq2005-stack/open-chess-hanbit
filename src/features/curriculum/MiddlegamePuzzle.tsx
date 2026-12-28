@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
 import { BoardLayout } from '../../board/BoardLayout'
 import { PageHeader, Panel } from '../../ui/kit'
+import { play, playMoveSound } from '../../chess/sounds'
+import { uciArrow } from '../../board/shapes'
 
 type Puzzle = { id: string; fen: string; moves: string; rating: number; themes: string[]; opening: string }
 
@@ -17,51 +19,112 @@ async function loadAll(): Promise<Puzzle[]> {
   return [...flat(a as Record<string, Puzzle[]>), ...flat(b as Record<string, Puzzle[]>)]
 }
 
+function uciToMove(uci: string) { return { from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] } }
+
+function MascotBubble({ text, label }: { text: string; label: string }) {
+  return (
+    <div className="flex items-start gap-3 rounded-xl bg-raise p-3">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-lg" aria-hidden>♞</div>
+      <div className="min-w-0">
+        <div className="text-[11px] font-bold uppercase tracking-wide text-fg-3">{label}</div>
+        <p className="mt-0.5 text-sm leading-relaxed text-fg">{text}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function MiddlegamePuzzle() {
   const { puzzleId } = useParams<{ puzzleId: string }>()
   const { t } = useTranslation()
   const [puzzles, setPuzzles] = useState<Puzzle[] | null>(null)
-  const [ply, setPly] = useState(0)
+  const [step, setStep] = useState(0)
+  const [wrong, setWrong] = useState(false)
+  const [done, setDone] = useState(false)
+  const [showHint, setShowHint] = useState(false)
+  const timer = useRef<number | null>(null)
 
   useEffect(() => { loadAll().then(setPuzzles) }, [])
   const puzzle = puzzles?.find((p) => p.id === puzzleId) ?? null
+  const solution = useMemo(() => (puzzle?.moves.split(' ').filter(Boolean).slice(1) ?? []), [puzzle])
 
-  const line = useMemo(() => (puzzle?.moves.split(' ').filter(Boolean) ?? []), [puzzle])
-  // first move is the opponent's setup move in puzzle format; apply it, then solution starts
   const startFen = useMemo(() => {
     if (!puzzle) return null
     const game = new Chess(puzzle.fen)
-    const first = line[0]
-    if (first) {
-      try { game.move({ from: first.slice(0, 2), to: first.slice(2, 4), promotion: first[4] }) } catch { /* ignore */ }
-    }
+    const first = puzzle.moves.split(' ').filter(Boolean)[0]
+    if (first) { try { game.move(uciToMove(first)) } catch { /* ignore */ } }
     return game.fen()
-  }, [puzzle, line])
+  }, [puzzle])
 
-  const solution = line.slice(1)
+  const clearTimer = () => { if (timer.current) { window.clearTimeout(timer.current); timer.current = null } }
+  useEffect(() => () => clearTimer(), [])
+  useEffect(() => { setStep(0); setWrong(false); setDone(false); setShowHint(false); clearTimer() }, [puzzleId])
+
+  // after user's correct move, auto-play opponent reply if there is one
+  useEffect(() => {
+    clearTimer()
+    if (done || !startFen) return
+    // opponent replies are at odd indices in solution (0-based: user, opp, user, opp...)
+    if (step % 2 !== 1) return
+    const uci = solution[step]
+    if (!uci) { setDone(true); return }
+    timer.current = window.setTimeout(() => {
+      setStep((s) => s + 1)
+    }, 450)
+    return clearTimer
+  }, [step, done, startFen, solution])
+
   const view = useMemo(() => {
     const fen = startFen ?? puzzle?.fen
-    if (!fen) return { fen: 'start', lastMove: null as [string, string] | null }
+    if (!fen) return { fen: 'start', lastMove: null as [string, string] | null, turn: 'w' as const }
     const game = new Chess(fen)
-    const shown = solution.slice(0, ply)
+    const shown = solution.slice(0, step)
+    let last: [string, string] | null = null
     for (const m of shown) {
-      try { game.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }) } catch { break }
+      try { const mv = game.move(uciToMove(m)); if (mv) last = [mv.from, mv.to] } catch { break }
     }
-    const hist = game.history({ verbose: true })
-    const last = hist[hist.length - 1]
-    return { fen: game.fen(), lastMove: last ? [last.from, last.to] as [string, string] : null }
-  }, [startFen, puzzle, solution, ply])
+    return { fen: game.fen(), lastMove: last, turn: game.turn() }
+  }, [startFen, puzzle, solution, step])
+
+  const onMove = useCallback((from: string, to: string, promotion?: string) => {
+    if (!startFen || done) return
+    if (step % 2 !== 0) return // not user's turn
+    const expected = solution[step]
+    if (!expected) return
+    const uci = from + to + (promotion ?? '')
+    if (uci === expected || uci.slice(0, 4) === expected.slice(0, 4)) {
+      const g = new Chess(view.fen)
+      try { const m = g.move({ from, to, promotion }); if (m) playMoveSound(m) } catch { return }
+      setWrong(false)
+      setShowHint(false)
+      const next = step + 1
+      if (next >= solution.length) { setStep(next); setDone(true); play('correct') }
+      else setStep(next)
+      return
+    }
+    play('wrong')
+    setWrong(true)
+  }, [startFen, done, step, solution, view.fen])
 
   if (!puzzles) return <div className="p-4 text-sm text-fg-2">{t('common.loading', 'Loading...')}</div>
   if (!puzzle) return <div className="p-4 text-sm text-fg-2">{t('puzzles.notFound', 'Puzzle not found')}</div>
 
-  const atEnd = ply >= solution.length
+  const userTurn = !done && step % 2 === 0
+  const hintUci = userTurn ? solution[step] : null
+  const shapes = showHint && hintUci ? [uciArrow(hintUci, 'green')] : []
+
+  const prompt = done
+    ? t('puzzles.solved', 'Solved!')
+    : wrong
+      ? t('lessons.tryAgain', 'Try again.')
+      : userTurn
+        ? t('puzzles.findBestMove', 'Find the best move.')
+        : t('openings.opponentMove', 'Opponent plays...')
 
   return (
     <div className="mx-auto max-w-5xl pb-8">
       <PageHeader title={`${puzzle.opening} · ${puzzle.rating}`} back="/curriculum" />
       <BoardLayout
-        board={<Board fen={view.fen} orientation={view.fen.split(' ')[1] === 'w' ? 'w' : 'b'} lastMove={view.lastMove} />}
+        board={<Board fen={view.fen} orientation={view.turn === 'w' ? 'w' : 'b'} lastMove={view.lastMove} movable={userTurn ? (view.turn === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} shapes={shapes} />}
         side={
           <div className="grid gap-3 p-4">
             <Panel className="p-4">
@@ -69,11 +132,11 @@ export default function MiddlegamePuzzle() {
               <div className="mt-1 text-xs text-fg-3">{puzzle.rating} · {puzzle.themes.slice(0, 3).join(', ')}</div>
             </Panel>
             <Panel className="p-4">
-              <div className="flex flex-wrap gap-2">
-                <button className="btn" onClick={() => setPly(0)}>{t('review.start')}</button>
-                <button className="btn btn-primary" onClick={() => setPly((p) => Math.min(solution.length, p + 1))} disabled={atEnd}>{t('review.next')}</button>
+              <MascotBubble text={prompt} label={t('curriculum.kind.middlegame', 'Puzzle')} />
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button className="btn" onClick={() => { setStep(0); setWrong(false); setDone(false); setShowHint(false) }}>{t('common.reset', 'Restart')}</button>
+                {!done && <button className="btn" onClick={() => setShowHint(true)}>{t('common.hint', 'Hint')}</button>}
               </div>
-              {atEnd && <p className="mt-3 text-sm text-accent-mark font-semibold">{t('puzzles.solved', 'Solved')}</p>}
             </Panel>
           </div>
         }
