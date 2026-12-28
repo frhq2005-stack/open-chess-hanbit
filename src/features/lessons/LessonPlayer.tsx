@@ -162,6 +162,7 @@ export default function LessonPlayer() {
     if (chess.current.isGameOver()) {
       if (step.goal === 'draw') return stepComplete()
       play('wrong')
+      void recordSrsResult('lesson', `${lesson!.id}:${stepIdx}`, false).catch(() => {})
       return setState('failed')
     }
     // a promotion the defender cannot capture at once is the point of a promote goal

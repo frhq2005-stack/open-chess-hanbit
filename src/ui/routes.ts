@@ -14,6 +14,7 @@ const VariantPlay = lazy(() => import('../features/variants/VariantPlay'))
 const Review = lazy(() => import('../features/review/Review'))
 const PuzzlesHub = lazy(() => import('../features/puzzles/PuzzlesHub'))
 const Training = lazy(() => import('../features/weaknesses/Training'))
+const ReviewDue = lazy(() => import('../features/weaknesses/ReviewDue'))
 const Goals = lazy(() => import('../features/goals/Goals'))
 const CloneManager = lazy(() => import('../features/clone/CloneManager'))
 const PuzzleRated = lazy(() => import('../features/puzzles/PuzzleRated'))
@@ -107,6 +108,7 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'variants/:id/play', element: page(VariantPlay), title: (p) => `variants.v.${p.id}.name`, section: '/variants', skeleton: 'board' },
   { path: 'review/:id', element: page(Review), title: 'review.title', section: '/games', skeleton: 'board' },
   { path: 'training', element: page(Training), title: 'training.title', section: '/', skeleton: 'hub' },
+  { path: 'review', element: page(ReviewDue), title: 'training.reviewDue', section: '/training', skeleton: 'hub' },
   { path: 'goals', element: page(Goals), title: 'goals.title', section: '/', skeleton: 'hub' },
   { path: 'clones', element: page(CloneManager), title: 'clone.title', section: '/play', skeleton: 'hub' },
   { path: 'puzzles/rated', element: page(PuzzleRated), title: 'nav.puzzles', section: '/puzzles', skeleton: 'board' },
