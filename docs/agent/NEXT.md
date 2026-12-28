@@ -1,12 +1,21 @@
-Ticket: AUTOPILOT-7 (LOOK)
-Step: 2 (per-screen styling; cards/panels; then Home commit)
+Ticket: AUTOPILOT-10 (DEPTH) - continue
+Step: deepen/extend actual move lines to middlegame for all openings
 Branch: web/best
-Last green: 193270e (typecheck+build pass, APK built on device earlier for 41aee59; build new APK after next code change)
-Resume by: Read docs/agent/AUTOPILOT.md and docs/agent/PROGRESS.md. Continue AUTOPILOT-7.
-Waiting for owner: none
+Last green: 07f52b2 (typecheck+build pass, content report 0 errors/14919 checks)
+Resume by: Read docs/agent/AUTOPILOT.md and docs/agent/PROGRESS.md. Continue AUTOPILOT-10.
 
-Done (autopilot 1-6): see PROGRESS.md (182d904, a6abac7, 1549d31, 8498b66, 20dae46, 41aee59).
-In progress: AUTOPILOT-7 LOOK (193270e) - tokens/buttons started; still need card/panel hard-shadow treatment and per-screen passes (Home, lesson, openings, puzzles, rest).
-Then: AUTOPILOT-8 NAVIGATION, 9 CORRECT LESSONS, 10 DEPTH.
+Done this session:
+- 193270e/2d3d6cc/c4f5585/f85727d: LOOK baseline (tokens, hard-shadow buttons/panels, board frame, fields).
+- e964654: NAVIGATION 5 tabs (Today/Learn/Play/Review/Me), no More sheet when empty; old routes kept.
+- fd9c5e0: CONTENT validator + report (0 errors, 14919 checks).
+- 07f52b2: DEPTH partial - all 55 opening packs enriched with original move reasons (966 nodes) + plan card per chapter (260). Plan card shown in OpeningLesson.
 
-Latest APK on device: /sdcard/Download/hanbit-test-41aee59.apk (pre-7 token pass). Build new APK after next code commit.
+Still needed for AUTOPILOT-10:
+- Extend actual lines to middlegame for EVERY opening (many still shallow; 3 packs have only 2 nodes: french-defense, royal-english, sicilian-defense).
+- Add per-move reasons for any newly added moves and verify every move with chess.js (+ engine where possible).
+- Keep content original (no copied Ochess/book text). Mark unclear items "needs review".
+
+Blockers/notes:
+- No engine binary wired in node scripts; chess.js legality verified only.
+- JSON packs were compacted by enrichment script (functional, but noisy diffs).
+- Real-device UX/perf/draw-drag still not verified.
