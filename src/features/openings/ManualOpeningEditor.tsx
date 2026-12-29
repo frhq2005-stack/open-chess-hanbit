@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
-import { BoardShell } from '../../ui/BoardShell'
+import { BoardShell, MenuButton } from '../../ui/BoardShell'
 import { ManualOpeningError, getManualOpening, parseManualLine, saveManualOpening, type ManualOpeningDraft } from './manualOpenings'
 
 type LineDraft = ManualOpeningDraft['lines'][number] & { notesText: string }
@@ -192,18 +192,18 @@ export default function ManualOpeningEditor() {
     <div className="grid gap-4 pb-2">
       <label className="grid gap-1 text-sm font-semibold">
         {t('openings.manual.eco')}
-        <input className="input w-full" maxLength={12} value={eco} onChange={(event) => setEco(event.target.value)} />
+        <input className="field w-full" maxLength={12} value={eco} onChange={(event) => setEco(event.target.value)} />
       </label>
       <label className="grid gap-1 text-sm font-semibold">
         {t('openings.manual.summary')}
-        <textarea className="input min-h-20 w-full" maxLength={500} value={summary} onChange={(event) => setSummary(event.target.value)} />
+        <textarea className="field min-h-20 w-full" maxLength={500} value={summary} onChange={(event) => setSummary(event.target.value)} />
       </label>
       {activeLine && (
         <>
           <label className="grid gap-1 text-sm font-semibold">
             {t('lessons.manualLessons.line')}
             <select
-              className="input w-full"
+              className="field w-full"
               value={activeLine.kind}
               onChange={(event) => updateLine(activeIndex, { kind: event.target.value === 'variation' ? 'variation' : 'main' })}
             >
@@ -213,12 +213,12 @@ export default function ManualOpeningEditor() {
           </label>
           <label className="grid gap-1 text-sm font-semibold">
             {t('openings.manual.lineLabel')}
-            <input className="input w-full" maxLength={100} value={activeLine.label} onChange={(event) => updateLine(activeIndex, { label: event.target.value })} />
+            <input className="field w-full" maxLength={100} value={activeLine.label} onChange={(event) => updateLine(activeIndex, { label: event.target.value })} />
           </label>
           <label className="grid gap-1 text-sm font-semibold">
             {t('lessons.manualLessons.notes')}
             <textarea
-              className="input min-h-24 w-full"
+              className="field min-h-24 w-full"
               value={activeLine.notesText}
               placeholder={t('openings.manual.notesHint')}
               onChange={(event) => updateLine(activeIndex, { notesText: event.target.value })}
@@ -229,7 +229,7 @@ export default function ManualOpeningEditor() {
             <label className="mt-3 grid gap-1 text-sm font-semibold">
               {t('openings.manual.moves')}
               <textarea
-                className="input min-h-24 w-full font-mono text-sm"
+                className="field min-h-24 w-full font-mono text-sm"
                 value={activeLine.pgn}
                 placeholder={t('openings.manual.movesHint')}
                 onChange={(event) => {
@@ -294,16 +294,17 @@ export default function ManualOpeningEditor() {
     <BoardShell
       title={t(editId ? 'lessons.manualLessons.edit' : 'openings.manual.buildTitle')}
       back="/openings"
+      headerRight={<MenuButton label={t('openings.manual.openingDetails')} onClick={() => setSheet('details')} />}
       stripClassName="board-shell__strip--stable"
       strip={
         <div className="grid grid-cols-2 items-end gap-2 py-1">
           <label className="col-span-2 grid min-w-0 gap-1 text-xs font-semibold">
             {t('openings.manual.openingName')}
-            <input className="input min-w-0 w-full" maxLength={120} value={name} onChange={(event) => setName(event.target.value)} />
+            <input className="field min-w-0 w-full" maxLength={120} value={name} onChange={(event) => setName(event.target.value)} />
           </label>
           <label className="grid min-w-0 gap-1 text-xs font-semibold">
             {t('openings.manual.sideToTrain')}
-            <select className="input min-w-0 w-full" value={color} onChange={(event) => setColor(event.target.value === 'b' ? 'b' : 'w')}>
+            <select className="field min-w-0 w-full" value={color} onChange={(event) => setColor(event.target.value === 'b' ? 'b' : 'w')}>
               <option value="w">{t('common.white')}</option>
               <option value="b">{t('common.black')}</option>
             </select>
@@ -311,7 +312,7 @@ export default function ManualOpeningEditor() {
           <label className="grid min-w-0 gap-1 text-xs font-semibold">
             {t('openings.manual.activeLine')}
             <select
-              className="input min-w-0 w-full"
+              className="field min-w-0 w-full"
               value={activeIndex}
               onChange={(event) => selectLine(Number(event.target.value))}
             >
@@ -336,6 +337,9 @@ export default function ManualOpeningEditor() {
       }
       context={
         <div className="flex min-w-0 items-center gap-1 overflow-x-auto px-2 py-1">
+          <button className="btn btn-ghost btn-sm shrink-0" onClick={() => setSheet('tree')}>
+            {t('openings.manual.openingTree')}
+          </button>
           <span className="shrink-0 text-xs font-semibold text-fg-3">{t('openings.manual.moveTree')}:</span>
           <button className="btn btn-ghost btn-sm shrink-0" aria-pressed={currentPly === 0} onClick={() => setActivePly(0)}>{t('common.start')}</button>
           {activeSans.map((san, index) => (
@@ -353,25 +357,14 @@ export default function ManualOpeningEditor() {
       }
       actions={
         <div className="grid gap-2">
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" className="btn btn-secondary !min-w-0 px-2 text-sm" onClick={addMainLine}>
+          <div className="grid grid-cols-3 gap-1.5">
+            <button type="button" className="btn btn-secondary !min-w-0 px-1 text-xs" onClick={addMainLine}>
               {t('openings.manual.newMainLine')}
             </button>
-            <button type="button" className="btn btn-secondary !min-w-0 px-2 text-sm" onClick={addBranch}>
+            <button type="button" className="btn btn-secondary !min-w-0 px-1 text-xs" onClick={addBranch}>
               {t('openings.manual.branchHere')}
             </button>
-            <button type="button" className="btn btn-secondary !min-w-0 px-2 text-sm" onClick={() => setSheet('tree')}>
-              {t('openings.manual.openingTree')}
-            </button>
-            <button type="button" className="btn btn-secondary !min-w-0 px-2 text-sm" onClick={() => setSheet('details')}>
-              {t('openings.manual.openingDetails')}
-            </button>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" className="btn !min-w-0 px-2 text-sm" disabled={currentPly === 0} onClick={() => setActivePly(0)}>
-              {t('openings.manual.startPosition')}
-            </button>
-            <button type="button" className="btn btn-primary !min-w-0 px-2 text-sm" disabled={saving} onClick={() => void save()}>
+            <button type="button" className="btn btn-primary !min-w-0 px-1 text-xs" disabled={saving} onClick={() => void save()}>
               {saving ? t('common.loading') : t('common.save')}
             </button>
           </div>

@@ -38,13 +38,13 @@ function sameMove(uci: string, step: Step) {
   return uci === step.uci || uci.slice(0, 4) === step.uci.slice(0, 4)
 }
 
-function MascotBubble({ text, label, tone = 'normal' }: { text: string; label: string; tone?: 'normal' | 'warn' }) {
+function MascotBubble({ text, label, tone = 'normal', compact = false }: { text: string; label: string; tone?: 'normal' | 'warn'; compact?: boolean }) {
   return (
-    <div className={`flex items-start gap-3 rounded-xl border p-3 shadow-sm ${tone === 'warn' ? 'border-danger/40 bg-danger/5' : 'border-line bg-panel'}`}>
-      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl ${tone === 'warn' ? 'bg-danger/20 text-danger' : 'bg-accent text-bg'}`} aria-hidden>♞</div>
+    <div className={`flex items-start ${compact ? 'gap-2 p-2' : 'gap-3 p-3'} rounded-xl border shadow-sm ${tone === 'warn' ? 'border-danger/40 bg-danger/5' : 'border-line bg-panel'}`}>
+      <div className={`flex ${compact ? 'h-8 w-8 text-base' : 'h-11 w-11 text-xl'} shrink-0 items-center justify-center rounded-full ${tone === 'warn' ? 'bg-danger/20 text-danger' : 'bg-accent text-bg'}`} aria-hidden>♞</div>
       <div className="min-w-0">
-        <div className={`text-[11px] font-bold uppercase tracking-wide ${tone === 'warn' ? 'text-danger' : 'text-accent-mark'}`}>{label}</div>
-        <p className="mt-0.5 text-[15px] font-medium leading-snug text-fg">{text}</p>
+        <div className={`font-bold uppercase tracking-wide ${compact ? 'text-[10px]' : 'text-[11px]'} ${tone === 'warn' ? 'text-danger' : 'text-accent-mark'}`}>{label}</div>
+        <p className={`mt-0.5 font-medium text-fg ${compact ? 'text-sm leading-5' : 'text-[15px] leading-snug'}`}>{text}</p>
       </div>
     </div>
   )
@@ -169,17 +169,15 @@ export default function TrapLesson() {
     <div className="grid gap-1.5 px-2 py-1 min-h-0">
       <div className="flex items-center gap-2 min-w-0">
         <span className="min-w-0 flex-1 truncate text-xs font-bold text-fg-2">{trap.name}</span>
+        <span className="shrink-0 text-[11px] text-fg-3">{done ? t('lessons.completed', 'Done') : t('lessons.step', { n: Math.min(stepIdx + 1, steps.length), total: steps.length })}</span>
         <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${userColor==='w' ? 'bg-raise border border-line text-fg' : 'bg-fg text-bg'}`}>{lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('traps.learnTrap', 'Learn trap')}</span>
       </div>
-      {refuteWarning && <div className="rounded-lg border border-danger/40 bg-danger/5 px-2 py-1.5 text-xs font-semibold text-danger">{refuteWarning}</div>}
-      <MascotBubble text={explanation} label={lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('traps.learnTrap', 'Learn the trap')} tone={refuteWarning ? 'warn' : 'normal'} />
-    </div>
-  )
-
-  const context = (
-    <div className="flex items-center gap-2 px-2 py-1 text-xs text-fg-3">
-      <span className="min-w-0 flex-1 truncate">{done ? t('lessons.completed', 'Done') : t('lessons.step', { n: Math.min(stepIdx + 1, steps.length), total: steps.length })}</span>
-      {wrong && <span className="shrink-0 font-semibold text-bad">{wrong}</span>}
+      <MascotBubble
+        text={wrong ?? refuteWarning ?? explanation}
+        label={lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('traps.learnTrap', 'Learn the trap')}
+        tone={wrong || refuteWarning ? 'warn' : 'normal'}
+        compact
+      />
     </div>
   )
 
@@ -217,9 +215,8 @@ export default function TrapLesson() {
       title={trap.opening}
       back="/openings"
       strip={strip}
-      stripClassName="board-shell__strip--stable"
+      stripClassName="board-shell__strip--compact"
       board={synced ? <Board fen={fen} orientation={orientation === 'w' ? 'white' : 'black'} lastMove={lastMove} shapes={shapes} highlights={highlightSquares.length ? new Map(highlightSquares.map(sq => [sq, 'rgba(255,200,0,0.35)'])) : undefined} movable={isUserTurn ? (userColor === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} /> : <div className="aspect-square w-full rounded-xl bg-panel-2" />}
-      context={context}
       actions={actions}
       sheet={sheetApi.sheet}
       onSheetClose={sheetApi.close}

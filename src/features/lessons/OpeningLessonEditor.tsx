@@ -115,7 +115,7 @@ export default function OpeningLessonEditor() {
         <label className="grid gap-1 text-sm font-semibold">
           {t('lessons.manualLessons.lessonTitle')}
           <input
-            className="input w-full"
+            className="field w-full"
             value={title}
             maxLength={120}
             onChange={(event) => setTitle(event.target.value)}
@@ -124,7 +124,7 @@ export default function OpeningLessonEditor() {
         </label>
         <label className="grid gap-1 text-sm font-semibold">
           {t('lessons.manualLessons.opening')}
-          <select className="input w-full" value={packId} onChange={(event) => selectOpening(event.target.value)}>
+          <select className="field w-full" value={packId} onChange={(event) => selectOpening(event.target.value)}>
             <option value="">{t('lessons.manualLessons.chooseOpening')}</option>
             {catalog.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.eco}</option>)}
           </select>
@@ -133,7 +133,7 @@ export default function OpeningLessonEditor() {
           <>
             <label className="grid gap-1 text-sm font-semibold">
               {t('lessons.manualLessons.line')}
-              <select className="input w-full" value={selectedLineId} onChange={(event) => selectLine(event.target.value)}>
+              <select className="field w-full" value={selectedLineId} onChange={(event) => selectLine(event.target.value)}>
                 {lines.map((candidate) => {
                   const chapter = pack.chapters.find((item) => item.id === candidate.chapterId)!
                   const kind = isMainPackLine(chapter, candidate) ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation')
@@ -152,7 +152,7 @@ export default function OpeningLessonEditor() {
                     <label key={`${line.id}-${index}`} className="grid gap-1 rounded-xl border border-line bg-panel p-3 text-sm">
                       <span className="font-semibold">{notation}</span>
                       <textarea
-                        className="input min-h-16 w-full resize-y"
+                        className="field min-h-16 w-full resize-y"
                         value={notes[index] ?? ''}
                         maxLength={1000}
                         aria-label={`${t('lessons.manualLessons.noteForMove')} ${notation}`}

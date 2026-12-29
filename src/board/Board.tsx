@@ -310,10 +310,10 @@ function BoardView({
           />
         )}
       </div>
-      <div className="mt-1 flex items-center justify-start gap-2">
+      <div className="board-controls mt-1 flex w-full min-w-0 items-center justify-start gap-2 overflow-x-auto">
         <button
           type="button"
-          className={`btn btn-sm btn-icon ${drawColor ? 'btn-primary' : ''}`}
+          className={`btn btn-sm btn-icon shrink-0 ${drawColor ? 'btn-primary' : ''}`}
           aria-label={t('common.draw', 'Draw')}
           aria-pressed={!!drawColor}
           title={t('common.draw', 'Draw')}
@@ -330,14 +330,14 @@ function BoardView({
                 aria-label={`draw ${c}`}
                 aria-pressed={drawColor === c}
                 title={c}
-                className={`h-6 w-6 rounded-full border-2 transition-transform ${drawColor === c ? 'border-fg scale-110' : 'border-transparent opacity-70'}`}
+                className={`h-6 w-6 shrink-0 rounded-full border-2 transition-transform ${drawColor === c ? 'border-fg scale-110' : 'border-transparent opacity-70'}`}
                 style={{ backgroundColor: DRAW_HEX[c] }}
                 onClick={() => setDrawColor(c)}
               />
             ))}
             <button
               type="button"
-              className="btn btn-sm px-2 text-xs"
+              className="btn btn-sm shrink-0 whitespace-nowrap px-2 text-xs"
               onClick={() => setUserShapes((cur) => cur.slice(0, -1))}
               disabled={userShapes.length === 0}
               title={t('common.undo', 'Undo')}
@@ -346,7 +346,7 @@ function BoardView({
             </button>
             <button
               type="button"
-              className="btn btn-sm px-2 text-xs"
+              className="btn btn-sm shrink-0 whitespace-nowrap px-2 text-xs"
               onClick={() => setUserShapes([])}
               title={t('common.clear', 'Clear')}
             >
