@@ -505,7 +505,7 @@
       "intro": "Mantieni le trappole e crea la tua biblioteca di aperture con linee e lezioni inserite da te.",
       "editorIntro": "Aggiungi linee SAN/PGN legali, principali o varianti, e note facoltative per ogni mossa.",
       "addManual": "Aggiungi apertura",
-      "sideToTrain": "Gioca con",
+      "sideToTrain": "Questa apertura è per",
       "eco": "Codice ECO (facoltativo)",
       "summary": "Piano o idee (facoltativo)",
       "lines": "Linee di studio",
@@ -530,7 +530,20 @@
       "myOpenings": "Le mie aperture",
       "libraryTabs": "Sezioni delle aperture",
       "backupTools": "Backup e ripristino",
-      "manage": "Gestisci"
+      "manage": "Gestisci",
+      "openingName": "Nome dell’apertura",
+      "buildTitle": "Crea apertura",
+      "activeLine": "Linea attiva",
+      "openingTree": "Linee e albero",
+      "newMainLine": "Nuova linea principale",
+      "branchHere": "Crea variante da qui",
+      "openingDetails": "Dettagli dell’apertura",
+      "moveTree": "Albero delle mosse",
+      "emptyLine": "Nessuna mossa. Gioca sulla scacchiera per iniziare la linea.",
+      "boardHint": "Gioca sulla scacchiera per creare una linea. Seleziona una mossa per raggiungerla e crea varianti da qualsiasi posizione.",
+      "importPgn": "Incolla o modifica PGN (facoltativo)",
+      "nameRequired": "Inserisci il nome dell’apertura.",
+      "startPosition": "Posizione iniziale"
     }
   },
   "lessons": {

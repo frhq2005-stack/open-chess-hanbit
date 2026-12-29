@@ -505,7 +505,7 @@
       "intro": "Keep traps and build your own opening library with lines and lessons you enter yourself.",
       "editorIntro": "Add legal SAN/PGN lines, main lines or variations, and optional move-by-move notes.",
       "addManual": "Add opening",
-      "sideToTrain": "Practice as",
+      "sideToTrain": "This opening is for",
       "eco": "ECO code (optional)",
       "summary": "Plan or ideas (optional)",
       "lines": "Study lines",
@@ -530,7 +530,20 @@
       "myOpenings": "My openings",
       "libraryTabs": "Opening sections",
       "backupTools": "Backup & restore",
-      "manage": "Manage"
+      "manage": "Manage",
+      "openingName": "Opening name",
+      "buildTitle": "Build opening",
+      "activeLine": "Active line",
+      "openingTree": "Lines & tree",
+      "newMainLine": "New main line",
+      "branchHere": "Branch from here",
+      "openingDetails": "Opening details",
+      "moveTree": "Move tree",
+      "emptyLine": "No moves yet. Play a move on the board to start this line.",
+      "boardHint": "Play moves on the board to build a line. Select any move to navigate; branch from it to add a variation.",
+      "importPgn": "Paste or edit PGN (optional)",
+      "nameRequired": "Enter an opening name.",
+      "startPosition": "Start position"
     }
   },
   "lessons": {

@@ -505,7 +505,7 @@
       "intro": "Tuzakları koruyun; kendi girdiğiniz varyantlar ve derslerle açılış kitaplığınızı oluşturun.",
       "editorIntro": "Yasal SAN/PGN ana ve yan varyantları ekleyin; isterseniz her hamleye not yazın.",
       "addManual": "Açılış ekle",
-      "sideToTrain": "Şu renkle çalış",
+      "sideToTrain": "Açılışın oynanacağı renk",
       "eco": "ECO kodu (isteğe bağlı)",
       "summary": "Plan veya fikirler (isteğe bağlı)",
       "lines": "Çalışma varyantları",
@@ -530,7 +530,20 @@
       "myOpenings": "Açılışlarım",
       "libraryTabs": "Açılış bölümleri",
       "backupTools": "Yedekle ve geri yükle",
-      "manage": "Yönet"
+      "manage": "Yönet",
+      "openingName": "Açılış adı",
+      "buildTitle": "Açılış oluştur",
+      "activeLine": "Etkin varyant",
+      "openingTree": "Varyant ağacı",
+      "newMainLine": "Yeni ana varyant",
+      "branchHere": "Buradan yan varyant oluştur",
+      "openingDetails": "Açılış ayrıntıları",
+      "moveTree": "Hamle ağacı",
+      "emptyLine": "Henüz hamle yok. Bu varyantı başlatmak için tahtada hamle yapın.",
+      "boardHint": "Varyant oluşturmak için tahtada hamle yapın. Bir hamleyi seçerek o konuma gidin ve buradan yeni bir dal ekleyin.",
+      "importPgn": "PGN yapıştır veya düzenle (isteğe bağlı)",
+      "nameRequired": "Açılış adını girin.",
+      "startPosition": "Başlangıç konumu"
     }
   },
   "lessons": {

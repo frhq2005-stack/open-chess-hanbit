@@ -505,7 +505,7 @@
       "intro": "Gardez les pièges et créez votre propre bibliothèque avec les lignes et leçons que vous saisissez.",
       "editorIntro": "Ajoutez des lignes SAN/PGN légales, principales ou secondaires, et des notes facultatives à chaque coup.",
       "addManual": "Ajouter une ouverture",
-      "sideToTrain": "Jouer avec",
+      "sideToTrain": "Cette ouverture est pour",
       "eco": "Code ECO (facultatif)",
       "summary": "Plan ou idées (facultatif)",
       "lines": "Lignes d’étude",
@@ -530,7 +530,20 @@
       "myOpenings": "Mes ouvertures",
       "libraryTabs": "Sections des ouvertures",
       "backupTools": "Sauvegarde et restauration",
-      "manage": "Gérer"
+      "manage": "Gérer",
+      "openingName": "Nom de l’ouverture",
+      "buildTitle": "Créer une ouverture",
+      "activeLine": "Ligne active",
+      "openingTree": "Lignes et arbre",
+      "newMainLine": "Nouvelle ligne principale",
+      "branchHere": "Créer une variante ici",
+      "openingDetails": "Détails de l’ouverture",
+      "moveTree": "Arbre des coups",
+      "emptyLine": "Aucun coup pour le moment. Jouez sur l’échiquier pour commencer.",
+      "boardHint": "Jouez sur l’échiquier pour créer une ligne. Sélectionnez un coup pour y accéder et créez des variantes depuis n’importe quelle position.",
+      "importPgn": "Coller ou modifier le PGN (facultatif)",
+      "nameRequired": "Saisissez le nom de l’ouverture.",
+      "startPosition": "Position de départ"
     }
   },
   "lessons": {

@@ -505,7 +505,7 @@
       "intro": "トラップは残し、自分で入力した変化とレッスンで開局ライブラリを作成できます。",
       "editorIntro": "合法なSAN/PGNの本線や変化を追加し、各手に任意のメモを付けられます。",
       "addManual": "開局を追加",
-      "sideToTrain": "練習する側",
+      "sideToTrain": "この開局を学ぶ側",
       "eco": "ECOコード（任意）",
       "summary": "プラン・アイデア（任意）",
       "lines": "学習ライン",
@@ -530,7 +530,20 @@
       "myOpenings": "自分の開局",
       "libraryTabs": "開局セクション",
       "backupTools": "バックアップと復元",
-      "manage": "管理"
+      "manage": "管理",
+      "openingName": "開局名",
+      "buildTitle": "開局を作成",
+      "activeLine": "選択中のライン",
+      "openingTree": "ラインとツリー",
+      "newMainLine": "本線を追加",
+      "branchHere": "ここから変化を追加",
+      "openingDetails": "開局の詳細",
+      "moveTree": "手順ツリー",
+      "emptyLine": "まだ手がありません。盤上で指してラインを作成しましょう。",
+      "boardHint": "盤上で指してラインを作成します。手を選ぶとその局面に移動でき、そこから変化を追加できます。",
+      "importPgn": "PGNを貼り付け／編集（任意）",
+      "nameRequired": "開局名を入力してください。",
+      "startPosition": "初期局面"
     }
   },
   "lessons": {

@@ -217,6 +217,7 @@ export default function TrapLesson() {
       title={trap.opening}
       back="/openings"
       strip={strip}
+      stripClassName="board-shell__strip--stable"
       board={synced ? <Board fen={fen} orientation={orientation === 'w' ? 'white' : 'black'} lastMove={lastMove} shapes={shapes} highlights={highlightSquares.length ? new Map(highlightSquares.map(sq => [sq, 'rgba(255,200,0,0.35)'])) : undefined} movable={isUserTurn ? (userColor === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} /> : <div className="aspect-square w-full rounded-xl bg-panel-2" />}
       context={context}
       actions={actions}

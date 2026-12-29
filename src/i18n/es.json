@@ -505,7 +505,7 @@
       "intro": "Conserva las trampas y crea tu propia biblioteca de aperturas con líneas y lecciones escritas por ti.",
       "editorIntro": "Añade líneas SAN/PGN legales, líneas principales o variantes, y notas opcionales para cada jugada.",
       "addManual": "Añadir apertura",
-      "sideToTrain": "Practicar con",
+      "sideToTrain": "Este repertorio es para",
       "eco": "Código ECO (opcional)",
       "summary": "Plan o ideas (opcional)",
       "lines": "Líneas de estudio",
@@ -530,7 +530,20 @@
       "myOpenings": "Mis aperturas",
       "libraryTabs": "Secciones de aperturas",
       "backupTools": "Copia y restauración",
-      "manage": "Gestionar"
+      "manage": "Gestionar",
+      "openingName": "Nombre de la apertura",
+      "buildTitle": "Crear apertura",
+      "activeLine": "Línea activa",
+      "openingTree": "Líneas y árbol",
+      "newMainLine": "Nueva línea principal",
+      "branchHere": "Crear variante desde aquí",
+      "openingDetails": "Detalles de la apertura",
+      "moveTree": "Árbol de jugadas",
+      "emptyLine": "Aún no hay jugadas. Juega en el tablero para iniciar esta línea.",
+      "boardHint": "Juega en el tablero para crear una línea. Selecciona una jugada para ir a ella y crea variantes desde cualquier posición.",
+      "importPgn": "Pegar o editar PGN (opcional)",
+      "nameRequired": "Escribe el nombre de la apertura.",
+      "startPosition": "Posición inicial"
     }
   },
   "lessons": {

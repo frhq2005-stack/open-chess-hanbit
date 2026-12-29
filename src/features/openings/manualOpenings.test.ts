@@ -32,6 +32,7 @@ vi.mock('../../db/db', () => ({
 
 import {
   deleteManualOpening,
+  buildManualOpeningTree,
   exportManualOpenings,
   importManualOpenings,
   listManualOpenings,
@@ -48,7 +49,7 @@ const draft = {
   color: 'w' as const,
   lines: [
     { kind: 'main' as const, label: 'Classical setup', pgn: '1. e4 e5 2. Nf3 Nc6 3. Bc4', notes: ['', 'Meet the center.', 'Develop the knight.', ''] },
-    { kind: 'variation' as const, label: 'Two Knights', pgn: 'e4 e5 Nf3 Nc6 Bc4 Nf6', notes: [] },
+    { kind: 'variation' as const, label: 'Ruy Lopez', pgn: 'e4 e5 Nf3 Nc6 Bb5', notes: [] },
   ],
 }
 
@@ -61,6 +62,9 @@ describe('manual openings', () => {
     expect(created.lines[0].pgn).toBe('1. e4 e5 2. Nf3 Nc6 3. Bc4')
     expect(created.lines[0].notes).toHaveLength(5)
     expect(created.lines).toHaveLength(2)
+    const tree = buildManualOpeningTree(created.lines)
+    expect(tree.map((node) => node.san)).toEqual(['e4'])
+    expect(tree[0].children?.[0].children?.[0].children?.[0].children?.map((node) => node.san)).toEqual(['Bc4', 'Bb5'])
     const updated = await saveManualOpening({ ...draft, id: created.id, name: 'Italian plans' })
     expect(updated.id).toBe(created.id)
     await expect(listManualOpenings()).resolves.toHaveLength(1)

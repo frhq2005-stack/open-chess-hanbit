@@ -505,7 +505,7 @@
       "intro": "保留陷阱开局，并用你自己录入的变化和课程建立开局库。",
       "editorIntro": "添加合法的 SAN/PGN 主线或变例，也可为每步添加备注。",
       "addManual": "添加开局",
-      "sideToTrain": "练习执棋方",
+      "sideToTrain": "适用执棋方",
       "eco": "ECO 代码（可选）",
       "summary": "计划或思路（可选）",
       "lines": "学习线路",
@@ -530,7 +530,20 @@
       "myOpenings": "我的开局",
       "libraryTabs": "开局栏目",
       "backupTools": "备份与恢复",
-      "manage": "管理"
+      "manage": "管理",
+      "openingName": "开局名称",
+      "buildTitle": "创建开局",
+      "activeLine": "当前线路",
+      "openingTree": "线路与树",
+      "newMainLine": "新建主线",
+      "branchHere": "从此处添加变例",
+      "openingDetails": "开局详情",
+      "moveTree": "着法树",
+      "emptyLine": "还没有着法。请在棋盘上走棋以开始此线路。",
+      "boardHint": "在棋盘上走棋来创建线路。选择任意着法可跳转到该位置，并从那里添加变例。",
+      "importPgn": "粘贴或编辑 PGN（可选）",
+      "nameRequired": "请输入开局名称。",
+      "startPosition": "初始局面"
     }
   },
   "lessons": {

@@ -1,4 +1,21 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
+
+async function moveOnBoard(page: Page, from: string, to: string) {
+  const board = page.locator('main cg-board').first()
+  const bounds = await board.boundingBox()
+  if (!bounds) throw new Error('The opening builder board is not visible')
+  const point = (square: string) => ({
+    x: bounds.x + (square.charCodeAt(0) - 96.5) * bounds.width / 8,
+    y: bounds.y + (8.5 - Number(square[1])) * bounds.height / 8,
+  })
+  const origin = point(from)
+  const destination = point(to)
+  await page.mouse.move(origin.x, origin.y)
+  await page.mouse.down()
+  await page.mouse.move(destination.x, destination.y, { steps: 4 })
+  await page.mouse.up()
+  await page.waitForTimeout(200)
+}
 
 test('the league and the variants are menu destinations: no back arrow to Play', async ({ page }) => {
   for (const [path, title] of [['/#/league', 'League'], ['/#/variants', 'Variants']]) {
@@ -75,18 +92,26 @@ test('the tab chosen in Openings survives a reload', async ({ page }) => {
 test('manual openings are validated, saved, playable, and portable', async ({ page }) => {
   await page.goto('/#/openings')
   await page.getByRole('link', { name: 'Add opening' }).click()
-  await page.getByLabel('Lesson title').fill('Italian Game')
+  await page.getByLabel('Opening name').fill('Italian Game')
+  await page.getByLabel('This opening is for').selectOption('w')
+  for (const [from, to] of [['e2', 'e4'], ['e7', 'e5'], ['g1', 'f3'], ['b8', 'c6'], ['f1', 'c4']]) {
+    await moveOnBoard(page, from, to)
+  }
+  await page.getByRole('button', { name: 'Opening details' }).click()
   await page.getByLabel('ECO code (optional)').fill('C50')
   await page.getByLabel('Plan or ideas (optional)').fill('Develop quickly and prepare for the center.')
-  await page.getByLabel('Moves (SAN/PGN)').nth(0).fill('1. e4 e5 2. Nf3 Nc6 3. Bc4')
-  await page.getByLabel('Your move-by-move notes').nth(0).fill('Claim the center.\\nMeet the center.\\nDevelop the knight.')
-  await page.getByRole('button', { name: 'Add line' }).click()
-  await page.locator('select').nth(2).selectOption('variation')
-  await page.getByLabel('Line name (optional)').nth(1).fill('Two Knights')
-  await page.getByLabel('Moves (SAN/PGN)').nth(1).fill('e4 e5 Nf3 Nc6 Bc4 Nf6')
+  await page.getByLabel('Line name (optional)').fill('Classical setup')
+  await page.getByLabel('Your move-by-move notes').fill('Claim the center.\\nMeet the center.\\nDevelop the knight.')
+  await page.getByRole('button', { name: 'Close' }).click()
+  await page.getByRole('button', { name: '2... Nc6' }).click()
+  await page.getByRole('button', { name: 'Branch from here' }).click()
+  await page.getByRole('button', { name: 'Opening details' }).click()
+  await page.getByLabel('Line name (optional)').fill('Ruy Lopez')
+  await page.getByRole('button', { name: 'Close' }).click()
+  await moveOnBoard(page, 'f1', 'b5')
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByRole('heading', { name: 'Italian Game' })).toBeVisible()
-  await expect(page.getByText('Two Knights')).toBeVisible()
+  await expect(page.getByText('Ruy Lopez')).toBeVisible()
 
   await page.getByText('Backup & restore').click()
   const downloadPromise = page.waitForEvent('download')
@@ -129,10 +154,52 @@ test('a trap lesson teaches the trap by default and offers a refutation mode', a
     expect(bounds!.x).toBeGreaterThanOrEqual(0)
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width)
     expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(640)
+    const actionDock = page.locator('.board-shell__actions')
+    await expect(actionDock.getByRole('button', { name: 'Learn the trap' })).toBeVisible()
+    await expect(actionDock.getByRole('button', { name: 'Refute' })).toBeVisible()
+    const dockBounds = await actionDock.boundingBox()
+    const shellBounds = await page.locator('.board-shell').boundingBox()
+    expect(dockBounds).not.toBeNull()
+    expect(shellBounds).not.toBeNull()
+    expect(dockBounds!.y + dockBounds!.height).toBeLessThanOrEqual(shellBounds!.y + shellBounds!.height)
+    const originalTop = bounds!.y
     await refute.click()
     await expect(refute).toHaveAttribute('aria-pressed', 'true')
     await expect(learn).toHaveAttribute('aria-pressed', 'false')
+    await expect.poll(async () => (await board.boundingBox())?.y).toBe(originalTop)
   }
+})
+
+test('the trap refutation board keeps move hitboxes aligned and its action dock visible', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/#/traps/sicilian-siberian-trap')
+  const learn = page.getByRole('button', { name: 'Learn the trap' })
+  const refute = page.getByRole('button', { name: 'Refute' })
+  await expect(learn).toHaveAttribute('aria-pressed', 'true')
+  await refute.click()
+  const board = page.locator('main cg-board').first()
+  await expect(board).toBeVisible()
+  const initialBounds = await board.boundingBox()
+  expect(initialBounds).not.toBeNull()
+
+  for (const [from, to] of [
+    ['e2', 'e4'], ['d2', 'd4'], ['c2', 'c3'], ['b1', 'c3'], ['g1', 'f3'],
+    ['f1', 'c4'], ['e1', 'g1'], ['d1', 'e2'], ['c3', 'b5'],
+  ]) {
+    await moveOnBoard(page, from, to)
+    await page.waitForTimeout(700)
+    const currentBounds = await board.boundingBox()
+    expect(currentBounds).not.toBeNull()
+    expect(currentBounds!.y).toBe(initialBounds!.y)
+    await expect(refute).toBeVisible()
+  }
+
+  await expect(page.locator('.board-shell__actions').getByRole('button', { name: 'Retry' })).toBeVisible()
+  const actions = await page.locator('.board-shell__actions').boundingBox()
+  const shell = await page.locator('.board-shell').boundingBox()
+  expect(actions).not.toBeNull()
+  expect(shell).not.toBeNull()
+  expect(actions!.y + actions!.height).toBeLessThanOrEqual(shell!.y + shell!.height)
 })
 
 test('the opening hub fits phone widths and tucks backup controls away', async ({ page }) => {
@@ -158,8 +225,10 @@ test('manual opening flow fits 320x640 and 360x640 viewports', async ({ page }) 
   for (const width of [320, 360]) {
     await page.setViewportSize({ width, height: 640 })
     await page.goto('/#/openings/create')
-    await page.getByLabel('Lesson title').fill(`Phone opening ${width}`)
-    await page.getByLabel('Moves (SAN/PGN)').fill('1. e4 e5 2. Nf3 Nc6')
+    await page.getByLabel('Opening name').fill(`Phone opening ${width}`)
+    for (const [from, to] of [['e2', 'e4'], ['e7', 'e5'], ['g1', 'f3'], ['b8', 'c6']]) {
+      await moveOnBoard(page, from, to)
+    }
     await page.getByRole('button', { name: 'Save' }).click()
     const link = page.locator('a[href*="/openings/mine/"]').first()
     await expect(link).toBeVisible()

@@ -39,6 +39,7 @@ export function BoardShell({
   back,
   headerRight,
   strip,
+  stripClassName,
   coach,
   board,
   context,
@@ -50,6 +51,7 @@ export function BoardShell({
   back?: string
   headerRight?: ReactNode
   strip?: ReactNode
+  stripClassName?: string
   coach?: { mood?: CoachMood; text: string; mode?: CoachMode; onModeChange?: (m: CoachMode) => void }
   board: ReactNode
   context?: ReactNode
@@ -66,7 +68,7 @@ export function BoardShell({
         </div>
       </div>
       {(coach || strip) && (
-        <div className="board-shell__strip px-2">
+        <div className={`board-shell__strip px-2 ${stripClassName ?? ''}`}>
           {coach ? <CoachStrip mood={coach.mood ?? 'neutral'} text={coach.text} mode={coach.mode ?? 'simple'} onModeChange={coach.onModeChange} /> : strip}
         </div>
       )}

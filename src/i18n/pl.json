@@ -505,7 +505,7 @@
       "intro": "Zachowaj pułapki i zbuduj własny katalog debiutów z wpisanych przez siebie wariantów i lekcji.",
       "editorIntro": "Dodawaj legalne linie SAN/PGN, główne lub poboczne, oraz opcjonalne notatki do każdego ruchu.",
       "addManual": "Dodaj debiut",
-      "sideToTrain": "Ćwicz jako",
+      "sideToTrain": "Debiut dla strony",
       "eco": "Kod ECO (opcjonalnie)",
       "summary": "Plan lub pomysły (opcjonalnie)",
       "lines": "Linie do nauki",
@@ -530,7 +530,20 @@
       "myOpenings": "Moje debiuty",
       "libraryTabs": "Sekcje debiutów",
       "backupTools": "Kopia i przywracanie",
-      "manage": "Zarządzaj"
+      "manage": "Zarządzaj",
+      "openingName": "Nazwa debiutu",
+      "buildTitle": "Utwórz debiut",
+      "activeLine": "Aktywna linia",
+      "openingTree": "Linie i drzewo",
+      "newMainLine": "Nowa linia główna",
+      "branchHere": "Utwórz odnogę w tym miejscu",
+      "openingDetails": "Szczegóły debiutu",
+      "moveTree": "Drzewo ruchów",
+      "emptyLine": "Brak ruchów. Wykonaj ruch na szachownicy, aby rozpocząć linię.",
+      "boardHint": "Wykonuj ruchy na szachownicy, aby tworzyć linię. Wybierz ruch, aby przejść do pozycji, i dodawaj odnogi z dowolnego miejsca.",
+      "importPgn": "Wklej lub edytuj PGN (opcjonalnie)",
+      "nameRequired": "Wpisz nazwę debiutu.",
+      "startPosition": "Pozycja początkowa"
     }
   },
   "lessons": {

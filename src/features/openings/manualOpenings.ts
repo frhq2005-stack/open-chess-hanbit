@@ -1,7 +1,7 @@
 import { Chess } from 'chess.js'
 import { db, kvGet, kvSet } from '../../db/db'
 import { stamp } from '../../db/stamp'
-import type { PackColor } from './packCatalog'
+import type { PackColor, TreeNode } from './packCatalog'
 
 const STORAGE_KEY = 'manualOpenings'
 export const MANUAL_OPENINGS_FORMAT = 'hanbit-manual-openings'
@@ -22,6 +22,29 @@ export interface ManualOpening {
   summary: string
   color: PackColor
   lines: ManualOpeningLine[]
+}
+
+export function buildManualOpeningTree(lines: ManualOpeningLine[]): TreeNode[] {
+  const roots: TreeNode[] = []
+  for (const line of lines) {
+    let siblings = roots
+    const sans = parseManualLine(line.pgn)
+    sans.forEach((san, index) => {
+      const note = line.notes[index]?.trim()
+      let node = siblings.find((move) => move.san === san)
+      if (!node) {
+        node = { san, ...(note ? { comment: { en: note } } : {}) }
+        siblings.push(node)
+      } else if (note && !node.comment) {
+        node.comment = { en: note }
+      }
+      if (index < sans.length - 1) {
+        node.children ??= []
+        siblings = node.children
+      }
+    })
+  }
+  return roots
 }
 
 export type ManualOpeningDraft = Omit<ManualOpening, 'id' | 'updatedAt' | 'lines'> & {
