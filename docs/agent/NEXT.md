@@ -9,7 +9,7 @@ Done this session:
 - e964654: NAVIGATION 5 tabs (Today/Learn/Play/Review/Me), no More sheet when empty; old routes kept.
 - fd9c5e0: CONTENT validator + report (0 errors, 14919 checks).
 - 07f52b2: DEPTH partial - all 55 opening packs enriched with original move reasons (966 nodes) + plan card per chapter (260). Plan card shown in OpeningLesson.
-- Current worktree (not yet committed): repaired queen-checkmate lesson; connected available opening-family middlegame puzzles and curriculum lessons; corrected final-reply puzzle completion; quiet background analysis for every reached position in non-rated local/bot games, reusing the review cache. New E2E proves local-game analysis starts while all visible assists are disabled.
+- Pushed commit `1c5861f`: repaired queen-checkmate lesson; connected available opening-family middlegame puzzles and curriculum lessons; corrected final-reply puzzle completion; quiet background analysis for every reached position in non-rated local/bot games, reusing the review cache. New E2E proves local-game analysis starts while all visible assists are disabled. Test APK prerelease: `hanbit-test-1c5861f`.
 
 Still needed for AUTOPILOT-10:
 - Extend actual lines to middlegame for EVERY opening (many still shallow; 3 packs have only 2 nodes: french-defense, royal-english, sicilian-defense).
