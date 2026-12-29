@@ -1,31 +1,72 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { PieceIcon } from '../../board/PieceIcon'
 import { PageHeader, Panel, RowChevron, toast } from '../../ui/kit'
 import { deleteManualOpening, getManualOpening, parseManualLine, type ManualOpening } from './manualOpenings'
 
-function chapterNumbers(lines: ManualOpening['lines']): string[] {
-  const result: string[] = []
+type LineNode = { line: ManualOpening['lines'][number]; index: number; num: string; depth: number; children: LineNode[] }
+
+function lineSans(pgn: string) { try { return parseManualLine(pgn) } catch { return [] as string[] } }
+
+function buildLineTree(lines: ManualOpening['lines']): LineNode[] {
+  const nodes: LineNode[] = lines.map((line, index) => ({ line, index, num: String(index + 1), depth: 0, children: [] }))
   const branchCounters = new Map<string, number>()
-  const lineSans = (pgn: string) => { try { return parseManualLine(pgn) } catch { return [] as string[] } }
-  for (let i = 0; i < lines.length; i++) {
+  const roots: LineNode[] = []
+  for (let i = 0; i < nodes.length; i++) {
     const sans = lineSans(lines[i].pgn)
-    if (i === 0) { result.push('1'); continue }
+    if (i === 0) { nodes[i].num = '1'; nodes[i].depth = 0; roots.push(nodes[i]); continue }
     let bestIdx = 0
-    let bestLen = 0
+    let bestLen = -1
     for (let j = 0; j < i; j++) {
       const prev = lineSans(lines[j].pgn)
       let len = 0
       while (len < sans.length && len < prev.length && sans[len] === prev[len]) len++
       if (len > bestLen) { bestLen = len; bestIdx = j }
     }
-    const parentNum = result[bestIdx] || '1'
+    const parent = nodes[bestIdx]
     const key = `${bestIdx}:${bestLen}`
     const n = (branchCounters.get(key) ?? 0) + 1
     branchCounters.set(key, n)
-    result.push(`${parentNum}.${n}`)
+    nodes[i].num = `${parent.num}.${n}`
+    nodes[i].depth = parent.depth + 1
+    parent.children.push(nodes[i])
   }
-  return result
+  // any orphan (shouldn't happen) go to roots
+  for (const n of nodes) if (n.index !== 0 && !roots.includes(n) && !nodes.some(p => p.children.includes(n))) roots.push(n)
+  return roots
+}
+
+function LineRow({ node, openingId, t }: { node: LineNode; openingId: string; t: any }) {
+  const [open, setOpen] = useState(false)
+  const moveCount = lineSans(node.line.pgn).length
+  const hasChildren = node.children.length > 0
+  const isMain = node.line.kind === 'main' || node.depth === 0
+  return (
+    <div>
+      <div className={`flex items-center gap-2 px-4 py-3 ${node.depth > 0 ? 'bg-panel-2/40' : ''}`} style={{ paddingLeft: 16 + Math.min(node.depth, 4) * 18 }}>
+        {hasChildren ? (
+          <button className="btn btn-ghost btn-sm !min-h-8 !min-w-8 !px-0 shrink-0" aria-label={open ? 'Collapse' : 'Expand'} onClick={() => setOpen(v => !v)}>
+            <span className={`inline-block text-fg-3 transition-transform ${open ? 'rotate-90' : ''}`}>▸</span>
+          </button>
+        ) : <span className="w-8 shrink-0" />}
+        <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold ${isMain ? 'bg-accent/15 text-accent-mark' : 'bg-raise text-fg-2 border border-line'}`}>{node.num}</span>
+        <Link className="min-w-0 flex-1" to={`/openings/mine/${encodeURIComponent(openingId)}/${encodeURIComponent(node.line.id)}`}>
+          <div className="font-semibold [overflow-wrap:anywhere]">{node.line.label || (node.line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation'))}</div>
+          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
+            <span className={`inline-flex rounded-full px-2 py-0.5 font-semibold ${isMain ? 'bg-accent/10 text-accent-mark' : 'bg-raise border border-line text-fg-2'}`}>{node.line.kind === 'main' ? t('lessons.manualLessons.mainLine') : (node.line.kind === 'sub-variation' || node.depth > 1 ? t('openings.manual.subVariation', 'Sub-variation') : t('lessons.manualLessons.variation'))}</span>
+            <span>{moveCount} {t('common.moves', 'moves')}</span>
+          </div>
+        </Link>
+        <RowChevron />
+      </div>
+      {hasChildren && open && (
+        <div className="border-t border-line/60">
+          {node.children.map((child) => <LineRow key={child.line.id} node={child} openingId={openingId} t={t} />)}
+        </div>
+      )}
+    </div>
+  )
 }
 
 export default function ManualOpeningDetail() {
@@ -41,7 +82,7 @@ export default function ManualOpeningDetail() {
     return () => { on = false }
   }, [openingId])
 
-  const numbers = useMemo(() => opening ? chapterNumbers(opening.lines) : [], [opening])
+  const roots = useMemo(() => opening ? buildLineTree(opening.lines) : [], [opening])
 
   if (opening === undefined) return <div className="p-4 text-sm text-fg-2">{t('common.loading')}</div>
   if (!opening) return <div className="p-4 text-sm text-fg-2">{t('lessons.notFound')}</div>
@@ -51,10 +92,22 @@ export default function ManualOpeningDetail() {
       <PageHeader title={opening.name} back="/openings" />
       <div className="grid gap-4 px-4 lg:px-6">
         <Panel className="p-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${opening.color==='w' ? 'bg-raise text-fg border border-line' : 'bg-fg text-bg'}`}>{opening.color === 'w' ? t('common.white') : t('common.black')}</span>
-            {opening.eco && <span className="rounded-full border border-line px-2.5 py-1 text-xs text-fg-3 font-mono">ECO {opening.eco}</span>}
-            <span className="rounded-full border border-line px-2.5 py-1 text-xs text-fg-3">{opening.lines.length} {t('openings.manual.lines', 'lines')}</span>
+          <div className="flex items-start gap-3">
+            <div className="shrink-0 rounded-xl border border-line bg-panel-2 p-2">
+              <PieceIcon piece="k" color={opening.color} size={40} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-semibold text-fg">{opening.color === 'w' ? t('common.white') : t('common.black')}</span>
+                {opening.eco && <span className="rounded-full border border-line px-2.5 py-1 text-xs text-fg-3 font-mono">ECO {opening.eco}</span>}
+                <span className="rounded-full border border-line px-2.5 py-1 text-xs text-fg-3">{opening.lines.length} {t('openings.manual.lines', 'lines')}</span>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {(opening.tags ?? []).length > 0 ? (opening.tags ?? []).map(tag => (
+                  <span key={tag} className="rounded-full bg-raise border border-line px-2 py-0.5 text-xs text-fg-2">{tag}</span>
+                )) : <span className="text-xs text-fg-3">{t('openings.manual.noTags', 'No tags yet — add tags in Edit.')}</span>}
+              </div>
+            </div>
           </div>
           {opening.summary && <p className="mt-3 text-sm text-fg-2">{opening.summary}</p>}
           <div className="mt-4 flex flex-wrap gap-2">
@@ -68,26 +121,7 @@ export default function ManualOpeningDetail() {
         <div>
           <h2 className="mb-2 text-sm font-bold text-fg-3">{t('openings.chapters', 'Chapters / Lines')}</h2>
           <Panel className="divide-y divide-line overflow-hidden">
-            {opening.lines.map((line, i) => {
-              const num = numbers[i] || String(i + 1)
-              const depth = num.split('.').length - 1
-              let moveCount = 0
-              try { moveCount = parseManualLine(line.pgn).length } catch { moveCount = 0 }
-              return (
-                <Link key={line.id} className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise" to={`/openings/mine/${encodeURIComponent(opening.id)}/${encodeURIComponent(line.id)}`}>
-                  <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold ${line.kind === 'main' ? 'bg-accent/15 text-accent-mark' : 'bg-raise text-fg-2 border border-line'}`}>{num}</span>
-                  <div className="min-w-0 flex-1" style={{ paddingLeft: Math.min(depth, 4) * 10 }}>
-                    <div className="font-semibold [overflow-wrap:anywhere]">{line.label || (line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation'))}</div>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
-                      <span className={`inline-flex rounded-full px-2 py-0.5 font-semibold ${line.kind === 'main' ? 'bg-accent/10 text-accent-mark' : 'bg-raise border border-line text-fg-2'}`}>{line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation')}</span>
-                      {depth > 0 && <span>{t('openings.manual.subVariation', 'Sub-variation')}</span>}
-                      <span>{moveCount} {t('common.moves', 'moves')}</span>
-                    </div>
-                  </div>
-                  <RowChevron />
-                </Link>
-              )
-            })}
+            {roots.map((node) => <LineRow key={node.line.id} node={node} openingId={opening.id} t={t} />)}
           </Panel>
         </div>
       </div>

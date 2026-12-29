@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { CaretRight, Plus } from '@phosphor-icons/react'
+import { PieceIcon } from '../../board/PieceIcon'
 import { Panel, toast } from '../../ui/kit'
 import { saveTextFile } from '../../ui/files'
 import {
@@ -69,15 +70,18 @@ export function ManualOpeningsPanel() {
           <p className="p-4 text-sm text-fg-2">{t('openings.manual.empty')}</p>
         ) : openings.map((opening) => (
           <Link key={opening.id} to={`/openings/mine/${encodeURIComponent(opening.id)}`} className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
+            <div className="shrink-0 rounded-lg border border-line bg-panel-2 p-1">
+              <PieceIcon piece="k" color={opening.color} size={28} />
+            </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <h2 className="min-w-0 flex-1 truncate font-bold">{opening.name}</h2>
-                <span className={`shrink-0 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${opening.color==='w' ? 'bg-raise text-fg border border-line' : 'bg-fg text-bg'}`}>{opening.color === 'w' ? t('common.white') : t('common.black')}</span>
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
+                <span className="font-semibold text-fg-2">{opening.color === 'w' ? t('common.white') : t('common.black')}</span>
                 {opening.eco && <span className="font-mono text-[10px] text-fg-4">ECO {opening.eco}</span>}
                 <span>{opening.lines.length} {t('openings.manual.lines', 'lines')}</span>
-                <span className="rounded-full bg-raise border border-line px-2 py-0.5">{t('openings.manual.personal', 'Personal')}</span>
+                {(opening.tags ?? []).slice(0,3).map(tag => <span key={tag} className="rounded-full bg-raise border border-line px-2 py-0.5">{tag}</span>)}
               </div>
               {opening.summary && <p className="mt-1 truncate text-sm text-fg-2">{opening.summary}</p>}
             </div>

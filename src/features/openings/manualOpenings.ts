@@ -8,7 +8,7 @@ export const MANUAL_OPENINGS_FORMAT = 'hanbit-manual-openings'
 
 export interface ManualOpeningLine {
   id: string
-  kind: 'main' | 'variation'
+  kind: 'main' | 'variation' | 'sub-variation'
   label: string
   pgn: string
   notes: string[]
@@ -21,6 +21,7 @@ export interface ManualOpening {
   eco: string
   summary: string
   color: PackColor
+  tags?: string[]
   lines: ManualOpeningLine[]
 }
 
@@ -47,8 +48,9 @@ export function buildManualOpeningTree(lines: ManualOpeningLine[]): TreeNode[] {
   return roots
 }
 
-export type ManualOpeningDraft = Omit<ManualOpening, 'id' | 'updatedAt' | 'lines'> & {
+export type ManualOpeningDraft = Omit<ManualOpening, 'id' | 'updatedAt' | 'lines' | 'tags'> & {
   id?: string
+  tags?: string[]
   lines: Array<Omit<ManualOpeningLine, 'id'> & { id?: string }>
 }
 
@@ -96,7 +98,7 @@ function normalizeOpening(value: unknown, requireId = false): ManualOpening {
     if (!value || typeof value !== 'object') throw new ManualOpeningError('invalid-line')
     const line = value as Partial<ManualOpeningLine>
     if (
-      (line.kind !== 'main' && line.kind !== 'variation')
+      (line.kind !== 'main' && line.kind !== 'variation' && line.kind !== 'sub-variation')
       || typeof line.pgn !== 'string'
       || typeof line.label !== 'string'
       || (line.notes !== undefined && (!Array.isArray(line.notes) || !line.notes.every((note) => typeof note === 'string')))
@@ -112,6 +114,7 @@ function normalizeOpening(value: unknown, requireId = false): ManualOpening {
   })
 
   if (new Set(lines.map((line) => line.id)).size !== lines.length) throw new ManualOpeningError('invalid-opening')
+  const tags = Array.isArray((row as any).tags) ? (row as any).tags.filter((t: unknown) => typeof t === 'string' && t.trim()).map((t: string) => t.trim()).slice(0, 12) : []
   return {
     id: typeof row.id === 'string' && row.id.trim() ? row.id : createId('opening'),
     updatedAt: typeof row.updatedAt === 'number' ? row.updatedAt : Date.now(),
@@ -119,6 +122,7 @@ function normalizeOpening(value: unknown, requireId = false): ManualOpening {
     eco: typeof row.eco === 'string' ? row.eco.trim() : '',
     summary: typeof row.summary === 'string' ? row.summary.trim() : '',
     color: row.color,
+    tags,
     lines,
   }
 }

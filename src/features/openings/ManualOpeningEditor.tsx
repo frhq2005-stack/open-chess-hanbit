@@ -87,6 +87,7 @@ export default function ManualOpeningEditor() {
   const [eco, setEco] = useState('')
   const [summary, setSummary] = useState('')
   const [color, setColor] = useState<'w' | 'b'>('w')
+  const [tags, setTags] = useState<string[]>([])
   const [lines, setLines] = useState<LineDraft[]>([blankLine()])
   const [activeLineIndex, setActiveLineIndex] = useState(0)
   const [activePly, setActivePly] = useState(0)
@@ -109,6 +110,7 @@ export default function ManualOpeningEditor() {
         setEco(opening.eco)
         setSummary(opening.summary)
         setColor(opening.color)
+        setTags(opening.tags ?? [])
         setLines(opening.lines.map((line) => ({ ...line, notesText: line.notes.join('\n') })))
         setActiveLineIndex(0)
         setActivePly(lineSans({ ...opening.lines[0], notesText: opening.lines[0].notes.join('\n') }).length)
@@ -231,6 +233,7 @@ export default function ManualOpeningEditor() {
         eco,
         summary,
         color,
+        tags,
         lines: lines.map(({ notesText, ...line }) => ({
           ...line,
           notes: notesText.split('\n'),
@@ -253,6 +256,8 @@ export default function ManualOpeningEditor() {
     }
   }
 
+  const SUGGESTED_TAGS = ['Safe','Aggressive','Solid','Sharp','Tactical','Positional','Defensive','Offensive','Gambit','Theory-heavy','Beginner-friendly','Tricky']
+  const toggleTag = (tag: string) => setTags((cur) => cur.includes(tag) ? cur.filter(t => t !== tag) : [...cur, tag].slice(0,12))
   const details = (
     <div className="grid gap-4 pb-2">
       {activeLine && (
@@ -286,10 +291,11 @@ export default function ManualOpeningEditor() {
           <select
             className="field w-full"
             value={activeLine?.kind ?? 'main'}
-            onChange={(event) => updateLine(activeIndex, { kind: event.target.value === 'variation' ? 'variation' : 'main' })}
+            onChange={(event) => updateLine(activeIndex, { kind: event.target.value === 'sub-variation' ? 'sub-variation' : event.target.value === 'variation' ? 'variation' : 'main' })}
           >
             <option value="main">{t('lessons.manualLessons.mainLine')}</option>
             <option value="variation">{t('lessons.manualLessons.variation')}</option>
+            <option value="sub-variation">{t('openings.manual.subVariation', 'Sub-variation')}</option>
           </select>
         </label>
       </div>
@@ -301,6 +307,21 @@ export default function ManualOpeningEditor() {
         {t('openings.manual.summary')}
         <textarea className="field min-h-20 w-full" maxLength={500} value={summary} onChange={(event) => setSummary(event.target.value)} />
       </label>
+      <div className="grid gap-2">
+        <div className="text-sm font-semibold">{t('openings.manual.tags', 'Tags')}</div>
+        <div className="flex flex-wrap gap-1.5">
+          {SUGGESTED_TAGS.map(tag => (
+            <button key={tag} type="button" className={`btn btn-sm !min-h-8 ${tags.includes(tag) ? 'btn-primary' : ''}`} onClick={() => toggleTag(tag)}>{tag}</button>
+          ))}
+        </div>
+        <label className="grid gap-1 text-xs text-fg-3">
+          {t('openings.manual.customTags', 'Custom tags (comma separated)')}
+          <input className="field w-full" value={tags.filter(t => !SUGGESTED_TAGS.includes(t)).join(', ')} placeholder="e.g. Romantic, Classical" onChange={(e) => {
+            const custom = e.target.value.split(',').map(x => x.trim()).filter(Boolean)
+            setTags([...tags.filter(t => SUGGESTED_TAGS.includes(t)), ...custom].slice(0,12))
+          }} />
+        </label>
+      </div>
       {activeLine && (
         <label className="grid gap-1 text-sm font-semibold">
           {t('lessons.manualLessons.notes')}
@@ -346,9 +367,13 @@ export default function ManualOpeningEditor() {
                   onFocus={() => { if (!active) selectLine(index) }}
                 />
                 <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
-                  <span className={`inline-flex rounded-full px-2 py-0.5 font-semibold ${line.kind === 'main' ? 'bg-accent/10 text-accent-mark' : 'bg-raise border border-line text-fg-2'}`}>{line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation')}</span>
-                  {depth > 0 && <span className="text-fg-3">{t('openings.manual.subVariation', 'Sub-variation')}</span>}
+                  <select className="rounded-full border border-line bg-panel px-2 py-0.5 text-[11px] font-semibold text-fg-2" value={line.kind} onChange={(e) => updateLine(index, { kind: e.target.value as any })}>
+                    <option value="main">{t('lessons.manualLessons.mainLine')}</option>
+                    <option value="variation">{t('lessons.manualLessons.variation')}</option>
+                    <option value="sub-variation">{t('openings.manual.subVariation', 'Sub-variation')}</option>
+                  </select>
                   <span>{sans.length} {t('common.moves', 'moves')}</span>
+                  <span className="text-fg-3">{t('openings.manual.branchAt', 'branch')}: {num}</span>
                 </div>
               </div>
               {active && <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent-mark">{t('common.active', 'Active')}</span>}
