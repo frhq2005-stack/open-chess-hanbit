@@ -372,6 +372,11 @@ export default function ManualOpeningEditor() {
                     <option value="variation">{t('lessons.manualLessons.variation')}</option>
                     <option value="sub-variation">{t('openings.manual.subVariation', 'Sub-variation')}</option>
                   </select>
+                  <select className="rounded-full border border-line bg-panel px-2 py-0.5 text-[11px] font-semibold text-fg-2" value={line.frequency ?? ''} onChange={(e) => updateLine(index, { frequency: (e.target.value === 'common' || e.target.value === 'rare') ? e.target.value : undefined })}>
+                    <option value="">{t('openings.manual.frequencyNormal', 'Normal')}</option>
+                    <option value="common">{t('openings.manual.common', 'Common')}</option>
+                    <option value="rare">{t('openings.manual.rare', 'Rare')}</option>
+                  </select>
                   <span>{sans.length} {t('common.moves', 'moves')}</span>
                   <span className="text-fg-3">{t('openings.manual.branchAt', 'branch')}: {num}</span>
                 </div>

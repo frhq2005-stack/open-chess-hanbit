@@ -9,6 +9,7 @@ export const MANUAL_OPENINGS_FORMAT = 'hanbit-manual-openings'
 export interface ManualOpeningLine {
   id: string
   kind: 'main' | 'variation' | 'sub-variation'
+  frequency?: 'common' | 'rare'
   label: string
   pgn: string
   notes: string[]
@@ -107,6 +108,7 @@ function normalizeOpening(value: unknown, requireId = false): ManualOpening {
     return {
       id: typeof line.id === 'string' && line.id.trim() ? line.id : createId('line'),
       kind: line.kind,
+      frequency: (line as any).frequency === 'common' || (line as any).frequency === 'rare' ? (line as any).frequency : undefined,
       label: line.label.trim(),
       pgn: numberedPgn(sans),
       notes: sans.map((_, index) => line.notes?.[index] ?? ''),

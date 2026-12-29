@@ -55,6 +55,8 @@ function LineRow({ node, openingId, t }: { node: LineNode; openingId: string; t:
           <div className="font-semibold [overflow-wrap:anywhere]">{node.line.label || (node.line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation'))}</div>
           <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
             <span className={`inline-flex rounded-full px-2 py-0.5 font-semibold ${isMain ? 'bg-accent/10 text-accent-mark' : 'bg-raise border border-line text-fg-2'}`}>{node.line.kind === 'main' ? t('lessons.manualLessons.mainLine') : (node.line.kind === 'sub-variation' || node.depth > 1 ? t('openings.manual.subVariation', 'Sub-variation') : t('lessons.manualLessons.variation'))}</span>
+            {node.line.frequency === 'common' && <span className="inline-flex rounded-full bg-green-500/10 border border-green-500/20 px-2 py-0.5 font-semibold text-green-700 dark:text-green-400">{t('openings.manual.common', 'Common')}</span>}
+            {node.line.frequency === 'rare' && <span className="inline-flex rounded-full bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 font-semibold text-amber-700 dark:text-amber-400">{t('openings.manual.rare', 'Rare')}</span>}
             <span>{moveCount} {t('common.moves', 'moves')}</span>
           </div>
         </Link>
