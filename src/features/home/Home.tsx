@@ -13,7 +13,7 @@ import type { Side } from '../../chess/types'
 import { playerName } from '../play/playerName'
 import { REPO_URL } from '../../ui/links'
 import { formatResult } from '../../chess/util'
-import { goalProgress } from '../goals/progress'
+import { GOAL_IDS, goalProgress } from '../goals/progress'
 import { studyResumePath } from '../../ui/studyResume'
 import { StudyTags } from '../catalog/StudyTaxonomy'
 
@@ -112,7 +112,7 @@ export function Home() {
                 <Target size={20} weight="bold" className="shrink-0 text-accent-mark" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-ui font-semibold">{t('goals.title')}</span>
-                  <span className="block text-sm text-fg-3 tabular">{t('goals.todayDone', { done: goalsMet ?? 0, total: 3 })}</span>
+                  <span className="block text-sm text-fg-3 tabular">{t('goals.todayDone', { done: goalsMet ?? 0, total: GOAL_IDS.length })}</span>
                 </span>
                 <RowChevron />
               </Link>

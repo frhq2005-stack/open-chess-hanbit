@@ -34,6 +34,10 @@ import { MoveNav } from './MoveNav'
 import { useAssist } from '../play/useAssist'
 import { customStartFen } from '../play/startPosition'
 import { readJson, writeJson } from '../../storage'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { db } from '../../db/db'
+import { playerName } from '../play/playerName'
+import { formatResult } from '../../chess/util'
 
 const RATE_ONLY = { eval: false, threats: false, suggest: false, feedback: true, engine: false, coach: false, coachLevel: 1 }
 const RATE_OFF = { ...RATE_ONLY, feedback: false }
@@ -372,11 +376,31 @@ function Loader({
   const [fenError, setFenError] = useState<string | null>(null)
   const [pgnError, setPgnError] = useState<string | null>(null)
   const nav = useNavigate()
+  const recentGames = useLiveQuery(async () => {
+    const rows = await (db as any).games?.orderBy?.('date')?.reverse?.().limit?.(8)?.toArray?.()
+    return rows ?? []
+  }, [])
   return (
     <Sheet open={open} onClose={onClose} title={t('analysis.loadPgn')}>
-      <div className="mb-4 flex flex-wrap gap-2">
-        <button className="btn btn-secondary" onClick={() => { onClose(); nav('/games') }}>{t('analysis.reviewGame', 'Review a game')}</button>
-        <button className="btn btn-secondary" onClick={() => { onClose(); nav('/review-due') }}>{t('training.reviewDue', 'Review due')}</button>
+      <div className="mb-4 grid gap-2">
+        <div className="text-sm font-bold text-fg-3">{t('analysis.reviewGame', 'Review a game')}</div>
+        {recentGames && recentGames.length > 0 ? (
+          <div className="grid gap-1.5">
+            {recentGames.map((g: any) => (
+              <div key={g.id} className="flex items-center gap-2 rounded-lg border border-line bg-panel-2 px-3 py-2">
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-semibold">{playerName(g.white, g.source, t)} {t('games.vs')} {playerName(g.black, g.source, t)}</div>
+                  <div className="text-xs text-fg-3">{formatResult(g.result)}</div>
+                </div>
+                <button className="btn btn-sm" onClick={() => { onClose(); nav(`/review/${g.id}`) }}>{t('review.title', 'Review')}</button>
+                <button className="btn btn-sm" onClick={() => { if (g.pgn) { onPgn(g.pgn) } else { onClose(); nav(`/review/${g.id}`) } }}>{t('analysis.loadPgn', 'Load')}</button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm text-fg-3">{t('home.noGames', 'No games yet.')}</p>
+        )}
+        <button className="btn btn-secondary w-fit" onClick={() => { onClose(); nav('/games') }}>{t('nav.games', 'All games')}</button>
       </div>
       <label className="mb-1.5 block text-sm font-bold text-fg-3" htmlFor="fen-in">
         FEN
