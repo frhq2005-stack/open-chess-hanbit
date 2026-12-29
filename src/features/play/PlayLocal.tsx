@@ -157,7 +157,16 @@ export default function PlayLocal() {
   const orientation = (autoFlip ? turn === 'b' : false) !== flip ? 'b' : 'w'
   const assist = useSettings((s) => s.assist)
   const userTurn = !end && game.atLive && started
-  const help = useAssist({ assist, fen: game.fen, moves: game.moves, ply: game.ply, rate: turn, userTurn, paused: false })
+  const help = useAssist({
+    assist,
+    fen: game.fen,
+    moves: game.moves,
+    ply: game.ply,
+    rate: turn,
+    userTurn,
+    paused: false,
+    backgroundReview: started && game.moves.length > 0,
+  })
   const shapes = useMemo(() => {
     const out = []
     if (assist.suggest && help.lines[0]?.pv[0]) out.push(uciArrow(help.lines[0].pv[0], 'green'))

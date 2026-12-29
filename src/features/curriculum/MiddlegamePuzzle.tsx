@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
@@ -35,6 +35,7 @@ function MascotBubble({ text, label }: { text: string; label: string }) {
 
 export default function MiddlegamePuzzle() {
   const { puzzleId } = useParams<{ puzzleId: string }>()
+  const navigate = useNavigate()
   const { t } = useTranslation()
   const [puzzles, setPuzzles] = useState<Puzzle[] | null>(null)
   const [step, setStep] = useState(0)
@@ -45,6 +46,9 @@ export default function MiddlegamePuzzle() {
 
   useEffect(() => { loadAll().then(setPuzzles) }, [])
   const puzzle = puzzles?.find((p) => p.id === puzzleId) ?? null
+  const openingPuzzles = useMemo(() => puzzle ? (puzzles ?? []).filter((item) => item.opening === puzzle.opening) : [], [puzzle, puzzles])
+  const currentOpeningIndex = openingPuzzles.findIndex((item) => item.id === puzzleId)
+  const nextOpeningPuzzle = openingPuzzles[currentOpeningIndex + 1] ?? null
   const solution = useMemo(() => (puzzle?.moves.split(' ').filter(Boolean).slice(1) ?? []), [puzzle])
 
   const startFen = useMemo(() => {
@@ -126,6 +130,14 @@ export default function MiddlegamePuzzle() {
       <div className="flex flex-wrap gap-2">
         <button className="btn" onClick={() => { setStep(0); setWrong(false); setDone(false); setShowHint(false) }}>{t('common.reset', 'Restart')}</button>
         {!done && <button className="btn" onClick={() => setShowHint(true)}>{t('common.hint', 'Hint')}</button>}
+        {done && nextOpeningPuzzle && (
+          <button className="btn btn-primary" onClick={() => navigate(`/middlegame/${nextOpeningPuzzle.id}`)}>
+            {t('common.next', 'Next')} · {nextOpeningPuzzle.opening}
+          </button>
+        )}
+        {done && !nextOpeningPuzzle && puzzle.opening && (
+          <Link className="btn btn-primary" to="/endgames">{t('endgames.title', 'Endgames')}</Link>
+        )}
       </div>
     </div>
   )

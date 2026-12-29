@@ -498,6 +498,7 @@
     "playShown": "Devam etmek için okun hamlesini oynayın.",
     "source": "İstatistik kaynağı",
     "searchLabel": "Açılış adı veya ECO kodu",
+    "continueMiddlegame": "Oyun ortasına devam et",
     "searchExample": "Sicilian, Italian, B20…",
     "exploring": "Exploring — reset to return to the line."
   },

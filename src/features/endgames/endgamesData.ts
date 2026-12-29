@@ -44,30 +44,48 @@ export const ENDGAMES: EndgameLesson[] = [
       "es": "Jaque mate con dama"
     },
     "intro": {
-      "en": "Keep the queen a knight's move from the king and copy its every step, then bring your own king.",
-      "es": "Mantén la dama a salto de caballo del rey y copia cada paso, luego acerca tu rey."
+      "en": "Use the queen to take away a rank or file at a time without letting the king capture it. Once the lone king is on the edge, bring your king close enough to protect the queen, then deliver the supported mate.",
+      "es": "Usa la dama para quitarle una fila o columna cada vez sin dejar que el rey la capture. Cuando el rey rival llegue al borde, acerca el tuyo para proteger la dama y da mate con apoyo."
     },
     "lesson": [
       {
         "kind": "puzzle",
         "fen": "8/8/8/2k5/8/8/8/3QK3 w - - 0 1",
         "text": {
-          "en": "Put the queen a knight's move from the king: box it in.",
-          "es": "Pon la dama a salto de caballo del rey: enciérralo."
+          "en": "Move the queen to d3. It controls the squares around the king without standing where the king can take it.",
+          "es": "Lleva la dama a d3. Controla las casillas alrededor del rey sin ponerla donde pueda capturarla."
         },
         "moves": [
-          "d1d3"
+          "d1d3",
+          "c5c6",
+          "d3d4",
+          "c6c7",
+          "d4d5",
+          "c7c8",
+          "d5d6",
+          "c8b7"
         ]
       },
       {
         "kind": "puzzle",
-        "fen": "8/8/8/4k3/8/3Q4/8/4K3 w - - 0 1",
+        "fen": "8/1k6/3Q4/8/8/8/8/4K3 w - - 8 5",
         "text": {
-          "en": "The king stepped up. Copy it: step the queen up.",
-          "es": "El rey subió. Cópialo: sube la dama."
+          "en": "The queen has boxed the king on the edge. Bring your king closer; do not move the queen next to the enemy king unless your king protects it.",
+          "es": "La dama ha encerrado al rey en el borde. Acerca tu rey; no pongas la dama junto al rey rival si el tuyo no la protege."
         },
         "moves": [
-          "d3d4"
+          "e1e2"
+        ]
+      },
+      {
+        "kind": "puzzle",
+        "fen": "k7/8/1QK5/8/8/8/8/8 w - - 0 1",
+        "text": {
+          "en": "Practice the final net from this prepared position: Qb7 is checkmate. The queen gives check and covers a7 and b8; your king protects it from capture.",
+          "es": "Practica la red final desde esta posición preparada: Qb7 es jaque mate. La dama da jaque y controla a7 y b8; tu rey la protege de la captura."
+        },
+        "moves": [
+          "b6b7"
         ]
       }
     ],
@@ -84,8 +102,8 @@ export const ENDGAMES: EndgameLesson[] = [
             "kind": "practice",
             "fen": "7k/8/5K2/6Q1/8/8/8/8 w - - 0 1",
             "text": {
-              "en": "The king is in the corner. Give mate.",
-              "es": "El rey está en la esquina. Da mate."
+              "en": "Find the queen check that is protected by your king. The king must have no safe escape.",
+              "es": "Encuentra el jaque de dama que protege tu rey. El rey rival no debe tener una salida segura."
             },
             "goal": "win"
           }

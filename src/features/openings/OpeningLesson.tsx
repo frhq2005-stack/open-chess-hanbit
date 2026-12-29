@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
@@ -11,6 +11,7 @@ import { useSettings } from '../../settings'
 import { play, playMoveSound } from '../../chess/sounds'
 import { uciArrow } from '../../board/shapes'
 import { recordSrsResult } from '../../srs/scheduler'
+import { loadMiddlegame, puzzlesForOpening, type MiddlegamePuzzle } from './middlegameData'
 
 type Mode = 'learn' | 'practice'
 
@@ -136,6 +137,7 @@ export function CourseSession({
   mode: initialMode,
   chapter: initialChapter = 0,
   initialLine,
+  relatedPuzzles,
   back = '/openings?tab=library',
 }: {
   entry: Pick<PackEntry, 'id' | 'name' | 'eco' | 'color' | 'family'>
@@ -143,6 +145,7 @@ export function CourseSession({
   mode?: Mode
   chapter?: number
   initialLine?: string[]
+  relatedPuzzles: MiddlegamePuzzle[]
   back?: string
 }) {
   const { t } = useTranslation()
@@ -259,6 +262,23 @@ export function CourseSession({
       {done && chapterIdx < chapters.length - 1 && (
         <button className="btn btn-primary w-full" onClick={() => { setChapterIdx((i) => i + 1) }}>{t('review.next', 'Next')}</button>
       )}
+      {done && chapterIdx === chapters.length - 1 && relatedPuzzles.length > 0 && (
+        <button
+          className="btn btn-primary w-full"
+          onClick={() => sheetApi.open(t('openings.continueMiddlegame', 'Continue with middlegame'), (
+            <div className="grid gap-2">
+              {relatedPuzzles.map((puzzle, index) => (
+                <Link key={puzzle.id} to={`/middlegame/${puzzle.id}`} className="row-link rounded-lg border border-line bg-panel px-3 py-2">
+                  <span className="block text-sm font-semibold">{index + 1}. {puzzle.themes.slice(0, 2).join(' · ') || t('curriculum.kind.middlegame', 'Middlegame')}</span>
+                  <span className="text-xs text-fg-3">{puzzle.rating} · {puzzle.opening}</span>
+                </Link>
+              ))}
+            </div>
+          ))}
+        >
+          {t('openings.continueMiddlegame', 'Continue with middlegame')} · {relatedPuzzles.length}
+        </button>
+      )}
     </div>
   )
 
@@ -365,6 +385,7 @@ export default function OpeningLesson() {
   const { t } = useTranslation()
   const [entry, setEntry] = useState<PackEntry | null>(null)
   const [pack, setPack] = useState<OpeningPack | null>(null)
+  const [relatedPuzzles, setRelatedPuzzles] = useState<MiddlegamePuzzle[]>([])
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -381,11 +402,20 @@ export default function OpeningLesson() {
     return () => { on = false }
   }, [packId])
 
+  useEffect(() => {
+    if (!entry) return
+    let on = true
+    loadMiddlegame().then((puzzles) => {
+      if (on) setRelatedPuzzles(puzzlesForOpening(puzzles, entry.family))
+    })
+    return () => { on = false }
+  }, [entry])
+
   if (error) return <div className="p-4 text-sm text-fg-2">{error}</div>
   if (!entry || !pack) return <div className="p-4 text-sm text-fg-2">{t('common.loading', 'Loading...')}</div>
 
   const mode = sp.get('mode') === 'practice' ? 'practice' : 'learn'
   const chapter = Math.max(0, parseInt(sp.get('chapter') || '0', 10) || 0)
   const initialLine = sp.get('line')?.split(/\s+/).filter(Boolean)
-  return <CourseSession entry={entry} pack={pack} mode={mode} chapter={chapter} initialLine={initialLine} back="/openings?tab=library" />
+  return <CourseSession entry={entry} pack={pack} mode={mode} chapter={chapter} initialLine={initialLine} relatedPuzzles={relatedPuzzles} back="/openings?tab=library" />
 }

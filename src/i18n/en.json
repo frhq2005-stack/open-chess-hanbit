@@ -498,6 +498,7 @@
     "playShown": "Play the arrow's move to continue.",
     "source": "Stats from",
     "searchLabel": "Opening name or ECO code",
+    "continueMiddlegame": "Continue with middlegame",
     "searchExample": "Sicilian, Italian, B20…",
     "exploring": "Exploring — reset to return to the line."
   },

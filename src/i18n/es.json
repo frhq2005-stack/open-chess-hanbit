@@ -498,6 +498,7 @@
     "playShown": "Juega la jugada de la flecha para continuar.",
     "source": "Estadísticas de",
     "searchLabel": "Nombre de la apertura o código ECO",
+    "continueMiddlegame": "Continuar en el medio juego",
     "searchExample": "Sicilian, Italian, B20…",
     "exploring": "Exploring — reset to return to the line."
   },

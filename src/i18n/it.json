@@ -498,6 +498,7 @@
     "playShown": "Gioca la mossa della freccia per continuare.",
     "source": "Statistiche da",
     "searchLabel": "Nome dell’apertura o codice ECO",
+    "continueMiddlegame": "Continua nel mediogioco",
     "searchExample": "Sicilian, Italian, B20…",
     "exploring": "Exploring — reset to return to the line."
   },

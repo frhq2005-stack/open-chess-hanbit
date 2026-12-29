@@ -158,6 +158,11 @@ export function usePuzzle(puzzle: PuzzleLine | null, opts: PuzzleOptions = {}) {
           step.current++
           setHighlights(undefined)
           sync()
+          if (step.current >= puzzle.moves.length) {
+            if (!failed) play('correct')
+            finish(!failed)
+            return
+          }
           setStatus('playing')
         }, REPLY_DELAY)
       }

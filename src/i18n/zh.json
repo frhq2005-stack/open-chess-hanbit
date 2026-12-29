@@ -498,6 +498,7 @@
     "playShown": "走出箭头所示的着法以继续。",
     "source": "统计来源",
     "searchLabel": "开局名称或 ECO 代码",
+    "continueMiddlegame": "继续学习中局",
     "searchExample": "Sicilian, Italian, B20…",
     "exploring": "Exploring — reset to return to the line."
   },

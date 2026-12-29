@@ -9,13 +9,14 @@ import { loadTraps, trapsForOpeningSide, type Trap } from '../traps/trapsData'
 import { loadMiddlegame, puzzlesForOpening, type MiddlegamePuzzle } from '../openings/middlegameData'
 import { loadOpeningReview, type OpeningReviewMap } from '../openings/openingReview'
 import { ENDGAMES } from '../endgames/endgamesData'
+import { CATEGORIES, LESSONS, type Lesson } from '../lessons/lessonData'
 import { db } from '../../db/db'
 import { useSettings } from '../../settings'
 import { localize } from '../../i18n/content'
 import { StudyTags, type StudyDomain } from '../catalog/StudyTaxonomy'
 
-type Unit = { id: string; kind: 'opening' | 'traps' | 'middlegame' | 'endgame'; title: string; href: string; progressKeys: string[] }
-type Track = { id: string; kind: Unit['kind']; level: 1 | 2 | 3; title: string; side?: 'w' | 'b'; units: Unit[] }
+type Unit = { id: string; kind: 'lesson' | 'opening' | 'traps' | 'middlegame' | 'endgame'; title: string; href: string; progressKeys: string[] }
+type Track = { id: string; kind: Unit['kind']; level: 1 | 2 | 3; title: string; lessonCategory?: Lesson['category']; side?: 'w' | 'b'; units: Unit[] }
 
 function buildOpeningTrack(family: { key: string; family: string; color: 'w' | 'b'; entries: PackEntry[] }, traps: Trap[], middlegame: Record<string, MiddlegamePuzzle[]>): Track {
   const first = family.entries[0]
@@ -29,10 +30,32 @@ function buildOpeningTrack(family: { key: string; family: string; color: 'w' | '
   for (const trap of trapsForOpeningSide(traps, family.family, family.color).slice(0, 2)) {
     units.push({ id: `trap-${family.key}-${trap.id}`, kind: 'traps', title: trap.name, href: `/traps/${trap.id}`, progressKeys: [`trap-${trap.id}`] })
   }
-  for (const pz of puzzlesForOpening(middlegame, family.family).slice(0, 3)) {
+  for (const pz of puzzlesForOpening(middlegame, family.family)) {
     units.push({ id: `puzzle-${family.key}-${pz.id}`, kind: 'middlegame', title: `${pz.opening} · ${pz.rating}`, href: `/middlegame/${pz.id}`, progressKeys: [`puzzle-${pz.id}`] })
   }
   return { id: `track-${first.id}`, kind: 'opening', level: 1, title: family.family, side: family.color, units }
+}
+
+function buildLessonTracks(): Track[] {
+  return CATEGORIES.flatMap((category) => {
+    const lessons = LESSONS.filter((lesson) => lesson.category === category)
+    if (lessons.length === 0) return []
+    const level = category === 'basics' ? 1 : category === 'endgames' ? 3 : 2
+    return [{
+      id: `lessons-${category}`,
+      kind: 'lesson' as const,
+      level: level as 1 | 2 | 3,
+      title: category,
+      lessonCategory: category,
+      units: lessons.map((lesson) => ({
+        id: `lesson-${lesson.id}`,
+        kind: 'lesson' as const,
+        title: lesson.title.en,
+        href: `/lessons/${lesson.id}`,
+        progressKeys: [lesson.id],
+      })),
+    }]
+  })
 }
 
 function buildTracks(catalog: PackEntry[], traps: Trap[], middlegame: Record<string, MiddlegamePuzzle[]>): Track[] {
@@ -49,13 +72,16 @@ function buildTracks(catalog: PackEntry[], traps: Trap[], middlegame: Record<str
     units: [{ id: `endgame-${e.id}`, kind: 'endgame', title: e.title.en, href: `/endgames/${e.id}`, progressKeys: [`endgame:${e.id}`] }],
   }))
 
+  const lessonTracks = buildLessonTracks()
   return [1, 2, 3].flatMap((level) => [
-    ...endgameTracks.filter((t) => t.level === level),
+    ...lessonTracks.filter((t) => t.level === level),
     ...openingTracks.filter((t) => t.level === level),
+    ...endgameTracks.filter((t) => t.level === level),
   ])
 }
 
 function unitDone(unit: Unit, review: OpeningReviewMap, doneLessons: Set<string>): boolean {
+  if (unit.kind === 'lesson') return unit.progressKeys.some((key) => doneLessons.has(key))
   if (unit.kind === 'endgame') return unit.progressKeys.some((k) => doneLessons.has(k.replace('endgame:', '')))
   if (unit.kind === 'opening') return unit.progressKeys.some((k) => Object.keys(review[k] ?? {}).length > 0)
   return unit.progressKeys.some((k) => Object.keys(review[k] ?? {}).length > 0)
@@ -118,7 +144,11 @@ export default function Curriculum() {
               </div>
               {levelTracks.map((track) => (
                 <Panel key={track.id} className="min-w-0 overflow-hidden p-4">
-                  <div className="truncate font-bold">{localize(track.kind === 'endgame' ? (ENDGAMES.find((e) => `endgame-${e.id}` === track.id)?.title ?? { en: track.title, es: track.title }) : { en: track.title, es: track.title }, lang, '') || track.title}</div>
+                  <div className="truncate font-bold">
+                    {track.lessonCategory
+                      ? t(`lessons.category.${track.lessonCategory}`, track.title)
+                      : localize(track.kind === 'endgame' ? (ENDGAMES.find((e) => `endgame-${e.id}` === track.id)?.title ?? { en: track.title, es: track.title }) : { en: track.title, es: track.title }, lang, '') || track.title}
+                  </div>
                   <ul className="mt-2 divide-y divide-line">
                     {track.units.map((unit) => {
                       const done = review ? unitDone(unit, review, doneLessons) : false
@@ -127,7 +157,11 @@ export default function Curriculum() {
                           <Link to={unit.href} className="row-link flex min-w-0 items-center gap-3 py-2 hover:bg-raise">
                             {done ? <CheckCircle size={20} weight="fill" className="shrink-0 text-accent-mark" /> : <span className="h-5 w-5 shrink-0 rounded-full border-2 border-raise-2" />}
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate text-sm font-semibold">{unit.title}</span>
+                              <span className="block truncate text-sm font-semibold">
+                                {unit.kind === 'lesson'
+                                  ? localize(LESSONS.find((lesson) => `lesson-${lesson.id}` === unit.id)?.title ?? { en: unit.title, es: unit.title }, lang, '') || unit.title
+                                  : unit.title}
+                              </span>
                               <StudyTags className="mt-1" domain={unitDomain(unit.kind)} skill={track.level === 1 ? 'foundation' : track.level === 2 ? 'club' : 'sharp'} state={done ? 'mastered' : 'new'} />
                             </span>
                             <span className="shrink-0 text-xs text-fg-3">{t(`curriculum.kind.${unit.kind}`, unit.kind)}</span>
