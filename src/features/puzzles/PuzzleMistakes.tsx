@@ -7,7 +7,7 @@ import { EmptyState, Panel, Skeleton } from '../../ui/kit'
 import { recordAttempt } from './puzzlesData'
 import { usePuzzle } from './usePuzzle'
 import { StatusBlock } from './TrainerStatus'
-import { PuzzleActions, PuzzleBoard } from './PuzzleBoard'
+import { AnalyzeButton, PuzzleActions, PuzzleBoard } from './PuzzleBoard'
 import { forToday, isGoodAlternative, mistakePuzzles, type ScheduledMistake } from './mistakes'
 
 /**
@@ -139,6 +139,7 @@ export default function PuzzleMistakes() {
             nextLabel={last ? t('puzzles.more') : undefined}
             onRetry={() => setKey((k) => k + 1)}
           >
+            <AnalyzeButton puzzle={puzzle} />
             <button className="btn" onClick={() => puzzle && nav(`/review/${puzzle.gameId}?ply=${puzzle.ply}`)}>
               <ChartLineUp size={20} weight="bold" /> {t('puzzles.seeGame')}
             </button>

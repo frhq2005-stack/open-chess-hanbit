@@ -7,7 +7,7 @@ import { EmptyState, Panel, Skeleton } from '../../ui/kit'
 import { dueReviewPuzzles, recordAttempt, type Puzzle } from './puzzlesData'
 import { usePuzzle } from './usePuzzle'
 import { StatusBlock } from './TrainerStatus'
-import { PuzzleActions, PuzzleBoard } from './PuzzleBoard'
+import { AnalyzeButton, PuzzleActions, PuzzleBoard } from './PuzzleBoard'
 
 export default function PuzzleReview() {
   const { t } = useTranslation()
@@ -63,6 +63,7 @@ export default function PuzzleReview() {
                 nextLabel={last ? t('puzzles.more', 'Done') : undefined}
                 onRetry={() => { recorded.current.delete(puzzle.id); setKey((k) => k + 1) }}
               >
+                <AnalyzeButton puzzle={puzzle} />
                 {last && <Link to="/puzzles" className="btn btn-primary">{t('puzzles.back', 'Back to puzzles')}</Link>}
               </PuzzleActions>
             </>
