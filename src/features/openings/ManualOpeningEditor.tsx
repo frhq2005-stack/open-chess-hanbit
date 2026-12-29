@@ -341,7 +341,7 @@ export default function ManualOpeningEditor() {
     </div>
   )
 
-  const numbers = autoNumber ? chapterNumbers(lines) : lines.map((_, i) => String(i + 1))
+  const numbers = lines.map((line, i) => (autoNumber ? chapterNumbers(lines)[i] : (line.chapter?.trim() || String(i + 1))))
   const tree = (
     <div className="grid gap-3 pb-2">
       <div className="flex items-center justify-between gap-2">
@@ -357,7 +357,13 @@ export default function ManualOpeningEditor() {
         return (
           <section key={line.id ?? index} className={`rounded-xl border p-3 ${active ? 'border-accent bg-accent/5' : 'border-line bg-panel-2'}`} style={{ marginLeft: Math.min(depth, 4) * 12 }}>
             <div className="flex items-start gap-2">
-              <span className={`mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold ${line.kind === 'main' ? 'bg-accent/15 text-accent-mark' : 'bg-raise text-fg-2 border border-line'}`}>{num}</span>
+              <input
+                className={`mt-0.5 w-14 shrink-0 rounded-md border border-line bg-panel px-1.5 py-0.5 text-[10px] font-bold text-center ${line.kind === 'main' ? 'text-accent-mark' : 'text-fg-2'}`}
+                value={autoNumber ? num : (line.chapter ?? '')}
+                placeholder={num}
+                onChange={(e) => { setAutoNumber(false); updateLine(index, { chapter: e.target.value }) }}
+                aria-label={t('openings.manual.chapterNumber', 'Chapter number')}
+              />
               <div className="min-w-0 flex-1">
                 <input
                   className="w-full bg-transparent font-bold text-fg outline-none placeholder:text-fg-3"

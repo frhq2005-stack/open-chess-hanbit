@@ -10,6 +10,7 @@ export interface ManualOpeningLine {
   id: string
   kind: 'main' | 'variation' | 'sub-variation'
   frequency?: 'common' | 'rare'
+  chapter?: string
   label: string
   pgn: string
   notes: string[]
@@ -109,6 +110,7 @@ function normalizeOpening(value: unknown, requireId = false): ManualOpening {
       id: typeof line.id === 'string' && line.id.trim() ? line.id : createId('line'),
       kind: line.kind,
       frequency: (line as any).frequency === 'common' || (line as any).frequency === 'rare' ? (line as any).frequency : undefined,
+      chapter: typeof (line as any).chapter === 'string' && (line as any).chapter.trim() ? (line as any).chapter.trim().slice(0, 20) : undefined,
       label: line.label.trim(),
       pgn: numberedPgn(sans),
       notes: sans.map((_, index) => line.notes?.[index] ?? ''),

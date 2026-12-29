@@ -15,7 +15,7 @@ function buildLineTree(lines: ManualOpening['lines']): LineNode[] {
   const roots: LineNode[] = []
   for (let i = 0; i < nodes.length; i++) {
     const sans = lineSans(lines[i].pgn)
-    if (i === 0) { nodes[i].num = '1'; nodes[i].depth = 0; roots.push(nodes[i]); continue }
+    if (i === 0) { nodes[i].num = lines[i].chapter?.trim() || '1'; nodes[i].depth = 0; roots.push(nodes[i]); continue }
     let bestIdx = 0
     let bestLen = -1
     for (let j = 0; j < i; j++) {
@@ -28,7 +28,8 @@ function buildLineTree(lines: ManualOpening['lines']): LineNode[] {
     const key = `${bestIdx}:${bestLen}`
     const n = (branchCounters.get(key) ?? 0) + 1
     branchCounters.set(key, n)
-    nodes[i].num = `${parent.num}.${n}`
+    const auto = `${parent.num}.${n}`
+    nodes[i].num = lines[i].chapter?.trim() || auto
     nodes[i].depth = parent.depth + 1
     parent.children.push(nodes[i])
   }
