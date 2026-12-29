@@ -31,6 +31,10 @@ export function Home() {
     const rows = await db.srs.where('kind').equals('trap').toArray()
     return rows.filter((r) => !r.deleted && r.due <= now).length
   }, [now]) ?? 0
+  const lessonLeaks = useLiveQuery(async () => {
+    const rows = await db.srs.where('kind').equals('lesson').toArray()
+    return rows.filter((r) => !r.deleted && r.due <= now).length
+  }, [now]) ?? 0
   const goalsMet = useLiveQuery(async () => {
     const midnight = new Date().setHours(0, 0, 0, 0)
     const [attempts, played, lessons] = await Promise.all([
@@ -57,7 +61,7 @@ export function Home() {
     : last
     ? `${playerName(last.white, last.source, t)} ${t('games.vs')} ${playerName(last.black, last.source, t)} · ${formatResult(last.result)}`
     : t('home.lessons', 'Pick up your next lesson')
-  const dueCount = (due ?? 0) + openingLeaks + trapLeaks
+  const dueCount = (due ?? 0) + openingLeaks + trapLeaks + lessonLeaks
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-8 pt-4 lg:px-6">

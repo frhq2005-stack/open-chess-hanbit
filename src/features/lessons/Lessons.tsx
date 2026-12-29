@@ -1,36 +1,45 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { HubTabs } from '../../ui/HubTabs'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { CheckCircle } from '@phosphor-icons/react'
-import { LinkCard, PageHeader, Panel, RowChevron, SectionTitle } from '../../ui/kit'
-import { CATEGORIES, LESSONS } from './lessonData'
+import { Plus, Trash } from '@phosphor-icons/react'
+import { HubTabs } from '../../ui/HubTabs'
+import { LinkCard, PageHeader, Panel, toast } from '../../ui/kit'
 import { db } from '../../db/db'
-import { useSettings } from '../../settings'
-import { localize } from '../../i18n/content'
-import { StudyTags } from '../catalog/StudyTaxonomy'
+import { deleteUserOpeningLesson, listUserOpeningLessons } from './userOpeningLessons'
 
 export default function Lessons() {
   const { t } = useTranslation()
-  const lang = useSettings((s) => s.lang)
-  const progress = useLiveQuery(() => db.lessonProgress.filter((p) => !p.deleted).toArray(), [])
-  const done = new Set(progress?.filter((p) => p.completed).map((p) => p.lessonId))
-  const total = LESSONS.length
-  const completed = LESSONS.filter((l) => done.has(l.id)).length
-  const next = LESSONS.find((l) => !done.has(l.id))
+  const lessons = useLiveQuery(() => listUserOpeningLessons(), []) ?? []
   const now = Date.now()
   const openingLeaks = useLiveQuery(async () => {
     const rows = await db.srs.where('kind').equals('opening').toArray()
-    return rows.filter((r) => !r.deleted && r.due <= now).length
+    return rows.filter((row) => !row.deleted && row.due <= now).length
   }, [now]) ?? 0
   const trapLeaks = useLiveQuery(async () => {
     const rows = await db.srs.where('kind').equals('trap').toArray()
-    return rows.filter((r) => !r.deleted && r.due <= now).length
+    return rows.filter((row) => !row.deleted && row.due <= now).length
   }, [now]) ?? 0
+  const lessonLeaks = useLiveQuery(async () => {
+    const rows = await db.srs.where('kind').equals('lesson').toArray()
+    return rows.filter((row) => !row.deleted && row.due <= now).length
+  }, [now]) ?? 0
+
+  const removeLesson = async (id: string) => {
+    if (!window.confirm(t('lessons.manualLessons.confirmDelete'))) return
+    try {
+      await deleteUserOpeningLesson(id)
+    } catch (error) {
+      console.error(error)
+      toast(t('common.error'), 'error')
+    }
+  }
 
   return (
     <div className="mx-auto max-w-5xl pb-8">
-      <PageHeader title={t('nav.study')} right={<span className="tabular text-ui font-semibold text-fg-3">{openingLeaks + trapLeaks > 0 ? `${openingLeaks + trapLeaks} due` : `${completed}/${total}`}</span>} />
+      <PageHeader
+        title={t('lessons.manualLessons.heading')}
+        right={<span className="tabular text-ui font-semibold text-fg-3">{openingLeaks + trapLeaks + lessonLeaks > 0 ? `${openingLeaks + trapLeaks + lessonLeaks} due` : lessons.length}</span>}
+      />
       <div className="px-4 lg:px-6">
         <HubTabs
           ariaLabel={t('nav.study')}
@@ -43,39 +52,40 @@ export default function Lessons() {
             { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
           ]}
         />
-        {next && (
-          <div className="mb-5">
-            <LinkCard to={`/lessons/${next.id}`} className="block overflow-hidden p-4">
-              <div className="text-sm font-bold text-fg-3">{t(`lessons.category.${next.category}`)}</div>
-              <div className="mt-1 text-xl font-extrabold">{localize(next.title, lang, `lessons.${next.id}.title`)}</div>
-              <p className="mt-2 max-w-[60ch] text-fg-2">{localize(next.intro, lang, `lessons.${next.id}.intro`)}</p>
-              <span className="btn btn-primary mt-4">{completed ? t('lessons.continue') : t('lessons.start')}</span>
-            </LinkCard>
-          </div>
-        )}
-        {CATEGORIES.map((cat) => (
-          <section key={cat} className="mb-5">
-            <SectionTitle className="mb-2">{t(`lessons.category.${cat}`)}</SectionTitle>
-            <Panel className="divide-y divide-line overflow-hidden">
-              {LESSONS.filter((l) => l.category === cat).map((l) => (
-                <Link key={l.id} to={`/lessons/${l.id}`} className="row-link flex items-center gap-3 px-4 py-3.5 hover:bg-raise">
-                  {done.has(l.id) ? (
-                    <CheckCircle size={24} weight="fill" className="shrink-0 text-accent-mark" role="img" aria-label={t('lessons.completed')} />
-                  ) : (
-                    <span className="h-6 w-6 shrink-0 rounded-full border-2 border-raise-2" />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="font-bold">{localize(l.title, lang, `lessons.${l.id}.title`)}</div>
-                    <div className="truncate text-sm text-fg-3">{localize(l.intro, lang, `lessons.${l.id}.intro`)}</div>
-                    <StudyTags className="mt-1" domain="lesson" state={done.has(l.id) ? 'mastered' : next?.id === l.id ? 'in-progress' : 'new'} skill={CATEGORIES.indexOf(cat) === 0 ? 'foundation' : CATEGORIES.indexOf(cat) > 2 ? 'sharp' : 'club'} />
-                  </div>
-                  <span className="tabular text-xs text-fg-3">{l.steps.length}</span>
-                  <RowChevron />
+        <p className="mb-4 max-w-[65ch] text-sm text-fg-2">{t('lessons.manualLessons.description')}</p>
+        <LinkCard to="/lessons/create" className="mb-5 flex items-center justify-between gap-3 p-4">
+          <span>
+            <span className="block font-bold">{t('lessons.manualLessons.create')}</span>
+            <span className="mt-1 block text-sm text-fg-2">{t('lessons.manualLessons.createHint')}</span>
+          </span>
+          <Plus className="shrink-0" size={24} weight="bold" />
+        </LinkCard>
+        {lessons.length ? (
+          <Panel className="divide-y divide-line overflow-hidden">
+            {lessons.map((lesson) => (
+              <div key={lesson.id} className="flex items-center gap-2 px-4 py-3">
+                <Link to={`/lessons/mine/${lesson.id}`} className="row-link min-w-0 flex-1">
+                  <div className="truncate font-bold">{lesson.title}</div>
+                  <div className="truncate text-sm text-fg-3">{lesson.openingName} · {lesson.chapter}</div>
+                  <div className="mt-1 text-xs text-fg-3">{lesson.sans.length} {t('lessons.manualLessons.plies')} · {lesson.sans.slice(0, 6).join(' ')}{lesson.sans.length > 6 ? ' …' : ''}</div>
                 </Link>
-              ))}
-            </Panel>
-          </section>
-        ))}
+                <Link className="btn btn-ghost btn-sm shrink-0" to={`/lessons/create?id=${encodeURIComponent(lesson.id)}`} aria-label={`${t('lessons.manualLessons.edit')} ${lesson.title}`}>
+                  {t('lessons.manualLessons.edit')}
+                </Link>
+                <button
+                  className="btn btn-ghost btn-icon btn-sm shrink-0"
+                  onClick={() => void removeLesson(lesson.id)}
+                  aria-label={`${t('common.delete')} ${lesson.title}`}
+                  title={t('common.delete')}
+                >
+                  <Trash size={18} />
+                </button>
+              </div>
+            ))}
+          </Panel>
+        ) : (
+          <Panel className="p-4 text-sm text-fg-2">{t('lessons.manualLessons.empty')}</Panel>
+        )}
       </div>
     </div>
   )

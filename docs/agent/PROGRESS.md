@@ -74,3 +74,9 @@ Files: `src/features/play/useAssist.ts`, `src/features/play/PlayLocal.tsx`, `src
 - Stockfish assets are explicitly `stockfish-19-lite-single.js/.wasm`; no threaded binary or cross-origin-isolation configuration is present. Do not claim multi-threaded analysis until an appropriate licensed binary and deployment/runtime support are added and measured.
 - Photo capture has no on-device board-recognition model or correction workflow. Do not upload user board photos to third-party services; select a licensed local model and verify image accuracy before enabling it.
 - A repository-wide visual/IA/typography overhaul has not been completed or screenshot-verified. The currently changed screens have automated viewport checks only where recorded above.
+
+Now: `/lessons` lists the built-in lesson catalogue; opening-pack main lines and sidelines are separate.
+Should: keep existing lesson data intact but focus Study on user-authored opening lessons, with each pack line selectable and locally saved.
+Files: `src/features/lessons/Lessons.tsx`, lesson authoring/player components, `src/features/openings/OpeningLesson.tsx`, `src/db/`, routes, translations, and focused tests.
+
+| 2026-12-29 | PERSONAL OPENING LESSONS | DONE (implementation) | pending | `/lessons` now lists only personal courses; editor can select every pack leaf (main line or variation), add notes per ply, edit, save, replay, and FSRS-tag custom lessons by opening. Existing built-in lesson records/progress and routes remain intact; they are no longer listed in Study. TypeScript, 753 Vitest, changed-file lint, build, content audit (0 errors/3 existing warnings), content report (0 errors/21451 checks), and responsive Playwright flow passed at 320x640 and 360x640. | Test APK and upload pending. No third-party course material copied or scraped. |

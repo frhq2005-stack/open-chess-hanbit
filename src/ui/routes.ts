@@ -26,6 +26,8 @@ const OpeningTrainer = lazy(() => import('../features/openings/OpeningTrainer'))
 const OpeningLesson = lazy(() => import('../features/openings/OpeningLesson'))
 const OpeningDrills = lazy(() => import('../features/openings/OpeningDrills'))
 const Lessons = lazy(() => import('../features/lessons/Lessons'))
+const OpeningLessonEditor = lazy(() => import('../features/lessons/OpeningLessonEditor'))
+const UserOpeningLessonPlayer = lazy(() => import('../features/lessons/UserOpeningLessonPlayer'))
 const Endgames = lazy(() => import('../features/endgames/Endgames'))
 const EndgamePlayer = lazy(() => import('../features/endgames/EndgamePlayer'))
 const TrapLesson = lazy(() => import('../features/traps/TrapLesson'))
@@ -128,6 +130,8 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'openings/lesson/:packId', element: page(OpeningLesson), title: 'openingLib.tab', section: '/openings', skeleton: 'board' },
   { path: 'openings/drills/:packId/:kind', element: page(OpeningDrills), title: 'nav.puzzles', section: '/openings', skeleton: 'board' },
   { path: 'middlegame/:puzzleId', element: page(MiddlegamePuzzle), title: 'curriculum.kind.middlegame', section: '/curriculum', skeleton: 'board' },
+  { path: 'lessons/create', element: page(OpeningLessonEditor), title: 'lessons.manualLessons.editor', section: '/lessons', skeleton: 'hub' },
+  { path: 'lessons/mine/:id', element: page(UserOpeningLessonPlayer), title: 'nav.learn', titleFromHeading: true, section: '/lessons', skeleton: 'board' },
   // the lesson's name is in lessonData, which stays in the lesson chunk: the shell reads it from the h1
   { path: 'lessons/:id', element: page(LessonRoute), title: 'nav.learn', titleFromHeading: true, section: '/lessons', skeleton: 'board' },
   { path: 'endgames/:id', element: page(EndgamePlayer), title: 'endgames.title', titleFromHeading: true, section: '/endgames', skeleton: 'board' },

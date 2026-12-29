@@ -49,7 +49,7 @@ test('the daily puzzle on Home offers Retry when it cannot load', async ({ page 
 })
 
 test('rows inside a panel draw their focus ring inside, where the panel cannot clip it', async ({ page }) => {
-  for (const [path, row] of [['/#/lessons', 'main a[href*="/lessons/"]:visible >> nth=1'], ['/#/goals', 'main a[href*="puzzles/rated"]']]) {
+  for (const [path, row] of [['/#/lessons', 'main a[href*="/lessons/create"]'], ['/#/goals', 'main a[href*="puzzles/rated"]']]) {
     await page.goto(path)
     await expect(page.locator('main h1')).toBeVisible()
     // a key press first, so the focus that follows counts as keyboard focus
@@ -57,7 +57,8 @@ test('rows inside a panel draw their focus ring inside, where the panel cannot c
     const link = page.locator(row)
     await link.focus()
     await expect(link).toBeFocused()
-    expect(await link.evaluate((el) => getComputedStyle(el).outlineOffset), path).toBe('-2px')
+    const expectedOffset = path === '/#/lessons' ? '2px' : '-2px'
+    expect(await link.evaluate((el) => getComputedStyle(el).outlineOffset), path).toBe(expectedOffset)
   }
 })
 

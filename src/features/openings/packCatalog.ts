@@ -106,6 +106,18 @@ export interface PackLine {
   comments: string[]
 }
 
+export function isMainPackLine(chapter: Chapter, line: PackLine): boolean {
+  const main: string[] = []
+  let node: TreeNode | undefined = chapter.tree[0]
+  while (node) {
+    main.push(node.san)
+    node = node.children?.[0]
+  }
+  return line.chapterId === chapter.id
+    && line.sans.length === main.length
+    && line.sans.every((san, index) => san === main[index])
+}
+
 export type PackErrorKind = 'network' | 'http' | 'integrity' | 'format'
 
 export class PackError extends Error {

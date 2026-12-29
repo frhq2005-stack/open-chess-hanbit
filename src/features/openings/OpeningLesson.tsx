@@ -11,6 +11,7 @@ import { useSettings } from '../../settings'
 import { play, playMoveSound } from '../../chess/sounds'
 import { uciArrow } from '../../board/shapes'
 import { recordSrsResult } from '../../srs/scheduler'
+import type { SrsKind } from '../../db/db'
 import { loadMiddlegame, puzzlesForOpening, type MiddlegamePuzzle } from './middlegameData'
 
 type Mode = 'learn' | 'practice'
@@ -140,7 +141,9 @@ export function CourseSession({
   relatedPuzzles,
   back = '/openings?tab=library',
 }: {
-  entry: Pick<PackEntry, 'id' | 'name' | 'eco' | 'color' | 'family'>
+  entry: Pick<PackEntry, 'id' | 'name' | 'eco' | 'color' | 'family'> & {
+    tracking?: { kind: SrsKind; refId: string; openingId?: string }
+  }
   pack: Pick<OpeningPack, 'summary' | 'chapters'> & Partial<Pick<OpeningPack, 'traps'>>
   mode?: Mode
   chapter?: number
@@ -164,6 +167,16 @@ export function CourseSession({
 
   const chapters = pack.chapters ?? []
   const chapter = chapters[chapterIdx]
+  const recordResult = useCallback(
+    (ref: string, correct: boolean) => recordSrsResult(
+      entry.tracking?.kind ?? 'opening',
+      `${entry.tracking?.refId ?? entry.id}:${ref}`,
+      correct,
+      Date.now(),
+      { openingId: entry.tracking?.openingId ?? entry.id },
+    ),
+    [entry.id, entry.tracking],
+  )
   const line = useMemo(
     () => initialLine?.length && !treeSelected
       ? initialLine.map((san) => ({ san }))
@@ -193,11 +206,11 @@ export function CourseSession({
       const g = new Chess(step.fenBefore)
       const m = g.move(step.san)
       if (m) playMoveSound(m)
-      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}`, true, Date.now(), { openingId: entry?.id }).catch(()=>{})} }
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordResult(`${chapterIdx}`, true).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
     }, delay)
     return clearTimer
-  }, [stepIdx, mode, done, steps, step, practiceSide])
+  }, [stepIdx, mode, done, steps, step, practiceSide, recordResult, chapterIdx])
 
   const fen = done && step ? step.fenAfter : step ? step.fenBefore : (prevStep?.fenAfter ?? new Chess().fen())
   const lastMove = done && step ? [step.uci.slice(0, 2), step.uci.slice(2, 4)] as [string, string] : prevStep ? [prevStep.uci.slice(0, 2), prevStep.uci.slice(2, 4)] as [string, string] : null
@@ -225,17 +238,17 @@ export function CourseSession({
     if (sameMove(uci, step)) {
       playMoveSound(m)
       setWrong(null)
-      void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}:${stepIdx}:${step.uci}`, true, Date.now(), { openingId: entry?.id }).catch(() => {})
-      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}`, true, Date.now(), { openingId: entry?.id }).catch(()=>{})} }
+      void recordResult(`${chapterIdx}:${stepIdx}:${step.uci}`, true).catch(() => {})
+      if (stepIdx + 1 >= steps.length) { setDone(true); play('correct'); if(!recorded.current){recorded.current=true; void recordResult(`${chapterIdx}`, true).catch(()=>{})} }
       else setStepIdx((i) => i + 1)
       return
     }
 
     // allow insignificant transposition? keep strict but friendly
     play('wrong')
-    if (mode === 'practice') void recordSrsResult('opening', `${entry?.id ?? 'opening'}:${chapterIdx}:${stepIdx}:${step.uci}`, false, Date.now(), { openingId: entry?.id }).catch(() => {})
+    if (mode === 'practice' || entry.tracking?.kind === 'lesson') void recordResult(`${chapterIdx}:${stepIdx}:${step.uci}`, false).catch(() => {})
     setWrong(mode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
-  }, [entry?.id, step, isUserTurn, stepIdx, steps.length, mode, t])
+  }, [step, isUserTurn, stepIdx, steps.length, mode, t, recordResult, chapterIdx, entry.tracking?.kind])
 
   const restart = () => { clearTimer(); setStepIdx(0); setWrong(null); setDone(false) }
 

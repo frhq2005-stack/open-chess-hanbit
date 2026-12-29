@@ -128,7 +128,7 @@ test('a league game is rated, without help, and lands in the history', async ({ 
 
 // the browser runs in English (playwright.config.ts); null: the screen has no h1 of its own yet
 const PAGES: [string, RegExp | null][] = [
-  ['/', /What are we training today/],
+  ['/', /^Hanbit Chess$/],
   ['/play', /^Play$/],
   ['/play/local', /Two players/],
   ['/puzzles', /^Puzzles$/],
@@ -140,7 +140,7 @@ const PAGES: [string, RegExp | null][] = [
   ['/puzzles/rated', /Rated puzzles/],
   ['/puzzles/mistakes', /^Your mistakes$/],
   ['/openings', /Openings/],
-  ['/lessons', /^Learn$/],
+  ['/lessons', /^My opening lessons$/],
   ['/lessons/forks', /./],
   ['/analysis', /^Analysis$/],
   ['/games', /^Games$/],
