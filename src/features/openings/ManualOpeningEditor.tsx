@@ -44,6 +44,14 @@ function moveLabel(san: string, index: number) {
   return `${Math.floor(index / 2) + 1}${index % 2 === 0 ? '.' : '...'} ${san}`
 }
 
+function branchLabelFrom(prefix: string[], nextSan?: string) {
+  if (!prefix.length) return nextSan ? `Variation: ${moveLabel(nextSan, 0)}` : 'Variation'
+  const lastIdx = prefix.length - 1
+  const last = moveLabel(prefix[lastIdx], lastIdx)
+  if (nextSan) return `Variation at ${moveLabel(nextSan, prefix.length)} (after ${last})`
+  return `Variation after ${last}`
+}
+
 export default function ManualOpeningEditor() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -60,6 +68,7 @@ export default function ManualOpeningEditor() {
   const [loaded, setLoaded] = useState(!editId)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [history, setHistory] = useState<Array<{ lines: LineDraft[]; activeLineIndex: number; activePly: number }>>([])
 
   useEffect(() => {
     if (!editId) return
@@ -95,6 +104,21 @@ export default function ManualOpeningEditor() {
   const position = useMemo(() => positionAt(activeSans.slice(0, currentPly)), [activeSans, currentPly])
   const activeLineInvalid = !!activeLine?.pgn.trim() && activeSans.length === 0
 
+  const pushHistory = () => {
+    setHistory((h) => [...h.slice(-30), { lines: JSON.parse(JSON.stringify(lines)), activeLineIndex, activePly }])
+  }
+  const undo = () => {
+    setHistory((h) => {
+      const last = h[h.length - 1]
+      if (!last) return h
+      setLines(last.lines)
+      setActiveLineIndex(last.activeLineIndex)
+      setActivePly(last.activePly)
+      setError('')
+      return h.slice(0, -1)
+    })
+  }
+
   const updateLine = (index: number, patch: Partial<LineDraft>) => {
     setLines((current) => current.map((line, i) => i === index ? { ...line, ...patch } : line))
   }
@@ -105,18 +129,22 @@ export default function ManualOpeningEditor() {
   }
 
   const addMainLine = () => {
-    setLines((current) => [...current, blankLine()])
+    pushHistory()
+    const next: LineDraft = { ...blankLine(), kind: 'main', label: `${t('openings.manual.lineN', 'Line')} ${lines.length + 1}` }
+    setLines((current) => [...current, next])
     setActiveLineIndex(lines.length)
     setActivePly(0)
+    setSheet(null)
   }
 
   const addBranch = () => {
+    pushHistory()
     const prefix = activeSans.slice(0, currentPly)
     const notesText = activeLine.notesText.split('\n').slice(0, currentPly).join('\n')
     const branch: LineDraft = {
       ...blankLine(),
       kind: 'variation',
-      label: prefix.length ? `${t('openings.manual.variationFrom', 'Variation from move')} ${Math.ceil(prefix.length / 2)}` : '',
+      label: branchLabelFrom(prefix),
       pgn: toPgn(prefix),
       notesText,
     }
@@ -128,6 +156,7 @@ export default function ManualOpeningEditor() {
 
   const removeLine = () => {
     if (lines.length <= 1) return
+    pushHistory()
     const nextIndex = Math.max(0, activeIndex - 1)
     const next = lines[nextIndex]
     setLines((current) => current.filter((_, index) => index !== activeIndex))
@@ -150,7 +179,8 @@ export default function ManualOpeningEditor() {
     const nextLine = { pgn: toPgn(nextSans), notesText: notes.join('\n') }
 
     if (currentPly < activeSans.length) {
-      const branchName = `${t('openings.manual.variationFrom', 'Variation from move')} ${Math.ceil(currentPly / 2)}`
+      pushHistory()
+      const branchName = branchLabelFrom(activeSans.slice(0, currentPly), move.san)
       setLines((current) => [...current, { ...blankLine(), kind: 'variation', label: branchName, ...nextLine }])
       setActiveLineIndex(lines.length)
     } else {
@@ -333,6 +363,9 @@ export default function ManualOpeningEditor() {
       }
       context={
         <div className="flex min-w-0 items-center gap-1 overflow-x-auto px-2 py-1">
+          <button className="btn btn-ghost btn-sm !min-h-8 shrink-0 px-2" onClick={undo} disabled={history.length === 0} aria-label={t('common.undo', 'Undo')}>
+            ↶ {t('common.undo', 'Undo')}
+          </button>
           <button className="btn btn-ghost btn-sm !min-h-8 shrink-0 px-2" onClick={() => setSheet('tree')}>
             {t('openings.manual.openingTree', 'Lines')}
           </button>
@@ -347,7 +380,7 @@ export default function ManualOpeningEditor() {
               {moveLabel(san, index)}
             </button>
           ))}
-          {!activeSans.length && <span className="shrink-0 text-xs text-fg-3 px-1">{t('openings.manual.boardHint', 'Play moves on board')}</span>}
+          {!activeSans.length && <span className="shrink-0 text-xs text-fg-3 px-1">{t('openings.manual.boardHint', 'Play moves or paste PGN')}</span>}
           {activeLineInvalid && <span role="alert" className="shrink-0 text-xs text-danger">{t('openings.manual.invalidLine')}</span>}
         </div>
       }
