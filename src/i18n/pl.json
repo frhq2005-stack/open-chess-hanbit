@@ -526,7 +526,11 @@
       "study": "Ucz się",
       "empty": "Nie ma tu jeszcze debiutów. Dodaj pierwszy ręcznie.",
       "hiddenBundled": "Wbudowane kursy inne niż pułapki są ukryte, a nie usunięte. Dane aplikacji i postępy pozostają zachowane.",
-      "studyIntro": "Ucz się własnych linii debiutowych. Dodawaj warianty główne, poboczne i notatki; są zapisywane na urządzeniu i można je wyeksportować do kopii lub APK."
+      "studyIntro": "Ucz się własnych linii debiutowych. Dodawaj warianty główne, poboczne i notatki; są zapisywane na urządzeniu i można je wyeksportować do kopii lub APK.",
+      "myOpenings": "Moje debiuty",
+      "libraryTabs": "Sekcje debiutów",
+      "backupTools": "Kopia i przywracanie",
+      "manage": "Zarządzaj"
     }
   },
   "lessons": {
@@ -1346,14 +1350,19 @@
   " dependabot.update": "Güncelleme",
   "traps": {
     "title": "Traps",
-    "intro": "Opening traps: learn the pattern, then learn the refutation.",
-    "search": "Search traps...",
-    "count": "{{count}} traps",
+    "intro": "Poznaj linię pułapki, a potem ćwicz obronę przed nią.",
+    "search": "Szukaj pułapek",
+    "count": "Pułapki: {{count}}",
     "notFound": "Trap not found",
     "refutation": "Refutation",
     "expectedMove": "Expected move",
     "keepExploring": "Keep exploring or reset to the line.",
-    "playMove": "Play the next move on the board (or step through)."
+    "playMove": "Play the next move on the board (or step through).",
+    "sideFilter": "Filtruj według koloru",
+    "learnAs": "Ucz się jako",
+    "learnTrap": "Poznaj pułapkę",
+    "refuteMode": "Obroń się",
+    "lessonMode": "Tryb lekcji pułapki"
   },
   "curriculum": {
     "title": "Learn path",

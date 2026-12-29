@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { PencilSimple, Plus, Trash } from '@phosphor-icons/react'
+import { CaretRight, Plus } from '@phosphor-icons/react'
 import { Panel, toast } from '../../ui/kit'
 import { saveTextFile } from '../../ui/files'
 import {
@@ -58,32 +58,32 @@ export function ManualOpeningsPanel() {
 
   return (
     <div className="grid gap-3">
-      <p className="max-w-[70ch] text-sm text-fg-2">{t('openings.manual.intro')}</p>
       <Panel className="flex flex-wrap items-center gap-2 p-3">
         <Link className="btn btn-primary" to="/openings/create">
           <Plus size={18} weight="bold" /> {t('openings.manual.addManual')}
         </Link>
-        <button className="btn btn-secondary" type="button" disabled={!openings.length} onClick={exportData}>
-          {t('openings.manual.exportJson')}
-        </button>
-        <label className="btn btn-secondary cursor-pointer">
-          {t('openings.manual.importJson')}
-          <input
-            ref={input}
-            className="sr-only"
-            type="file"
-            accept="application/json,.json"
-            aria-label={t('openings.manual.importJson')}
-            onChange={(event) => void importData(event.currentTarget.files?.[0])}
-          />
-        </label>
+        <details className="relative">
+          <summary className="btn btn-secondary cursor-pointer list-none">{t('openings.manual.backupTools')}</summary>
+          <div className="absolute left-0 z-10 mt-2 grid min-w-56 gap-2 rounded-xl border border-line bg-panel p-3 shadow-lg sm:left-auto sm:right-0">
+            <button className="btn btn-secondary" type="button" disabled={!openings.length} onClick={exportData}>
+              {t('openings.manual.exportJson')}
+            </button>
+            <label className="btn btn-secondary cursor-pointer">
+              {t('openings.manual.importJson')}
+              <input
+                ref={input}
+                className="sr-only"
+                type="file"
+                accept="application/json,.json"
+                aria-label={t('openings.manual.importJson')}
+                onChange={(event) => void importData(event.currentTarget.files?.[0])}
+              />
+            </label>
+            <p className="max-w-64 text-xs text-fg-3">{t('openings.manual.shareHint')}</p>
+          </div>
+        </details>
       </Panel>
-      <p className="text-xs text-fg-3">{t('openings.manual.shareHint')}</p>
       <Panel className="divide-y divide-line overflow-hidden">
-        <div className="p-4">
-          <div className="font-bold">{t('lessons.manualLessons.heading')}</div>
-          <p className="mt-1 text-sm text-fg-3">{t('openings.manual.hiddenBundled')}</p>
-        </div>
         {!openings.length ? (
           <p className="p-4 text-sm text-fg-2">{t('openings.manual.empty')}</p>
         ) : openings.map((opening) => (
@@ -94,14 +94,19 @@ export function ManualOpeningsPanel() {
                 <p className="mt-1 text-sm text-fg-3">
                   {opening.eco ? `ECO ${opening.eco} · ` : ''}{opening.color === 'w' ? t('common.white') : t('common.black')}
                 </p>
-                {opening.summary && <p className="mt-2 text-sm text-fg-2">{opening.summary}</p>}
+                {opening.summary && <p className="mt-1 line-clamp-2 text-sm text-fg-2">{opening.summary}</p>}
               </div>
-              <Link className="btn btn-ghost btn-icon btn-sm" to={`/openings/create?id=${encodeURIComponent(opening.id)}`} aria-label={`${t('lessons.manualLessons.edit')} ${opening.name}`}>
-                <PencilSimple size={18} />
-              </Link>
-              <button className="btn btn-ghost btn-icon btn-sm" onClick={() => void remove(opening)} aria-label={`${t('common.delete')} ${opening.name}`}>
-                <Trash size={18} />
-              </button>
+              <details className="shrink-0">
+                <summary className="btn btn-ghost btn-sm cursor-pointer list-none">{t('openings.manual.manage')}</summary>
+                <div className="mt-2 flex justify-end gap-2">
+                  <Link className="btn btn-secondary btn-sm" to={`/openings/create?id=${encodeURIComponent(opening.id)}`}>
+                    {t('lessons.manualLessons.edit')}
+                  </Link>
+                  <button className="btn btn-secondary btn-sm" onClick={() => void remove(opening)}>
+                    {t('common.delete')}
+                  </button>
+                </div>
+              </details>
             </div>
             <div className="grid gap-2">
               {opening.lines.map((line) => (
@@ -116,7 +121,7 @@ export function ManualOpeningsPanel() {
                       {line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation')}
                     </span>
                   </span>
-                  <span className="btn btn-sm shrink-0">{t('openings.manual.study')}</span>
+                  <CaretRight size={18} className="shrink-0 text-fg-3" aria-hidden />
                 </Link>
               ))}
             </div>

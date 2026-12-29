@@ -526,7 +526,11 @@
       "study": "Study",
       "empty": "No openings here yet. Add the first one manually.",
       "hiddenBundled": "Built-in non-trap courses are hidden, not erased. Existing app data and progress are preserved.",
-      "studyIntro": "Study your own opening lines. Add main lines, variations and notes; they are saved on this device and can be exported for backup or APK integration."
+      "studyIntro": "Study your own opening lines. Add main lines, variations and notes; they are saved on this device and can be exported for backup or APK integration.",
+      "myOpenings": "My openings",
+      "libraryTabs": "Opening sections",
+      "backupTools": "Backup & restore",
+      "manage": "Manage"
     }
   },
   "lessons": {
@@ -1346,14 +1350,19 @@
   " dependabot.update": "Güncelleme",
   "traps": {
     "title": "Traps",
-    "intro": "Opening traps: learn the pattern, then learn the refutation.",
-    "search": "Search traps...",
-    "count": "{{count}} traps",
+    "intro": "Learn the trap line, then practice defending against it.",
+    "search": "Search traps",
+    "count": "Traps: {{count}}",
     "notFound": "Trap not found",
     "refutation": "Refutation",
     "expectedMove": "Expected move",
     "keepExploring": "Keep exploring or reset to the line.",
-    "playMove": "Play the next move on the board (or step through)."
+    "playMove": "Play the next move on the board (or step through).",
+    "sideFilter": "Filter by side",
+    "learnAs": "Learn as",
+    "learnTrap": "Learn the trap",
+    "refuteMode": "Refute",
+    "lessonMode": "Trap lesson mode"
   },
   "curriculum": {
     "title": "Learn path",

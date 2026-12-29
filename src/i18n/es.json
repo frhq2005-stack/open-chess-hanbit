@@ -526,7 +526,11 @@
       "study": "Estudiar",
       "empty": "Aún no hay aperturas. Añade la primera manualmente.",
       "hiddenBundled": "Los cursos integrados que no son trampas están ocultos, no borrados. Se conservan los datos y el progreso de la aplicación.",
-      "studyIntro": "Estudia tus propias líneas. Añade líneas principales, variantes y notas; se guardan en este dispositivo y puedes exportarlas para hacer una copia o integrarlas en un APK."
+      "studyIntro": "Estudia tus propias líneas. Añade líneas principales, variantes y notas; se guardan en este dispositivo y puedes exportarlas para hacer una copia o integrarlas en un APK.",
+      "myOpenings": "Mis aperturas",
+      "libraryTabs": "Secciones de aperturas",
+      "backupTools": "Copia y restauración",
+      "manage": "Gestionar"
     }
   },
   "lessons": {
@@ -1346,14 +1350,19 @@
   " dependabot.update": "Güncelleme",
   "traps": {
     "title": "Traps",
-    "intro": "Opening traps: learn the pattern, then learn the refutation.",
-    "search": "Search traps...",
-    "count": "{{count}} traps",
+    "intro": "Aprende la línea de la trampa y después practica cómo defenderte.",
+    "search": "Buscar trampas",
+    "count": "Trampas: {{count}}",
     "notFound": "Trap not found",
     "refutation": "Refutation",
     "expectedMove": "Expected move",
     "keepExploring": "Keep exploring or reset to the line.",
-    "playMove": "Play the next move on the board (or step through)."
+    "playMove": "Play the next move on the board (or step through).",
+    "sideFilter": "Filtrar por color",
+    "learnAs": "Aprender con",
+    "learnTrap": "Aprender la trampa",
+    "refuteMode": "Refutar",
+    "lessonMode": "Modo de lección de trampa"
   },
   "curriculum": {
     "title": "Learn path",

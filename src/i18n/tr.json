@@ -526,7 +526,11 @@
       "study": "Çalış",
       "empty": "Henüz açılış yok. İlkini kendiniz ekleyin.",
       "hiddenBundled": "Tuzak olmayan yerleşik kurslar silinmedi, gizlendi. Mevcut uygulama verileri ve ilerleme korunur.",
-      "studyIntro": "Kendi açılış varyantlarınızı çalışın. Ana varyant, yan varyant ve not ekleyin; bu cihazda saklanır ve yedekleme veya APK entegrasyonu için dışa aktarılabilir."
+      "studyIntro": "Kendi açılış varyantlarınızı çalışın. Ana varyant, yan varyant ve not ekleyin; bu cihazda saklanır ve yedekleme veya APK entegrasyonu için dışa aktarılabilir.",
+      "myOpenings": "Açılışlarım",
+      "libraryTabs": "Açılış bölümleri",
+      "backupTools": "Yedekle ve geri yükle",
+      "manage": "Yönet"
     }
   },
   "lessons": {
@@ -1346,14 +1350,19 @@
   " dependabot.update": "Güncelleme",
   "traps": {
     "title": "Traps",
-    "intro": "Opening traps: learn the pattern, then learn the refutation.",
-    "search": "Search traps...",
-    "count": "{{count}} traps",
+    "intro": "Önce tuzak varyantını öğrenin, sonra savunmasını çalışın.",
+    "search": "Tuzaklarda ara",
+    "count": "Tuzak sayısı: {{count}}",
     "notFound": "Trap not found",
     "refutation": "Refutation",
     "expectedMove": "Expected move",
     "keepExploring": "Keep exploring or reset to the line.",
-    "playMove": "Play the next move on the board (or step through)."
+    "playMove": "Play the next move on the board (or step through).",
+    "sideFilter": "Renge göre filtrele",
+    "learnAs": "Şu renkle öğren",
+    "learnTrap": "Tuzak öğren",
+    "refuteMode": "Savun",
+    "lessonMode": "Tuzak dersi modu"
   },
   "curriculum": {
     "title": "Learn path",

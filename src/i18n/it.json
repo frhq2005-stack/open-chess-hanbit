@@ -526,7 +526,11 @@
       "study": "Studia",
       "empty": "Nessuna apertura. Aggiungine una manualmente.",
       "hiddenBundled": "I corsi integrati diversi dalle trappole sono nascosti, non eliminati. Dati e progressi esistenti sono conservati.",
-      "studyIntro": "Studia le tue linee. Aggiungi linee principali, varianti e note; vengono salvate sul dispositivo ed esportate per backup o integrazione nell’APK."
+      "studyIntro": "Studia le tue linee. Aggiungi linee principali, varianti e note; vengono salvate sul dispositivo ed esportate per backup o integrazione nell’APK.",
+      "myOpenings": "Le mie aperture",
+      "libraryTabs": "Sezioni delle aperture",
+      "backupTools": "Backup e ripristino",
+      "manage": "Gestisci"
     }
   },
   "lessons": {
@@ -1346,14 +1350,19 @@
   " dependabot.update": "Güncelleme",
   "traps": {
     "title": "Traps",
-    "intro": "Opening traps: learn the pattern, then learn the refutation.",
-    "search": "Search traps...",
-    "count": "{{count}} traps",
+    "intro": "Impara la linea della trappola, poi esercitati a difenderti.",
+    "search": "Cerca trappole",
+    "count": "Trappole: {{count}}",
     "notFound": "Trap not found",
     "refutation": "Refutation",
     "expectedMove": "Expected move",
     "keepExploring": "Keep exploring or reset to the line.",
-    "playMove": "Play the next move on the board (or step through)."
+    "playMove": "Play the next move on the board (or step through).",
+    "sideFilter": "Filtra per colore",
+    "learnAs": "Impara con il",
+    "learnTrap": "Impara la trappola",
+    "refuteMode": "Confuta",
+    "lessonMode": "Modalità della lezione"
   },
   "curriculum": {
     "title": "Learn path",

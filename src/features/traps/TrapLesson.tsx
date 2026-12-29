@@ -55,7 +55,7 @@ export default function TrapLesson() {
   const { t } = useTranslation()
   const [trap, setTrap] = useState<Trap | null>(null)
   const [all, setAll] = useState<Trap[] | null>(null)
-  const [lessonMode, setLessonMode] = useState<TrapLessonMode>('refute')
+  const [lessonMode, setLessonMode] = useState<TrapLessonMode>('learn_trap')
   const [stepMode, setStepMode] = useState<StepMode>('learn')
   const [stepIdx, setStepIdx] = useState(0)
   const [wrong, setWrong] = useState<string | null>(null)
@@ -119,7 +119,7 @@ export default function TrapLesson() {
       return
     }
     play('wrong')
-    if (stepMode === 'practice') void recordSrsResult('trap', `${trap?.id ?? 'trap'}:${stepIdx}:${step.uci}`, false, Date.now(), { trapId: trap?.id }).catch(() => {})
+    void recordSrsResult('trap', `${trap?.id ?? 'trap'}:${stepIdx}:${step.uci}`, false, Date.now(), { trapId: trap?.id }).catch(() => {})
     setWrong(stepMode === 'practice' ? t('lessons.wrongMove', 'Not the right move. Try again.') : t('lessons.tryAgain', 'Try the move shown by the arrow.'))
   }, [step, userColor, done, stepIdx, steps.length, stepMode, t, trap?.id])
 
@@ -172,7 +172,7 @@ export default function TrapLesson() {
         <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${userColor==='w' ? 'bg-raise border border-line text-fg' : 'bg-fg text-bg'}`}>{lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('traps.learnTrap', 'Learn trap')}</span>
       </div>
       {refuteWarning && <div className="rounded-lg border border-danger/40 bg-danger/5 px-2 py-1.5 text-xs font-semibold text-danger">{refuteWarning}</div>}
-      <MascotBubble text={explanation} label={lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('lessons.lesson', 'Learn')} tone={refuteWarning ? 'warn' : 'normal'} />
+      <MascotBubble text={explanation} label={lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('traps.learnTrap', 'Learn the trap')} tone={refuteWarning ? 'warn' : 'normal'} />
     </div>
   )
 
@@ -184,11 +184,31 @@ export default function TrapLesson() {
   )
 
   const actions = (
-    <div className="grid grid-cols-4 gap-2">
-      <button className="btn !px-1 text-[13px] whitespace-nowrap" onClick={restart}>{t('common.retry', 'Retry')}</button>
-      <button className={`btn !px-1 text-[13px] whitespace-nowrap ${lessonMode === 'refute' ? 'ring-2 ring-accent' : ''}`} onClick={() => setLessonMode('refute')}>{t('traps.refute', 'Refute')}</button>
-      <button className={`btn !px-1 text-[13px] whitespace-nowrap ${stepMode === 'practice' ? 'ring-2 ring-accent' : ''}`} onClick={() => setStepMode((mode) => mode === 'practice' ? 'learn' : 'practice')}>{stepMode === 'practice' ? t('lessons.practice', 'Practice') : t('lessons.lesson', 'Learn')}</button>
-      <button className="btn !px-1 text-[13px] whitespace-nowrap" onClick={() => sheetApi.open(t('traps.whyTitle', 'Why this works'), <div className="space-y-3 text-sm text-fg-2"><p className="font-semibold text-fg">{trap.name}</p><p>{trap.why}</p>{trap.refutation && <><p className="font-semibold text-fg">{t('traps.refutation', 'Refutation')}</p><p>{trap.refutation}</p></>}<p className="text-xs text-fg-3">{t('traps.yourSide', 'Your side')}: {userColor === 'w' ? t('common.white') : t('common.black')} ({lessonMode === 'refute' ? t('traps.defendingSide', 'defending side') : t('traps.settingTrap', 'setting the trap')})</p></div>)}>{t('common.notes', 'Notes')}</button>
+    <div className="grid gap-2">
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('traps.lessonMode', 'Lesson mode')}>
+        <button
+          className={`btn !min-w-0 px-2 text-sm ${lessonMode === 'learn_trap' ? 'ring-2 ring-accent' : ''}`}
+          aria-pressed={lessonMode === 'learn_trap'}
+          onClick={() => setLessonMode('learn_trap')}
+        >{t('traps.learnTrap', 'Learn the trap')}</button>
+        <button
+          className={`btn !min-w-0 px-2 text-sm ${lessonMode === 'refute' ? 'ring-2 ring-accent' : ''}`}
+          aria-pressed={lessonMode === 'refute'}
+          onClick={() => setLessonMode('refute')}
+        >{t('traps.refuteMode', 'Refute')}</button>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          className={`btn !min-w-0 px-2 text-sm ${stepMode === 'practice' ? 'ring-2 ring-accent' : ''}`}
+          aria-pressed={stepMode === 'practice'}
+          onClick={() => setStepMode((mode) => mode === 'practice' ? 'learn' : 'practice')}
+        >{stepMode === 'practice' ? t('lessons.practiceLabel', 'Practice') : t('lessons.lesson', 'Learn')}</button>
+        <button
+          className="btn !min-w-0 px-2 text-sm"
+          onClick={() => sheetApi.open(t('traps.whyTitle', 'Why this works'), <div className="space-y-3 text-sm text-fg-2"><p className="font-semibold text-fg">{trap.name}</p><p>{trap.why}</p>{trap.refutation && <><p className="font-semibold text-fg">{t('traps.refutation', 'Refutation')}</p><p>{trap.refutation}</p></>}<p className="text-xs text-fg-3">{t('traps.yourSide', 'Your side')}: {userColor === 'w' ? t('common.white') : t('common.black')} ({lessonMode === 'refute' ? t('traps.defendingSide', 'defending side') : t('traps.settingTrap', 'setting the trap')})</p></div>)}
+        >{t('common.notes', 'Notes')}</button>
+      </div>
+      {done && <button className="btn btn-secondary w-full" onClick={restart}>{t('common.retry', 'Retry')}</button>}
     </div>
   )
 

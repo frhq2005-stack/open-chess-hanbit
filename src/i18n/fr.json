@@ -526,7 +526,11 @@
       "study": "Étudier",
       "empty": "Aucune ouverture pour le moment. Ajoutez-en une manuellement.",
       "hiddenBundled": "Les cours intégrés hors pièges sont masqués, pas supprimés. Les données et la progression existantes sont conservées.",
-      "studyIntro": "Étudiez vos propres lignes. Ajoutez des lignes principales, des variantes et des notes ; elles sont enregistrées sur cet appareil et exportables pour une sauvegarde ou une intégration APK."
+      "studyIntro": "Étudiez vos propres lignes. Ajoutez des lignes principales, des variantes et des notes ; elles sont enregistrées sur cet appareil et exportables pour une sauvegarde ou une intégration APK.",
+      "myOpenings": "Mes ouvertures",
+      "libraryTabs": "Sections des ouvertures",
+      "backupTools": "Sauvegarde et restauration",
+      "manage": "Gérer"
     }
   },
   "lessons": {
@@ -1346,14 +1350,19 @@
   " dependabot.update": "Güncelleme",
   "traps": {
     "title": "Traps",
-    "intro": "Opening traps: learn the pattern, then learn the refutation.",
-    "search": "Search traps...",
-    "count": "{{count}} traps",
+    "intro": "Apprenez la ligne du piège, puis entraînez-vous à vous défendre.",
+    "search": "Rechercher des pièges",
+    "count": "Pièges : {{count}}",
     "notFound": "Trap not found",
     "refutation": "Refutation",
     "expectedMove": "Expected move",
     "keepExploring": "Keep exploring or reset to the line.",
-    "playMove": "Play the next move on the board (or step through)."
+    "playMove": "Play the next move on the board (or step through).",
+    "sideFilter": "Filtrer par couleur",
+    "learnAs": "Apprendre avec les",
+    "learnTrap": "Apprendre le piège",
+    "refuteMode": "Réfuter",
+    "lessonMode": "Mode de leçon du piège"
   },
   "curriculum": {
     "title": "Learn path",

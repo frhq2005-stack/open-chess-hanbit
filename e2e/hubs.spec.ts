@@ -64,12 +64,12 @@ test('rows inside a panel draw their focus ring inside, where the panel cannot c
 
 test('the tab chosen in Openings survives a reload', async ({ page }) => {
   await page.goto('/#/openings')
-  await page.getByRole('button', { name: /^Traps/ }).click()
+  await page.getByRole('tab', { name: /^Traps/ }).click()
   await expect(page).toHaveURL(/tab=traps/)
   await page.reload()
   await expect(page).toHaveURL(/tab=traps/)
   await page.getByRole('button', { name: /Sicilian Defense \(Smith-Morra Gambit\)/ }).click()
-  await expect(page.getByText(/Defend as/).first()).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByText(/Learn as/).first()).toBeVisible({ timeout: 15_000 })
 })
 
 test('manual openings are validated, saved, playable, and portable', async ({ page }) => {
@@ -88,6 +88,7 @@ test('manual openings are validated, saved, playable, and portable', async ({ pa
   await expect(page.getByRole('heading', { name: 'Italian Game' })).toBeVisible()
   await expect(page.getByText('Two Knights')).toBeVisible()
 
+  await page.getByText('Backup & restore').click()
   const downloadPromise = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Export JSON' }).click()
   const download = await downloadPromise
@@ -105,9 +106,52 @@ test('manual openings are validated, saved, playable, and portable', async ({ pa
 test('the opening hub hides bundled courses while retaining manual creation and traps', async ({ page }) => {
   await page.goto('/#/openings')
   await expect(page.getByRole('link', { name: 'Add opening' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Study' })).toHaveCount(0)
   await expect(page.locator('a[href*="/openings/lesson/"]')).toHaveCount(0)
-  await page.getByRole('button', { name: /^Traps/ }).click()
+  await page.getByRole('tab', { name: /^Traps/ }).click()
   await expect(page.getByRole('button', { name: /Sicilian Defense \(Smith-Morra Gambit\)/ })).toBeVisible()
+})
+
+test('a trap lesson teaches the trap by default and offers a refutation mode', async ({ page }) => {
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 640 })
+    await page.goto('/#/openings?tab=traps')
+    await page.getByRole('button', { name: /Sicilian Defense \(Smith-Morra Gambit\)/ }).click()
+    await page.getByRole('link', { name: 'Learn the trap' }).first().click()
+    const learn = page.getByRole('button', { name: 'Learn the trap' })
+    const refute = page.getByRole('button', { name: 'Refute' })
+    await expect(learn).toHaveAttribute('aria-pressed', 'true')
+    const board = page.locator('main cg-board').first()
+    await expect(board).toBeVisible()
+    await expect(page.locator('html').evaluate((element) => element.scrollWidth)).resolves.toBeLessThanOrEqual(width)
+    const bounds = await board.boundingBox()
+    expect(bounds).not.toBeNull()
+    expect(bounds!.x).toBeGreaterThanOrEqual(0)
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width)
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(640)
+    await refute.click()
+    await expect(refute).toHaveAttribute('aria-pressed', 'true')
+    await expect(learn).toHaveAttribute('aria-pressed', 'false')
+  }
+})
+
+test('the opening hub fits phone widths and tucks backup controls away', async ({ page }) => {
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 640 })
+    await page.goto('/#/openings')
+    await expect(page.getByRole('link', { name: 'Add opening' })).toBeVisible()
+    await expect(page.locator('html').evaluate((element) => element.scrollWidth)).resolves.toBeLessThanOrEqual(width)
+    await expect(page.getByRole('button', { name: 'Export JSON' })).toBeHidden()
+    await page.getByText('Backup & restore').click()
+    const exportButton = page.getByRole('button', { name: 'Export JSON' })
+    await expect(exportButton).toBeVisible()
+    const bounds = await exportButton.boundingBox()
+    expect(bounds).not.toBeNull()
+    expect(bounds!.x).toBeGreaterThanOrEqual(0)
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width)
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(640)
+    await page.getByText('Backup & restore').click()
+  }
 })
 
 test('manual opening flow fits 320x640 and 360x640 viewports', async ({ page }) => {

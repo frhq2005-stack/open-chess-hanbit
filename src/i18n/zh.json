@@ -526,7 +526,11 @@
       "study": "学习",
       "empty": "还没有开局，请手动添加一个。",
       "hiddenBundled": "内置的非陷阱课程已隐藏，并未删除。现有应用数据和进度会保留。",
-      "studyIntro": "学习你自己的开局线路。添加主线、变例和备注；内容保存在本设备，可导出备份或集成到 APK。"
+      "studyIntro": "学习你自己的开局线路。添加主线、变例和备注；内容保存在本设备，可导出备份或集成到 APK。",
+      "myOpenings": "我的开局",
+      "libraryTabs": "开局栏目",
+      "backupTools": "备份与恢复",
+      "manage": "管理"
     }
   },
   "lessons": {
@@ -1346,14 +1350,19 @@
   " dependabot.update": "Güncelleme",
   "traps": {
     "title": "Traps",
-    "intro": "Opening traps: learn the pattern, then learn the refutation.",
-    "search": "Search traps...",
-    "count": "{{count}} traps",
+    "intro": "先学习陷阱线路，再练习如何防守。",
+    "search": "搜索陷阱",
+    "count": "{{count}} 个陷阱",
     "notFound": "Trap not found",
     "refutation": "Refutation",
     "expectedMove": "Expected move",
     "keepExploring": "Keep exploring or reset to the line.",
-    "playMove": "Play the next move on the board (or step through)."
+    "playMove": "Play the next move on the board (or step through).",
+    "sideFilter": "按执棋方筛选",
+    "learnAs": "学习方",
+    "learnTrap": "学习陷阱",
+    "refuteMode": "破解",
+    "lessonMode": "陷阱课程模式"
   },
   "curriculum": {
     "title": "Learn path",

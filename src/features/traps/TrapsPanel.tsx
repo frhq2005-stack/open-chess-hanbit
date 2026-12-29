@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next'
 import { MagnifyingGlass } from '@phosphor-icons/react'
 import { Panel } from '../../ui/kit'
 import { filterTrapGroups, groupTraps, loadTraps, type Trap, type TrapGroup } from './trapsData'
-import { StudyTags, TaxonomySelector, type IntentRating } from '../catalog/StudyTaxonomy'
 
 type SideFilter = 'all' | 'w' | 'b'
 
@@ -19,7 +18,6 @@ export function TrapsPanel({ initialQuery = '' }: { initialQuery?: string }) {
   const [loadError, setLoadError] = useState(false)
   const [q, setQ] = useState(initialQuery)
   const [side, setSide] = useState<SideFilter>('all')
-  const [intent, setIntent] = useState<'all' | IntentRating>('all')
 
   const load = () => {
     setLoadError(false)
@@ -30,12 +28,9 @@ export function TrapsPanel({ initialQuery = '' }: { initialQuery?: string }) {
 
   const groups = useMemo(() => {
     if (!traps) return []
-    const filtered = traps.filter((trap) =>
-      (side === 'all' || trap.side === side)
-      && (intent === 'all' || (trap.riskScore ?? 4) === intent),
-    )
+    const filtered = traps.filter((trap) => side === 'all' || trap.side === side)
     return filterTrapGroups(groupTraps(filtered), q)
-  }, [traps, q, side, intent])
+  }, [traps, q, side])
 
   const total = groups.reduce((n, g) => n + g.traps.length, 0)
 
@@ -43,30 +38,20 @@ export function TrapsPanel({ initialQuery = '' }: { initialQuery?: string }) {
     <div className="grid gap-3">
       <p className="text-sm text-fg-2">{t('traps.intro')}</p>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('traps.search')} className="field w-full" type="search" />
         </div>
-        <div className="flex gap-1.5">
-          {(['all', 'w', 'b'] as const).map((s) => (
-            <button key={s} className={`btn btn-sm ${side === s ? 'btn-primary' : ''}`} onClick={() => setSide(s)}>
-              {s === 'all' ? t('common.all', 'All') : sideLabel(s, t)}
-            </button>
-          ))}
-        </div>
+        <select
+          className="field w-full sm:w-auto"
+          aria-label={t('traps.sideFilter', 'Filter by side')}
+          value={side}
+          onChange={(event) => setSide(event.target.value === 'w' || event.target.value === 'b' ? event.target.value : 'all')}
+        >
+          <option value="all">{t('common.all', 'All')}</option>
+          <option value="w">{sideLabel('w', t)}</option>
+          <option value="b">{sideLabel('b', t)}</option>
+        </select>
       </div>
-      <TaxonomySelector
-        label="Intent"
-        value={intent}
-        onChange={setIntent}
-        options={[
-          { value: 'all', label: 'Any intent' },
-          { value: 1, label: '1 · Safe' },
-          { value: 2, label: '2' },
-          { value: 3, label: '3 · Balanced' },
-          { value: 4, label: '4' },
-          { value: 5, label: '5 · Aggressive' },
-        ]}
-      />
       <div className="text-xs text-fg-3">{t('traps.count', { count: total })}</div>
       {!traps ? (
         <Panel className="p-4 text-sm text-fg-2">{t('common.loading', 'Loading...')}</Panel>
@@ -102,7 +87,7 @@ function GroupCard({ group, t }: { group: TrapGroup; t: TFunction }) {
             <span className="font-mono text-[10px] text-fg-4" title={`ECO ${group.eco}`}>ECO {group.eco}</span>
           </div>
           <div className="mt-0.5 text-xs text-fg-3">
-            {group.traps.length} {group.traps.length === 1 ? 'trap' : 'traps'}
+            {t('traps.count', { count: group.traps.length })}
             {white > 0 && <> · {white} {t('common.white')}</>}
             {black > 0 && <> · {black} {t('common.black')}</>}
           </div>
@@ -116,15 +101,13 @@ function GroupCard({ group, t }: { group: TrapGroup; t: TFunction }) {
               <div className="flex items-center gap-3 px-4 py-3">
                 <div className="min-w-0 flex-1">
                   <div className="font-semibold">{trap.name}</div>
-                  <div className="mt-0.5 flex flex-wrap gap-1.5 text-xs text-fg-3">
-                    <span className="rounded-full border border-line px-2 py-0.5 font-semibold">{t('traps.defendAs', 'Defend as')} {sideLabel(trap.side, t)}</span>
-                    <span className="rounded-full border border-line px-1.5 py-0.5">{['','Safe','Balanced','Positional','Sharp','Aggressive'][trap.riskScore ?? 4] ?? 'Sharp'}</span>
-                  </div>
-                  <StudyTags domain="trap" role={trap.side === 'w' ? 'defend-white' : 'defend-black'} intent={(trap.riskScore ?? 4) as IntentRating} skill={(trap.riskScore ?? 4) >= 4 ? 'sharp' : 'club'} state="new" />
-                  <p className="mt-1 truncate text-xs text-fg-3">{trap.why}</p>
+                  <span className="mt-1 inline-flex rounded-full border border-line px-2 py-0.5 text-xs font-semibold text-fg-2">
+                    {t('traps.learnAs', 'Learn as')} {sideLabel(trap.side, t)}
+                  </span>
+                  <p className="mt-1 line-clamp-1 text-xs text-fg-3">{trap.why}</p>
                 </div>
-                <Link to={`/traps/${trap.id}`} className="btn btn-sm shrink-0 border-danger/50 text-danger">
-                  {t('traps.refute', 'Refute')}
+                <Link to={`/traps/${trap.id}`} className="btn btn-sm shrink-0">
+                  {t('traps.learnTrap', 'Learn trap')}
                 </Link>
               </div>
             </li>

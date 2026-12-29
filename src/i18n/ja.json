@@ -526,7 +526,11 @@
       "study": "学習",
       "empty": "開局はまだありません。手動で追加してください。",
       "hiddenBundled": "トラップ以外の内蔵コースは非表示ですが、削除されていません。既存データと進捗は保持されます。",
-      "studyIntro": "自分の開局ラインを学習しましょう。本線・変化・メモを追加できます。端末に保存され、バックアップやAPKへの統合用に書き出せます。"
+      "studyIntro": "自分の開局ラインを学習しましょう。本線・変化・メモを追加できます。端末に保存され、バックアップやAPKへの統合用に書き出せます。",
+      "myOpenings": "自分の開局",
+      "libraryTabs": "開局セクション",
+      "backupTools": "バックアップと復元",
+      "manage": "管理"
     }
   },
   "lessons": {
@@ -1346,14 +1350,19 @@
   " dependabot.update": "Güncelleme",
   "traps": {
     "title": "Traps",
-    "intro": "Opening traps: learn the pattern, then learn the refutation.",
-    "search": "Search traps...",
-    "count": "{{count}} traps",
+    "intro": "トラップの手順を学び、その後に守り方を練習します。",
+    "search": "トラップを検索",
+    "count": "トラップ数：{{count}}",
     "notFound": "Trap not found",
     "refutation": "Refutation",
     "expectedMove": "Expected move",
     "keepExploring": "Keep exploring or reset to the line.",
-    "playMove": "Play the next move on the board (or step through)."
+    "playMove": "Play the next move on the board (or step through).",
+    "sideFilter": "色で絞り込む",
+    "learnAs": "学ぶ側",
+    "learnTrap": "トラップを学ぶ",
+    "refuteMode": "対策する",
+    "lessonMode": "トラップ学習モード"
   },
   "curriculum": {
     "title": "Learn path",

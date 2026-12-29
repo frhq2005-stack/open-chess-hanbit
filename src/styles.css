@@ -2,6 +2,10 @@
 @import '@lichess-org/chessground/assets/chessground.base.css';
 @import '@lichess-org/chessground/assets/chessground.cburnett.css';
 
+details:not([open]) > :not(summary) {
+  display: none;
+}
+
 @font-face {
   font-family: 'Plus Jakarta Sans';
   src: url('/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
