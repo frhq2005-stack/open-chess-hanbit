@@ -65,7 +65,7 @@ apksigner sign --ks "$KEY" --ks-pass pass:android --key-pass pass:android --ks-k
 apksigner verify "$out" || die "signature check failed"
 echo "SHA-256: $(sha256sum "$out" | awk '{print $1}')"
 echo "RES ENTRIES:"
-unzip -l "$out" | grep -E 'res/(mipmap|drawable[^/]*/splash)' || true
+unzip -l "$out" | grep -E 'res/(mipmap[^/]*/[^[:space:]]+|drawable[^/]*/splash[^[:space:]]*)' || true
 
 for dir in "$HOME/storage/downloads" /sdcard/Download; do
   if [ -d "$dir" ] && cp "$out" "$dir/" 2>/dev/null; then out="$dir/$(basename "$out")"; break; fi
