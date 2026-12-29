@@ -1,5 +1,5 @@
 import { createElement, lazy, type ComponentType, type ReactElement } from 'react'
-import { Navigate, matchPath, useParams, type Params } from 'react-router-dom'
+import { Navigate, matchPath, useParams, useSearchParams, type Params } from 'react-router-dom'
 import type { AppIconName } from './AppIcon'
 import { NotFound } from './NotFound'
 import { Home } from '../features/home/Home'
@@ -25,6 +25,8 @@ const Openings = lazy(() => import('../features/openings/Openings'))
 const OpeningTrainer = lazy(() => import('../features/openings/OpeningTrainer'))
 const OpeningLesson = lazy(() => import('../features/openings/OpeningLesson'))
 const OpeningDrills = lazy(() => import('../features/openings/OpeningDrills'))
+const ManualOpeningEditor = lazy(() => import('../features/openings/ManualOpeningEditor'))
+const ManualOpeningPlayer = lazy(() => import('../features/openings/ManualOpeningPlayer'))
 const Lessons = lazy(() => import('../features/lessons/Lessons'))
 const OpeningLessonEditor = lazy(() => import('../features/lessons/OpeningLessonEditor'))
 const UserOpeningLessonPlayer = lazy(() => import('../features/lessons/UserOpeningLessonPlayer'))
@@ -44,6 +46,13 @@ const SettingsPage = lazy(() => import('../features/profile/SettingsPage'))
 function LessonRoute() {
   const { id } = useParams()
   return createElement(LessonPlayer, { key: id })
+}
+
+function LegacyOpeningLessonEditorRoute() {
+  const [search] = useSearchParams()
+  return search.get('id')
+    ? createElement(OpeningLessonEditor)
+    : createElement(Navigate, { to: '/openings/create', replace: true })
 }
 
 /** Where a route appears in the navigation: the group it belongs to and whether it has a slot in the mobile bar or its More menu. */
@@ -129,8 +138,10 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'openings/trainer/:color', element: page(OpeningTrainer), title: 'openings.trainer', section: '/openings', skeleton: 'board' },
   { path: 'openings/lesson/:packId', element: page(OpeningLesson), title: 'openingLib.tab', section: '/openings', skeleton: 'board' },
   { path: 'openings/drills/:packId/:kind', element: page(OpeningDrills), title: 'nav.puzzles', section: '/openings', skeleton: 'board' },
+  { path: 'openings/create', element: page(ManualOpeningEditor), title: 'openings.title', section: '/openings', skeleton: 'hub' },
+  { path: 'openings/mine/:openingId/:lineId', element: page(ManualOpeningPlayer), title: 'nav.learn', titleFromHeading: true, section: '/openings', skeleton: 'board' },
   { path: 'middlegame/:puzzleId', element: page(MiddlegamePuzzle), title: 'curriculum.kind.middlegame', section: '/curriculum', skeleton: 'board' },
-  { path: 'lessons/create', element: page(OpeningLessonEditor), title: 'lessons.manualLessons.editor', section: '/lessons', skeleton: 'hub' },
+  { path: 'lessons/create', element: page(LegacyOpeningLessonEditorRoute), title: 'lessons.manualLessons.editor', section: '/lessons', skeleton: 'hub' },
   { path: 'lessons/mine/:id', element: page(UserOpeningLessonPlayer), title: 'nav.learn', titleFromHeading: true, section: '/lessons', skeleton: 'board' },
   // the lesson's name is in lessonData, which stays in the lesson chunk: the shell reads it from the h1
   { path: 'lessons/:id', element: page(LessonRoute), title: 'nav.learn', titleFromHeading: true, section: '/lessons', skeleton: 'board' },

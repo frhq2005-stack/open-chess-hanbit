@@ -6,10 +6,12 @@ import { HubTabs } from '../../ui/HubTabs'
 import { LinkCard, PageHeader, Panel, toast } from '../../ui/kit'
 import { db } from '../../db/db'
 import { deleteUserOpeningLesson, listUserOpeningLessons } from './userOpeningLessons'
+import { listManualOpenings } from '../openings/manualOpenings'
 
 export default function Lessons() {
   const { t } = useTranslation()
   const lessons = useLiveQuery(() => listUserOpeningLessons(), []) ?? []
+  const manualOpenings = useLiveQuery(() => listManualOpenings(), []) ?? []
   const now = Date.now()
   const openingLeaks = useLiveQuery(async () => {
     const rows = await db.srs.where('kind').equals('opening').toArray()
@@ -52,14 +54,34 @@ export default function Lessons() {
             { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
           ]}
         />
-        <p className="mb-4 max-w-[65ch] text-sm text-fg-2">{t('lessons.manualLessons.description')}</p>
-        <LinkCard to="/lessons/create" className="mb-5 flex items-center justify-between gap-3 p-4">
+        <p className="mb-4 max-w-[65ch] text-sm text-fg-2">{t('openings.manual.studyIntro')}</p>
+        <LinkCard to="/openings/create" className="mb-5 flex items-center justify-between gap-3 p-4">
           <span>
-            <span className="block font-bold">{t('lessons.manualLessons.create')}</span>
-            <span className="mt-1 block text-sm text-fg-2">{t('lessons.manualLessons.createHint')}</span>
+            <span className="block font-bold">{t('openings.manual.addManual')}</span>
+            <span className="mt-1 block text-sm text-fg-2">{t('openings.manual.editorIntro')}</span>
           </span>
           <Plus className="shrink-0" size={24} weight="bold" />
         </LinkCard>
+        {manualOpenings.length > 0 && (
+          <section className="mb-5 grid gap-2">
+            <h2 className="font-bold">{t('lessons.manualLessons.heading')}</h2>
+            <Panel className="divide-y divide-line overflow-hidden">
+              {manualOpenings.flatMap((opening) => opening.lines.map((line) => (
+                <Link
+                  key={`${opening.id}:${line.id}`}
+                  to={`/openings/mine/${encodeURIComponent(opening.id)}/${encodeURIComponent(line.id)}`}
+                  className="row-link flex items-center justify-between gap-3 px-4 py-3"
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate font-bold">{line.label || opening.name}</span>
+                    <span className="block truncate text-sm text-fg-3">{opening.name}{opening.eco ? ` · ${opening.eco}` : ''}</span>
+                  </span>
+                  <span className="btn btn-sm shrink-0">{t('openings.manual.study')}</span>
+                </Link>
+              )))}
+            </Panel>
+          </section>
+        )}
         {lessons.length ? (
           <Panel className="divide-y divide-line overflow-hidden">
             {lessons.map((lesson) => (
@@ -83,9 +105,9 @@ export default function Lessons() {
               </div>
             ))}
           </Panel>
-        ) : (
-          <Panel className="p-4 text-sm text-fg-2">{t('lessons.manualLessons.empty')}</Panel>
-        )}
+        ) : manualOpenings.length === 0 ? (
+          <Panel className="p-4 text-sm text-fg-2">{t('openings.manual.empty')}</Panel>
+        ) : null}
       </div>
     </div>
   )

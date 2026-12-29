@@ -20,20 +20,14 @@ type Track = { id: string; kind: Unit['kind']; level: 1 | 2 | 3; title: string; 
 
 function buildOpeningTrack(family: { key: string; family: string; color: 'w' | 'b'; entries: PackEntry[] }, traps: Trap[], middlegame: Record<string, MiddlegamePuzzle[]>): Track {
   const first = family.entries[0]
-  const units: Unit[] = [{
-    id: `opening-${family.key}`,
-    kind: 'opening',
-    title: family.family,
-    href: `/openings/lesson/${first.id}`,
-    progressKeys: [first.id],
-  }]
+  const units: Unit[] = []
   for (const trap of trapsForOpeningSide(traps, family.family, family.color).slice(0, 2)) {
     units.push({ id: `trap-${family.key}-${trap.id}`, kind: 'traps', title: trap.name, href: `/traps/${trap.id}`, progressKeys: [`trap-${trap.id}`] })
   }
   for (const pz of puzzlesForOpening(middlegame, family.family)) {
     units.push({ id: `puzzle-${family.key}-${pz.id}`, kind: 'middlegame', title: `${pz.opening} · ${pz.rating}`, href: `/middlegame/${pz.id}`, progressKeys: [`puzzle-${pz.id}`] })
   }
-  return { id: `track-${first.id}`, kind: 'opening', level: 1, title: family.family, side: family.color, units }
+  return { id: `track-${first.id}`, kind: 'traps', level: 1, title: family.family, side: family.color, units }
 }
 
 function buildLessonTracks(): Track[] {
@@ -61,6 +55,7 @@ function buildLessonTracks(): Track[] {
 function buildTracks(catalog: PackEntry[], traps: Trap[], middlegame: Record<string, MiddlegamePuzzle[]>): Track[] {
   const openingTracks = groupByFamily(catalog)
     .map((f) => ({ f, track: buildOpeningTrack(f, traps, middlegame) }))
+    .filter(({ track }) => track.units.length > 0)
     .sort((a, b) => (a.f.entries[0]?.stats.lines ?? 0) - (b.f.entries[0]?.stats.lines ?? 0))
     .map(({ track }, i) => ({ ...track, level: (i < 7 ? 1 : i < 14 ? 2 : 3) as 1 | 2 | 3 }))
 

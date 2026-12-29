@@ -49,7 +49,7 @@ test('the daily puzzle on Home offers Retry when it cannot load', async ({ page 
 })
 
 test('rows inside a panel draw their focus ring inside, where the panel cannot clip it', async ({ page }) => {
-  for (const [path, row] of [['/#/lessons', 'main a[href*="/lessons/create"]'], ['/#/goals', 'main a[href*="puzzles/rated"]']]) {
+  for (const [path, row] of [['/#/lessons', 'main a[href*="/openings/create"]'], ['/#/goals', 'main a[href*="puzzles/rated"]']]) {
     await page.goto(path)
     await expect(page.locator('main h1')).toBeVisible()
     // a key press first, so the focus that follows counts as keyboard focus
@@ -64,49 +64,71 @@ test('rows inside a panel draw their focus ring inside, where the panel cannot c
 
 test('the tab chosen in Openings survives a reload', async ({ page }) => {
   await page.goto('/#/openings')
-  await page.getByRole('radio', { name: 'Repertoire' }).click()
-  await expect(page).toHaveURL(/tab=repertoire/)
+  await page.getByRole('button', { name: /^Traps/ }).click()
+  await expect(page).toHaveURL(/tab=traps/)
   await page.reload()
-  await expect(page.getByRole('radio', { name: 'Repertoire' })).toBeChecked()
-  await expect(page.getByRole('radio', { name: 'Explorer' })).not.toBeChecked()
+  await expect(page).toHaveURL(/tab=traps/)
+  await page.getByRole('button', { name: /Sicilian Defense \(Smith-Morra Gambit\)/ }).click()
+  await expect(page.getByText(/Defend as/).first()).toBeVisible({ timeout: 15_000 })
 })
 
-test('the opening library lists courses, opens one and keeps its tab after a reload', async ({ page }) => {
+test('manual openings are validated, saved, playable, and portable', async ({ page }) => {
   await page.goto('/#/openings')
-  await page.getByRole('radio', { name: 'Learn' }).click()
-  await expect(page).toHaveURL(/tab=library/)
-  await expect(page.getByRole('heading', { name: 'Opening library' })).toBeVisible()
-  const course = page.locator('li', { hasText: 'Italian Game' }).first()
-  await expect(course).toBeVisible({ timeout: 15_000 })
-  await course.getByRole('button', { name: 'Study' }).click()
-  await expect(page.getByText(/A classical open game/).first()).toBeVisible()
-  await page.reload()
-  await expect(page.getByRole('radio', { name: 'Learn' })).toBeChecked()
+  await page.getByRole('link', { name: 'Add opening' }).click()
+  await page.getByLabel('Lesson title').fill('Italian Game')
+  await page.getByLabel('ECO code (optional)').fill('C50')
+  await page.getByLabel('Plan or ideas (optional)').fill('Develop quickly and prepare for the center.')
+  await page.getByLabel('Moves (SAN/PGN)').nth(0).fill('1. e4 e5 2. Nf3 Nc6 3. Bc4')
+  await page.getByLabel('Your move-by-move notes').nth(0).fill('Claim the center.\\nMeet the center.\\nDevelop the knight.')
+  await page.getByRole('button', { name: 'Add line' }).click()
+  await page.locator('select').nth(2).selectOption('variation')
+  await page.getByLabel('Line name (optional)').nth(1).fill('Two Knights')
+  await page.getByLabel('Moves (SAN/PGN)').nth(1).fill('e4 e5 Nf3 Nc6 Bc4 Nf6')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByRole('heading', { name: 'Italian Game' })).toBeVisible()
+  await expect(page.getByText('Two Knights')).toBeVisible()
+
+  const downloadPromise = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export JSON' }).click()
+  const download = await downloadPromise
+  expect(download.suggestedFilename()).toBe('hanbit-manual-openings.json')
+  const path = await download.path()
+  if (!path) throw new Error('The JSON export did not produce a file')
+  await page.locator('input[type="file"]').setInputFiles(path)
+  await expect(page.getByText(/Imported 1 opening/)).toBeVisible()
+
+  await page.locator('a[href*="/openings/mine/"]').first().click()
+  await expect(page.locator('main h1')).toContainText('Italian Game')
+  await expect(page.locator('main cg-board').first()).toBeVisible({ timeout: 15_000 })
 })
 
-test('the opening explorer offers Retry when its stats cannot be loaded', async ({ page }) => {
-  await page.goto('/#/settings')
-  await page.getByLabel('Lichess token (optional)').fill('e2e-token')
-  await page.route(/explorer\.lichess\.ovh/, (route) => route.abort())
+test('the opening hub hides bundled courses while retaining manual creation and traps', async ({ page }) => {
   await page.goto('/#/openings')
-  await page.getByRole('radio', { name: 'Masters' }).click()
-  const alert = page.getByRole('alert').filter({ hasText: /Couldn't load Lichess stats/ })
-  await expect(alert).toBeVisible()
-  // the named continuations stay underneath as the fallback
-  await expect(page.getByRole('button', { name: /^e4/ }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Add opening' })).toBeVisible()
+  await expect(page.locator('a[href*="/openings/lesson/"]')).toHaveCount(0)
+  await page.getByRole('button', { name: /^Traps/ }).click()
+  await expect(page.getByRole('button', { name: /Sicilian Defense \(Smith-Morra Gambit\)/ })).toBeVisible()
+})
 
-  await page.unroute(/explorer\.lichess\.ovh/)
-  await page.route(/explorer\.lichess\.ovh/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      headers: { 'access-control-allow-origin': '*' },
-      body: JSON.stringify({ white: 600, draws: 300, black: 100, moves: [{ uci: 'c2c4', san: 'c4', white: 60, draws: 30, black: 10, averageRating: 2400 }] }),
-    }),
-  )
-  await alert.getByRole('button', { name: 'Retry' }).click()
-  await expect(page.getByRole('alert').filter({ hasText: /Couldn't load Lichess stats/ })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: /c4/ }).first()).toBeVisible()
+test('manual opening flow fits 320x640 and 360x640 viewports', async ({ page }) => {
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 640 })
+    await page.goto('/#/openings/create')
+    await page.getByLabel('Lesson title').fill(`Phone opening ${width}`)
+    await page.getByLabel('Moves (SAN/PGN)').fill('1. e4 e5 2. Nf3 Nc6')
+    await page.getByRole('button', { name: 'Save' }).click()
+    const link = page.locator('a[href*="/openings/mine/"]').first()
+    await expect(link).toBeVisible()
+    await expect(page.locator('html').evaluate((element) => element.scrollWidth)).resolves.toBeLessThanOrEqual(width)
+    await link.click()
+    const board = page.locator('main cg-board').first()
+    await expect(board).toBeVisible()
+    const bounds = await board.boundingBox()
+    expect(bounds).not.toBeNull()
+    expect(bounds!.x).toBeGreaterThanOrEqual(0)
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width)
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(640)
+  }
 })
 
 test('the navigation is grouped as Play, Learn, Progress and Settings', async ({ page }) => {
