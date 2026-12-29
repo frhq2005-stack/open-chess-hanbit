@@ -81,7 +81,9 @@ export class Engine {
       await this.uci.waitFor((l) => l === 'uciok')
       // phones with little memory get a smaller hash (several engines can be alive at once)
       const lowMemory = ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) <= 4
-      this.send(`setoption name Hash value ${lowMemory ? 16 : 32}`)
+      const cores = Math.max(1, Math.min((navigator.hardwareConcurrency ?? 1), lowMemory ? 1 : 2))
+      this.send(`setoption name Threads value ${cores}`)
+      this.send(`setoption name Hash value ${lowMemory ? 16 : 64}`)
       await this.isReady()
     })()
     // callers see the failure through search(); this only keeps it from being reported as unhandled
