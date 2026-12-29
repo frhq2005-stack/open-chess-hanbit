@@ -116,6 +116,7 @@ export default function ManualOpeningEditor() {
     const branch: LineDraft = {
       ...blankLine(),
       kind: 'variation',
+      label: prefix.length ? `${t('openings.manual.variationFrom', 'Variation from move')} ${Math.ceil(prefix.length / 2)}` : '',
       pgn: toPgn(prefix),
       notesText,
     }
@@ -149,7 +150,8 @@ export default function ManualOpeningEditor() {
     const nextLine = { pgn: toPgn(nextSans), notesText: notes.join('\n') }
 
     if (currentPly < activeSans.length) {
-      setLines((current) => [...current, { ...blankLine(), kind: 'variation', ...nextLine }])
+      const branchName = `${t('openings.manual.variationFrom', 'Variation from move')} ${Math.ceil(currentPly / 2)}`
+      setLines((current) => [...current, { ...blankLine(), kind: 'variation', label: branchName, ...nextLine }])
       setActiveLineIndex(lines.length)
     } else {
       updateLine(activeIndex, nextLine)
@@ -190,101 +192,107 @@ export default function ManualOpeningEditor() {
 
   const details = (
     <div className="grid gap-4 pb-2">
+      {activeLine && (
+        <label className="grid gap-1 text-sm font-semibold">
+          {t('openings.manual.moves', 'Moves (paste PGN)')}
+          <textarea
+            className="field min-h-28 w-full font-mono text-sm"
+            value={activeLine.pgn}
+            placeholder={t('openings.manual.movesHint', 'Paste moves here, e.g. 1. e4 e5 2. Nf3 Nc6 3. Bc4')}
+            onChange={(event) => {
+              const pgn = event.target.value
+              updateLine(activeIndex, { pgn })
+              try {
+                setActivePly(parseManualLine(pgn).length)
+                setError('')
+              } catch {
+                setActivePly(0)
+              }
+            }}
+          />
+          <span className="text-xs font-normal text-fg-3">{t('openings.manual.pasteHint', 'Tip: copy a line from ochess.app and paste it here. You can also play moves on the board.')}</span>
+        </label>
+      )}
+      <div className="grid grid-cols-2 gap-3">
+        <label className="grid gap-1 text-sm font-semibold">
+          {t('openings.manual.eco')}
+          <input className="field w-full" maxLength={12} placeholder="C50" value={eco} onChange={(event) => setEco(event.target.value)} />
+        </label>
+        <label className="grid gap-1 text-sm font-semibold">
+          {t('lessons.manualLessons.line')}
+          <select
+            className="field w-full"
+            value={activeLine?.kind ?? 'main'}
+            onChange={(event) => updateLine(activeIndex, { kind: event.target.value === 'variation' ? 'variation' : 'main' })}
+          >
+            <option value="main">{t('lessons.manualLessons.mainLine')}</option>
+            <option value="variation">{t('lessons.manualLessons.variation')}</option>
+          </select>
+        </label>
+      </div>
       <label className="grid gap-1 text-sm font-semibold">
-        {t('openings.manual.eco')}
-        <input className="field w-full" maxLength={12} value={eco} onChange={(event) => setEco(event.target.value)} />
+        {t('openings.manual.lineLabel')}
+        <input className="field w-full" maxLength={100} value={activeLine?.label ?? ''} onChange={(event) => updateLine(activeIndex, { label: event.target.value })} />
       </label>
       <label className="grid gap-1 text-sm font-semibold">
         {t('openings.manual.summary')}
         <textarea className="field min-h-20 w-full" maxLength={500} value={summary} onChange={(event) => setSummary(event.target.value)} />
       </label>
       {activeLine && (
-        <>
-          <label className="grid gap-1 text-sm font-semibold">
-            {t('lessons.manualLessons.line')}
-            <select
-              className="field w-full"
-              value={activeLine.kind}
-              onChange={(event) => updateLine(activeIndex, { kind: event.target.value === 'variation' ? 'variation' : 'main' })}
-            >
-              <option value="main">{t('lessons.manualLessons.mainLine')}</option>
-              <option value="variation">{t('lessons.manualLessons.variation')}</option>
-            </select>
-          </label>
-          <label className="grid gap-1 text-sm font-semibold">
-            {t('openings.manual.lineLabel')}
-            <input className="field w-full" maxLength={100} value={activeLine.label} onChange={(event) => updateLine(activeIndex, { label: event.target.value })} />
-          </label>
-          <label className="grid gap-1 text-sm font-semibold">
-            {t('lessons.manualLessons.notes')}
-            <textarea
-              className="field min-h-24 w-full"
-              value={activeLine.notesText}
-              placeholder={t('openings.manual.notesHint')}
-              onChange={(event) => updateLine(activeIndex, { notesText: event.target.value })}
-            />
-          </label>
-          <details className="rounded-lg border border-line p-3">
-            <summary className="font-semibold">{t('openings.manual.importPgn')}</summary>
-            <label className="mt-3 grid gap-1 text-sm font-semibold">
-              {t('openings.manual.moves')}
-              <textarea
-                className="field min-h-24 w-full font-mono text-sm"
-                value={activeLine.pgn}
-                placeholder={t('openings.manual.movesHint')}
-                onChange={(event) => {
-                  const pgn = event.target.value
-                  updateLine(activeIndex, { pgn })
-                  try {
-                    setActivePly(parseManualLine(pgn).length)
-                  } catch {
-                    setActivePly(0)
-                  }
-                }}
-              />
-            </label>
-          </details>
-          {lines.length > 1 && (
-            <button type="button" className="btn btn-ghost justify-self-start" onClick={removeLine}>
-              {t('common.delete')}
-            </button>
-          )}
-        </>
+        <label className="grid gap-1 text-sm font-semibold">
+          {t('lessons.manualLessons.notes')}
+          <textarea
+            className="field min-h-24 w-full"
+            value={activeLine.notesText}
+            placeholder={t('openings.manual.notesHint', 'One note per move (line 1 = after move 1).')}
+            onChange={(event) => updateLine(activeIndex, { notesText: event.target.value })}
+          />
+        </label>
+      )}
+      {lines.length > 1 && (
+        <button type="button" className="btn btn-secondary justify-self-start" onClick={removeLine}>
+          {t('common.delete')}
+        </button>
       )}
     </div>
   )
 
   const tree = (
     <div className="grid gap-3 pb-2">
+      <p className="text-sm text-fg-2">{t('openings.manual.linesHelp', 'Each line is one move order. Add a new line for a different variation (like ochess.app lines).')}</p>
       {lines.map((line, index) => {
         const sans = lineSans(line)
         const label = line.label.trim() || `${t(line.kind === 'main' ? 'lessons.manualLessons.mainLine' : 'lessons.manualLessons.variation')} ${index + 1}`
+        const active = index === activeIndex
         return (
-          <section key={line.id ?? index} className="rounded-lg border border-line p-3">
+          <section key={line.id ?? index} className={`rounded-xl border p-3 ${active ? 'border-accent bg-accent/5' : 'border-line bg-panel-2'}`}>
             <button
-              className="w-full text-left font-bold"
-              aria-current={index === activeIndex ? 'true' : undefined}
+              className="w-full text-left"
+              aria-current={active ? 'true' : undefined}
               onClick={() => { selectLine(index); setSheet(null) }}
             >
-              {label}
+              <div className="flex items-center gap-2">
+                <span className="min-w-0 flex-1 font-bold [overflow-wrap:anywhere]">{label}</span>
+                {active && <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent-mark">{t('common.active', 'Active')}</span>}
+              </div>
+              <div className="mt-1 text-xs text-fg-3">{line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation')} · {sans.length} {t('common.moves', 'moves')}</div>
             </button>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <button className="btn btn-ghost btn-sm" onClick={() => { selectLine(index); setActivePly(0); setSheet(null) }}>{t('common.start')}</button>
+              <button className="btn btn-ghost btn-sm !min-h-8" onClick={() => { selectLine(index); setActivePly(0); setSheet(null) }}>{t('common.start')}</button>
               {sans.map((san, ply) => (
                 <button
                   key={`${line.id ?? index}-${ply}`}
-                  className="btn btn-ghost btn-sm"
+                  className="btn btn-ghost btn-sm !min-h-8"
                   onClick={() => { selectLine(index); setActivePly(ply + 1); setSheet(null) }}
                 >
                   {moveLabel(san, ply)}
                 </button>
               ))}
             </div>
-            {!sans.length && <p className="mt-2 text-sm text-fg-3">{t('openings.manual.emptyLine')}</p>}
+            {!sans.length && <p className="mt-2 text-sm text-fg-3">{t('openings.manual.emptyLine', 'No moves yet. Play on the board or paste PGN.')}</p>}
           </section>
         )
       })}
-      <p className="text-xs text-fg-3">{t('openings.manual.boardHint')}</p>
     </div>
   )
 
@@ -295,35 +303,23 @@ export default function ManualOpeningEditor() {
       title={t(editId ? 'lessons.manualLessons.edit' : 'openings.manual.buildTitle')}
       back="/openings"
       headerRight={<MenuButton label={t('openings.manual.openingDetails')} onClick={() => setSheet('details')} />}
-      stripClassName="board-shell__strip--stable"
+      stripClassName=""
       strip={
-        <div className="grid grid-cols-2 items-end gap-2 py-1">
-          <label className="col-span-2 grid min-w-0 gap-1 text-xs font-semibold">
-            {t('openings.manual.openingName')}
-            <input className="field min-w-0 w-full" maxLength={120} value={name} onChange={(event) => setName(event.target.value)} />
-          </label>
-          <label className="grid min-w-0 gap-1 text-xs font-semibold">
-            {t('openings.manual.sideToTrain')}
-            <select className="field min-w-0 w-full" value={color} onChange={(event) => setColor(event.target.value === 'b' ? 'b' : 'w')}>
-              <option value="w">{t('common.white')}</option>
-              <option value="b">{t('common.black')}</option>
-            </select>
-          </label>
-          <label className="grid min-w-0 gap-1 text-xs font-semibold">
-            {t('openings.manual.activeLine')}
-            <select
-              className="field min-w-0 w-full"
-              value={activeIndex}
-              onChange={(event) => selectLine(Number(event.target.value))}
-            >
-              {lines.map((line, index) => (
-                <option key={line.id ?? index} value={index}>
-                  {line.label.trim() || `${t(line.kind === 'main' ? 'lessons.manualLessons.mainLine' : 'lessons.manualLessons.variation')} ${index + 1}`}
-                </option>
-              ))}
-            </select>
-          </label>
-          {error && <p className="col-span-2 rounded-lg border border-danger/40 bg-danger/5 px-2 py-1 text-xs text-danger" role="alert">{error}</p>}
+        <div className="grid gap-1.5 px-2 py-1">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
+            <label className="grid min-w-0 gap-1 text-[11px] font-semibold text-fg-3">
+              {t('openings.manual.openingName')}
+              <input className="field min-h-9 min-w-0 w-full px-2 text-sm" maxLength={120} placeholder={t('openings.manual.namePlaceholder', 'e.g. Italian Game')} value={name} onChange={(event) => setName(event.target.value)} />
+            </label>
+            <label className="grid min-w-0 gap-1 text-[11px] font-semibold text-fg-3">
+              {t('openings.manual.sideToTrain')}
+              <select className="field min-h-9 min-w-0 w-full px-2 text-sm" value={color} onChange={(event) => setColor(event.target.value === 'b' ? 'b' : 'w')}>
+                <option value="w">{t('common.white')}</option>
+                <option value="b">{t('common.black')}</option>
+              </select>
+            </label>
+          </div>
+          {error && <p className="rounded-lg border border-danger/40 bg-danger/5 px-2 py-1 text-xs text-danger" role="alert">{error}</p>}
         </div>
       }
       board={
@@ -337,37 +333,38 @@ export default function ManualOpeningEditor() {
       }
       context={
         <div className="flex min-w-0 items-center gap-1 overflow-x-auto px-2 py-1">
-          <button className="btn btn-ghost btn-sm shrink-0" onClick={() => setSheet('tree')}>
-            {t('openings.manual.openingTree')}
+          <button className="btn btn-ghost btn-sm !min-h-8 shrink-0 px-2" onClick={() => setSheet('tree')}>
+            {t('openings.manual.openingTree', 'Lines')}
           </button>
-          <span className="shrink-0 text-xs font-semibold text-fg-3">{t('openings.manual.moveTree')}:</span>
-          <button className="btn btn-ghost btn-sm shrink-0" aria-pressed={currentPly === 0} onClick={() => setActivePly(0)}>{t('common.start')}</button>
+          <button className="btn btn-ghost btn-sm !min-h-8 shrink-0" aria-pressed={currentPly === 0} onClick={() => setActivePly(0)}>{t('common.start')}</button>
           {activeSans.map((san, index) => (
             <button
               key={`${activeLine?.id ?? activeIndex}-${index}`}
-              className="btn btn-ghost btn-sm shrink-0"
+              className={`btn btn-ghost btn-sm !min-h-8 shrink-0 ${currentPly === index + 1 ? '!bg-accent/15 !text-accent-mark' : ''}`}
               aria-pressed={currentPly === index + 1}
               onClick={() => setActivePly(index + 1)}
             >
               {moveLabel(san, index)}
             </button>
           ))}
+          {!activeSans.length && <span className="shrink-0 text-xs text-fg-3 px-1">{t('openings.manual.boardHint', 'Play moves on board')}</span>}
           {activeLineInvalid && <span role="alert" className="shrink-0 text-xs text-danger">{t('openings.manual.invalidLine')}</span>}
         </div>
       }
       actions={
-        <div className="grid gap-2">
-          <div className="grid grid-cols-3 gap-1.5">
-            <button type="button" className="btn btn-secondary !min-w-0 px-1 text-xs" onClick={addMainLine}>
-              {t('openings.manual.newMainLine')}
-            </button>
-            <button type="button" className="btn btn-secondary !min-w-0 px-1 text-xs" onClick={addBranch}>
-              {t('openings.manual.branchHere')}
-            </button>
-            <button type="button" className="btn btn-primary !min-w-0 px-1 text-xs" disabled={saving} onClick={() => void save()}>
-              {saving ? t('common.loading') : t('common.save')}
-            </button>
-          </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" className="btn btn-secondary !min-w-0" onClick={() => setSheet('details')}>
+            {t('openings.manual.pasteMoves', 'Paste moves')}
+          </button>
+          <button type="button" className="btn btn-secondary !min-w-0" onClick={addBranch}>
+            {t('openings.manual.branchHere', 'Branch here')}
+          </button>
+          <button type="button" className="btn btn-secondary !min-w-0" onClick={addMainLine}>
+            {t('openings.manual.newMainLine', '+ New line')}
+          </button>
+          <button type="button" className="btn btn-primary !min-w-0" disabled={saving} onClick={() => void save()}>
+            {saving ? t('common.loading') : t('common.save')}
+          </button>
         </div>
       }
       sheet={sheet ? {

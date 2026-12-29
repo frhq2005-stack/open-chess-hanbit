@@ -58,55 +58,51 @@ export function ManualOpeningsPanel() {
 
   return (
     <div className="grid gap-3">
-      <Panel className="flex flex-wrap items-center gap-2 p-3">
-        <Link className="btn btn-primary" to="/openings/create">
-          <Plus size={18} weight="bold" /> {t('openings.manual.addManual')}
-        </Link>
-        <details className="relative">
-          <summary className="btn btn-secondary cursor-pointer list-none">{t('openings.manual.backupTools')}</summary>
-          <div className="absolute left-0 z-10 mt-2 grid min-w-56 gap-2 rounded-xl border border-line bg-panel p-3 shadow-lg sm:left-auto sm:right-0">
-            <button className="btn btn-secondary" type="button" disabled={!openings.length} onClick={exportData}>
-              {t('openings.manual.exportJson')}
-            </button>
-            <label className="btn btn-secondary cursor-pointer">
-              {t('openings.manual.importJson')}
-              <input
-                ref={input}
-                className="sr-only"
-                type="file"
-                accept="application/json,.json"
-                aria-label={t('openings.manual.importJson')}
-                onChange={(event) => void importData(event.currentTarget.files?.[0])}
-              />
-            </label>
-            <p className="max-w-64 text-xs text-fg-3">{t('openings.manual.shareHint')}</p>
-          </div>
-        </details>
+      <Panel className="grid gap-3 p-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link className="btn btn-primary" to="/openings/create">
+            <Plus size={18} weight="bold" /> {t('openings.manual.addManual')}
+          </Link>
+          <button className="btn btn-secondary" type="button" disabled={!openings.length} onClick={exportData}>
+            {t('openings.manual.exportJson')}
+          </button>
+          <label className="btn btn-secondary cursor-pointer">
+            {t('openings.manual.importJson')}
+            <input
+              ref={input}
+              className="sr-only"
+              type="file"
+              accept="application/json,.json"
+              aria-label={t('openings.manual.importJson')}
+              onChange={(event) => void importData(event.currentTarget.files?.[0])}
+            />
+          </label>
+        </div>
+        <p className="text-xs text-fg-3">{t('openings.manual.shareHint')}</p>
       </Panel>
       <Panel className="divide-y divide-line overflow-hidden">
         {!openings.length ? (
           <p className="p-4 text-sm text-fg-2">{t('openings.manual.empty')}</p>
         ) : openings.map((opening) => (
           <section key={opening.id} className="grid gap-3 p-4">
-            <div className="flex items-start gap-2">
+            <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1">
-                <h2 className="font-bold">{opening.name}</h2>
-                <p className="mt-1 text-sm text-fg-3">
-                  {opening.eco ? `ECO ${opening.eco} · ` : ''}{opening.color === 'w' ? t('common.white') : t('common.black')}
-                </p>
-                {opening.summary && <p className="mt-1 line-clamp-2 text-sm text-fg-2">{opening.summary}</p>}
-              </div>
-              <details className="shrink-0">
-                <summary className="btn btn-ghost btn-sm cursor-pointer list-none">{t('openings.manual.manage')}</summary>
-                <div className="mt-2 flex justify-end gap-2">
-                  <Link className="btn btn-secondary btn-sm" to={`/openings/create?id=${encodeURIComponent(opening.id)}`}>
-                    {t('lessons.manualLessons.edit')}
-                  </Link>
-                  <button className="btn btn-secondary btn-sm" onClick={() => void remove(opening)}>
-                    {t('common.delete')}
-                  </button>
+                <h2 className="font-bold [overflow-wrap:anywhere]">{opening.name}</h2>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
+                  <span className={`inline-flex rounded-full px-2 py-0.5 font-semibold ${opening.color==='w' ? 'bg-raise text-fg border border-line' : 'bg-fg text-bg'}`}>{opening.color === 'w' ? t('common.white') : t('common.black')}</span>
+                  {opening.eco && <span className="font-mono text-[10px] text-fg-4">ECO {opening.eco}</span>}
+                  <span>{opening.lines.length} {t('openings.manual.lines', 'lines')}</span>
                 </div>
-              </details>
+                {opening.summary && <p className="mt-2 line-clamp-2 text-sm text-fg-2">{opening.summary}</p>}
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <Link className="btn btn-secondary btn-sm !min-h-9" to={`/openings/create?id=${encodeURIComponent(opening.id)}`}>
+                  {t('lessons.manualLessons.edit')}
+                </Link>
+                <button className="btn btn-ghost btn-sm !min-h-9" onClick={() => void remove(opening)}>
+                  {t('common.delete')}
+                </button>
+              </div>
             </div>
             <div className="grid gap-2">
               {opening.lines.map((line) => (
