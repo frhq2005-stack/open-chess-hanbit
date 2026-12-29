@@ -5,6 +5,7 @@ import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
 import { BoardShell, MenuButton } from '../../ui/BoardShell'
 import { ManualOpeningError, getManualOpening, parseManualLine, saveManualOpening, type ManualOpeningDraft } from './manualOpenings'
+import { toast } from '../../ui/kit'
 
 type LineDraft = ManualOpeningDraft['lines'][number] & { notesText: string }
 type EditorSheet = 'details' | 'tree' | null
@@ -52,6 +53,31 @@ function branchLabelFrom(prefix: string[], nextSan?: string) {
   return `Variation after ${last}`
 }
 
+function chapterNumbers(lines: LineDraft[]): string[] {
+  // Build a simple hierarchical number: main line = "1", variations get 1.1, 1.2 based on branch point order.
+  const result: string[] = []
+  const branchCounters = new Map<string, number>() // key = prefixKey => count
+  for (let i = 0; i < lines.length; i++) {
+    const sans = lineSans(lines[i])
+    if (i === 0) { result.push('1'); continue }
+    // find longest common prefix with any previous line
+    let bestIdx = 0
+    let bestLen = 0
+    for (let j = 0; j < i; j++) {
+      const prev = lineSans(lines[j])
+      let len = 0
+      while (len < sans.length && len < prev.length && sans[len] === prev[len]) len++
+      if (len > bestLen) { bestLen = len; bestIdx = j }
+    }
+    const parentNum = result[bestIdx] || '1'
+    const key = `${bestIdx}:${bestLen}`
+    const n = (branchCounters.get(key) ?? 0) + 1
+    branchCounters.set(key, n)
+    result.push(`${parentNum}.${n}`)
+  }
+  return result
+}
+
 export default function ManualOpeningEditor() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -69,6 +95,7 @@ export default function ManualOpeningEditor() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [history, setHistory] = useState<Array<{ lines: LineDraft[]; activeLineIndex: number; activePly: number }>>([])
+  const [autoNumber, setAutoNumber] = useState(true)
 
   useEffect(() => {
     if (!editId) return
@@ -190,7 +217,7 @@ export default function ManualOpeningEditor() {
     setError('')
   }
 
-  const save = async () => {
+  const save = async (closeAfter = false) => {
     setError('')
     if (!name.trim()) {
       setError(t('openings.manual.nameRequired'))
@@ -198,7 +225,7 @@ export default function ManualOpeningEditor() {
     }
     setSaving(true)
     try {
-      await saveManualOpening({
+      const saved = await saveManualOpening({
         ...(editId ? { id: editId } : {}),
         name,
         eco,
@@ -209,7 +236,13 @@ export default function ManualOpeningEditor() {
           notes: notesText.split('\n'),
         })),
       })
-      navigate('/openings', { replace: true })
+      if (closeAfter) {
+        navigate('/openings', { replace: true })
+        return
+      }
+      toast(t('common.saved', 'Saved'), 'success')
+      if (!editId) navigate(`/openings/create?id=${encodeURIComponent(saved.id)}`, { replace: true })
+      setSaving(false)
     } catch (reason) {
       console.error(reason)
       const key = reason instanceof ManualOpeningError && reason.code === 'invalid-line'
@@ -287,37 +320,43 @@ export default function ManualOpeningEditor() {
     </div>
   )
 
+  const numbers = autoNumber ? chapterNumbers(lines) : lines.map((_, i) => String(i + 1))
   const tree = (
     <div className="grid gap-3 pb-2">
-      <p className="text-sm text-fg-2">{t('openings.manual.linesHelp', 'Each line is one move order. Add a new line for a different variation (like ochess.app lines).')}</p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-sm text-fg-2">{t('openings.manual.linesHelp', 'Each line is one move order. Add a new line for a different variation (like ochess.app lines).')}</p>
+        <button className={`btn btn-sm shrink-0 ${autoNumber ? 'btn-primary' : ''}`} onClick={() => setAutoNumber(v => !v)}>{autoNumber ? t('openings.manual.autoNumber', 'Auto #') : t('openings.manual.manualNumber', 'Manual #')}</button>
+      </div>
       {lines.map((line, index) => {
         const sans = lineSans(line)
-        const label = line.label.trim() || `${t(line.kind === 'main' ? 'lessons.manualLessons.mainLine' : 'lessons.manualLessons.variation')} ${index + 1}`
+        const autoLabel = `${t(line.kind === 'main' ? 'lessons.manualLessons.mainLine' : 'lessons.manualLessons.variation')} ${index + 1}`
         const active = index === activeIndex
+        const depth = (numbers[index] || '1').split('.').length - 1
+        const num = numbers[index] || String(index + 1)
         return (
-          <section key={line.id ?? index} className={`rounded-xl border p-3 ${active ? 'border-accent bg-accent/5' : 'border-line bg-panel-2'}`}>
-            <button
-              className="w-full text-left"
-              aria-current={active ? 'true' : undefined}
-              onClick={() => { selectLine(index); setSheet(null) }}
-            >
-              <div className="flex items-center gap-2">
-                <span className="min-w-0 flex-1 font-bold [overflow-wrap:anywhere]">{label}</span>
-                {active && <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent-mark">{t('common.active', 'Active')}</span>}
+          <section key={line.id ?? index} className={`rounded-xl border p-3 ${active ? 'border-accent bg-accent/5' : 'border-line bg-panel-2'}`} style={{ marginLeft: Math.min(depth, 4) * 12 }}>
+            <div className="flex items-start gap-2">
+              <span className={`mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold ${line.kind === 'main' ? 'bg-accent/15 text-accent-mark' : 'bg-raise text-fg-2 border border-line'}`}>{num}</span>
+              <div className="min-w-0 flex-1">
+                <input
+                  className="w-full bg-transparent font-bold text-fg outline-none placeholder:text-fg-3"
+                  value={line.label}
+                  placeholder={autoLabel}
+                  onChange={(e) => updateLine(index, { label: e.target.value })}
+                  onFocus={() => { if (!active) selectLine(index) }}
+                />
+                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
+                  <span className={`inline-flex rounded-full px-2 py-0.5 font-semibold ${line.kind === 'main' ? 'bg-accent/10 text-accent-mark' : 'bg-raise border border-line text-fg-2'}`}>{line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation')}</span>
+                  {depth > 0 && <span className="text-fg-3">{t('openings.manual.subVariation', 'Sub-variation')}</span>}
+                  <span>{sans.length} {t('common.moves', 'moves')}</span>
+                </div>
               </div>
-              <div className="mt-1 text-xs text-fg-3">{line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation')} · {sans.length} {t('common.moves', 'moves')}</div>
-            </button>
+              {active && <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent-mark">{t('common.active', 'Active')}</span>}
+            </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <button className="btn btn-ghost btn-sm !min-h-8" onClick={() => { selectLine(index); setActivePly(0); setSheet(null) }}>{t('common.start')}</button>
-              {sans.map((san, ply) => (
-                <button
-                  key={`${line.id ?? index}-${ply}`}
-                  className="btn btn-ghost btn-sm !min-h-8"
-                  onClick={() => { selectLine(index); setActivePly(ply + 1); setSheet(null) }}
-                >
-                  {moveLabel(san, ply)}
-                </button>
-              ))}
+              <button className="btn btn-ghost btn-sm !min-h-8" onClick={() => { selectLine(index); setActivePly(0); setSheet(null) }}>{t('common.open', 'Open')}</button>
+              <button className="btn btn-ghost btn-sm !min-h-8" onClick={() => { selectLine(index); setSheet(null) }}>{t('common.edit', 'Edit')}</button>
+              <button className="btn btn-ghost btn-sm !min-h-8" onClick={() => { selectLine(index); setActivePly(sans.length); setSheet(null) }}>{t('openings.manual.end', 'End')}</button>
             </div>
             {!sans.length && <p className="mt-2 text-sm text-fg-3">{t('openings.manual.emptyLine', 'No moves yet. Play on the board or paste PGN.')}</p>}
           </section>
@@ -395,9 +434,14 @@ export default function ManualOpeningEditor() {
           <button type="button" className="btn btn-secondary !min-w-0" onClick={addMainLine}>
             {t('openings.manual.newMainLine', '+ New line')}
           </button>
-          <button type="button" className="btn btn-primary !min-w-0" disabled={saving} onClick={() => void save()}>
-            {saving ? t('common.loading') : t('common.save')}
-          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" className="btn btn-secondary !min-w-0" disabled={saving} onClick={() => void save(false)}>
+              {t('common.save', 'Save')}
+            </button>
+            <button type="button" className="btn btn-primary !min-w-0" disabled={saving} onClick={() => void save(true)}>
+              {saving ? t('common.loading') : t('common.done', 'Done')}
+            </button>
+          </div>
         </div>
       }
       sheet={sheet ? {

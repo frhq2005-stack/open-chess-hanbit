@@ -265,6 +265,7 @@ export function CourseSession({
             : t('openings.opponentMove', 'Opponent plays...'))
 
   const planText = localized(chapter?.plan, lang)
+  const playVsBotHref = `/play?fen=${encodeURIComponent(fen)}`
   const actions = (
     <div className="grid gap-2">
       <div className="grid grid-cols-3 gap-2">
@@ -272,6 +273,7 @@ export function CourseSession({
         <button className={`btn !min-w-0 ${mode === 'practice' ? 'ring-2 ring-accent' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practiceLabel', 'Practice')}</button>
         <button className="btn !min-w-0" onClick={restart}>{t('common.reset', 'Reset')}</button>
       </div>
+      <Link className="btn btn-secondary w-full" to={playVsBotHref}>{t('openings.practiceVsBot', 'Play vs bot from this position')}</Link>
       {done && chapterIdx < chapters.length - 1 && (
         <button className="btn btn-primary w-full" onClick={() => { setChapterIdx((i) => i + 1) }}>{t('review.next', 'Next')}</button>
       )}

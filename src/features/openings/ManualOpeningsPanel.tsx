@@ -1,23 +1,16 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import type { TFunction } from 'i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { CaretRight, Plus } from '@phosphor-icons/react'
 import { Panel, toast } from '../../ui/kit'
 import { saveTextFile } from '../../ui/files'
 import {
-  deleteManualOpening,
   exportManualOpenings,
   importManualOpenings,
   listManualOpenings,
   parseManualOpeningsBackup,
-  type ManualOpening,
 } from './manualOpenings'
-
-function lineTitle(opening: ManualOpening, line: ManualOpening['lines'][number], t: TFunction) {
-  return line.label || `${opening.name} · ${line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation')}`
-}
 
 export function ManualOpeningsPanel() {
   const { t } = useTranslation()
@@ -46,15 +39,6 @@ export function ManualOpeningsPanel() {
     }
   }
 
-  const remove = async (opening: ManualOpening) => {
-    if (!window.confirm(t('openings.manual.deleteConfirm', { name: opening.name }))) return
-    try {
-      await deleteManualOpening(opening.id)
-    } catch (error) {
-      console.error(error)
-      toast(t('common.error'), 'error')
-    }
-  }
 
   return (
     <div className="grid gap-3">
@@ -84,44 +68,21 @@ export function ManualOpeningsPanel() {
         {!openings.length ? (
           <p className="p-4 text-sm text-fg-2">{t('openings.manual.empty')}</p>
         ) : openings.map((opening) => (
-          <section key={opening.id} className="grid gap-3 p-4">
-            <div className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
-                <h2 className="font-bold [overflow-wrap:anywhere]">{opening.name}</h2>
-                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
-                  <span className={`inline-flex rounded-full px-2 py-0.5 font-semibold ${opening.color==='w' ? 'bg-raise text-fg border border-line' : 'bg-fg text-bg'}`}>{opening.color === 'w' ? t('common.white') : t('common.black')}</span>
-                  {opening.eco && <span className="font-mono text-[10px] text-fg-4">ECO {opening.eco}</span>}
-                  <span>{opening.lines.length} {t('openings.manual.lines', 'lines')}</span>
-                </div>
-                {opening.summary && <p className="mt-2 line-clamp-2 text-sm text-fg-2">{opening.summary}</p>}
+          <Link key={opening.id} to={`/openings/mine/${encodeURIComponent(opening.id)}`} className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <h2 className="min-w-0 flex-1 truncate font-bold">{opening.name}</h2>
+                <span className={`shrink-0 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${opening.color==='w' ? 'bg-raise text-fg border border-line' : 'bg-fg text-bg'}`}>{opening.color === 'w' ? t('common.white') : t('common.black')}</span>
               </div>
-              <div className="flex shrink-0 items-center gap-1.5">
-                <Link className="btn btn-secondary btn-sm !min-h-9" to={`/openings/create?id=${encodeURIComponent(opening.id)}`}>
-                  {t('lessons.manualLessons.edit')}
-                </Link>
-                <button className="btn btn-ghost btn-sm !min-h-9" onClick={() => void remove(opening)}>
-                  {t('common.delete')}
-                </button>
+              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
+                {opening.eco && <span className="font-mono text-[10px] text-fg-4">ECO {opening.eco}</span>}
+                <span>{opening.lines.length} {t('openings.manual.lines', 'lines')}</span>
+                <span className="rounded-full bg-raise border border-line px-2 py-0.5">{t('openings.manual.personal', 'Personal')}</span>
               </div>
+              {opening.summary && <p className="mt-1 truncate text-sm text-fg-2">{opening.summary}</p>}
             </div>
-            <div className="grid gap-2">
-              {opening.lines.map((line) => (
-                <Link
-                  key={line.id}
-                  className="row-link flex items-center justify-between gap-3 rounded-lg border border-line bg-raise px-3 py-2.5"
-                  to={`/openings/mine/${encodeURIComponent(opening.id)}/${encodeURIComponent(line.id)}`}
-                >
-                  <span className="min-w-0">
-                    <span className="block truncate font-semibold">{lineTitle(opening, line, t)}</span>
-                    <span className="block text-xs text-fg-3">
-                      {line.kind === 'main' ? t('lessons.manualLessons.mainLine') : t('lessons.manualLessons.variation')}
-                    </span>
-                  </span>
-                  <CaretRight size={18} className="shrink-0 text-fg-3" aria-hidden />
-                </Link>
-              ))}
-            </div>
-          </section>
+            <CaretRight size={18} className="shrink-0 text-fg-3" aria-hidden />
+          </Link>
         ))}
       </Panel>
     </div>

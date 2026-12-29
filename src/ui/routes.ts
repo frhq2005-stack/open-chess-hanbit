@@ -27,6 +27,7 @@ const OpeningLesson = lazy(() => import('../features/openings/OpeningLesson'))
 const OpeningDrills = lazy(() => import('../features/openings/OpeningDrills'))
 const ManualOpeningEditor = lazy(() => import('../features/openings/ManualOpeningEditor'))
 const ManualOpeningPlayer = lazy(() => import('../features/openings/ManualOpeningPlayer'))
+const ManualOpeningDetail = lazy(() => import('../features/openings/ManualOpeningDetail'))
 const Lessons = lazy(() => import('../features/lessons/Lessons'))
 const OpeningLessonEditor = lazy(() => import('../features/lessons/OpeningLessonEditor'))
 const UserOpeningLessonPlayer = lazy(() => import('../features/lessons/UserOpeningLessonPlayer'))
@@ -139,6 +140,7 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'openings/lesson/:packId', element: page(OpeningLesson), title: 'openingLib.tab', section: '/openings', skeleton: 'board' },
   { path: 'openings/drills/:packId/:kind', element: page(OpeningDrills), title: 'nav.puzzles', section: '/openings', skeleton: 'board' },
   { path: 'openings/create', element: page(ManualOpeningEditor), title: 'openings.title', section: '/openings', skeleton: 'board' },
+  { path: 'openings/mine/:openingId', element: page(ManualOpeningDetail), title: 'nav.openings', section: '/openings', skeleton: 'hub' },
   { path: 'openings/mine/:openingId/:lineId', element: page(ManualOpeningPlayer), title: 'nav.learn', titleFromHeading: true, section: '/openings', skeleton: 'board' },
   { path: 'middlegame/:puzzleId', element: page(MiddlegamePuzzle), title: 'curriculum.kind.middlegame', section: '/curriculum', skeleton: 'board' },
   { path: 'lessons/create', element: page(LegacyOpeningLessonEditorRoute), title: 'lessons.manualLessons.editor', section: '/lessons', skeleton: 'hub' },
