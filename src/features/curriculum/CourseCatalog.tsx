@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { MagnifyingGlass } from '@phosphor-icons/react'
+import { PieceIcon } from '../../board/PieceIcon'
 import { loadCourseManifest, type CourseManifestEntry } from './courseV2'
 
 export function CourseCatalog() {
@@ -29,8 +30,8 @@ export function CourseCatalog() {
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-raise-2 text-sm" aria-hidden="true">
-                  {course.color === 'w' ? '♔' : '♚'}
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-raise-2">
+                  <PieceIcon piece="k" color={course.color} size={28} />
                 </span>
                 <div className="min-w-0">
                   <div className="truncate font-bold">{course.name}</div>

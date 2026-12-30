@@ -33,25 +33,33 @@ export default function PuzzleOpening() {
   const recorded = useRef<string | null>(null)
   const shownId = useRef<string | null>(null)
   const attempt = useRef(0)
+  const loadSeq = useRef(0)
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (allowSeen = seenOk) => {
+    const seq = ++loadSeq.current
     attempt.current++
     setDelta(null)
+    setEmpty(false)
     const r = await getPuzzleRating()
     setRating(r.rating)
     const target = openingPuzzleTarget(r.rating, difficulty)
     const filter: OpeningPuzzleFilter = { theme, phase, difficulty }
     const exclude = shownId.current ? new Set([shownId.current]) : undefined
-    const p = (await nextOpeningPuzzle(slug, target, { filter, includeSeen: seenOk, exclude }))
-      ?? (exclude ? await nextOpeningPuzzle(slug, target, { filter, includeSeen: seenOk }) : null)
+    const p = (await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen, exclude }))
+      ?? (exclude ? await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen }) : null)
+    if (seq !== loadSeq.current) return
     recorded.current = null
     shownId.current = p?.id ?? null
-    setEmpty(p ? false : (!navigator.onLine ? 'offline' : 'exhausted'))
+    if (!p) {
+      setPuzzle(null)
+      setEmpty(!navigator.onLine ? 'offline' : 'exhausted')
+      return
+    }
     setPuzzle(p)
     setKey((k) => k + 1)
   }, [slug, theme, phase, difficulty, seenOk])
 
-  useEffect(() => { void load() }, [load])
+  useEffect(() => { void load(seenOk) }, [load, seenOk])
 
   const retry = () => { attempt.current++; setDelta(null); setPuzzle((p) => (p ? { ...p } : p)); setKey((k) => k + 1) }
 
@@ -82,8 +90,8 @@ export default function PuzzleOpening() {
           <NoPuzzles
             reason={empty}
             theme={theme}
-            onRetry={() => { setEmpty(false); void load() }}
-            onIncludePlayed={() => { setSeenOk(true); setEmpty(false) }}
+            onRetry={() => { setEmpty(false); void load(seenOk) }}
+            onIncludePlayed={() => { setEmpty(false); setSeenOk(true); void load(true) }}
           />
         </Panel>
       </div>
