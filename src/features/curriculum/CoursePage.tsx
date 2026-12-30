@@ -99,7 +99,18 @@ export default function CoursePage() {
     if (q && filteredModules.length > 0) setOpenModules(new Set(filteredModules.slice(0, 3).map((m) => m.id)))
   }, [q, filteredModules.length])
 
-  if (error) return <div className="mx-auto max-w-4xl p-4"><Panel className="p-4 text-danger">{error}</Panel></div>
+  if (error) {
+    const offline = (error || '').toLowerCase().includes('failed to fetch')
+    return (
+      <div className="mx-auto max-w-4xl p-4">
+        <PageHeader title={slug} back="/openings?tab=courses" />
+        <Panel className="grid gap-2 p-4">
+          <div className="font-semibold">{offline ? 'Internet connection needed' : 'Could not load course'}</div>
+          <div className="text-sm text-fg-2">{offline ? 'This course is not bundled on this device yet. Connect to the internet once to download it, then it will be available offline.' : error}</div>
+        </Panel>
+      </div>
+    )
+  }
   if (!index) return <div className="mx-auto max-w-4xl p-4"><Panel className="p-4">{t('common.loading', 'Loading...')}</Panel></div>
 
   const profileMeta = rating != null ? index.profiles[String(rating)] : null

@@ -21,6 +21,7 @@ export default function ExploreTab() {
   const [mode, setMode] = useState<'position'|'exact'>('position')
   const [hitsState, setHitsState] = useState<Awaited<ReturnType<typeof queryPosition>>>(null)
   const [loading, setLoading] = useState(false)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [ency, setEncy] = useState<ExploreOpening[]>([])
   const [saved, setSaved] = useState<SavedPosition[]>(() => loadSavedPositions())
   const [fenInput, setFenInput] = useState('')
@@ -33,7 +34,17 @@ export default function ExploreTab() {
   useEffect(() => {
     let dead = false
     setLoading(true)
-    void queryPosition(fen).then((r) => { if (!dead) { setHitsState(r); setLoading(false) } }).catch(() => { if (!dead) { setHitsState(null); setLoading(false) } })
+    setLoadError(null)
+    void queryPosition(fen).then((r) => {
+      if (dead) return
+      setHitsState(r)
+      setLoading(false)
+      if (!r) setLoadError('Opening index could not be loaded. Connect to the internet once to download it, then it works offline.')
+    }).catch((e) => {
+      if (dead) return
+      setHitsState(null); setLoading(false)
+      setLoadError(String(e?.message || e || 'Failed to load index'))
+    })
     return () => { dead = true }
   }, [fen])
 
@@ -130,16 +141,16 @@ export default function ExploreTab() {
 
   return (
     <div className="grid gap-3">
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Explore sections">
-        {([['explorer','Position Explorer'],['encyclopedia','Opening Encyclopedia'],['traps','Opening Traps'],['saved','Saved Positions']] as const).map(([id,label]) => (
-          <button key={id} className={`btn btn-sm !rounded-full ${section===id?'ring-1 ring-accent bg-raise text-fg':''}`} onClick={() => setSection(id)}>{label}</button>
+      <div className="flex gap-1 overflow-x-auto pb-1" role="tablist" aria-label="Explore sections">
+        {([['explorer','Position Explorer'],['encyclopedia','Encyclopedia'],['traps','Traps'],['saved','Saved']] as const).map(([id,label]) => (
+          <button key={id} className={`btn btn-sm shrink-0 !rounded-full !px-3 ${section===id?'ring-1 ring-accent bg-raise text-fg':'text-fg-2'}`} onClick={() => setSection(id)}>{label}</button>
         ))}
       </div>
 
       {section === 'explorer' && (
         <div className="grid gap-3 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
           <div className="grid gap-2">
-            <div className="card overflow-hidden p-2">
+            <div className="overflow-hidden rounded-2xl border border-line bg-panel">
               <Board fen={fen} orientation={orientation} movable="both" onMove={onMove} shapes={continuations.slice(0,4).map((c,i)=>({orig:c.uci.slice(0,2), dest:c.uci.slice(2,4), brush: i===0?'green':'blue'})) as any} />
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -224,7 +235,8 @@ export default function ExploreTab() {
                   </div>
                 </details>
               ))}
-              {!loading && grouped.length === 0 && <div className="card p-4 text-sm text-fg-3">No catalog match for this position. You can keep exploring legal moves.</div>}
+              {!loading && loadError && <div className="card p-4 text-sm text-fg-2">{loadError}</div>}
+              {!loading && !loadError && grouped.length === 0 && <div className="card p-4 text-sm text-fg-3">No catalog match for this position. You can keep exploring legal moves.</div>}
             </div>
           </div>
         </div>
