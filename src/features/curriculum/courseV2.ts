@@ -73,6 +73,13 @@ export interface CourseCatalogManifest { format: string; version: number; course
 const REMOTE_BASE = 'https://huggingface.co/datasets/Haaaaaanzi/hanbit-curriculum-data/resolve/main'
 const cache = new Map<string, Promise<unknown>>()
 
+
+function resolveLocalUrl(url: string): string {
+  if (/^https?:\/\//i.test(url)) return url
+  const base = import.meta.env.BASE_URL || '/'
+  const root = base === './' ? window.location.origin + '/' : new URL(base, window.location.origin).toString()
+  return new URL(url.replace(/^\.\//, ''), root).toString()
+}
 async function fetchJsonRaw<T>(url: string): Promise<T> {
   // On native Capacitor, use CapacitorHttp for cross-origin requests to avoid CORS (e.g. HF).
   const isRemote = /^https?:\/\//i.test(url) && !url.includes('localhost')
@@ -82,7 +89,7 @@ async function fetchJsonRaw<T>(url: string): Promise<T> {
     if (res.status < 200 || res.status >= 300) throw new Error(`${res.status} ${url}`)
     return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T
   }
-  const res = await fetch(url)
+  const res = await fetch(resolveLocalUrl(url))
   if (!res.ok) throw new Error(`${res.status} ${url}`)
   return res.json() as Promise<T>
 }
@@ -102,7 +109,7 @@ async function fetchCourseJson<T>(slug: string, file: string): Promise<T> {
   const local = `${localBase(slug)}/${file}`
   // Prefer local bundled copy (offline/bundled). Fall back to remote.
   try {
-    const res = await fetch(local)
+    const res = await fetch(resolveLocalUrl(local))
     if (res.ok) return await res.json() as T
   } catch {
     // ignore and try remote

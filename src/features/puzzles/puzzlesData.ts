@@ -171,6 +171,13 @@ const OPENING_PUZZLES_REMOTE = 'https://huggingface.co/datasets/Haaaaaanzi/hanbi
 const openingPackCache = new Map<string, Promise<OpeningPuzzlePack | null>>()
 let openingManifestP: Promise<OpeningPuzzleManifest | null> | null = null
 
+
+function resolveLocalUrl(url: string): string {
+  if (/^https?:\/\//i.test(url)) return url
+  const base = import.meta.env.BASE_URL || '/'
+  const root = base === './' ? window.location.origin + '/' : new URL(base, window.location.origin).toString()
+  return new URL(url.replace(/^\.\//, ''), root).toString()
+}
 async function fetchJsonMaybe<T>(url: string): Promise<T | null> {
   const cap = (globalThis as any).Capacitor
   const isRemote = /^https?:\/\//i.test(url) && !url.includes('localhost')
@@ -180,7 +187,7 @@ async function fetchJsonMaybe<T>(url: string): Promise<T | null> {
       if (res.status >= 200 && res.status < 300) return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T
       return null
     }
-    const r = await fetch(u)
+    const r = await fetch(resolveLocalUrl(u))
     if (r.ok) return (await r.json()) as T
     return null
   }
@@ -198,7 +205,7 @@ async function fetchJsonMaybe<T>(url: string): Promise<T | null> {
   // Final fallback for remote: plain fetch (may work on web)
   if (isRemote) {
     try {
-      const r = await fetch(url)
+      const r = await fetch(resolveLocalUrl(url))
       if (r.ok) return (await r.json()) as T
     } catch { /* ignore */ }
   }

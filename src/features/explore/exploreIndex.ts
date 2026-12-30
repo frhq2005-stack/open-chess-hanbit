@@ -40,6 +40,13 @@ export function bucketFor(fenOrEpd: string, bits = 8): string {
   return v.toString(16).padStart(2, '0')
 }
 
+
+function resolveLocalUrl(url: string): string {
+  if (/^https?:\/\//i.test(url)) return url
+  const base = import.meta.env.BASE_URL || '/'
+  const root = base === './' ? window.location.origin + '/' : new URL(base, window.location.origin).toString()
+  return new URL(url.replace(/^\.\//, ''), root).toString()
+}
 async function fetchJsonRaw<T>(url: string): Promise<T> {
   const isRemote = /^https?:\/\//i.test(url) && !url.includes('localhost')
   const cap = (globalThis as any).Capacitor
@@ -48,7 +55,7 @@ async function fetchJsonRaw<T>(url: string): Promise<T> {
     if (res.status < 200 || res.status >= 300) throw new Error(`${res.status} ${url}`)
     return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T
   }
-  const res = await fetch(url)
+  const res = await fetch(resolveLocalUrl(url))
   if (!res.ok) throw new Error(`${res.status} ${url}`)
   return res.json() as Promise<T>
 }
