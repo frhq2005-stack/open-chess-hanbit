@@ -58,6 +58,20 @@ export default function CoursePage() {
 
   function lessonCount(ch: CourseChapter) { return (ch.lessonIds ?? []).length }
 
+  const chapterNumbers = useMemo(() => {
+    if (!profile) return {} as Record<string, string>
+    const out: Record<string, string> = {}
+    const roots = (profile.modules || []).filter((id) => profile.chapters[id])
+    const walk = (id: string, prefix: string) => {
+      out[id] = prefix
+      const kids = (profile.chapters[id]?.children || []).filter((cid) => profile.chapters[cid])
+      kids.forEach((kid, i) => walk(kid, `${prefix}.${i + 1}`))
+    }
+    roots.forEach((id, i) => walk(id, `${i + 1}`))
+    return out
+  }, [profile])
+  const num = (id: string) => chapterNumbers[id] ? `${chapterNumbers[id]}. ` : ''
+
   const filteredModules = useMemo(() => {
     if (!q) return moduleRows
     return moduleRows.map((m) => {
@@ -168,7 +182,7 @@ export default function CoursePage() {
                   <button type="button" className="flex w-full items-center gap-3 p-4 text-left hover:bg-raise" onClick={() => setOpenModules((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })} aria-expanded={open}>
                     {open ? <CaretDown size={18} className="shrink-0 text-fg-3" /> : <CaretRight size={18} className="shrink-0 text-fg-3" />}
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-bold">{chapterLabel(mod)}</span>
+                      <span className="block truncate font-bold">{num(id)}{chapterLabel(mod)}</span>
                       <span className="block text-xs text-fg-3">{total} lessons</span>
                     </span>
                   </button>
@@ -188,7 +202,7 @@ export default function CoursePage() {
                           <div key={cid} className="mt-1 rounded-lg">
                             <button type="button" className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-raise" onClick={() => setOpenChapters((s) => { const n = new Set(s); n.has(cid) ? n.delete(cid) : n.add(cid); return n })} aria-expanded={chOpen}>
                               {chOpen ? <CaretDown size={14} className="shrink-0 text-fg-3" /> : <CaretRight size={14} className="shrink-0 text-fg-3" />}
-                              <span className="min-w-0 flex-1 truncate text-sm font-semibold">{chapterLabel(ch)}</span>
+                              <span className="min-w-0 flex-1 truncate text-sm font-semibold">{num(cid)}{chapterLabel(ch)}</span>
                               <span className="shrink-0 text-xs text-fg-3">{lessonCount(ch) + grand.reduce((n, g) => n + lessonCount(g), 0)}</span>
                             </button>
                             {chOpen && (
@@ -196,7 +210,7 @@ export default function CoursePage() {
                                 <LessonList slug={slug} chapters={[ch]} />
                                 {grand.map((g) => (
                                   <div key={chKey(profile, g)} className="mt-1">
-                                    <div className="px-2 py-1 text-xs font-semibold text-fg-3">{chapterLabel(g)}</div>
+                                    <div className="px-2 py-1 text-xs font-semibold text-fg-3">{num(chKey(profile, g))}{chapterLabel(g)}</div>
                                     <LessonList slug={slug} chapters={[g]} />
                                   </div>
                                 ))}

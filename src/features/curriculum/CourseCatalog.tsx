@@ -29,7 +29,7 @@ export function CourseCatalog() {
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-raise-2 text-sm" aria-hidden="true">
+                <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl text-lg ${course.color === 'w' ? 'bg-amber-100 text-amber-900 dark:bg-amber-200/20 dark:text-amber-100' : 'bg-slate-700 text-slate-100'}`} aria-hidden="true">
                   {course.color === 'w' ? '♔' : '♚'}
                 </span>
                 <div className="min-w-0">
@@ -43,6 +43,7 @@ export function CourseCatalog() {
             </span>
           </div>
           <div className="mt-3 flex flex-wrap gap-1.5">
+            <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-medium text-accent">{course.color === 'w' ? t('openings.white', 'White') : t('openings.black', 'Black')}</span>
             {course.profiles.map((r) => (
               <span key={r} className="rounded-full bg-raise px-2 py-0.5 text-[11px] text-fg-2">{r}</span>
             ))}

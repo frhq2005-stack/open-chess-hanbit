@@ -41,8 +41,9 @@ export function bucketFor(fenOrEpd: string, bits = 8): string {
 }
 
 async function fetchJsonRaw<T>(url: string): Promise<T> {
+  const isRemote = /^https?:\/\//i.test(url) && !url.includes('localhost')
   const cap = (globalThis as any).Capacitor
-  if (cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
+  if (isRemote && cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
     const res = await cap.Plugins.CapacitorHttp.get({ url, headers: { Accept: 'application/json' } })
     if (res.status < 200 || res.status >= 300) throw new Error(`${res.status} ${url}`)
     return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T

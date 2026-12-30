@@ -74,9 +74,10 @@ const REMOTE_BASE = 'https://huggingface.co/datasets/Haaaaaanzi/hanbit-curriculu
 const cache = new Map<string, Promise<unknown>>()
 
 async function fetchJsonRaw<T>(url: string): Promise<T> {
-  // On native Capacitor, use CapacitorHttp to avoid CORS issues with cross-origin hosts (e.g. HF).
+  // On native Capacitor, use CapacitorHttp for cross-origin requests to avoid CORS (e.g. HF).
+  const isRemote = /^https?:\/\//i.test(url) && !url.includes('localhost')
   const cap = (globalThis as any).Capacitor
-  if (cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
+  if (isRemote && cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
     const res = await cap.Plugins.CapacitorHttp.get({ url, headers: { Accept: 'application/json' } })
     if (res.status < 200 || res.status >= 300) throw new Error(`${res.status} ${url}`)
     return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T

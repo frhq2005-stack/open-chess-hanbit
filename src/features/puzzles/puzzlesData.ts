@@ -173,8 +173,9 @@ let openingManifestP: Promise<OpeningPuzzleManifest | null> | null = null
 
 async function fetchJsonMaybe<T>(url: string): Promise<T | null> {
   const cap = (globalThis as any).Capacitor
+  const isRemote = /^https?:\/\//i.test(url) && !url.includes('localhost')
   try {
-    if (cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
+    if (isRemote && cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
       const res = await cap.Plugins.CapacitorHttp.get({ url, headers: { Accept: 'application/json' } })
       if (res.status >= 200 && res.status < 300) return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T
       return null
