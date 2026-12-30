@@ -30,6 +30,7 @@ export default function PuzzleOpening() {
   const [delta, setDelta] = useState<number | null>(null)
   const [key, setKey] = useState(0)
   const [seenOk, setSeenOk] = useState(false)
+  const [debug, setDebug] = useState('')
   const recorded = useRef<string | null>(null)
   const shownId = useRef<string | null>(null)
   const attempt = useRef(0)
@@ -48,16 +49,23 @@ export default function PuzzleOpening() {
     let p = (await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen, exclude }))
       ?? (exclude ? await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen }) : null)
     // Fallback: load raw pack directly (handles cache/filter edge cases)
+    let dbg = ''
     if (!p) {
-      const pack = await loadOpeningPuzzlePack(slug).catch(() => null)
-      if (pack?.puzzles?.length) {
-        const list = pack.puzzles.filter((x) => !exclude?.has(x.id))
-        p = list[Math.floor(Math.random() * Math.max(1, list.length))] ?? pack.puzzles[0] ?? null
+      try {
+        const pack = await loadOpeningPuzzlePack(slug)
+        dbg = pack ? `pack:${pack.puzzles?.length ?? 0}` : 'pack:null'
+        if (pack?.puzzles?.length) {
+          const list = pack.puzzles.filter((x) => !exclude?.has(x.id))
+          p = list[Math.floor(Math.random() * Math.max(1, list.length))] ?? pack.puzzles[0] ?? null
+        }
+      } catch (e: any) {
+        dbg = `err:${String(e?.message || e)}`
       }
     }
     if (seq !== loadSeq.current) return
     recorded.current = null
     shownId.current = p?.id ?? null
+    setDebug(dbg)
     if (!p) {
       setPuzzle(null)
       setEmpty(!navigator.onLine ? 'offline' : 'exhausted')
@@ -101,6 +109,7 @@ export default function PuzzleOpening() {
             onRetry={() => { setEmpty(false); void load(seenOk) }}
             onIncludePlayed={() => { setEmpty(false); setSeenOk(true); void load(true) }}
           />
+          {debug && <p className="px-5 pb-4 text-xs text-fg-3">Debug: {debug}</p>}
         </Panel>
       </div>
     )

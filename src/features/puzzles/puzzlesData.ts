@@ -174,15 +174,34 @@ let openingManifestP: Promise<OpeningPuzzleManifest | null> | null = null
 async function fetchJsonMaybe<T>(url: string): Promise<T | null> {
   const cap = (globalThis as any).Capacitor
   const isRemote = /^https?:\/\//i.test(url) && !url.includes('localhost')
-  try {
+  const tryFetch = async (u: string) => {
     if (isRemote && cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
-      const res = await cap.Plugins.CapacitorHttp.get({ url, headers: { Accept: 'application/json' } })
+      const res = await cap.Plugins.CapacitorHttp.get({ url: u, headers: { Accept: 'application/json' } })
       if (res.status >= 200 && res.status < 300) return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T
       return null
     }
-    const r = await fetch(url)
+    const r = await fetch(u)
     if (r.ok) return (await r.json()) as T
+    return null
+  }
+  try {
+    const v = await tryFetch(url)
+    if (v) return v
   } catch { /* ignore */ }
+  // Fallback: try absolute URL for local assets
+  if (!isRemote && url.startsWith('/')) {
+    try {
+      const v = await tryFetch(window.location.origin + url)
+      if (v) return v
+    } catch { /* ignore */ }
+  }
+  // Final fallback for remote: plain fetch (may work on web)
+  if (isRemote) {
+    try {
+      const r = await fetch(url)
+      if (r.ok) return (await r.json()) as T
+    } catch { /* ignore */ }
+  }
   return null
 }
 
