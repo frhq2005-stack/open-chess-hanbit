@@ -1,0 +1,144 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useParams, useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { BoardLayout } from '../../board/BoardLayout'
+import { Panel, Skeleton } from '../../ui/kit'
+import { getPuzzleRating, nextOpeningPuzzle, openingPuzzleTarget, recordAttempt, triedIn, type OpeningPuzzle, type OpeningPuzzleFilter } from './puzzlesData'
+import { usePuzzle } from './usePuzzle'
+import { StatusBlock } from './TrainerStatus'
+import { NoPuzzles } from './NoPuzzles'
+import { AnalyzeButton, PuzzleActions, PuzzleBoard } from './PuzzleBoard'
+
+const DIFFS: Array<{ key: NonNullable<OpeningPuzzleFilter['difficulty']>; label: string }> = [
+  { key: 'very-easy', label: 'Very easy' },
+  { key: 'easy', label: 'Easy' },
+  { key: 'balanced', label: 'Balanced' },
+  { key: 'hard', label: 'Hard' },
+  { key: 'very-hard', label: 'Very hard' },
+]
+
+export default function PuzzleOpening() {
+  const { t } = useTranslation()
+  const { slug = 'catalan-opening' } = useParams()
+  const [params, setParams] = useSearchParams()
+  const theme = params.get('theme') ?? undefined
+  const phase = (params.get('phase') as OpeningPuzzleFilter['phase']) || undefined
+  const difficulty = (params.get('difficulty') as OpeningPuzzleFilter['difficulty']) || 'balanced'
+  const [puzzle, setPuzzle] = useState<OpeningPuzzle | null>(null)
+  const [empty, setEmpty] = useState<false | 'missing' | 'offline' | 'exhausted' | 'none'>(false)
+  const [rating, setRating] = useState<number | null>(null)
+  const [delta, setDelta] = useState<number | null>(null)
+  const [key, setKey] = useState(0)
+  const [seenOk, setSeenOk] = useState(false)
+  const recorded = useRef<string | null>(null)
+  const shownId = useRef<string | null>(null)
+  const attempt = useRef(0)
+
+  const load = useCallback(async () => {
+    attempt.current++
+    setDelta(null)
+    const r = await getPuzzleRating()
+    setRating(r.rating)
+    const target = openingPuzzleTarget(r.rating, difficulty)
+    const filter: OpeningPuzzleFilter = { theme, phase, difficulty }
+    const exclude = shownId.current ? new Set([shownId.current]) : undefined
+    const p = (await nextOpeningPuzzle(slug, target, { filter, includeSeen: seenOk, exclude }))
+      ?? (exclude ? await nextOpeningPuzzle(slug, target, { filter, includeSeen: seenOk }) : null)
+    recorded.current = null
+    shownId.current = p?.id ?? null
+    setEmpty(p ? false : (!navigator.onLine ? 'offline' : 'exhausted'))
+    setPuzzle(p)
+    setKey((k) => k + 1)
+  }, [slug, theme, phase, difficulty, seenOk])
+
+  useEffect(() => { void load() }, [load])
+
+  const retry = () => { attempt.current++; setDelta(null); setPuzzle((p) => (p ? { ...p } : p)); setKey((k) => k + 1) }
+
+  const pz = usePuzzle(puzzle, {
+    onDone: async (solved) => {
+      if (!puzzle || recorded.current === puzzle.id) return
+      recorded.current = puzzle.id
+      const mine = attempt.current
+      if (await triedIn(puzzle.id, 'opening')) return
+      const before = rating ?? 0
+      const after = await recordAttempt(puzzle, solved, 'opening', true, theme ?? slug)
+      if (after !== undefined) {
+        setRating(after)
+        if (mine === attempt.current) setDelta(after - before)
+      }
+    },
+  })
+
+  const done = pz.status === 'solved' || pz.status === 'failed'
+  const title = `${slug.replace(/-/g, ' ')} puzzles`
+  const setDiff = (d: string) => { const n = new URLSearchParams(params); n.set('difficulty', d); setParams(n, { replace: true }) }
+
+  if (empty)
+    return (
+      <div className="mx-auto max-w-md p-6">
+        <Panel>
+          <h1 className="px-5 pt-5 text-lg font-extrabold">{title}</h1>
+          <NoPuzzles reason={empty} theme={theme} onRetry={() => void load()} onIncludePlayed={() => setSeenOk(true)} />
+        </Panel>
+      </div>
+    )
+
+  return (
+    <BoardLayout
+      board={puzzle ? <PuzzleBoard key={key} pz={pz} /> : <Skeleton className="aspect-square w-full" />}
+      side={
+        <Panel className="flex flex-col overflow-hidden">
+          <div className="border-b border-line p-4">
+            <div className="flex items-center gap-2">
+              <h1 className="text-lg font-extrabold capitalize">{title}</h1>
+              {rating !== null && (
+                <span className="tabular ml-auto rounded-md bg-panel-2 px-2.5 py-1 font-bold">
+                  {rating}
+                  {delta !== null && (
+                    <span className={`ml-1.5 ${delta >= 0 ? 'text-win-text' : 'text-loss-text'}`}>
+                      {delta >= 0 ? '+' : '−'}{Math.abs(delta)}
+                    </span>
+                  )}
+                </span>
+              )}
+            </div>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {DIFFS.map((d) => (
+                <button key={d.key} className={`btn btn-sm ${difficulty === d.key ? 'btn-primary' : ''}`} onClick={() => setDiff(d.key)}>{d.label}</button>
+              ))}
+            </div>
+            <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
+              {(['all', 'opening', 'middlegame', 'endgame'] as const).map((p) => {
+                const active = (p === 'all' && !phase) || phase === p
+                return (
+                  <button key={p} className={`btn btn-sm ${active ? 'btn-primary' : ''}`} onClick={() => {
+                    const n = new URLSearchParams(params)
+                    if (p === 'all') n.delete('phase'); else n.set('phase', p)
+                    setParams(n, { replace: true })
+                  }}>{p}</button>
+                )
+              })}
+            </div>
+          </div>
+
+          <StatusBlock status={pz.status} color={pz.solverColor} />
+
+          {puzzle && done && (
+            <div className="px-4 pb-3 text-sm text-fg-3">
+              <div className="tabular">{t('puzzles.puzzleRating', { rating: puzzle.rating })}</div>
+              <div className="mt-1 flex flex-wrap gap-1">
+                {puzzle.themes.slice(0, 4).map((th) => <span key={th} className="rounded bg-raise px-1.5 py-0.5 text-[11px]">{t(`themes.${th}`, th)}</span>)}
+                {puzzle.phase && <span className="rounded bg-raise px-1.5 py-0.5 text-[11px]">{puzzle.phase}</span>}
+              </div>
+            </div>
+          )}
+
+          <PuzzleActions pz={pz} onRetry={retry} onNext={() => void load()} nextLabel={t('puzzles.next', 'Next')}>
+            <AnalyzeButton puzzle={puzzle} />
+          </PuzzleActions>
+        </Panel>
+      }
+    />
+  )
+}

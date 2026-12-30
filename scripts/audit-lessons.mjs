@@ -240,6 +240,11 @@ function auditTrap(trap) {
 }
 
 function loadEndgames() {
+  const unified = path.join(root, 'src/features/endgames/endgames.unified.json')
+  if (fs.existsSync(unified)) {
+    const raw = JSON.parse(fs.readFileSync(unified, 'utf8'))
+    return raw.lessons || raw.endgames || raw
+  }
   const jsonPath = path.join(root, 'public/data/endgames.json')
   if (fs.existsSync(jsonPath)) return JSON.parse(fs.readFileSync(jsonPath, 'utf8'))
   return extractExportArray(readText('src/features/endgames/endgamesData.ts'), 'ENDGAMES')

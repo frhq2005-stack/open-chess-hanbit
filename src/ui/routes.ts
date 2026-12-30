@@ -21,6 +21,7 @@ const PuzzleRated = lazy(() => import('../features/puzzles/PuzzleRated'))
 const PuzzleRush = lazy(() => import('../features/puzzles/PuzzleRush'))
 const PuzzleMistakes = lazy(() => import('../features/puzzles/PuzzleMistakes'))
 const PuzzleReview = lazy(() => import('../features/puzzles/PuzzleReview'))
+const PuzzleOpening = lazy(() => import('../features/puzzles/PuzzleOpening'))
 const Openings = lazy(() => import('../features/openings/Openings'))
 const OpeningTrainer = lazy(() => import('../features/openings/OpeningTrainer'))
 const OpeningLesson = lazy(() => import('../features/openings/OpeningLesson'))
@@ -36,6 +37,8 @@ const EndgamePlayer = lazy(() => import('../features/endgames/EndgamePlayer'))
 const TrapLesson = lazy(() => import('../features/traps/TrapLesson'))
 const Curriculum = lazy(() => import('../features/curriculum/Curriculum'))
 const MiddlegamePuzzle = lazy(() => import('../features/curriculum/MiddlegamePuzzle'))
+const CoursePage = lazy(() => import('../features/curriculum/CoursePage'))
+const CourseLesson = lazy(() => import('../features/curriculum/CourseLesson'))
 const LessonPlayer = lazy(() => import('../features/lessons/LessonPlayer'))
 const Analysis = lazy(() => import('../features/analysis/Analysis'))
 const Games = lazy(() => import('../features/profile/Games'))
@@ -95,6 +98,8 @@ export const APP_ROUTES: AppRoute[] = [
   { path: 'variants', element: page(VariantsHub), title: 'variants.title', skeleton: 'hub', nav: { label: 'variants.title', icon: 'variants', group: 'play' } },
   { path: 'puzzles', element: page(PuzzlesHub), title: 'nav.puzzles', skeleton: 'hub', nav: { label: 'nav.puzzles', icon: 'puzzles', group: 'progress' } },
   { path: 'curriculum', element: page(Curriculum), title: 'curriculum.title', skeleton: 'hub', nav: { label: 'curriculum.title', icon: 'curriculum', group: 'learn' } },
+  { path: 'courses/:slug', element: page(CoursePage), title: 'curriculum.title', section: '/openings', skeleton: 'hub' },
+  { path: 'courses/:slug/lesson/:lessonId', element: page(CourseLesson), title: 'openingLib.tab', section: '/openings', skeleton: 'board' },
   { path: 'study', element: () => createElement(Navigate, { to: '/lessons', replace: true }), skeleton: 'hub' },
   { path: 'lessons', element: page(Lessons), title: 'nav.study', skeleton: 'hub', nav: { label: 'nav.study', icon: 'learn', group: 'learn', mobile: 'bar' } },
   { path: 'openings', element: page(Openings), title: 'nav.openings', skeleton: 'hub', nav: { label: 'nav.openings', icon: 'openings', group: 'learn' } },
@@ -136,6 +141,7 @@ export const APP_ROUTES: AppRoute[] = [
   },
   { path: 'puzzles/mistakes', element: page(PuzzleMistakes), title: 'puzzles.mistakes', section: '/puzzles', skeleton: 'board' },
   { path: 'puzzles/review', element: page(PuzzleReview), title: 'puzzles.review', section: '/puzzles', skeleton: 'board' },
+  { path: 'puzzles/opening/:slug', element: page(PuzzleOpening), title: 'nav.puzzles', section: '/puzzles', skeleton: 'board' },
   { path: 'openings/trainer/:color', element: page(OpeningTrainer), title: 'openings.trainer', section: '/openings', skeleton: 'board' },
   { path: 'openings/lesson/:packId', element: page(OpeningLesson), title: 'openingLib.tab', section: '/openings', skeleton: 'board' },
   { path: 'openings/drills/:packId/:kind', element: page(OpeningDrills), title: 'nav.puzzles', section: '/openings', skeleton: 'board' },

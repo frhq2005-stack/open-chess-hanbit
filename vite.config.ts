@@ -140,6 +140,23 @@ export default defineConfig({
             options: { cacheName: 'chess-data', expiration: { maxEntries: 400, maxAgeSeconds: 30 * 24 * 3600 } },
           },
           {
+            // Remote Hanbit curriculum course assets (HF dataset). Cached on first open for offline use.
+            urlPattern: /^https:\/\/huggingface\.co\/datasets\/Haaaaaanzi\/hanbit-curriculum-data\/resolve\/main\/courses\/.*\.json(?:\?.*)?$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'hanbit-courses-remote', expiration: { maxEntries: 2000, maxAgeSeconds: 180 * 24 * 3600 } },
+          },
+          {
+            // Explore index (local/remote). Cache buckets on demand for offline position search.
+            urlPattern: /\/data\/explore\/.*\.json(?:\?.*)?$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'hanbit-explore', expiration: { maxEntries: 400, maxAgeSeconds: 180 * 24 * 3600 } },
+          },
+          {
+            urlPattern: /^https:\/\/huggingface\.co\/datasets\/Haaaaaanzi\/hanbit-curriculum-data\/resolve\/main\/explore\/.*\.json(?:\?.*)?$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'hanbit-explore-remote', expiration: { maxEntries: 400, maxAgeSeconds: 180 * 24 * 3600 } },
+          },
+          {
             urlPattern: /\/(assets\/pieces-|sounds\/)|\.woff2$/,
             handler: 'CacheFirst',
             options: { cacheName: 'chess-assets', expiration: { maxEntries: 300 } },

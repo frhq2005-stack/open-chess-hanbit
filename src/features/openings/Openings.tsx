@@ -5,13 +5,15 @@ import { useUrlState } from '../../ui/useUrlState'
 import { dueSrsCount } from '../../srs/scheduler'
 import { TrapsPanel } from '../traps/TrapsPanel'
 import { ManualOpeningsPanel } from './ManualOpeningsPanel'
+import { CourseCatalog } from '../curriculum/CourseCatalog'
+import ExploreTab from '../explore/ExploreTab'
 
-type Tab = 'mine' | 'traps'
-const TABS: Tab[] = ['mine', 'traps']
+type Tab = 'explore' | 'mine' | 'courses' | 'traps'
+const TABS: Tab[] = ['explore', 'mine', 'courses', 'traps']
 
 export default function Openings() {
   const { t } = useTranslation()
-  const [tab, setTab] = useUrlState<Tab>('tab', 'mine', TABS)
+  const [tab, setTab] = useUrlState<Tab>('tab', 'explore', TABS)
   const lessonDue = useLiveQuery(() => dueSrsCount('lesson'), []) ?? 0
   const trapDue = useLiveQuery(() => dueSrsCount('trap'), []) ?? 0
 
@@ -21,7 +23,9 @@ export default function Openings() {
       <div className="px-3 lg:px-6">
         <div className="mb-3 flex gap-2" role="tablist" aria-label={t('openings.manual.libraryTabs')}>
           {([
+            ['explore', t('explore.title', 'Explore')],
             ['mine', t('openings.manual.myOpenings')],
+            ['courses', t('courses.title', 'Courses')],
             ['traps', t('traps.title', 'Traps')],
           ] as const).map(([value, label]) => (
             <button
@@ -46,7 +50,7 @@ export default function Openings() {
         role="tabpanel"
         aria-labelledby={`opening-tab-${tab}`}
       >
-        {tab === 'mine' ? <ManualOpeningsPanel /> : <TrapsPanel />}
+        {tab === 'explore' ? <ExploreTab /> : tab === 'mine' ? <ManualOpeningsPanel /> : tab === 'courses' ? <CourseCatalog /> : <TrapsPanel />}
       </div>
     </div>
   )

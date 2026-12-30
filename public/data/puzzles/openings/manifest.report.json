@@ -1,0 +1,20 @@
+{
+  "version": "1",
+  "packages": [
+    {
+      "slug": "catalan-opening",
+      "status": "ok",
+      "count": 1274,
+      "invalid": 0,
+      "duplicates": 0,
+      "invalidSamples": []
+    }
+  ],
+  "totals": {
+    "packs": 1,
+    "puzzles": 1274,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": 0
+  }
+}

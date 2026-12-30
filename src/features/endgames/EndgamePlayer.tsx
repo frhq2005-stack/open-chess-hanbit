@@ -89,6 +89,14 @@ export default function EndgamePlayer() {
   const pz = usePuzzle(line, { setupMove: false })
   const state: State = line ? puzzleState(pz.status) : practiceState
   const board = line ? pz : { fen, lastMove, highlights }
+  const stepHighlights = useMemo(() => {
+    const base = new Map<string, string>(board.highlights ?? [])
+    if (step?.kind === 'puzzle' && step.highlights) {
+      for (const [sq, col] of Object.entries(step.highlights)) if (!base.has(sq)) base.set(sq, col)
+    }
+    return base.size ? base : undefined
+  }, [board.highlights, step])
+  const stepShapes = useMemo(() => (step?.kind === 'puzzle' && step.arrows?.length ? step.arrows as any : undefined), [step])
 
   const engineReply = async () => {
     if (!step || step.kind !== 'practice') return
@@ -215,14 +223,29 @@ export default function EndgamePlayer() {
     ? t('endgames.completed')
     : localize(step.text, lang, `endgames.${lesson.id}.text`)
 
+  const showLessonInfo = !level && stepIdx === 0 && !finished
   const comment = (
     <div className="grid gap-2">
       <MascotBubble text={prompt} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
-      {state === 'wrong' && <p className="text-sm font-semibold text-bad">{t('puzzles.incorrect')}</p>}
+      {state === 'wrong' && <p className="text-sm font-semibold text-bad">{t('puzzles.incorrect')}{step?.kind === 'puzzle' && step.explain ? ` ${localize(step.explain, lang, '')}` : ''}</p>}
       {state === 'failed' && <p className="text-sm font-semibold text-bad">{t('lessons.failure')}</p>}
       {state === 'stepDone' && <p className="text-sm font-semibold text-good">{step.kind === 'practice' ? t('lessons.success') : cleanStep ? t('lessons.wellDone') : t('lessons.stepDone')}</p>}
+      {state === 'stepDone' && step?.kind === 'puzzle' && step.replySay && <p className="text-sm text-fg-2">{localize(step.replySay, lang, '')}</p>}
       {step.kind === 'practice' && !finished && (
         <p className="text-xs text-fg-3">{t('lessons.practice')} · {t('lessons.practiceGoal', { goal: t(`endgames.goal.${step.goal}`) })}</p>
+      )}
+      {showLessonInfo && lesson.summary && <p className="text-sm text-fg-2">{localize(lesson.summary, lang, '')}</p>}
+      {showLessonInfo && lesson.keyIdeas && (lesson.keyIdeas[lang === 'es' ? 'es' : 'en']?.length ?? 0) > 0 && (
+        <div className="rounded-lg border border-line bg-bg/40 p-3">
+          <div className="text-xs font-bold uppercase tracking-wide text-fg-3">Key ideas</div>
+          <ul className="mt-1 list-disc pl-4 text-sm text-fg-2">{(lesson.keyIdeas[lang === 'es' ? 'es' : 'en'] ?? []).slice(0,5).map((x,i)=><li key={i}>{x}</li>)}</ul>
+        </div>
+      )}
+      {showLessonInfo && lesson.commonMistakes && (lesson.commonMistakes[lang === 'es' ? 'es' : 'en']?.length ?? 0) > 0 && (
+        <div className="rounded-lg border border-line bg-bg/40 p-3">
+          <div className="text-xs font-bold uppercase tracking-wide text-fg-3">Common mistakes</div>
+          <ul className="mt-1 list-disc pl-4 text-sm text-fg-2">{(lesson.commonMistakes[lang === 'es' ? 'es' : 'en'] ?? []).slice(0,4).map((x,i)=><li key={i}>{x}</li>)}</ul>
+        </div>
       )}
     </div>
   )
@@ -253,7 +276,8 @@ export default function EndgamePlayer() {
           fen={board.fen}
           orientation={solver}
           lastMove={board.lastMove}
-          highlights={board.highlights}
+          highlights={stepHighlights}
+          shapes={stepShapes}
           movable={state === 'playing' && !finished ? solver : 'none'}
           onMove={boardMove}
           spotlight={spotlightSquares}

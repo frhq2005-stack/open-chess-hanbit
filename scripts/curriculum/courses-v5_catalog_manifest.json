@@ -1,0 +1,1819 @@
+{
+  "courses": [
+    {
+      "slug": "london-system",
+      "name": "London System",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-london",
+      "name": "Anti-London",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "french-defense",
+      "name": "French Defense",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "sicilian-najdorf",
+      "name": "Sicilian Najdorf",
+      "lichessName": "Sicilian Defense: Najdorf Variation",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "queens-gambit-accepted",
+      "name": "Queen's Gambit Accepted",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "queens-gambit-accepted-black",
+      "name": "Queen's Gambit Accepted (Black)",
+      "lichessName": "Queen's Gambit Accepted",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "grunfeld",
+      "name": "Grünfeld Defense",
+      "lichessName": "Grünfeld Defense",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "englund-gambit",
+      "name": "Englund Gambit",
+      "lichessName": "Englund Gambit",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "albin-counter-gambit",
+      "name": "Albin Counter-Gambit",
+      "lichessName": "Queen's Gambit Declined: Albin Countergambit",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-albin",
+      "name": "Anti-Albin",
+      "lichessName": "Queen's Gambit Declined: Albin Countergambit",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "english-opening",
+      "name": "English Opening",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "open-game-vs-english",
+      "name": "Open Game against English",
+      "lichessName": "English Opening: King's English Variation",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "sicilian-vs-english",
+      "name": "Sicilian against English",
+      "lichessName": "English Opening: Symmetrical Variation",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "indian-vs-english",
+      "name": "Indian against English",
+      "lichessName": "English Opening: Anglo-Indian Defense",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "modern-benoni",
+      "name": "Modern Benoni",
+      "lichessName": "Benoni Defense",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "benko-gambit",
+      "name": "Benko Gambit",
+      "lichessName": "Benko Gambit",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "czech-benoni",
+      "name": "Czech Benoni",
+      "lichessName": "Benoni Defense: Czech Benoni Defense",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "budapest-gambit",
+      "name": "Budapest Gambit",
+      "lichessName": "Indian Defense: Budapest Defense",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "budapest-gambit-black",
+      "name": "Budapest Gambit (Black)",
+      "lichessName": "Indian Defense: Budapest Defense",
+      "orientation": "b",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "nimzo-classical",
+      "name": "Nimzo-Indian: Classical 4.Qc2",
+      "lichessName": "Nimzo-Indian Defense: Classical Variation",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "nimzo-rubinstein",
+      "name": "Nimzo-Indian: Rubinstein 4.e3",
+      "lichessName": "Nimzo-Indian Defense: Rubinstein System",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "nimzo-kmoch",
+      "name": "Nimzo-Indian: Kmoch 4.f3",
+      "lichessName": "Nimzo-Indian Defense: Kmoch Variation",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "nimzo-samisch",
+      "name": "Nimzo-Indian: Sämisch 4.a3",
+      "lichessName": "Nimzo-Indian Defense: Sämisch Variation",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "scotch-game",
+      "name": "Scotch Game",
+      "lichessName": "Scotch Game",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "italian-modern",
+      "name": "Italian: Giuoco Pianissimo (d3)",
+      "lichessName": "Italian Game: Giuoco Pianissimo",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "italian-classical",
+      "name": "Italian: Classical c3+d4",
+      "lichessName": "Italian Game: Giuoco Piano",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "italian-evans",
+      "name": "Italian: Evans Gambit",
+      "lichessName": "Italian Game: Evans Gambit",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-benoni-modern",
+      "name": "Anti-Benoni: Modern 7.h3",
+      "lichessName": "Benoni Defense",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-benoni-taimanov",
+      "name": "Anti-Benoni: Taimanov 7.f4",
+      "lichessName": "Benoni Defense",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-benoni-classical",
+      "name": "Anti-Benoni: Classical 7.Nf3",
+      "lichessName": "Benoni Defense",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-benoni-fianchetto",
+      "name": "Anti-Benoni: Fianchetto g3",
+      "lichessName": "Benoni Defense",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "caro-kann-advance",
+      "name": "Caro-Kann: Advance (Short System)",
+      "lichessName": "Caro-Kann Defense: Advance Variation",
+      "orientation": "w",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "caro-kann-white",
+      "name": "Caro-Kann: Main Line 3.Nc3",
+      "lichessName": "Caro-Kann Defense: Main Line",
+      "orientation": "w",
+      "addedAt": "2026-08-20",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "caro-kann-black",
+      "name": "Caro-Kann: Black Repertoire",
+      "lichessName": "Caro-Kann Defense",
+      "orientation": "b",
+      "addedAt": "2026-08-20",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "alien-martian-gambits",
+      "name": "Caro-Kann: Alien & Martian Gambits",
+      "lichessName": "Caro-Kann Defense: Alien Gambit",
+      "orientation": "w",
+      "caution": "Unsound on purpose: a piece for an attack, refutable with correct defence. A blitz and bullet weapon below master level.",
+      "addedAt": "2026-08-20",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800"
+      ]
+    },
+    {
+      "slug": "alien-gambit-refutation",
+      "name": "Caro-Kann: Refuting the Alien Gambit",
+      "lichessName": "Caro-Kann Defense: Alien Gambit",
+      "orientation": "b",
+      "addedAt": "2026-11-06",
+      "eloKeys": [
+        "1800"
+      ]
+    },
+    {
+      "slug": "martian-gambit-refutation",
+      "name": "Caro-Kann: Refuting the Martian Gambit",
+      "lichessName": "Caro-Kann Defense: Martian Gambit",
+      "orientation": "b",
+      "addedAt": "2026-11-06",
+      "eloKeys": [
+        "1800"
+      ]
+    },
+    {
+      "slug": "ruy-lopez-closed",
+      "name": "Ruy Lopez: Closed Main Line",
+      "lichessName": "Ruy Lopez: Closed",
+      "orientation": "w",
+      "addedAt": "2026-09-15",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "ruy-lopez-exchange",
+      "name": "Ruy Lopez: Exchange Variation",
+      "lichessName": "Ruy Lopez: Exchange Variation",
+      "orientation": "w",
+      "addedAt": "2026-09-15",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "ruy-lopez-d3",
+      "name": "Ruy Lopez: Modern d3",
+      "lichessName": "Ruy Lopez: Berlin Defense, Anti-Berlin Variation",
+      "orientation": "w",
+      "addedAt": "2026-09-15",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "jobava-london",
+      "name": "Jobava London System",
+      "lichessName": "Rapport-Jobava System",
+      "orientation": "w",
+      "addedAt": "2026-09-25",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "scandinavian-black",
+      "name": "Scandinavian Defense",
+      "lichessName": "Scandinavian Defense",
+      "orientation": "b",
+      "addedAt": "2026-09-17",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "scandinavian-white",
+      "name": "Scandinavian: White Repertoire",
+      "lichessName": "Scandinavian Defense",
+      "orientation": "w",
+      "addedAt": "2026-09-17",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "sicilian-alapin",
+      "name": "Sicilian: Alapin 2.c3",
+      "lichessName": "Sicilian Defense: Alapin Variation",
+      "orientation": "w",
+      "addedAt": "2026-10-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "vienna-game",
+      "name": "Vienna Gambit",
+      "lichessName": "Vienna Game",
+      "orientation": "w",
+      "addedAt": "2026-10-02",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "queens-gambit",
+      "name": "Queen's Gambit",
+      "orientation": "w",
+      "addedAt": "2026-10-11",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "kings-indian-defense",
+      "name": "King's Indian Defense",
+      "orientation": "b",
+      "addedAt": "2026-10-11",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "blackmar-diemer",
+      "name": "Blackmar-Diemer Gambit",
+      "orientation": "w",
+      "caution": "A pawn gambit: Black is better with accurate defence, but it is hard to find at the board. A blitz and bullet weapon below master level.",
+      "addedAt": "2026-10-11",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "queens-gambit-declined",
+      "name": "Queen's Gambit Declined",
+      "orientation": "b",
+      "addedAt": "2026-10-13",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "nimzo-leningrad",
+      "name": "Nimzo-Indian: Leningrad 4.Bg5",
+      "lichessName": "Nimzo-Indian Defense: Leningrad Variation",
+      "orientation": "w",
+      "addedAt": "2026-10-25",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "two-knights-defense",
+      "name": "Two Knights Defense",
+      "lichessName": "Italian Game: Two Knights Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "ruy-lopez-morphy",
+      "name": "Ruy Lopez: Morphy Defense",
+      "lichessName": "Ruy Lopez: Morphy Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "ruy-lopez-berlin",
+      "name": "Ruy Lopez: Berlin Defense",
+      "lichessName": "Ruy Lopez: Berlin Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "kings-indian-attack",
+      "name": "King's Indian Attack",
+      "orientation": "w",
+      "addedAt": "2026-11-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "kings-indian-attack-e4",
+      "name": "King's Indian Attack via 1.e4",
+      "lichessName": "French Defense: King's Indian Attack",
+      "orientation": "w",
+      "addedAt": "2026-11-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "catalan-opening",
+      "name": "Catalan Opening",
+      "orientation": "w",
+      "addedAt": "2026-11-11",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "sicilian-accelerated-dragon",
+      "name": "Sicilian: Accelerated Dragon",
+      "lichessName": "Sicilian Defense: Accelerated Dragon",
+      "orientation": "b",
+      "addedAt": "2026-11-19",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "philidor-modern",
+      "name": "Philidor: Modern 1…d6 2…Nf6",
+      "lichessName": "Pirc Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-19",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "colle-koltanowski",
+      "name": "Colle-Koltanowski System",
+      "lichessName": "Queen's Pawn Game: Colle System",
+      "orientation": "w",
+      "addedAt": "2026-11-19",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "french-advance",
+      "name": "French: Advance 3.e5",
+      "lichessName": "French Defense: Advance Variation",
+      "orientation": "w",
+      "addedAt": "2026-11-19",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "bird-opening",
+      "name": "Bird's Opening",
+      "lichessName": "Bird Opening",
+      "orientation": "w",
+      "addedAt": "2026-11-20",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "colle-zukertort",
+      "name": "Colle-Zukertort System",
+      "lichessName": "Rubinstein Opening",
+      "orientation": "w",
+      "addedAt": "2026-11-20",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "nimzo-indian-black",
+      "name": "Nimzo-Indian Defense (Black)",
+      "lichessName": "Nimzo-Indian Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-20",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "bogo-indian-defense",
+      "name": "Bogo-Indian Defense",
+      "lichessName": "Bogo-Indian Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-20",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-benko-accepted",
+      "name": "Anti-Benko: Fully Accepted 5.bxa6",
+      "lichessName": "Benko Gambit Accepted: Fully Accepted Variation",
+      "orientation": "w",
+      "addedAt": "2026-11-21",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-benko-e3",
+      "name": "Anti-Benko: Modern 5.e3",
+      "lichessName": "Benko Gambit Accepted: Modern Variation",
+      "orientation": "w",
+      "addedAt": "2026-11-21",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-benko-b6",
+      "name": "Anti-Benko: Pawn Return 5.b6",
+      "lichessName": "Benko Gambit Accepted: Pawn Return Variation",
+      "orientation": "w",
+      "addedAt": "2026-11-21",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-benko-declined",
+      "name": "Anti-Benko: Declined 4.Nf3",
+      "lichessName": "Benko Gambit Declined: Main Line",
+      "orientation": "w",
+      "addedAt": "2026-11-21",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "petrov-defense",
+      "name": "Petrov's Defense",
+      "lichessName": "Petrov's Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-21",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "slav-defense",
+      "name": "Slav Defense",
+      "lichessName": "Slav Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-21",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "caro-kann-two-knights",
+      "name": "Caro-Kann: Two Knights 3.Nf3",
+      "lichessName": "Caro-Kann Defense: Two Knights Attack",
+      "orientation": "w",
+      "addedAt": "2026-11-21",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "bishops-opening",
+      "name": "Bishop's Opening",
+      "lichessName": "Bishop's Opening",
+      "orientation": "w",
+      "addedAt": "2026-11-21",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "englund-gambit-black",
+      "name": "Englund Gambit (Black)",
+      "lichessName": "Englund Gambit",
+      "orientation": "b",
+      "caution": "A pawn gambit the engine rates clearly better for White. In the main line Black scores 52% at 1400 and 44% at 2200+: it works at club level and gets worse as the rating goes up.",
+      "addedAt": "2026-11-21",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "philidor-bc4",
+      "name": "Philidor: 3.Bc4 (White)",
+      "lichessName": "Philidor Defense",
+      "orientation": "w",
+      "addedAt": "2026-11-23",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "center-game",
+      "name": "Center Game",
+      "lichessName": "Center Game",
+      "orientation": "w",
+      "addedAt": "2026-11-23",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "four-knights-game",
+      "name": "Four Knights Game",
+      "lichessName": "Four Knights Game",
+      "orientation": "w",
+      "addedAt": "2026-11-23",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "closed-sicilian",
+      "name": "Sicilian: Closed 2.Nc3",
+      "lichessName": "Sicilian Defense: Closed",
+      "orientation": "w",
+      "addedAt": "2026-11-23",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anti-london-nc6",
+      "name": "Anti-London: 2…Nc6",
+      "lichessName": "Queen's Pawn Game: Accelerated London System",
+      "orientation": "b",
+      "addedAt": "2026-11-23",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "alekhine-defense",
+      "name": "Alekhine Defense",
+      "lichessName": "Alekhine Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-23",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "nimzowitsch-defense",
+      "name": "Nimzowitsch Defense 1…Nc6",
+      "lichessName": "Nimzowitsch Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-23",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "giuoco-piano-black",
+      "name": "Giuoco Piano (Black)",
+      "lichessName": "Italian Game: Giuoco Piano",
+      "orientation": "b",
+      "addedAt": "2026-11-23",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "pirc-defense",
+      "name": "Pirc Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-25",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "dutch-defense",
+      "name": "Dutch Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-25",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "open-sicilian-nc6",
+      "name": "Open Sicilian: 2…Nc6",
+      "lichessName": "Sicilian Defense: Open",
+      "orientation": "w",
+      "addedAt": "2026-11-25",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "open-sicilian-d6",
+      "name": "Open Sicilian: 2…d6",
+      "lichessName": "Sicilian Defense: Modern Variations, Main Line",
+      "orientation": "w",
+      "addedAt": "2026-11-25",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "open-sicilian-e6",
+      "name": "Open Sicilian: 2…e6",
+      "lichessName": "Sicilian Defense: French Variation, Open",
+      "orientation": "w",
+      "addedAt": "2026-11-25",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "vienna-game-black",
+      "name": "Vienna Game (Black)",
+      "lichessName": "Vienna Game: Falkbeer Variation",
+      "orientation": "b",
+      "addedAt": "2026-11-26",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "scotch-game-black",
+      "name": "Scotch Game (Black)",
+      "lichessName": "Scotch Game",
+      "orientation": "b",
+      "addedAt": "2026-11-26",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "bishops-opening-black",
+      "name": "Bishop's Opening (Black)",
+      "lichessName": "Bishop's Opening: Berlin Defense",
+      "orientation": "b",
+      "addedAt": "2026-11-26",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "center-game-black",
+      "name": "Center Game (Black)",
+      "lichessName": "Center Game",
+      "orientation": "b",
+      "addedAt": "2026-11-26",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "pirc-white",
+      "name": "Pirc Defense (White)",
+      "lichessName": "Pirc Defense",
+      "orientation": "w",
+      "addedAt": "2026-11-26",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "four-knights-black",
+      "name": "Four Knights Game (Black)",
+      "lichessName": "Four Knights Game",
+      "orientation": "b",
+      "addedAt": "2026-11-26",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "modern-defense",
+      "name": "Modern Defense",
+      "lichessName": "Modern Defense",
+      "orientation": "b",
+      "addedAt": "2026-12-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "alekhine-white",
+      "name": "Alekhine Defense (White)",
+      "lichessName": "Alekhine Defense",
+      "orientation": "w",
+      "addedAt": "2026-12-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "owen-white",
+      "name": "Owen's Defense (White)",
+      "lichessName": "Owen Defense",
+      "orientation": "w",
+      "addedAt": "2026-12-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "kings-gambit",
+      "name": "King's Gambit",
+      "lichessName": "King's Gambit",
+      "orientation": "w",
+      "addedAt": "2026-12-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "kings-gambit-black",
+      "name": "King's Gambit (Black)",
+      "lichessName": "King's Gambit Accepted",
+      "orientation": "b",
+      "addedAt": "2026-12-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "smith-morra-gambit",
+      "name": "Smith-Morra Gambit",
+      "lichessName": "Sicilian Defense: Smith-Morra Gambit",
+      "orientation": "w",
+      "addedAt": "2026-12-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "nimzowitsch-white",
+      "name": "Nimzowitsch Defense (White)",
+      "lichessName": "Nimzowitsch Defense",
+      "orientation": "w",
+      "addedAt": "2026-12-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "modern-white",
+      "name": "Modern Defense (White)",
+      "lichessName": "Modern Defense",
+      "orientation": "w",
+      "addedAt": "2026-12-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "wayward-queen-black",
+      "name": "Wayward Queen Attack (Black)",
+      "lichessName": "King's Pawn Game: Wayward Queen Attack",
+      "orientation": "b",
+      "addedAt": "2026-12-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "bird-opening-black",
+      "name": "Bird's Opening (Black)",
+      "lichessName": "Bird Opening: Dutch Variation",
+      "orientation": "b",
+      "addedAt": "2026-12-01",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "vant-kruijs-black",
+      "name": "Van't Kruijs Opening (Black)",
+      "lichessName": "Van't Kruijs Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-03",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "reti-opening-black",
+      "name": "Reti Opening (Black)",
+      "lichessName": "Zukertort Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-03",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "hungarian-opening-black",
+      "name": "Hungarian Opening (Black)",
+      "lichessName": "Hungarian Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-03",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "nimzo-larsen-black",
+      "name": "Nimzo-Larsen Attack (Black)",
+      "lichessName": "Nimzo-Larsen Attack: Modern Variation",
+      "orientation": "b",
+      "addedAt": "2026-12-03",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "mieses-opening-black",
+      "name": "Mieses Opening (Black)",
+      "lichessName": "Mieses Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-03",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "polish-opening-black",
+      "name": "Polish Opening (Black)",
+      "lichessName": "Polish Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-03",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "queens-pawn-e3-black",
+      "name": "Queen's Pawn Game 2.e3 (Black)",
+      "lichessName": "Queen's Pawn Game",
+      "orientation": "b",
+      "addedAt": "2026-12-03",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "queens-pawn-nc3-black",
+      "name": "Queen's Pawn Game 2.Nc3 (Black)",
+      "lichessName": "Queen's Pawn Game: Chigorin Variation",
+      "orientation": "b",
+      "addedAt": "2026-12-03",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "old-benoni-white",
+      "name": "Old Benoni (White)",
+      "lichessName": "Benoni Defense: Old Benoni",
+      "orientation": "w",
+      "addedAt": "2026-12-03",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "mikenas-defense-white",
+      "name": "Mikenas Defense (White)",
+      "lichessName": "Mikenas Defense",
+      "orientation": "w",
+      "addedAt": "2026-12-03",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "van-geet-black",
+      "name": "Van Geet Opening (Black)",
+      "lichessName": "Van Geet Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "grob-black",
+      "name": "Grob Opening (Black)",
+      "lichessName": "Grob Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "saragossa-black",
+      "name": "Saragossa Opening (Black)",
+      "lichessName": "Saragossa Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "kings-pawn-d3-black",
+      "name": "King's Pawn Game 2.d3 (Black)",
+      "lichessName": "King's Pawn Game: Leonardis Variation",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "busch-gass-white",
+      "name": "Busch-Gass Gambit (White)",
+      "lichessName": "King's Pawn Game: Busch-Gass Gambit",
+      "orientation": "w",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "napoleon-attack-black",
+      "name": "Napoleon Attack (Black)",
+      "lichessName": "King's Pawn Game: Napoleon Attack",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "mcconnell-defense-white",
+      "name": "McConnell Defense (White)",
+      "lichessName": "King's Pawn Game: McConnell Defense",
+      "orientation": "w",
+      "caution": "Rare at 2200+: about 1 game in 1,600 after 2.Nf3, against 1 in 40 at 1400. At 2200 the course uses the 2000 lines.",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "kadas-black",
+      "name": "Kadas Opening (Black)",
+      "lichessName": "Kádas Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "damiano-defense-white",
+      "name": "Damiano Defense (White)",
+      "lichessName": "King's Pawn Game: Damiano Defense",
+      "orientation": "w",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "bowdler-attack-black",
+      "name": "Sicilian Bowdler Attack (Black)",
+      "lichessName": "Sicilian Defense: Bowdler Attack",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "smith-morra-gambit-black",
+      "name": "Smith-Morra Gambit (Black)",
+      "lichessName": "Sicilian Defense: Smith-Morra Gambit",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "queens-pawn-c3-black",
+      "name": "Queen's Pawn Game 2.c3 (Black)",
+      "lichessName": "Queen's Pawn Game",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "closed-sicilian-black",
+      "name": "Sicilian: Closed 2.Nc3 (Black)",
+      "lichessName": "Sicilian Defense: Closed",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "levitsky-attack-black",
+      "name": "Levitsky Attack (Black)",
+      "lichessName": "Queen's Pawn Game: Levitsky Attack",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "st-george-defense-white",
+      "name": "St. George Defense (White)",
+      "lichessName": "St. George Defense",
+      "orientation": "w",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "barnes-opening-black",
+      "name": "Barnes Opening (Black)",
+      "lichessName": "Barnes Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "ponziani-opening-black",
+      "name": "Ponziani Opening (Black)",
+      "lichessName": "Ponziani Opening: Jaenisch Counterattack",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "ware-opening-black",
+      "name": "Ware Opening (Black)",
+      "lichessName": "Ware Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "paris-defense-white",
+      "name": "Italian: Paris Defense (White)",
+      "lichessName": "Italian Game: Paris Defense",
+      "orientation": "w",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "anderssen-opening-black",
+      "name": "Anderssen's Opening (Black)",
+      "lichessName": "Anderssen's Opening",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    },
+    {
+      "slug": "lion-defense",
+      "name": "Lion Defense",
+      "lichessName": "Lion Defense",
+      "orientation": "b",
+      "addedAt": "2026-12-10",
+      "eloKeys": [
+        "1400",
+        "1600",
+        "1800",
+        "2000",
+        "2200"
+      ]
+    }
+  ],
+  "minAppBuild": {
+    "android": 1,
+    "ios": 1
+  }
+}

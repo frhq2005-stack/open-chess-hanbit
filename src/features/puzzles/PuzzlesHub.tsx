@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -6,7 +6,7 @@ import { Timer, Infinity as InfinityIcon, CheckCircle, XCircle, Fire, Target } f
 import { AppIcon } from '../../ui/AppIcon'
 import { LinkCard, PageHeader, Panel, RowChevron, SectionTitle, ShowMore, SkeletonText } from '../../ui/kit'
 import { db, kvGet, type PuzzleAttemptRow } from '../../db/db'
-import { getPuzzleRating, solvedRun, THEME_GROUPS } from './puzzlesData'
+import { getPuzzleRating, solvedRun, THEME_GROUPS, loadOpeningPuzzleManifest, type OpeningPuzzlePackEntry } from './puzzlesData'
 import { forToday, mistakePuzzles } from './mistakes'
 import { useSettings } from '../../settings'
 import { HubTabs } from '../../ui/HubTabs'
@@ -82,6 +82,9 @@ export default function PuzzlesHub() {
       : d.toLocaleDateString(lang)
   }
   const rows = recent?.slice(0, more ? HISTORY_FULL : HISTORY_SHORT) ?? []
+
+  const [openingPacks, setOpeningPacks] = useState<OpeningPuzzlePackEntry[]>([])
+  useEffect(() => { void loadOpeningPuzzleManifest().then((m) => setOpeningPacks(m?.packages ?? [])).catch(() => {}) }, [])
 
   const modes = [
     { mode: '3', label: t('puzzles.rush3'), rule: t('puzzles.ruleTimed'), icon: <Timer size={24} weight="bold" />, best: rush?.['3'] },
@@ -215,6 +218,24 @@ export default function PuzzlesHub() {
                 {more ? t('puzzles.historyLess') : t('puzzles.historyMore')}
               </ShowMore>
             )}
+          </Panel>
+        )}
+
+        {openingPacks.length > 0 && (
+          <Panel className="p-4">
+            <SectionTitle className="mb-3">{t('puzzles.byOpening', 'By opening')}</SectionTitle>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {openingPacks.slice(0, 12).map((p) => (
+                <Link key={p.slug} to={`/puzzles/opening/${p.slug}`} className="btn h-auto justify-between px-3 py-2 text-left">
+                  <span className="min-w-0">
+                    <span className="block truncate font-semibold capitalize">{p.slug.replace(/-/g, ' ')}</span>
+                    <span className="block text-xs text-fg-3">{p.count} puzzles · {p.side === 'w' ? 'White' : 'Black'}</span>
+                  </span>
+                  <RowChevron />
+                </Link>
+              ))}
+            </div>
+            {openingPacks.length > 12 && <div className="mt-2 text-xs text-fg-3">+{openingPacks.length - 12} more available via courses</div>}
           </Panel>
         )}
 

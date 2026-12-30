@@ -131,6 +131,125 @@ function seenPuzzles(): Promise<Set<string>> {
 
 export type NoPuzzleReason = 'offline' | 'missing' | 'exhausted' | 'none'
 
+// --- Opening-themed puzzle packs (Hanbit) ---
+
+export interface OpeningPuzzle extends Puzzle {
+  motifs?: string[]
+  phase?: 'opening' | 'middlegame' | 'endgame'
+  solver?: 'w' | 'b'
+  solutionLength?: number
+}
+export interface OpeningPuzzlePack {
+  format: string
+  version: number
+  slug: string
+  side: 'w' | 'b'
+  count: number
+  ratingMin: number
+  ratingMax: number
+  themes: string[]
+  puzzles: OpeningPuzzle[]
+}
+export interface OpeningPuzzlePackEntry {
+  slug: string
+  side: 'w' | 'b'
+  file: string
+  count: number
+  ratingMin: number
+  ratingMax: number
+  version: number
+  sha256?: string
+  bytes?: number
+}
+export interface OpeningPuzzleManifest {
+  format: string
+  version: number
+  packages: OpeningPuzzlePackEntry[]
+}
+
+const OPENING_PUZZLES_REMOTE = 'https://huggingface.co/datasets/Haaaaaanzi/hanbit-curriculum-data/resolve/main/puzzles/openings'
+const openingPackCache = new Map<string, Promise<OpeningPuzzlePack | null>>()
+let openingManifestP: Promise<OpeningPuzzleManifest | null> | null = null
+
+export function loadOpeningPuzzleManifest(): Promise<OpeningPuzzleManifest | null> {
+  openingManifestP ??= (async () => {
+    const local = `${import.meta.env.BASE_URL}data/puzzles/openings/manifest.json`
+    try {
+      const r = await fetch(local)
+      if (r.ok) return (await r.json()) as OpeningPuzzleManifest
+    } catch { /* fall through */ }
+    try {
+      const r = await fetch(`${OPENING_PUZZLES_REMOTE}/manifest.json`)
+      if (r.ok) return (await r.json()) as OpeningPuzzleManifest
+    } catch { /* ignore */ }
+    return null
+  })()
+  return openingManifestP
+}
+
+export async function loadOpeningPuzzlePack(slug: string): Promise<OpeningPuzzlePack | null> {
+  let p = openingPackCache.get(slug)
+  if (!p) {
+    p = (async () => {
+      const local = `${import.meta.env.BASE_URL}data/puzzles/openings/${encodeURIComponent(slug)}.json`
+      try {
+        const r = await fetch(local)
+        if (r.ok) return (await r.json()) as OpeningPuzzlePack
+      } catch { /* fall through */ }
+      try {
+        const r = await fetch(`${OPENING_PUZZLES_REMOTE}/${encodeURIComponent(slug)}.json`)
+        if (r.ok) return (await r.json()) as OpeningPuzzlePack
+      } catch { /* ignore */ }
+      return null
+    })()
+    openingPackCache.set(slug, p)
+  }
+  return p
+}
+
+export interface OpeningPuzzleFilter {
+  minRating?: number
+  maxRating?: number
+  theme?: string
+  phase?: 'opening' | 'middlegame' | 'endgame'
+  difficulty?: 'very-easy' | 'easy' | 'balanced' | 'hard' | 'very-hard'
+}
+
+const DIFFICULTY_OFFSET: Record<NonNullable<OpeningPuzzleFilter['difficulty']>, number> = {
+  'very-easy': -300,
+  'easy': -150,
+  'balanced': 0,
+  'hard': 150,
+  'very-hard': 300,
+}
+
+export function openingPuzzleTarget(baseRating: number, difficulty: OpeningPuzzleFilter['difficulty'] = 'balanced') {
+  return baseRating + (DIFFICULTY_OFFSET[difficulty] ?? 0)
+}
+
+export async function nextOpeningPuzzle(slug: string, target: number, opts: { filter?: OpeningPuzzleFilter; exclude?: Set<string>; includeSeen?: boolean } = {}): Promise<OpeningPuzzle | null> {
+  const pack = await loadOpeningPuzzlePack(slug)
+  if (!pack || !pack.puzzles.length) { lastMiss = { failed: !pack, seen: false }; return null }
+  const tried = opts.includeSeen ? null : await seenPuzzles()
+  const f = opts.filter ?? {}
+  let list = pack.puzzles
+  if (f.theme) list = list.filter((p) => p.themes.includes(f.theme!))
+  if (f.phase) list = list.filter((p) => p.phase === f.phase)
+  if (typeof f.minRating === 'number') list = list.filter((p) => p.rating >= f.minRating!)
+  if (typeof f.maxRating === 'number') list = list.filter((p) => p.rating <= f.maxRating!)
+  if (!list.length) { lastMiss = { failed: false, seen: false }; return null }
+  const seen = { has: (id: string) => !!tried?.has(id) || !!opts.exclude?.has(id) }
+  const fresh = list.filter((p) => !seen.has(p.id))
+  const pool = fresh.length ? fresh : (opts.includeSeen ? list.filter((p) => !opts.exclude?.has(p.id)) : [])
+  lastMiss = { failed: false, seen: !fresh.length && list.length > 0 }
+  if (!pool.length) return null
+  // pick closest to target rating with some randomness
+  const sorted = [...pool].sort((a, b) => Math.abs(a.rating - target) - Math.abs(b.rating - target))
+  const window = sorted.slice(0, Math.min(40, sorted.length))
+  return window[Math.floor(Math.random() * window.length)] ?? null
+}
+
+
 /** What the last empty pick ran into: a bucket that didn't load, or matching puzzles all tried before. */
 let lastMiss = { failed: false, seen: false }
 
