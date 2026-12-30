@@ -79,7 +79,12 @@ export default function PuzzleOpening() {
       <div className="mx-auto max-w-md p-6">
         <Panel>
           <h1 className="px-5 pt-5 text-lg font-extrabold">{title}</h1>
-          <NoPuzzles reason={empty} theme={theme} onRetry={() => void load()} onIncludePlayed={() => setSeenOk(true)} />
+          <NoPuzzles
+            reason={empty}
+            theme={theme}
+            onRetry={() => { setEmpty(false); void load() }}
+            onIncludePlayed={() => { setSeenOk(true); setEmpty(false) }}
+          />
         </Panel>
       </div>
     )
