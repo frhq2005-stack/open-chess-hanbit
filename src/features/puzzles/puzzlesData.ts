@@ -171,18 +171,26 @@ const OPENING_PUZZLES_REMOTE = 'https://huggingface.co/datasets/Haaaaaanzi/hanbi
 const openingPackCache = new Map<string, Promise<OpeningPuzzlePack | null>>()
 let openingManifestP: Promise<OpeningPuzzleManifest | null> | null = null
 
+async function fetchJsonMaybe<T>(url: string): Promise<T | null> {
+  const cap = (globalThis as any).Capacitor
+  try {
+    if (cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
+      const res = await cap.Plugins.CapacitorHttp.get({ url, headers: { Accept: 'application/json' } })
+      if (res.status >= 200 && res.status < 300) return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T
+      return null
+    }
+    const r = await fetch(url)
+    if (r.ok) return (await r.json()) as T
+  } catch { /* ignore */ }
+  return null
+}
+
 export function loadOpeningPuzzleManifest(): Promise<OpeningPuzzleManifest | null> {
   openingManifestP ??= (async () => {
     const local = `${import.meta.env.BASE_URL}data/puzzles/openings/manifest.json`
-    try {
-      const r = await fetch(local)
-      if (r.ok) return (await r.json()) as OpeningPuzzleManifest
-    } catch { /* fall through */ }
-    try {
-      const r = await fetch(`${OPENING_PUZZLES_REMOTE}/manifest.json`)
-      if (r.ok) return (await r.json()) as OpeningPuzzleManifest
-    } catch { /* ignore */ }
-    return null
+    return (await fetchJsonMaybe<OpeningPuzzleManifest>(local))
+      ?? (await fetchJsonMaybe<OpeningPuzzleManifest>(`${OPENING_PUZZLES_REMOTE}/manifest.json`))
+      ?? null
   })()
   return openingManifestP
 }
@@ -192,15 +200,9 @@ export async function loadOpeningPuzzlePack(slug: string): Promise<OpeningPuzzle
   if (!p) {
     p = (async () => {
       const local = `${import.meta.env.BASE_URL}data/puzzles/openings/${encodeURIComponent(slug)}.json`
-      try {
-        const r = await fetch(local)
-        if (r.ok) return (await r.json()) as OpeningPuzzlePack
-      } catch { /* fall through */ }
-      try {
-        const r = await fetch(`${OPENING_PUZZLES_REMOTE}/${encodeURIComponent(slug)}.json`)
-        if (r.ok) return (await r.json()) as OpeningPuzzlePack
-      } catch { /* ignore */ }
-      return null
+      return (await fetchJsonMaybe<OpeningPuzzlePack>(local))
+        ?? (await fetchJsonMaybe<OpeningPuzzlePack>(`${OPENING_PUZZLES_REMOTE}/${encodeURIComponent(slug)}.json`))
+        ?? null
     })()
     openingPackCache.set(slug, p)
   }

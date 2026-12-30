@@ -40,13 +40,24 @@ export function bucketFor(fenOrEpd: string, bits = 8): string {
   return v.toString(16).padStart(2, '0')
 }
 
+async function fetchJsonRaw<T>(url: string): Promise<T> {
+  const cap = (globalThis as any).Capacitor
+  if (cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
+    const res = await cap.Plugins.CapacitorHttp.get({ url, headers: { Accept: 'application/json' } })
+    if (res.status < 200 || res.status >= 300) throw new Error(`${res.status} ${url}`)
+    return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T
+  }
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`${res.status} ${url}`)
+  return res.json() as Promise<T>
+}
+
 async function fetchJson<T>(local: string, remote: string): Promise<T> {
   const k = local + '|' + remote
   const ex = cache.get(k); if (ex) return ex as Promise<T>
   const p = (async () => {
-    try { const r = await fetch(local); if (r.ok) return await r.json() as T } catch {}
-    const r2 = await fetch(remote); if (!r2.ok) throw new Error(`${r2.status} ${remote}`)
-    return await r2.json() as T
+    try { return await fetchJsonRaw<T>(local) } catch {}
+    return await fetchJsonRaw<T>(remote)
   })().catch((e) => { cache.delete(k); throw e })
   cache.set(k, p)
   return p

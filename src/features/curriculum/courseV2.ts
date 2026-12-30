@@ -73,13 +73,23 @@ export interface CourseCatalogManifest { format: string; version: number; course
 const REMOTE_BASE = 'https://huggingface.co/datasets/Haaaaaanzi/hanbit-curriculum-data/resolve/main'
 const cache = new Map<string, Promise<unknown>>()
 
+async function fetchJsonRaw<T>(url: string): Promise<T> {
+  // On native Capacitor, use CapacitorHttp to avoid CORS issues with cross-origin hosts (e.g. HF).
+  const cap = (globalThis as any).Capacitor
+  if (cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
+    const res = await cap.Plugins.CapacitorHttp.get({ url, headers: { Accept: 'application/json' } })
+    if (res.status < 200 || res.status >= 300) throw new Error(`${res.status} ${url}`)
+    return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T
+  }
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`${res.status} ${url}`)
+  return res.json() as Promise<T>
+}
+
 async function fetchJson<T>(url: string): Promise<T> {
   const existing = cache.get(url)
   if (existing) return existing as Promise<T>
-  const p = fetch(url).then(async (res) => {
-    if (!res.ok) throw new Error(`${res.status} ${url}`)
-    return res.json() as Promise<T>
-  }).catch((err) => { cache.delete(url); throw err })
+  const p = fetchJsonRaw<T>(url).catch((err) => { cache.delete(url); throw err })
   cache.set(url, p)
   return p
 }
