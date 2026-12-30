@@ -3,7 +3,7 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { BoardLayout } from '../../board/BoardLayout'
 import { Panel, Skeleton } from '../../ui/kit'
-import { getPuzzleRating, nextOpeningPuzzle, openingPuzzleTarget, recordAttempt, triedIn, type OpeningPuzzle, type OpeningPuzzleFilter } from './puzzlesData'
+import { getPuzzleRating, loadOpeningPuzzlePack, nextOpeningPuzzle, openingPuzzleTarget, recordAttempt, triedIn, type OpeningPuzzle, type OpeningPuzzleFilter } from './puzzlesData'
 import { usePuzzle } from './usePuzzle'
 import { StatusBlock } from './TrainerStatus'
 import { NoPuzzles } from './NoPuzzles'
@@ -45,8 +45,16 @@ export default function PuzzleOpening() {
     const target = openingPuzzleTarget(r.rating, difficulty)
     const filter: OpeningPuzzleFilter = { theme, phase, difficulty }
     const exclude = shownId.current ? new Set([shownId.current]) : undefined
-    const p = (await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen, exclude }))
+    let p = (await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen, exclude }))
       ?? (exclude ? await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen }) : null)
+    // Fallback: load raw pack directly (handles cache/filter edge cases)
+    if (!p) {
+      const pack = await loadOpeningPuzzlePack(slug).catch(() => null)
+      if (pack?.puzzles?.length) {
+        const list = pack.puzzles.filter((x) => !exclude?.has(x.id))
+        p = list[Math.floor(Math.random() * Math.max(1, list.length))] ?? pack.puzzles[0] ?? null
+      }
+    }
     if (seq !== loadSeq.current) return
     recorded.current = null
     shownId.current = p?.id ?? null
