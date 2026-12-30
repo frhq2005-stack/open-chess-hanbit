@@ -52,8 +52,23 @@ export default function PuzzleOpening() {
     let dbg = ''
     if (!p) {
       try {
-        const pack = await loadOpeningPuzzlePack(slug)
-        dbg = pack ? `pack:${pack.puzzles?.length ?? 0}` : 'pack:null'
+        const base = (import.meta as any).env?.BASE_URL || '/'
+        const localUrl = (base === './' ? window.location.origin + '/' : base) + `data/puzzles/openings/${encodeURIComponent(slug)}.json`
+        let pack = await loadOpeningPuzzlePack(slug)
+        if (!pack) {
+          // direct fallback fetch
+          for (const u of [localUrl, `/data/puzzles/openings/${encodeURIComponent(slug)}.json`, `./data/puzzles/openings/${encodeURIComponent(slug)}.json`]) {
+            try {
+              const r = await fetch(u)
+              if (r.ok) { pack = await r.json(); dbg = `pack:${pack?.puzzles?.length ?? 0} via ${u}`; break }
+              dbg = `pack:null status=${r.status} url=${u}`
+            } catch (e: any) {
+              dbg = `fetch-err:${String(e?.message||e)} url=${u}`
+            }
+          }
+        } else {
+          dbg = `pack:${pack.puzzles?.length ?? 0}`
+        }
         if (pack?.puzzles?.length) {
           const list = pack.puzzles.filter((x) => !exclude?.has(x.id))
           p = list[Math.floor(Math.random() * Math.max(1, list.length))] ?? pack.puzzles[0] ?? null
