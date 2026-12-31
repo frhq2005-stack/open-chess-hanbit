@@ -64,8 +64,6 @@ export default function CoursePage() {
     }).filter(Boolean) as Array<{ id: string; mod: CourseChapter; children: CourseChapter[] }>
   }, [profile])
 
-  function matches(text: string) { return !q || text.toLowerCase().includes(q) }
-
   function lessonCount(ch: CourseChapter) { return (ch.lessonIds ?? []).length }
 
   const chapterNumbers = useMemo(() => {
@@ -85,8 +83,8 @@ export default function CoursePage() {
   const filteredModules = useMemo(() => {
     if (!q) return moduleRows
     return moduleRows.map((m) => {
-      const modMatch = matches(chapterLabel(m.mod))
-      const children = m.children.filter((ch) => modMatch || matches(chapterLabel(ch)))
+      const modMatch = !q || chapterLabel(m.mod).toLowerCase().includes(q)
+      const children = m.children.filter((ch) => modMatch || chapterLabel(ch).toLowerCase().includes(q))
       if (modMatch || children.length > 0) return { ...m, children: modMatch ? m.children : children }
       return null
     }).filter(Boolean) as typeof moduleRows
@@ -121,7 +119,7 @@ export default function CoursePage() {
 
   useEffect(() => {
     if (q && filteredModules.length > 0) setOpenModules(new Set(filteredModules.slice(0, 3).map((m) => m.id)))
-  }, [q, filteredModules.length])
+  }, [q, filteredModules])
 
   if (error) {
     const offline = (error || '').toLowerCase().includes('failed to fetch')
@@ -229,7 +227,7 @@ export default function CoursePage() {
               const total = lessonCount(mod) + children.reduce((n, c) => n + lessonCount(c), 0)
               return (
                 <Panel key={id} className="overflow-hidden">
-                  <button type="button" className="flex w-full items-center gap-3 p-4 text-left hover:bg-raise" onClick={() => setOpenModules((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })} aria-expanded={open}>
+                  <button type="button" className="flex w-full items-center gap-3 p-4 text-left hover:bg-raise" onClick={() => setOpenModules((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })} aria-expanded={open}>
                     {open ? <CaretDown size={18} className="shrink-0 text-fg-3" /> : <CaretRight size={18} className="shrink-0 text-fg-3" />}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-bold">{num(id)}{chapterLabel(mod)}</span>
@@ -250,7 +248,7 @@ export default function CoursePage() {
                         const grand = (ch.children ?? []).map((id) => profile.chapters[id]).filter(Boolean) as CourseChapter[]
                         return (
                           <div key={cid} className="mt-1 rounded-lg">
-                            <button type="button" className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-raise" onClick={() => setOpenChapters((s) => { const n = new Set(s); n.has(cid) ? n.delete(cid) : n.add(cid); return n })} aria-expanded={chOpen}>
+                            <button type="button" className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-raise" onClick={() => setOpenChapters((s) => { const n = new Set(s); if (n.has(cid)) n.delete(cid); else n.add(cid); return n })} aria-expanded={chOpen}>
                               {chOpen ? <CaretDown size={14} className="shrink-0 text-fg-3" /> : <CaretRight size={14} className="shrink-0 text-fg-3" />}
                               <span className="min-w-0 flex-1 truncate text-sm font-semibold">{num(cid)}{chapterLabel(ch)}</span>
                               <span className="shrink-0 text-xs text-fg-3">{lessonCount(ch) + grand.reduce((n, g) => n + lessonCount(g), 0)}</span>
