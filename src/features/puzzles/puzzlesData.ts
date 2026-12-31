@@ -140,15 +140,19 @@ export interface OpeningPuzzle extends Puzzle {
   solutionLength?: number
 }
 export interface OpeningPuzzlePack {
-  format: string
+  format?: string
+  schemaVersion?: number
   version: number
   slug: string
-  side: 'w' | 'b'
+  side?: 'w' | 'b'
+  name?: string
   count: number
   ratingMin: number
   ratingMax: number
-  themes: string[]
+  themes?: string[]
   puzzles: OpeningPuzzle[]
+  fullCount?: number
+  source?: any
 }
 export interface OpeningPuzzlePackEntry {
   slug: string
