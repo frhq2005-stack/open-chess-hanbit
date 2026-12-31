@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CaretDown, CaretRight, MagnifyingGlass } from '@phosphor-icons/react'
 import { PageHeader, Panel } from '../../ui/kit'
-import { loadCourseIndex, loadCourseProfile, loadSelectedProfile, saveSelectedProfile, type CourseChapter, type CourseIndex, type CourseProfile } from './courseV2'
+import { loadCourseIndex, loadCourseManifest, loadCourseProfile, loadSelectedProfile, saveSelectedProfile, type CourseChapter, type CourseIndex, type CourseProfile } from './courseV2'
 import { loadOpeningPuzzleManifest } from '../puzzles/puzzlesData'
 import { CourseInsights } from './CourseInsights'
 import { loadCourseLessons, type CourseLesson } from './courseV2'
@@ -24,6 +24,7 @@ export default function CoursePage() {
   const [openChapters, setOpenChapters] = useState<Set<string>>(new Set())
   const [hasPuzzles, setHasPuzzles] = useState(false)
   const [lessons, setLessons] = useState<Record<string, CourseLesson> | null>(null)
+  const [courseTags, setCourseTags] = useState<string[]>([])
 
   useEffect(() => {
     let alive = true
@@ -36,6 +37,7 @@ export default function CoursePage() {
     }).catch((e) => { if (alive) setError(String(e)) })
     loadOpeningPuzzleManifest().then((m) => { if (alive) setHasPuzzles(!!m?.packages?.some((p:any) => p.slug === slug)) }).catch(() => {})
     loadCourseLessons(slug).then((l) => { if (alive) setLessons(l) }).catch(() => {})
+    loadCourseManifest().then((m) => { if (!alive) return; const c = m.find((x:any)=>x.slug===slug); setCourseTags(c?.tags ?? []) }).catch(() => {})
     return () => { alive = false }
   }, [slug])
 
@@ -162,6 +164,11 @@ export default function CoursePage() {
               <span className="rounded-full bg-raise px-2 py-1">{profileMeta.lessonCount} lessons</span>
               <span className="rounded-full bg-raise px-2 py-1">{profileMeta.modules.length} modules</span>
               {profileMeta.conflictCount > 0 && <span className="rounded-full bg-raise px-2 py-1">{profileMeta.conflictCount} choice points</span>}
+            </div>
+          )}
+          {courseTags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {courseTags.map((tg) => <span key={tg} className="rounded-full bg-panel-2 px-2.5 py-1 text-[11px] font-semibold text-fg-2 capitalize">{tg.replace(/-/g,' ')}</span>)}
             </div>
           )}
           <div className="flex flex-wrap gap-2">
