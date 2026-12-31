@@ -17,14 +17,23 @@ export interface Puzzle {
 
 /** The position the solver sees: after the opponent's setup move. */
 export function puzzleStartFen(p: Puzzle): string {
-  const c = new Chess(p.fen)
-  playUci(c, p.moves[0])
-  return c.fen()
+  try {
+    const c = new Chess(p.fen)
+    playUci(c, p.moves[0])
+    return c.fen()
+  } catch {
+    return p.fen
+  }
 }
 
 /** The side the solver plays: the one that answers the setup move. */
-export function solverColor(p: Pick<Puzzle, 'fen'>): 'w' | 'b' {
-  return new Chess(p.fen).turn() === 'w' ? 'b' : 'w'
+export function solverColor(p: Pick<Puzzle, 'fen' | 'moves'>): 'w' | 'b' {
+  try {
+    return new Chess(p.fen).turn() === 'w' ? 'b' : 'w'
+  } catch {
+    const parts = (p.fen || '').split(' ')
+    return parts[1] === 'w' ? 'b' : 'w'
+  }
 }
 
 /** The first `max` themes of a puzzle, translated, for a one-line caption. */

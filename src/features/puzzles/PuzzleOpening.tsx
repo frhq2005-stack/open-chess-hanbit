@@ -45,6 +45,7 @@ export default function PuzzleOpening() {
   }, [slug])
 
   const load = useCallback(async (allowSeen = seenOk) => {
+    try {
     const seq = ++loadSeq.current
     attempt.current++
     setDelta(null)
@@ -101,6 +102,11 @@ export default function PuzzleOpening() {
     }
     setPuzzle(p)
     setKey((k) => k + 1)
+    } catch (e:any) {
+      setDebug(`err:${String(e?.message||e)}`)
+      setPuzzle(null)
+      setEmpty('none')
+    }
   }, [slug, theme, phase, difficulty, seenOk, side])
 
   useEffect(() => { void load(seenOk) }, [load, seenOk])
@@ -108,17 +114,21 @@ export default function PuzzleOpening() {
   const retry = () => { attempt.current++; setDelta(null); setPuzzle((p) => (p ? { ...p } : p)); setKey((k) => k + 1) }
 
   const pz = usePuzzle(puzzle, {
-    onDone: async (solved) => {
-      if (!puzzle || recorded.current === puzzle.id) return
-      recorded.current = puzzle.id
-      const mine = attempt.current
-      if (await triedIn(puzzle.id, 'opening')) return
-      const before = rating ?? 0
-      const after = await recordAttempt(puzzle, solved, 'opening', true, theme ?? slug)
-      if (after !== undefined) {
-        setRating(after)
-        if (mine === attempt.current) setDelta(after - before)
-      }
+    onDone: (solved) => {
+      void (async () => {
+        try {
+          if (!puzzle || recorded.current === puzzle.id) return
+          recorded.current = puzzle.id
+          const mine = attempt.current
+          if (await triedIn(puzzle.id, 'opening')) return
+          const before = rating ?? 0
+          const after = await recordAttempt(puzzle, solved, 'opening', true, theme ?? slug)
+          if (after !== undefined) {
+            setRating(after)
+            if (mine === attempt.current) setDelta(after - before)
+          }
+        } catch {}
+      })()
     },
   })
 
