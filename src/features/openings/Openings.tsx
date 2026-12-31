@@ -18,7 +18,7 @@ export default function Openings() {
   const trapDue = useLiveQuery(() => dueSrsCount('trap'), []) ?? 0
 
   return (
-    <div className="mx-auto min-h-full max-w-5xl pb-[calc(var(--dock-height,72px)+var(--inset-bottom)+28px)]">
+    <div className="mx-auto min-h-full max-w-5xl overflow-x-hidden pb-[calc(var(--dock-height,72px)+var(--inset-bottom)+28px)]">
       <PageHeader title={t('nav.openings')} />
       <div className="px-3 lg:px-6">
         <div className="mb-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label={t('openings.manual.libraryTabs')}>

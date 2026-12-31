@@ -28,7 +28,7 @@ export function CourseCatalog() {
   }, [courses, q, tag])
 
   return (
-    <div className="grid gap-3">
+    <div className="grid min-w-0 gap-3 overflow-x-hidden">
       <p className="text-sm text-fg-2">{t('courses.intro', 'Structured opening courses with Elo profiles, guided lessons, and review.')}</p>
       <div className="relative">
         <MagnifyingGlass size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-3" />
@@ -42,7 +42,7 @@ export function CourseCatalog() {
       </div>
       <div className="text-xs text-fg-3">{filtered.length} / {courses.length}</div>
       {filtered.map((course) => (
-        <Link key={course.slug} to={`/courses/${course.slug}`} className="card block p-4 hover:bg-raise">
+        <Link key={course.slug} to={`/courses/${course.slug}`} className="card block overflow-hidden p-4 hover:bg-raise">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">

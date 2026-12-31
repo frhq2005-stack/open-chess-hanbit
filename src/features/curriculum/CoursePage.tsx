@@ -140,7 +140,7 @@ export default function CoursePage() {
   const profileMeta = rating != null ? index.profiles[String(rating)] : null
 
   return (
-    <div className="mx-auto max-w-4xl pb-8">
+    <div className="mx-auto max-w-4xl overflow-x-hidden pb-8">
       <PageHeader title={index.name} />
       <div className="grid gap-4 px-4 lg:px-6">
         <Panel className="grid gap-3 p-4">
