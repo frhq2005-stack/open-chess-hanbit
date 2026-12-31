@@ -149,7 +149,7 @@ export default function PlayHub() {
       header={
         // the other places to play keep their names on phones too: beside the title, scrolling sideways when they
         // don't fit (a row of their own would push Play below the fold on small phones)
-        <div className="flex shrink-0 items-center">
+        <div className="flex min-w-0 shrink-0 items-center overflow-hidden">
           <PageHeader title={t('play.title')} />
           <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto overscroll-x-contain pb-3 pr-4 pt-4 [scrollbar-width:none] lg:justify-end lg:pr-6 lg:pt-6">
             {modes.map(({ to, icon: Icon, label }) => (
