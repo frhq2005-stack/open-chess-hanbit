@@ -1,9 +1,11 @@
 import { NavLink } from 'react-router-dom'
+import type { ReactNode } from 'react'
 
 export interface HubTab {
   to: string
   label: string
   end?: boolean
+  icon?: ReactNode
 }
 
 export function HubTabs({ tabs, ariaLabel }: { tabs: HubTab[]; ariaLabel: string }) {
@@ -19,6 +21,7 @@ export function HubTabs({ tabs, ariaLabel }: { tabs: HubTab[]; ariaLabel: string
               `btn btn-sm !min-h-9 !px-3 text-sm whitespace-nowrap ${isActive ? 'border-accent ring-2 ring-accent' : ''}`
             }
           >
+            {tab.icon && <span className="shrink-0 text-current opacity-80">{tab.icon}</span>}
             {tab.label}
           </NavLink>
         ))}

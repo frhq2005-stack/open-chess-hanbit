@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { HubTabs } from '../../ui/HubTabs'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { PuzzlePiece, Target } from '@phosphor-icons/react'
+import { BookOpen, PuzzlePiece, Target, Crosshair } from '@phosphor-icons/react'
 import { Panel, RowChevron, SectionTitle, SkeletonText } from '../../ui/kit'
 import { Logo } from '../../ui/Logo'
 import { db } from '../../db/db'
@@ -75,10 +75,10 @@ export function Home() {
       <HubTabs
         ariaLabel={t('nav.home')}
         tabs={[
-          { to: '/openings', label: t('nav.openings', 'Openings') },
-          { to: '/openings?tab=traps', label: t('traps.title', 'Traps') },
-          { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
-          { to: '/goals', label: t('goals.title', 'Goals') },
+          { to: '/openings', label: t('nav.openings', 'Openings'), icon: <BookOpen size={16} weight="bold" /> },
+          { to: '/openings?tab=traps', label: t('traps.title', 'Traps'), icon: <Crosshair size={16} weight="bold" /> },
+          { to: '/puzzles', label: t('nav.puzzles', 'Puzzles'), icon: <PuzzlePiece size={16} weight="bold" /> },
+          { to: '/goals', label: t('goals.title', 'Goals'), icon: <Target size={16} weight="bold" /> },
         ]}
       />
 

@@ -21,6 +21,7 @@ default, loading, due, empty
 
 ## Changes
 - Distinct resume subtitle.
+- Added icons to Home HubTabs for visual navigation (Openings/Traps/Puzzles/Goals).
 - Removed redundant Today tab; renamed section to Daily plan.
 - Reduced repeated due messaging.
 - Removed Home GitHub promo.
