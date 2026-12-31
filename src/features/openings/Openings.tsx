@@ -21,7 +21,7 @@ export default function Openings() {
     <div className="mx-auto min-h-full max-w-5xl pb-[calc(var(--dock-height,72px)+var(--inset-bottom)+28px)]">
       <PageHeader title={t('nav.openings')} />
       <div className="px-3 lg:px-6">
-        <div className="mb-3 flex gap-2" role="tablist" aria-label={t('openings.manual.libraryTabs')}>
+        <div className="mb-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label={t('openings.manual.libraryTabs')}>
           {([
             ['explore', t('explore.title', 'Explore')],
             ['mine', t('openings.manual.myOpenings')],
@@ -34,7 +34,7 @@ export default function Openings() {
               role="tab"
               aria-selected={tab === value}
               aria-controls={`opening-panel-${value}`}
-              className={`btn btn-sm flex-1 !rounded-full !px-3 ${tab === value ? 'ring-1 ring-accent bg-raise text-fg' : ''}`}
+              className={`btn btn-sm shrink-0 !rounded-full !px-3 whitespace-nowrap ${tab === value ? 'ring-1 ring-accent bg-raise text-fg' : ''}`}
               onClick={() => setTab(value)}
             >
               {label}
