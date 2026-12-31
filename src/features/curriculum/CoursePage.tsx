@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { CaretDown, CaretRight, MagnifyingGlass } from '@phosphor-icons/react'
 import { PageHeader, Panel } from '../../ui/kit'
 import { loadCourseIndex, loadCourseProfile, loadSelectedProfile, saveSelectedProfile, type CourseChapter, type CourseIndex, type CourseProfile } from './courseV2'
+import { loadOpeningPuzzleManifest } from '../puzzles/puzzlesData'
 
 function chapterLabel(ch: CourseChapter) {
   return ch.title || ch.metadata?.title || 'Chapter'
@@ -19,6 +20,7 @@ export default function CoursePage() {
   const [query, setQuery] = useState('')
   const [openModules, setOpenModules] = useState<Set<string>>(new Set())
   const [openChapters, setOpenChapters] = useState<Set<string>>(new Set())
+  const [hasPuzzles, setHasPuzzles] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -29,6 +31,7 @@ export default function CoursePage() {
       const available = Object.keys(idx.profiles).map(Number).sort((a, b) => a - b)
       setRating(loadSelectedProfile(slug, available))
     }).catch((e) => { if (alive) setError(String(e)) })
+    loadOpeningPuzzleManifest().then((m) => { if (alive) setHasPuzzles(!!m?.packages?.some((p:any) => p.slug === slug)) }).catch(() => {})
     return () => { alive = false }
   }, [slug])
 
@@ -163,7 +166,7 @@ export default function CoursePage() {
                 {localStorage.getItem(`hanbit-course:${slug}:lastLesson`) ? t('courses.continue', 'Continue') : t('curriculum.start', 'Start')}
               </Link>
             )}
-            <Link to={`/puzzles/opening/${encodeURIComponent(slug)}`} className="btn w-fit">{t('courses.practicePuzzles', 'Practice puzzles')}</Link>
+            {hasPuzzles && <Link to={`/puzzles/opening/${encodeURIComponent(slug)}`} className="btn w-fit">{t('courses.practicePuzzles', 'Practice puzzles')}</Link>}
           </div>
         </Panel>
 

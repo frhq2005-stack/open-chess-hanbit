@@ -83,7 +83,8 @@ export default function PuzzleOpening() {
     setDebug(dbg)
     if (!p) {
       setPuzzle(null)
-      setEmpty(!navigator.onLine ? 'offline' : 'exhausted')
+      const missing = dbg.includes('pack:null') || dbg.includes('status=404')
+      setEmpty((!navigator.onLine && !missing) ? 'offline' : (missing ? 'none' : 'exhausted'))
       return
     }
     setPuzzle(p)
@@ -118,13 +119,22 @@ export default function PuzzleOpening() {
       <div className="mx-auto max-w-md p-6">
         <Panel>
           <h1 className="px-5 pt-5 text-lg font-extrabold">{title}</h1>
-          <NoPuzzles
-            reason={empty}
-            theme={theme}
-            onRetry={() => { setEmpty(false); void load(seenOk) }}
-            onIncludePlayed={() => { setEmpty(false); setSeenOk(true); void load(true) }}
-          />
-          {debug && <p className="px-5 pb-4 text-xs text-fg-3">Debug: {debug}</p>}
+          {empty === 'none' ? (
+            <div className="px-5 pb-5 text-sm text-fg-2">
+              No puzzle pack is available for this opening yet.
+              {debug && <p className="mt-2 text-xs text-fg-3">Debug: {debug}</p>}
+            </div>
+          ) : (
+            <>
+              <NoPuzzles
+                reason={empty}
+                theme={theme}
+                onRetry={() => { setEmpty(false); void load(seenOk) }}
+                onIncludePlayed={() => { setEmpty(false); setSeenOk(true); void load(true) }}
+              />
+              {debug && <p className="px-5 pb-4 text-xs text-fg-3">Debug: {debug}</p>}
+            </>
+          )}
         </Panel>
       </div>
     )
