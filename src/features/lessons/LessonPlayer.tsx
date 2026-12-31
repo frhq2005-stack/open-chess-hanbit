@@ -218,7 +218,7 @@ export default function LessonPlayer() {
 
   const strip = finished ? (
     <div className="flex items-center gap-2 px-2 py-2">
-      <CheckCircle size={24} weight="fill" className="text-accent-mark shrink-0" />
+      <CheckCircle size={24} weight="fill" className="text-accent-mark shrink-0" aria-hidden="true" />
       <p className="min-w-0 truncate text-sm font-bold">{t('lessons.finished')}</p>
     </div>
   ) : (
@@ -247,7 +247,7 @@ export default function LessonPlayer() {
     <div className="grid gap-2">
       {nextLesson && (
         <button className="btn btn-primary w-full" onClick={() => { setStepIdx(0); setFinished(false); nav(`/lessons/${nextLesson.id}`) }}>
-          {t('lessons.nextLesson')} <ArrowRight size={20} weight="bold" />
+          {t('lessons.nextLesson')} <ArrowRight size={20} weight="bold" aria-hidden="true" />
         </button>
       )}
       <button className="btn w-full" onClick={() => nav('/lessons')}>{t('nav.learn')}</button>

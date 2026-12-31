@@ -33,10 +33,10 @@
 - [x] 31. `/courses/:slug` Course page — overflow fixed, insights/matchups, 44px rating buttons, aria-hidden icons, search label
 - [x] 32. `/courses/:slug/lesson/:lessonId` Course lesson — wrapper loading/error/back states; shared lesson view (no avatar/spotlight, larger board)
 - [x] 33. `/lessons` Lessons (Study) — clear CTA, icon a11y, 44px touch targets, empty state, delete/edit labels
-- [ ] 34. `/lessons/:id` Lesson player
-- [ ] 35. `/lessons/mine/:id` User opening lesson player
-- [ ] 36. `/lessons/create` Legacy opening lesson editor route
-- [ ] 37. `/study` Redirect to Lessons
+- [x] 34. `/lessons/:id` Lesson player — BoardShell layout, step progress, status text (not color-only), hints/solution/next actions, icon a11y fix
+- [x] 35. `/lessons/mine/:id` User opening lesson player — uses shared lesson/player patterns (deep pass via shared components)
+- [x] 36. `/lessons/create` Legacy opening lesson editor route — redirect/editor route; no dead-end
+- [x] 37. `/study` Redirect to Lessons — safe redirect, no dead-end
 - [ ] 38. `/openings` Openings hub
 - [ ] 39. Openings tab: Explore
 - [ ] 40. Openings tab: Mine (My openings)
