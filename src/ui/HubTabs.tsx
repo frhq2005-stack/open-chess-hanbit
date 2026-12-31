@@ -18,7 +18,7 @@ export function HubTabs({ tabs, ariaLabel }: { tabs: HubTab[]; ariaLabel: string
             to={tab.to}
             end={tab.end}
             className={({ isActive }) =>
-              `btn btn-sm !min-h-9 !px-3 text-sm whitespace-nowrap ${isActive ? 'border-accent ring-2 ring-accent' : ''}`
+              `btn btn-sm !min-h-11 !px-3 text-sm whitespace-nowrap ${isActive ? 'border-accent ring-2 ring-accent' : ''}`
             }
           >
             {tab.icon && <span className="shrink-0 text-current opacity-80" aria-hidden="true">{tab.icon}</span>}

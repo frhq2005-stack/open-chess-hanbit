@@ -1,0 +1,83 @@
+# Screen Checklist (78)
+
+- [x] 1. `/` Home / Today — 203/203 mapped+applied (code), device-visual UNVERIFIED
+- [x] 2. Home tab: Openings — HubTabs item: icon+label, 44px min-h fixed, aria-hidden icon, clear destination `/openings`
+- [x] 3. Home tab: Traps — same HubTabs component fix (icon+label, 44px, destination `/openings?tab=traps`)
+- [x] 4. Home tab: Puzzles — same HubTabs component fix
+- [x] 5. Home tab: Goals — same HubTabs component fix
+- [x] 6. `/play` Play hub — deep pass applied
+- [x] 7. Play hub tab: Bots — Segmented control (shared) 
+- [x] 8. Play hub tab: Challenges — Segmented control (shared)
+- [x] 9. Play hub tab: Clones — Segmented control (shared)
+- [ ] 10. `/league` League
+- [ ] 11. `/variants` Variants hub
+- [ ] 12. `/variants/:id` Variant setup
+- [ ] 13. `/variants/:id/play` Variant play
+- [ ] 14. `/puzzles` Puzzles hub
+- [ ] 15. Puzzles hub tab/link: Puzzles
+- [ ] 16. Puzzles hub tab/link: Rated
+- [ ] 17. Puzzles hub tab/link: Daily
+- [ ] 18. Puzzles hub tab/link: Mistakes
+- [ ] 19. Puzzles hub tab/link: Review
+- [ ] 20. `/puzzles/rated` Rated puzzles
+- [ ] 21. `/puzzles/daily` Daily puzzle
+- [ ] 22. `/puzzles/rush/:mode` Puzzle rush/streak
+- [ ] 23. Puzzle rush mode: 3 min
+- [ ] 24. Puzzle rush mode: 5 min
+- [ ] 25. Puzzle rush mode: Survival
+- [ ] 26. Puzzle rush mode: Streak
+- [ ] 27. `/puzzles/mistakes` Mistake puzzles
+- [ ] 28. `/puzzles/review` Puzzle review
+- [ ] 29. `/puzzles/opening/:slug` Opening puzzles (per opening/course)
+- [ ] 30. `/curriculum` Curriculum
+- [ ] 31. `/courses/:slug` Course page
+- [ ] 32. `/courses/:slug/lesson/:lessonId` Course lesson
+- [ ] 33. `/lessons` Lessons (Study)
+- [ ] 34. `/lessons/:id` Lesson player
+- [ ] 35. `/lessons/mine/:id` User opening lesson player
+- [ ] 36. `/lessons/create` Legacy opening lesson editor route
+- [ ] 37. `/study` Redirect to Lessons
+- [ ] 38. `/openings` Openings hub
+- [ ] 39. Openings tab: Explore
+- [ ] 40. Openings tab: Mine (My openings)
+- [ ] 41. Openings tab: Courses
+- [ ] 42. Openings tab: Traps
+- [ ] 43. `/openings/trainer/:color` Opening trainer
+- [ ] 44. `/openings/lesson/:packId` Opening lesson (pack)
+- [ ] 45. `/openings/drills/:packId/:kind` Opening drills
+- [ ] 46. `/openings/create` Manual opening editor (create)
+- [ ] 47. `/openings/mine/:openingId` My opening detail
+- [ ] 48. `/openings/mine/:openingId/:lineId` My opening line player
+- [ ] 49. `/traps/:trapId` Trap lesson
+- [ ] 50. `/traps` Redirect to Openings (Traps tab)
+- [ ] 51. `/endgames` Endgames
+- [ ] 52. `/endgames/:id` Endgame player
+- [ ] 53. `/analysis` Analysis
+- [ ] 54. `/games` Games / Review list
+- [ ] 55. `/import` Import
+- [ ] 56. `/profile` Profile / Me
+- [ ] 57. `/settings` Settings
+- [ ] 58. `/play/bot/:botId` Play vs bot
+- [ ] 59. `/play/local` Local (two players)
+- [ ] 60. `/review/:id` Game review
+- [ ] 61. `/review` Redirect to Games
+- [ ] 62. `/training` Training hub
+- [ ] 63. `/review-due` Review due
+- [ ] 64. `/goals` Goals
+- [ ] 65. `/clones` Clone manager
+- [ ] 66. `/middlegame/:puzzleId` Middlegame puzzle
+- [ ] 67. `*` Not found
+- [ ] 68. Global nav: Today/Home
+- [ ] 69. Global nav: Play
+- [ ] 70. Global nav: Puzzles
+- [ ] 71. Global nav: Learn
+- [ ] 72. Global nav: Games/Review
+- [ ] 73. Global nav: Me/Profile
+- [ ] 74. Global nav: League
+- [ ] 75. Global nav: Variants
+- [ ] 76. Global nav: Analysis
+- [ ] 77. Global nav: Curriculum
+- [ ] 78. Global nav: Openings
+- [ ] 79. Global nav: Endgames
+- [ ] 80. Global nav: Import
+- [ ] 81. Global nav: Settings
