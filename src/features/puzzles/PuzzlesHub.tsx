@@ -223,9 +223,12 @@ export default function PuzzlesHub() {
 
         {openingPacks.length > 0 && (
           <Panel className="p-4">
-            <SectionTitle className="mb-3">{t('puzzles.byOpening', 'By opening')}</SectionTitle>
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <SectionTitle>{t('puzzles.byOpening', 'By opening')}</SectionTitle>
+              <Link to="/openings?tab=courses" className="text-xs font-semibold text-accent">All courses</Link>
+            </div>
             <div className="grid gap-2 sm:grid-cols-2">
-              {openingPacks.slice(0, 12).map((p) => (
+              {openingPacks.slice(0, 8).map((p) => (
                 <Link key={p.slug} to={`/puzzles/opening/${p.slug}`} className="btn h-auto justify-between px-3 py-2 text-left">
                   <span className="min-w-0">
                     <span className="block truncate font-semibold capitalize">{p.slug.replace(/-/g, ' ')}</span>
@@ -235,7 +238,7 @@ export default function PuzzlesHub() {
                 </Link>
               ))}
             </div>
-            {openingPacks.length > 12 && <div className="mt-2 text-xs text-fg-3">+{openingPacks.length - 12} more available via courses</div>}
+            {openingPacks.length > 8 && <div className="mt-2 text-xs text-fg-3">+{openingPacks.length - 8} more openings — open a course to practice its puzzles.</div>}
           </Panel>
         )}
 

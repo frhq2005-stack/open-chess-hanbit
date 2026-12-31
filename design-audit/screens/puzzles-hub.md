@@ -17,7 +17,7 @@ default
 - WCAG 2.2 (labels/non-color cues) — inspection lens.
 
 ## Changes
-- No screen-specific code change in this pass unless noted in git history.
+- Added "All courses" link in By opening section and clarified overflow (+N more) text.
 
 ## Rationale
 Preserve working behavior; avoid cosmetic churn without visual evidence.
