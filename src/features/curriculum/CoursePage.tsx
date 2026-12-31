@@ -25,6 +25,7 @@ export default function CoursePage() {
   const [hasPuzzles, setHasPuzzles] = useState(false)
   const [lessons, setLessons] = useState<Record<string, CourseLesson> | null>(null)
   const [courseTags, setCourseTags] = useState<string[]>([])
+  const [matchups, setMatchups] = useState<{goodAgainst:{name:string;score:number}[]; badAgainst:{name:string;score:number}[]}>({goodAgainst:[],badAgainst:[]})
 
   useEffect(() => {
     let alive = true
@@ -37,7 +38,7 @@ export default function CoursePage() {
     }).catch((e) => { if (alive) setError(String(e)) })
     loadOpeningPuzzleManifest().then((m) => { if (alive) setHasPuzzles(!!m?.packages?.some((p:any) => p.slug === slug)) }).catch(() => {})
     loadCourseLessons(slug).then((l) => { if (alive) setLessons(l) }).catch(() => {})
-    loadCourseManifest().then((m) => { if (!alive) return; const c = m.find((x:any)=>x.slug===slug); setCourseTags(c?.tags ?? []) }).catch(() => {})
+    loadCourseManifest().then((m) => { if (!alive) return; const c:any = m.find((x:any)=>x.slug===slug); setCourseTags(c?.tags ?? []); setMatchups({goodAgainst:c?.goodAgainst ?? [], badAgainst:c?.badAgainst ?? []}) }).catch(() => {})
     return () => { alive = false }
   }, [slug])
 
@@ -169,6 +170,39 @@ export default function CoursePage() {
           {courseTags.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {courseTags.map((tg) => <span key={tg} className="rounded-full bg-panel-2 px-2.5 py-1 text-[11px] font-semibold text-fg-2 capitalize">{tg.replace(/-/g,' ')}</span>)}
+            </div>
+          )}
+          {(matchups.goodAgainst.length > 0 || matchups.badAgainst.length > 0) && (
+            <div className="grid gap-3 rounded-xl bg-panel-2 p-3 sm:grid-cols-2">
+              <div>
+                <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-emerald-400"><span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />Scores well against</div>
+                <div className="space-y-2">
+                  {matchups.goodAgainst.map((m) => (
+                    <div key={m.name} className="grid grid-cols-[1fr_auto] items-center gap-2">
+                      <div className="min-w-0">
+                        <div className="truncate text-sm text-fg">{m.name}</div>
+                        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line/70"><div className="h-full rounded-full bg-emerald-500" style={{width:`${Math.max(1,Math.min(3,m.score))/3*100}%`}} /></div>
+                      </div>
+                      <div className="flex gap-0.5">{[1,2,3].map(i => <span key={i} className={`h-1.5 w-3 rounded-full ${i<=m.score?'bg-emerald-500':'bg-line/70'}`} />)}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-amber-400"><span className="inline-block h-2 w-2 rounded-full bg-amber-400" />Challenging against</div>
+                <div className="space-y-2">
+                  {matchups.badAgainst.map((m) => (
+                    <div key={m.name} className="grid grid-cols-[1fr_auto] items-center gap-2">
+                      <div className="min-w-0">
+                        <div className="truncate text-sm text-fg">{m.name}</div>
+                        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line/70"><div className="h-full rounded-full bg-amber-500" style={{width:`${Math.max(1,Math.min(3,m.score))/3*100}%`}} /></div>
+                      </div>
+                      <div className="flex gap-0.5">{[1,2,3].map(i => <span key={i} className={`h-1.5 w-3 rounded-full ${i<=m.score?'bg-amber-500':'bg-line/70'}`} />)}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="sm:col-span-2 text-[11px] text-fg-3">Practical matchup guide (not an engine evaluation).</div>
             </div>
           )}
           <div className="flex flex-wrap gap-2">

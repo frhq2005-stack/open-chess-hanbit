@@ -67,7 +67,8 @@ export interface CourseExplanation {
   evidence: string[]
 }
 
-export interface CourseManifestEntry { slug: string; name: string; color: CourseColor; profiles: number[]; tags?: string[] }
+export interface CourseMatchup { name: string; score: number }
+export interface CourseManifestEntry { slug: string; name: string; color: CourseColor; profiles: number[]; tags?: string[]; goodAgainst?: CourseMatchup[]; badAgainst?: CourseMatchup[] }
 export interface CourseCatalogManifest { format: string; version: number; courses: CourseManifestEntry[] }
 
 const REMOTE_BASE = 'https://huggingface.co/datasets/Haaaaaanzi/hanbit-curriculum-data/resolve/main'
