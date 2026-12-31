@@ -103,7 +103,7 @@ function Setup({ variant }: { variant: Variant }) {
           back="/variants"
           right={
             <button className="btn px-3 text-ui" onClick={() => setSheet('local')} aria-haspopup="dialog">
-              <Users size={18} weight="bold" /> {t('play.local')}
+              <Users size={18} weight="bold" aria-hidden="true" /> {t('play.local')}
             </button>
           }
         />
@@ -147,11 +147,11 @@ function Setup({ variant }: { variant: Variant }) {
           <ColorPicker value={color} onChange={pickColor} />
           <div className="grid grid-cols-2 gap-2">
             <button className="btn min-w-0 px-3" onClick={() => setSheet('time')} aria-haspopup="dialog" aria-label={`${t('play.time')}: ${timeLabel}`}>
-              <Timer size={20} weight="bold" className="shrink-0 text-fg-3" />
+              <Timer size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden="true" />
               <span className="tabular truncate">{timeLabel}</span>
             </button>
             <button className="btn min-w-0 px-3" onClick={() => setSheet('assist')} aria-haspopup="dialog">
-              <SlidersHorizontal size={20} weight="bold" className="shrink-0 text-fg-3" />
+              <SlidersHorizontal size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden="true" />
               <span className="tabular truncate">{helps ? t('play.assistCount', { n: helps }) : t('play.assist')}</span>
             </button>
           </div>

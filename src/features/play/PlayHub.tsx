@@ -220,6 +220,7 @@ export default function PlayHub() {
         <Segmented
           value={tab}
           onChange={setTab}
+          label={t('play.title')}
           options={[
             { value: 'bots', label: t('play.botsTab') },
             { value: 'challenges', label: t('bots.group.challenge') },

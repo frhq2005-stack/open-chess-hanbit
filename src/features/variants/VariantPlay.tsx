@@ -562,7 +562,7 @@ function Game({ variant, rules }: { variant: Variant; rules: Rules }) {
                   mood={mood}
                   aside={
                     <button className="btn btn-ghost btn-icon -mr-1 shrink-0" onClick={() => setAssistOpen(true)} aria-label={t('play.assist')} title={t('play.assist')}>
-                      <SlidersHorizontal size={20} weight="bold" />
+                      <SlidersHorizontal size={20} weight="bold" aria-hidden="true" />
                     </button>
                   }
                 >
@@ -585,7 +585,7 @@ function Game({ variant, rules }: { variant: Variant; rules: Rules }) {
                       <HintButton onClick={showHint} yourTurn={game.turn === userColor} atLive={game.atLive} />
                     )}
                     <ActionButton
-                      icon={<ArrowCounterClockwise size={22} weight="bold" />}
+                      icon={<ArrowCounterClockwise size={22} weight="bold" aria-hidden="true" />}
                       label={t('play.undo')}
                       onClick={takeback}
                       disabled={moveCount < undoPlies}
@@ -599,9 +599,9 @@ function Game({ variant, rules }: { variant: Variant; rules: Rules }) {
                       reason={canAbort ? t('play.reasonDraw') : t('play.reasonWait', { name: rivalName })}
                     />
                     {canAbort ? (
-                      <ActionButton icon={<X size={22} weight="bold" />} label={t('play.abort')} onClick={abort} />
+                      <ActionButton icon={<X size={22} weight="bold" aria-hidden="true" />} label={t('play.abort')} onClick={abort} />
                     ) : (
-                      <ActionButton icon={<Flag size={22} weight="bold" />} label={t('play.resign')} onClick={() => setConfirm('resign')} />
+                      <ActionButton icon={<Flag size={22} weight="bold" aria-hidden="true" />} label={t('play.resign')} onClick={() => setConfirm('resign')} />
                     )}
                   </>
                 )}

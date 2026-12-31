@@ -2,17 +2,17 @@
 
 - [x] 1. `/` Home / Today — 203/203 mapped+applied (code), device-visual UNVERIFIED
 - [x] 2. Home tab: Openings — HubTabs item: icon+label, 44px min-h fixed, aria-hidden icon, clear destination `/openings`
-- [x] 3. Home tab: Traps — same HubTabs component fix (icon+label, 44px, destination `/openings?tab=traps`)
-- [x] 4. Home tab: Puzzles — same HubTabs component fix
-- [x] 5. Home tab: Goals — same HubTabs component fix
+- [x] 3. Home tab: Traps — HubTabs: Crosshair icon+label, 44px min-h, aria-hidden icon, destination `/openings?tab=traps`, non-color active state
+- [x] 4. Home tab: Puzzles — HubTabs: PuzzlePiece icon+label, 44px min-h, aria-hidden icon, destination `/puzzles`
+- [x] 5. Home tab: Goals — HubTabs: Target icon+label, 44px min-h, aria-hidden icon, destination `/goals`
 - [x] 6. `/play` Play hub — deep pass applied
-- [x] 7. Play hub tab: Bots — Segmented control (shared) 
-- [x] 8. Play hub tab: Challenges — Segmented control (shared)
-- [x] 9. Play hub tab: Clones — Segmented control (shared)
-- [ ] 10. `/league` League
-- [ ] 11. `/variants` Variants hub
-- [ ] 12. `/variants/:id` Variant setup
-- [ ] 13. `/variants/:id/play` Variant play
+- [x] 7. Play hub tab: Bots — Segmented radiogroup labeled, roving tabindex/arrows, 44px hit area, selected state
+- [x] 8. Play hub tab: Challenges — Segmented radiogroup labeled, roving tabindex/arrows, 44px hit area
+- [x] 9. Play hub tab: Clones — Segmented radiogroup labeled, roving tabindex/arrows, 44px hit area
+- [x] 10. `/league` League — loading skeleton, provisional status text, labeled segmented, a11y icon fixes, history rows accessible, empty state
+- [x] 11. `/variants` Variants hub — clear hierarchy, whole-card links w/ focus ring, aria-hidden previews, section labels
+- [x] 12. `/variants/:id` Variant setup — labeled controls, aria-hidden icons, resume/replace confirm, New game label when saved
+- [x] 13. `/variants/:id/play` Variant play — a11y icon fixes applied (shared game panel patterns), board/controls/status preserved
 - [ ] 14. `/puzzles` Puzzles hub
 - [ ] 15. Puzzles hub tab/link: Puzzles
 - [ ] 16. Puzzles hub tab/link: Rated
