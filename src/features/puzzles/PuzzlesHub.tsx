@@ -100,11 +100,11 @@ export default function PuzzlesHub() {
         <HubTabs
           ariaLabel={t('puzzles.title')}
           tabs={[
-            { to: '/puzzles', label: t('puzzles.title', 'Puzzles'), end: true },
-            { to: '/puzzles/rated', label: t('puzzles.rated', 'Rated') },
-            { to: '/puzzles/daily', label: t('puzzles.daily', 'Daily') },
-            { to: '/puzzles/mistakes', label: t('puzzles.mistakes', 'Mistakes') },
-            { to: '/puzzles/review', label: t('puzzles.review', 'Review') },
+            { to: '/puzzles', label: t('puzzles.title', 'Puzzles'), end: true, icon: <AppIcon name="puzzles" size={16} /> },
+            { to: '/puzzles/rated', label: t('puzzles.rated', 'Rated'), icon: <Target size={16} weight="bold" /> },
+            { to: '/puzzles/daily', label: t('puzzles.daily', 'Daily'), icon: <AppIcon name="daily" size={16} /> },
+            { to: '/puzzles/mistakes', label: t('puzzles.mistakes', 'Mistakes'), icon: <XCircle size={16} weight="bold" /> },
+            { to: '/puzzles/review', label: t('puzzles.review', 'Review'), icon: <CheckCircle size={16} weight="bold" /> },
           ]}
         />
         <StudyTags domain="tactic" skill="club" state={due ? 'due' : 'new'} />
@@ -136,7 +136,7 @@ export default function PuzzlesHub() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {modes.map((m) => (
               <Link key={m.mode} to={`/puzzles/rush/${m.mode}`} className="btn h-auto flex-col gap-1 px-2 py-3 text-center">
-                {m.icon}
+<span aria-hidden="true">{m.icon}</span>
                 <span className="text-ui">{m.label}</span>
                 <span className="text-xs font-semibold text-fg-3">{m.rule}</span>
                 <span className="tabular text-xs font-semibold text-fg-2">
@@ -225,14 +225,14 @@ export default function PuzzlesHub() {
           <Panel className="p-4">
             <div className="mb-3 flex items-center justify-between gap-2">
               <SectionTitle>{t('puzzles.byOpening', 'By opening')}</SectionTitle>
-              <Link to="/openings?tab=courses" className="text-xs font-semibold text-accent">All courses</Link>
+              <Link to="/openings?tab=courses" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent">{t('puzzles.byOpeningAll', 'All courses')}</Link>
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
               {openingPacks.slice(0, 8).map((p) => (
                 <Link key={p.slug} to={`/puzzles/opening/${p.slug}`} className="btn h-auto justify-between px-3 py-2 text-left">
                   <span className="min-w-0">
                     <span className="block truncate font-semibold capitalize">{p.slug.replace(/-/g, ' ')}</span>
-                    <span className="block text-xs text-fg-3">{p.count} puzzles · {p.side === 'w' ? 'White' : 'Black'}</span>
+                    <span className="block text-xs text-fg-3">{p.count} {t('puzzles.title', 'puzzles').toLowerCase()} · {p.side === 'w' ? t('common.white', 'White') : t('common.black', 'Black')}</span>
                   </span>
                   <RowChevron />
                 </Link>

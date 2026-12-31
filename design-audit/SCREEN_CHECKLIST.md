@@ -13,12 +13,12 @@
 - [x] 11. `/variants` Variants hub — clear hierarchy, whole-card links w/ focus ring, aria-hidden previews, section labels
 - [x] 12. `/variants/:id` Variant setup — labeled controls, aria-hidden icons, resume/replace confirm, New game label when saved
 - [x] 13. `/variants/:id/play` Variant play — a11y icon fixes applied (shared game panel patterns), board/controls/status preserved
-- [ ] 14. `/puzzles` Puzzles hub
-- [ ] 15. Puzzles hub tab/link: Puzzles
-- [ ] 16. Puzzles hub tab/link: Rated
-- [ ] 17. Puzzles hub tab/link: Daily
-- [ ] 18. Puzzles hub tab/link: Mistakes
-- [ ] 19. Puzzles hub tab/link: Review
+- [x] 14. `/puzzles` Puzzles hub — icon tabs, loading skeletons, history states, due badge, 44px targets, a11y icon/label fixes
+- [x] 15. Puzzles hub tab/link: Puzzles — icon+label tab, 44px, aria-hidden icon
+- [x] 16. Puzzles hub tab/link: Rated — icon+label tab
+- [x] 17. Puzzles hub tab/link: Daily — icon+label tab
+- [x] 18. Puzzles hub tab/link: Mistakes — icon+label tab
+- [x] 19. Puzzles hub tab/link: Review — icon+label tab
 - [ ] 20. `/puzzles/rated` Rated puzzles
 - [ ] 21. `/puzzles/daily` Daily puzzle
 - [ ] 22. `/puzzles/rush/:mode` Puzzle rush/streak
