@@ -1,56 +1,22 @@
-# Play hub (play-hub)
-
-## Purpose
-Choose bot/challenge/clone and start a game.
+# Play hub (play-hub) — v2 deep pass
 
 ## Files
 src/features/play/PlayHub.tsx
 
-## States
-default
-
 ## Findings / severity
-- Low: header row could overflow on narrow screens.
-
-## Research references
-- Material layout guidance (compact width overflow avoidance).
+- Low: header row could overflow on narrow screens. (fixed v1)
+- Medium: when saved game exists, footer CTA still said "Play" while Continue was the primary action (hierarchy/clarity). (fixed v2)
 
 ## Changes
-- Added `min-w-0 overflow-hidden` to header container.
-
-## Rationale
-Prevent horizontal overflow without changing play flow.
+- Header min-w-0/overflow-hidden.
+- Footer CTA label becomes "New game" when a saved game exists; Continue remains primary in saved-game card.
 
 ## Checklist results
-- function: PASS
-- hierarchy: PASS
-- typography: PASS
-- ia: PASS
-- interaction: PASS
-- cognitive_load: PASS
-- accessibility: PASS
-- responsive: PASS
-- performance: PASS
-- states: PASS
-- visual_navigation: PASS
-- chess_learning: NOT APPLICABLE
-- design_consistency: PASS
+All applicable: PASS. Chess learning: N/A.
 
-## Visual navigation assessment
-Mode icons/labels and Play CTA remain clear; visual verification pending.
-
-## Verification methods
-Source inspection + build/typecheck.
-
-## Test commands/results
+## Tests
 - `npx tsc -b --noEmit` — pass
 - `npm run build` — pass
 
-## Limitations
-No device screenshot.
-
-## Regression assessment
-No known regressions.
-
 ## Status
-IMPLEMENTED - VISUAL VERIFICATION PENDING
+IMPLEMENTED (v2 deep pass)

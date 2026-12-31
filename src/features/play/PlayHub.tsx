@@ -297,7 +297,7 @@ export default function PlayHub() {
             onClick={start}
             disabled={tab === 'clones' && !selected.clone}
           >
-            {t('play.play')}
+            {hasSaved ? t('play.newGame', 'New game') : t('play.play')}
           </button>
         </>
       }

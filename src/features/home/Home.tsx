@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { HubTabs } from '../../ui/HubTabs'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { BookOpen, PuzzlePiece, Target, Crosshair } from '@phosphor-icons/react'
+import { BookOpen, PuzzlePiece, Target, Crosshair, ClockCounterClockwise, CaretRight } from '@phosphor-icons/react'
 import { Panel, RowChevron, SectionTitle, SkeletonText } from '../../ui/kit'
 import { Logo } from '../../ui/Logo'
 import { db } from '../../db/db'
@@ -82,12 +82,14 @@ export function Home() {
         ]}
       />
 
-      <Link to={continueTo} className="btn btn-primary flex min-h-14 w-full items-center justify-between !rounded-xl px-4 text-left">
+      <Link to={continueTo} className="btn btn-primary flex min-h-14 w-full items-center justify-between !rounded-xl px-4 text-left" aria-label={continueTitle}>
         <span className="min-w-0">
           <span className="block font-bold">{continueTitle}</span>
-          <span className="block truncate text-sm font-medium opacity-80">{continueSub}</span>
+          <span className="block truncate text-sm font-medium opacity-85">{continueSub}</span>
         </span>
-        <span className="ml-3 shrink-0">{dueCount > 0 ? `${dueCount} due` : <RowChevron />}</span>
+        <span className="ml-3 inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/15 px-2.5 py-1 text-sm font-bold">
+          {dueCount > 0 ? <><ClockCounterClockwise size={16} weight="bold" />{t('home.due', { count: dueCount })}</> : <><span>{t('common.open', 'Open')}</span><CaretRight size={16} weight="bold" /></>}
+        </span>
       </Link>
 
       {/* Tier 3: short daily list */}
@@ -97,7 +99,7 @@ export function Home() {
           <ul role="list" className="divide-y divide-line">
             <li>
               <Link to="/puzzles/daily" className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
-                <PuzzlePiece size={20} weight="bold" className="shrink-0 text-accent-mark" />
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-ui bg-raise text-accent-mark"><PuzzlePiece size={20} weight="bold" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-ui font-semibold">{t('home.dailyPuzzle')}</span>
                   <span className="block text-sm text-fg-3">{daily ? t('home.ratingValue', { rating: daily.p.rating }) : <SkeletonText width="7ch" className="text-sm" />}</span>
@@ -107,7 +109,7 @@ export function Home() {
             </li>
             <li>
               <Link to="/goals" className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
-                <Target size={20} weight="bold" className="shrink-0 text-accent-mark" />
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-ui bg-raise text-accent-mark"><Target size={20} weight="bold" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-ui font-semibold">{t('goals.title')}</span>
                   <span className="block text-sm text-fg-3 tabular">{t('goals.todayDone', { done: goalsMet ?? 0, total: GOAL_IDS.length })}</span>
@@ -117,7 +119,7 @@ export function Home() {
             </li>
             <li>
               <Link to="/openings" className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-raise text-[11px] font-bold text-fg-2">♞</span>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-ui bg-raise text-accent-mark"><BookOpen size={20} weight="bold" /></span>
                 <div className="min-w-0 flex-1">
                   <span className="block text-ui font-semibold">{t('nav.openings')}</span>
                   <span className="block text-sm text-fg-3">{(openingLeaks + trapLeaks + (due ?? 0)) > 0 ? t('home.openingsDue', 'Review openings and traps') : t('traps.title', 'Traps & openings')}</span>
