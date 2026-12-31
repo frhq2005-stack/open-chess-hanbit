@@ -95,9 +95,9 @@ export function Home() {
 
       {/* Tier 3: short daily list */}
       <div className="mt-5">
-        <SectionTitle className="mb-2">{t('home.dailyPlan', 'Daily plan')}</SectionTitle>
+        <SectionTitle className="mb-2" id="home-daily-plan">{t('home.dailyPlan', 'Daily plan')}</SectionTitle>
         <Panel className="overflow-hidden">
-          <ul role="list" className="divide-y divide-line">
+          <ul role="list" className="divide-y divide-line" aria-labelledby="home-daily-plan">
             <li>
               <Link to="/puzzles/daily" className="row-link flex items-center gap-3 px-4 py-3 hover:bg-raise">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-ui bg-raise text-accent-mark" aria-hidden="true"><PuzzlePiece size={20} weight="bold" /></span>

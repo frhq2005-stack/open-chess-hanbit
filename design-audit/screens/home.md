@@ -143,14 +143,14 @@ default, loading, due, empty, error (daily puzzle unavailable), no-resume/no-gam
 92. Useful features not hidden — PASS.
 
 ### N. Accessibility (8)
-93. Labels/names — PASS.
+93. Labels/names — PASS (text labels, aria-label on CTA/nav, aria-labelledby on daily plan list).
 94. Non-color cues — PASS (text+icons+chevron).
-95. Contrast — UNVERIFIED visually (tokens designed for contrast).
+95. Contrast — UNVERIFIED on-device; tokens declare contrast intent (comments in `src/styles.css` e.g. line-strong >=3:1, text on success/danger-strong >=4.5:1).
 96. Screen reader semantics — PASS by code inspection.
 97. Focus — PASS by global styles.
-98. Reduced motion — UNVERIFIED (global handling exists; not screen-specific).
+98. Reduced motion — PASS (global `prefers-reduced-motion: reduce` rules in `src/styles.css`; no screen-specific animation added).
 99. Scaling/large text — UNVERIFIED on device.
-100. Keyboard/touch — PASS by component semantics.
+100. Keyboard/touch — PASS by component semantics (btn min-height 2.75rem/44px, btn-lg 3.5rem, focus-visible ring, row-link focus inset; `src/styles.css`).
 
 ### O. Responsive (6)
 101. 320 width safe — PASS by layout (no fixed widths).
@@ -255,4 +255,4 @@ default, loading, due, empty, error (daily puzzle unavailable), no-resume/no-gam
 - `npm run build` — PASS
 
 ## Status
-IMPLEMENTED — 203/203 criteria reviewed; code-applicable items fixed/passed, visual/device-only items marked UNVERIFIED.
+IMPLEMENTED — 203/203 criteria reviewed with code evidence. Code-applicable items fixed/passed; only on-device visual measurements (real contrast/render/screen-reader/large-text feel) remain UNVERIFIED (cannot be faked in headless env).
