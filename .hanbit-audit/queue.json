@@ -1,0 +1,607 @@
+{
+  "version": 3,
+  "items": [
+    {
+      "id": "home",
+      "screen": "Home / Today",
+      "files": [
+        "src/features/home/Home.tsx"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "due",
+        "empty"
+      ],
+      "routes": [
+        "/"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "play-hub",
+      "screen": "Play hub",
+      "files": [
+        "src/features/play/PlayHub.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/play"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "play-bot",
+      "screen": "Play vs bot",
+      "files": [
+        "src/features/play/PlayBot.tsx"
+      ],
+      "states": [
+        "setup",
+        "playing",
+        "game-over"
+      ],
+      "routes": [
+        "/play/bot/:botId"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "play-local",
+      "screen": "Play local",
+      "files": [
+        "src/features/play/PlayLocal.tsx"
+      ],
+      "states": [
+        "setup",
+        "playing"
+      ],
+      "routes": [
+        "/play/local"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "league",
+      "screen": "League",
+      "files": [
+        "src/features/league/LeagueScreen.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/league"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "variants-hub",
+      "screen": "Variants hub",
+      "files": [
+        "src/features/variants/VariantsHub.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/variants"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "variant-setup",
+      "screen": "Variant setup",
+      "files": [
+        "src/features/variants/VariantSetup.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/variants/:id"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "variant-play",
+      "screen": "Variant play",
+      "files": [
+        "src/features/variants/VariantPlay.tsx"
+      ],
+      "states": [
+        "playing"
+      ],
+      "routes": [
+        "/variants/:id/play"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "puzzles-hub",
+      "screen": "Puzzles hub",
+      "files": [
+        "src/features/puzzles/PuzzlesHub.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/puzzles"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "puzzle-rated",
+      "screen": "Puzzle rated",
+      "files": [
+        "src/features/puzzles/PuzzleRated.tsx",
+        "src/features/puzzles/PuzzleBoard.tsx"
+      ],
+      "states": [
+        "loading",
+        "playing",
+        "solved",
+        "failed"
+      ],
+      "routes": [
+        "/puzzles/rated"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "puzzle-daily",
+      "screen": "Puzzle daily",
+      "files": [
+        "src/features/puzzles/PuzzleRated.tsx"
+      ],
+      "states": [
+        "loading",
+        "playing",
+        "solved"
+      ],
+      "routes": [
+        "/puzzles/daily"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "puzzle-rush",
+      "screen": "Puzzle rush/streak",
+      "files": [
+        "src/features/puzzles/PuzzleRush.tsx"
+      ],
+      "states": [
+        "playing",
+        "game-over"
+      ],
+      "routes": [
+        "/puzzles/rush/:mode"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "puzzle-mistakes",
+      "screen": "Puzzle mistakes",
+      "files": [
+        "src/features/puzzles/PuzzleMistakes.tsx"
+      ],
+      "states": [
+        "empty",
+        "reviewing"
+      ],
+      "routes": [
+        "/puzzles/mistakes"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "puzzle-review",
+      "screen": "Puzzle review",
+      "files": [
+        "src/features/puzzles/PuzzleReview.tsx"
+      ],
+      "states": [
+        "empty",
+        "reviewing"
+      ],
+      "routes": [
+        "/puzzles/review"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "puzzle-opening",
+      "screen": "Opening puzzle",
+      "files": [
+        "src/features/puzzles/PuzzleOpening.tsx",
+        "src/features/puzzles/PuzzleBoard.tsx"
+      ],
+      "states": [
+        "loading",
+        "playing",
+        "solved",
+        "failed",
+        "none"
+      ],
+      "routes": [
+        "/puzzles/opening/:slug"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "openings-hub",
+      "screen": "Openings hub (explore/mine/courses/traps)",
+      "files": [
+        "src/features/openings/Openings.tsx",
+        "src/features/explore/ExploreTab.tsx",
+        "src/features/curriculum/CourseCatalog.tsx",
+        "src/features/traps/TrapsPanel.tsx"
+      ],
+      "states": [
+        "default",
+        "search",
+        "empty"
+      ],
+      "routes": [
+        "/openings"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "course-page",
+      "screen": "Course page",
+      "files": [
+        "src/features/curriculum/CoursePage.tsx",
+        "src/features/curriculum/CourseInsights.tsx"
+      ],
+      "states": [
+        "loading",
+        "loaded",
+        "error",
+        "offline"
+      ],
+      "routes": [
+        "/courses/:slug"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "course-lesson",
+      "screen": "Course lesson",
+      "files": [
+        "src/features/curriculum/CourseLesson.tsx",
+        "src/features/openings/OpeningLesson.tsx"
+      ],
+      "states": [
+        "loading",
+        "learn",
+        "practice",
+        "complete"
+      ],
+      "routes": [
+        "/courses/:slug/lesson/:lessonId"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "curriculum",
+      "screen": "Curriculum",
+      "files": [
+        "src/features/curriculum/Curriculum.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/curriculum"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "lessons",
+      "screen": "Lessons list",
+      "files": [
+        "src/features/lessons/Lessons.tsx"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ],
+      "routes": [
+        "/lessons"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "lesson-player",
+      "screen": "Lesson player",
+      "files": [
+        "src/features/lessons/LessonPlayer.tsx"
+      ],
+      "states": [
+        "playing",
+        "complete"
+      ],
+      "routes": [
+        "/lessons/:id"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "endgames",
+      "screen": "Endgames list",
+      "files": [
+        "src/features/endgames/Endgames.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/endgames"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "endgame-player",
+      "screen": "Endgame player",
+      "files": [
+        "src/features/endgames/EndgamePlayer.tsx"
+      ],
+      "states": [
+        "demo",
+        "practice",
+        "complete"
+      ],
+      "routes": [
+        "/endgames/:id"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "analysis",
+      "screen": "Analysis",
+      "files": [
+        "src/features/analysis/Analysis.tsx"
+      ],
+      "states": [
+        "default",
+        "engine-on"
+      ],
+      "routes": [
+        "/analysis"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "games",
+      "screen": "Games / review list",
+      "files": [
+        "src/features/profile/Games.tsx"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ],
+      "routes": [
+        "/games"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "review",
+      "screen": "Game review",
+      "files": [
+        "src/features/review/Review.tsx"
+      ],
+      "states": [
+        "loading",
+        "summary",
+        "moves",
+        "error"
+      ],
+      "routes": [
+        "/review/:id"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "import",
+      "screen": "Import",
+      "files": [
+        "src/features/import/Import.tsx"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ],
+      "routes": [
+        "/import"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "profile",
+      "screen": "Profile / Me",
+      "files": [
+        "src/features/profile/Profile.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/profile"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "settings",
+      "screen": "Settings",
+      "files": [
+        "src/features/profile/SettingsPage.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/settings"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "goals",
+      "screen": "Goals",
+      "files": [
+        "src/features/goals/Goals.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/goals"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "training",
+      "screen": "Training hub",
+      "files": [
+        "src/features/weaknesses/Training.tsx"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ],
+      "routes": [
+        "/training"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opening-trainer",
+      "screen": "Opening trainer",
+      "files": [
+        "src/features/openings/OpeningTrainer.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/openings/trainer/:color"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opening-lesson",
+      "screen": "Opening lesson (pack)",
+      "files": [
+        "src/features/openings/OpeningLesson.tsx"
+      ],
+      "states": [
+        "learn",
+        "practice"
+      ],
+      "routes": [
+        "/openings/lesson/:packId"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "manual-opening-editor",
+      "screen": "Manual opening editor",
+      "files": [
+        "src/features/openings/ManualOpeningEditor.tsx"
+      ],
+      "states": [
+        "editing"
+      ],
+      "routes": [
+        "/openings/create"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "manual-opening-detail",
+      "screen": "Manual opening detail",
+      "files": [
+        "src/features/openings/ManualOpeningDetail.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/openings/mine/:openingId"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "manual-opening-player",
+      "screen": "Manual opening player",
+      "files": [
+        "src/features/openings/ManualOpeningPlayer.tsx"
+      ],
+      "states": [
+        "playing"
+      ],
+      "routes": [
+        "/openings/mine/:openingId/:lineId"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "clone-manager",
+      "screen": "Clone manager",
+      "files": [
+        "src/features/clone/CloneManager.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "/clones"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "not-found",
+      "screen": "Not found",
+      "files": [
+        "src/ui/NotFound.tsx"
+      ],
+      "states": [
+        "default"
+      ],
+      "routes": [
+        "*"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "layout-nav",
+      "screen": "Global layout/navigation",
+      "files": [
+        "src/ui/Layout.tsx",
+        "src/ui/routes.ts",
+        "src/ui/HubTabs.tsx",
+        "src/ui/kit.tsx"
+      ],
+      "states": [
+        "default",
+        "mobile",
+        "desktop"
+      ],
+      "routes": [
+        "*"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "final-review",
+      "screen": "Application-wide consistency, journeys and regression audit",
+      "status": "pending"
+    }
+  ]
+}
