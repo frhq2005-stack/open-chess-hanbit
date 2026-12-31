@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { BoardLayout } from '../../board/BoardLayout'
 import { Panel, Skeleton } from '../../ui/kit'
@@ -31,7 +31,7 @@ export default function PuzzleOpening() {
   const [delta, setDelta] = useState<number | null>(null)
   const [key, setKey] = useState(0)
   const [seenOk, setSeenOk] = useState(false)
-  const [debug, setDebug] = useState('')
+  const [_debug, setDebug] = useState('')
   const [side, setSide] = useState<'w' | 'b' | null>(null)
   const recorded = useRef<string | null>(null)
   const shownId = useRef<string | null>(null)
@@ -143,8 +143,8 @@ export default function PuzzleOpening() {
           <h1 className="px-5 pt-5 text-lg font-extrabold">{title}</h1>
           {empty === 'none' ? (
             <div className="px-5 pb-5 text-sm text-fg-2">
-              No puzzle pack is available for this opening yet.
-              {debug && <p className="mt-2 text-xs text-fg-3">Debug: {debug}</p>}
+              <p>No puzzle pack is available for this opening yet.</p>
+              <Link to="/openings?tab=courses" className="btn mt-3 inline-flex">{t('courses.title', 'Courses')}</Link>
             </div>
           ) : (
             <>
@@ -154,7 +154,6 @@ export default function PuzzleOpening() {
                 onRetry={() => { setEmpty(false); void load(seenOk) }}
                 onIncludePlayed={() => { setEmpty(false); setSeenOk(true); void load(true) }}
               />
-              {debug && <p className="px-5 pb-4 text-xs text-fg-3">Debug: {debug}</p>}
             </>
           )}
         </Panel>
@@ -182,18 +181,18 @@ export default function PuzzleOpening() {
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {DIFFS.map((d) => (
-                <button key={d.key} className={`btn btn-sm ${difficulty === d.key ? 'btn-primary' : ''}`} onClick={() => setDiff(d.key)}>{d.label}</button>
+                <button key={d.key} type="button" aria-pressed={difficulty === d.key} className={`btn btn-sm !min-h-11 ${difficulty === d.key ? 'btn-primary' : ''}`} onClick={() => setDiff(d.key)}>{d.label}</button>
               ))}
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
               {(['all', 'opening', 'middlegame', 'endgame'] as const).map((p) => {
                 const active = (p === 'all' && !phase) || phase === p
                 return (
-                  <button key={p} className={`btn btn-sm ${active ? 'btn-primary' : ''}`} onClick={() => {
+                  <button key={p} type="button" aria-pressed={active} className={`btn btn-sm !min-h-11 ${active ? 'btn-primary' : ''}`} onClick={() => {
                     const n = new URLSearchParams(params)
                     if (p === 'all') n.delete('phase'); else n.set('phase', p)
                     setParams(n, { replace: true })
-                  }}>{p}</button>
+                  }}>{p === 'all' ? t('common.all', 'All') : p === 'opening' ? t('puzzles.phaseOpening', 'Opening') : p === 'middlegame' ? t('puzzles.phaseMiddlegame', 'Middlegame') : t('puzzles.phaseEndgame', 'Endgame')}</button>
                 )
               })}
             </div>

@@ -28,7 +28,7 @@
 - [x] 26. Puzzle rush mode: Streak — same RushRun component (streak rules)
 - [x] 27. `/puzzles/mistakes` Mistake puzzles — empty state, progress counts aria-live, status feedback, see-game/retry actions, icon a11y fix
 - [x] 28. `/puzzles/review` Puzzle review — empty state, progress, status/actions, back link
-- [ ] 29. `/puzzles/opening/:slug` Opening puzzles (per opening/course)
+- [x] 29. `/puzzles/opening/:slug` Opening puzzles — side-aware loading, no debug leak, 44px filter buttons w/ aria-pressed, localized phase labels, recovery link on missing pack
 - [ ] 30. `/curriculum` Curriculum
 - [ ] 31. `/courses/:slug` Course page
 - [ ] 32. `/courses/:slug/lesson/:lessonId` Course lesson
