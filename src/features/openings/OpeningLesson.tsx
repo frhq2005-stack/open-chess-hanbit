@@ -223,9 +223,7 @@ export function CourseSession({
     return [uciArrow(step.uci, 'green')]
   }, [showArrow, step])
 
-  const [spotlightOff, setSpotlightOff] = useState(false)
-  useEffect(() => { setSpotlightOff(false) }, [stepIdx, chapterIdx, mode])
-  const spotlightSquares = !spotlightOff && mode === 'learn' && step ? [step.uci.slice(0, 2), step.uci.slice(2, 4)] : null
+  // spotlight removed
 
   const onMove = useCallback((from: string, to: string, promotion?: string) => {
     if (!step || !isUserTurn) return
@@ -371,6 +369,7 @@ export function CourseSession({
         mood: wrong ? 'alert' : done ? 'celebrate' : 'neutral',
         mode: coachMode,
         onModeChange: setCoachMode,
+        hideAvatar: true,
       }}
       board={
         synced
@@ -381,8 +380,6 @@ export function CourseSession({
               movable={isUserTurn ? (practiceSide === 'w' ? 'white' : 'black') : 'none'}
               onMove={onMove}
               shapes={shapes}
-              spotlight={spotlightSquares}
-              onSpotlightDismiss={() => setSpotlightOff(true)}
             />
           : <div className="aspect-square w-full rounded-xl bg-panel-2" />
       }

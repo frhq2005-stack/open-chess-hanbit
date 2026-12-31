@@ -52,7 +52,7 @@ export function BoardShell({
   headerRight?: ReactNode
   strip?: ReactNode
   stripClassName?: string
-  coach?: { mood?: CoachMood; text: string; mode?: CoachMode; onModeChange?: (m: CoachMode) => void }
+  coach?: { mood?: CoachMood; text: string; mode?: CoachMode; onModeChange?: (m: CoachMode) => void; hideAvatar?: boolean }
   board: ReactNode
   context?: ReactNode
   actions: ReactNode
@@ -69,7 +69,7 @@ export function BoardShell({
       </div>
       {(coach || strip) && (
         <div className={`board-shell__strip px-2 ${stripClassName ?? ''}`}>
-          {coach ? <CoachStrip mood={coach.mood ?? 'neutral'} text={coach.text} mode={coach.mode ?? 'simple'} onModeChange={coach.onModeChange} /> : strip}
+          {coach ? <CoachStrip mood={coach.mood ?? 'neutral'} text={coach.text} mode={coach.mode ?? 'simple'} onModeChange={coach.onModeChange} hideAvatar={coach.hideAvatar} /> : strip}
         </div>
       )}
       <div className="board-shell__board-wrap">
@@ -92,10 +92,10 @@ export function MenuButton({ onClick, label = 'More' }: { onClick: () => void; l
   )
 }
 
-function CoachStrip({ mood, text, mode, onModeChange }: { mood: CoachMood; text: string; mode: CoachMode; onModeChange?: (m: CoachMode) => void }) {
+function CoachStrip({ mood, text, mode, onModeChange, hideAvatar }: { mood: CoachMood; text: string; mode: CoachMode; onModeChange?: (m: CoachMode) => void; hideAvatar?: boolean }) {
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-line bg-panel px-2 py-1.5" style={{ minHeight: 48 }}>
-      <CoachAvatar mood={mood} size={44} />
+    <div className="flex items-center gap-2 rounded-xl border border-line bg-panel px-2 py-1.5" style={{ minHeight: hideAvatar ? 40 : 48 }}>
+      {!hideAvatar && <CoachAvatar mood={mood} size={44} />}
       <p className="min-w-0 flex-1 text-[14px] leading-5 text-fg" style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{text}</p>
       <button
         type="button"

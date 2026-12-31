@@ -1215,7 +1215,7 @@ cg-board square.right {
   container-type: size;
 }
 .board-shell__board {
-  width: min(100cqw, max(0px, calc(100cqh - 48px)));
+  width: min(100cqw, max(0px, calc(100cqh - 24px)));
   max-width: 100%;
   aspect-ratio: 1 / 1;
   flex: 0 0 auto;
