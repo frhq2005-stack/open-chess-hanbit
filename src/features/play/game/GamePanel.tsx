@@ -66,7 +66,7 @@ export function HintButton({ onClick, yourTurn, atLive }: { onClick: () => void;
   const { t } = useTranslation()
   return (
     <ActionButton
-      icon={<Lightbulb size={22} weight="bold" />}
+      icon={<Lightbulb size={22} weight="bold" aria-hidden="true" />}
       label={t('play.hint')}
       onClick={onClick}
       disabled={!yourTurn || !atLive}
@@ -223,10 +223,10 @@ export function GameNav({ ply, goto, flip, ordered = false, typing }: { ply: num
       {typing && <MoveInput {...typing} id={fieldId} open={typingOpen} className="border-t border-line p-3" />}
       <div className="flex items-center justify-center gap-2 border-t border-line p-2">
         <button className="btn btn-ghost btn-icon" onClick={() => goto(ply - 1)} aria-label={t('review.prev')}>
-          <CaretLeft size={22} weight="bold" />
+          <CaretLeft size={22} weight="bold" aria-hidden="true" />
         </button>
         <button className="btn btn-ghost btn-icon" onClick={() => goto(ply + 1)} aria-label={t('review.next')}>
-          <CaretRight size={22} weight="bold" />
+          <CaretRight size={22} weight="bold" aria-hidden="true" />
         </button>
         <button className="btn btn-ghost btn-icon" onClick={flip} aria-label={t('common.flip')}>
           <ArrowsDownUp size={22} weight="bold" />

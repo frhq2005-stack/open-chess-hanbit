@@ -1,20 +1,19 @@
 import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { BookOpen, Compass, GraduationCap, Crosshair } from '@phosphor-icons/react'
+import { BookOpen, GraduationCap, Crosshair } from '@phosphor-icons/react'
 import { PageHeader } from '../../ui/kit'
 import { useUrlState } from '../../ui/useUrlState'
 import { dueSrsCount } from '../../srs/scheduler'
 import { TrapsPanel } from '../traps/TrapsPanel'
 import { ManualOpeningsPanel } from './ManualOpeningsPanel'
 import { CourseCatalog } from '../curriculum/CourseCatalog'
-import ExploreTab from '../explore/ExploreTab'
 
-type Tab = 'explore' | 'mine' | 'courses' | 'traps'
-const TABS: Tab[] = ['explore', 'mine', 'courses', 'traps']
+type Tab = 'mine' | 'courses' | 'traps'
+const TABS: Tab[] = ['mine', 'courses', 'traps']
 
 export default function Openings() {
   const { t } = useTranslation()
-  const [tab, setTab] = useUrlState<Tab>('tab', 'explore', TABS)
+  const [tab, setTab] = useUrlState<Tab>('tab', 'courses', TABS)
   const lessonDue = useLiveQuery(() => dueSrsCount('lesson'), []) ?? 0
   const trapDue = useLiveQuery(() => dueSrsCount('trap'), []) ?? 0
 
@@ -24,9 +23,8 @@ export default function Openings() {
       <div className="px-3 lg:px-6">
         <div className="mb-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label={t('openings.manual.libraryTabs')}>
           {([
-            ['explore', t('explore.title', 'Explore'), <Compass size={16} weight="bold" aria-hidden="true" />],
-            ['mine', t('openings.manual.myOpenings'), <BookOpen size={16} weight="bold" aria-hidden="true" />],
             ['courses', t('courses.title', 'Courses'), <GraduationCap size={16} weight="bold" aria-hidden="true" />],
+            ['mine', t('openings.manual.myOpenings'), <BookOpen size={16} weight="bold" aria-hidden="true" />],
             ['traps', t('traps.title', 'Traps'), <Crosshair size={16} weight="bold" aria-hidden="true" />],
           ] as const).map(([value, label, icon]) => (
             <button
@@ -52,7 +50,7 @@ export default function Openings() {
         role="tabpanel"
         aria-labelledby={`opening-tab-${tab}`}
       >
-        {tab === 'explore' ? <ExploreTab /> : tab === 'mine' ? <ManualOpeningsPanel /> : tab === 'courses' ? <CourseCatalog /> : <TrapsPanel />}
+        {tab === 'mine' ? <ManualOpeningsPanel /> : tab === 'traps' ? <TrapsPanel /> : <CourseCatalog />}
       </div>
     </div>
   )

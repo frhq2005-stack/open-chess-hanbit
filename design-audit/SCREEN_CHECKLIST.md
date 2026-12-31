@@ -38,7 +38,7 @@
 - [x] 36. `/lessons/create` Legacy opening lesson editor route — redirect/editor route; no dead-end
 - [x] 37. `/study` Redirect to Lessons — safe redirect, no dead-end
 - [x] 38. `/openings` Openings hub — tab semantics (tablist/tabpanel), 44px tabs, icons+labels, due counts visible, overflow-safe
-- [x] 39. Openings tab: Explore — icon+label tab, selected state non-color-only
+- [x] 39. Openings tab: Explore — REMOVED (obsolete, per user request)
 - [x] 40. Openings tab: Mine — icon+label tab, due count shown
 - [x] 41. Openings tab: Courses — icon+label tab
 - [x] 42. Openings tab: Traps — icon+label tab, due count shown

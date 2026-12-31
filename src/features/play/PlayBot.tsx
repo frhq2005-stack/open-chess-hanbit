@@ -552,7 +552,7 @@ function PlayBotGame({ bot }: { bot: Bot }) {
                     )}
                     {!rated && (
                       <ActionButton
-                        icon={<ArrowCounterClockwise size={22} weight="bold" />}
+                        icon={<ArrowCounterClockwise size={22} weight="bold" aria-hidden="true" />}
                         label={t('play.undo')}
                         onClick={takeback}
                         disabled={game.moves.length < undoPlies}
@@ -560,7 +560,7 @@ function PlayBotGame({ bot }: { bot: Bot }) {
                       />
                     )}
                     <ActionButton
-                      icon={<Handshake size={22} weight="bold" />}
+                      icon={<Handshake size={22} weight="bold" aria-hidden="true" />}
                       label={t('play.draw')}
                       onClick={offerDraw}
                       disabled={thinking || offering || canAbort}
@@ -568,9 +568,9 @@ function PlayBotGame({ bot }: { bot: Bot }) {
                       className={rated ? 'col-span-2' : ''}
                     />
                     {canAbort ? (
-                      <ActionButton icon={<X size={22} weight="bold" />} label={t('play.abort')} onClick={abort} className={rated ? 'col-span-2' : ''} />
+                      <ActionButton icon={<X size={22} weight="bold" aria-hidden="true" />} label={t('play.abort')} onClick={abort} className={rated ? 'col-span-2' : ''} />
                     ) : (
-                      <ActionButton icon={<Flag size={22} weight="bold" />} label={t('play.resign')} onClick={() => setConfirmResign(true)} className={rated ? 'col-span-2' : ''} />
+                      <ActionButton icon={<Flag size={22} weight="bold" aria-hidden="true" />} label={t('play.resign')} onClick={() => setConfirmResign(true)} className={rated ? 'col-span-2' : ''} />
                     )}
                   </>
                 )}
