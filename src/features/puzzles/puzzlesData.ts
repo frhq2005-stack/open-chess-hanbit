@@ -262,12 +262,13 @@ export function openingPuzzleTarget(baseRating: number, difficulty: OpeningPuzzl
   return baseRating + (DIFFICULTY_OFFSET[difficulty] ?? 0)
 }
 
-export async function nextOpeningPuzzle(slug: string, target: number, opts: { filter?: OpeningPuzzleFilter; exclude?: Set<string>; includeSeen?: boolean } = {}): Promise<OpeningPuzzle | null> {
+export async function nextOpeningPuzzle(slug: string, target: number, opts: { filter?: OpeningPuzzleFilter; exclude?: Set<string>; includeSeen?: boolean; side?: 'w' | 'b' } = {}): Promise<OpeningPuzzle | null> {
   const pack = await loadOpeningPuzzlePack(slug)
   if (!pack || !pack.puzzles.length) { lastMiss = { failed: !pack, seen: false }; return null }
   const tried = opts.includeSeen ? null : await seenPuzzles()
   const f = opts.filter ?? {}
   let list = pack.puzzles
+  if (opts.side) list = list.filter((p) => (p.solver ?? solverColor(p)) === opts.side)
   if (f.theme) list = list.filter((p) => p.themes.includes(f.theme!))
   if (f.phase) list = list.filter((p) => p.phase === f.phase)
   if (typeof f.minRating === 'number') list = list.filter((p) => p.rating >= f.minRating!)

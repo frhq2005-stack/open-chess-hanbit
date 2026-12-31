@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { BoardLayout } from '../../board/BoardLayout'
 import { Panel, Skeleton } from '../../ui/kit'
 import { getPuzzleRating, loadOpeningPuzzlePack, nextOpeningPuzzle, openingPuzzleTarget, recordAttempt, triedIn, type OpeningPuzzle, type OpeningPuzzleFilter } from './puzzlesData'
+import { loadCourseIndex } from '../curriculum/courseV2'
 import { usePuzzle } from './usePuzzle'
 import { StatusBlock } from './TrainerStatus'
 import { NoPuzzles } from './NoPuzzles'
@@ -31,10 +32,17 @@ export default function PuzzleOpening() {
   const [key, setKey] = useState(0)
   const [seenOk, setSeenOk] = useState(false)
   const [debug, setDebug] = useState('')
+  const [side, setSide] = useState<'w' | 'b' | null>(null)
   const recorded = useRef<string | null>(null)
   const shownId = useRef<string | null>(null)
   const attempt = useRef(0)
   const loadSeq = useRef(0)
+
+  useEffect(() => {
+    let alive = true
+    loadCourseIndex(slug).then((idx) => { if (alive) setSide(idx.color) }).catch(() => {})
+    return () => { alive = false }
+  }, [slug])
 
   const load = useCallback(async (allowSeen = seenOk) => {
     const seq = ++loadSeq.current
@@ -46,8 +54,9 @@ export default function PuzzleOpening() {
     const target = openingPuzzleTarget(r.rating, difficulty)
     const filter: OpeningPuzzleFilter = { theme, phase, difficulty }
     const exclude = shownId.current ? new Set([shownId.current]) : undefined
-    let p = (await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen, exclude }))
-      ?? (exclude ? await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen }) : null)
+    const sideOpt = side ?? undefined
+    let p = (await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen, exclude, side: sideOpt }))
+      ?? (exclude ? await nextOpeningPuzzle(slug, target, { filter, includeSeen: allowSeen, side: sideOpt }) : null)
     // Fallback: load raw pack directly (handles cache/filter edge cases)
     let dbg = ''
     if (!p) {
@@ -70,8 +79,11 @@ export default function PuzzleOpening() {
           dbg = `pack:${pack.puzzles?.length ?? 0}`
         }
         if (pack?.puzzles?.length) {
-          const list = pack.puzzles.filter((x) => !exclude?.has(x.id))
-          p = list[Math.floor(Math.random() * Math.max(1, list.length))] ?? pack.puzzles[0] ?? null
+          let list = pack.puzzles.filter((x) => !exclude?.has(x.id))
+          if (sideOpt) {
+            list = list.filter((x: any) => (x.solver ?? (x.fen?.split(' ')[1] === 'w' ? 'b' : 'w')) === sideOpt)
+          }
+          p = list[Math.floor(Math.random() * Math.max(1, list.length))] ?? null
         }
       } catch (e: any) {
         dbg = `err:${String(e?.message || e)}`
@@ -89,7 +101,7 @@ export default function PuzzleOpening() {
     }
     setPuzzle(p)
     setKey((k) => k + 1)
-  }, [slug, theme, phase, difficulty, seenOk])
+  }, [slug, theme, phase, difficulty, seenOk, side])
 
   useEffect(() => { void load(seenOk) }, [load, seenOk])
 
