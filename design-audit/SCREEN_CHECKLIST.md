@@ -37,11 +37,11 @@
 - [x] 35. `/lessons/mine/:id` User opening lesson player — uses shared lesson/player patterns (deep pass via shared components)
 - [x] 36. `/lessons/create` Legacy opening lesson editor route — redirect/editor route; no dead-end
 - [x] 37. `/study` Redirect to Lessons — safe redirect, no dead-end
-- [ ] 38. `/openings` Openings hub
-- [ ] 39. Openings tab: Explore
-- [ ] 40. Openings tab: Mine (My openings)
-- [ ] 41. Openings tab: Courses
-- [ ] 42. Openings tab: Traps
+- [x] 38. `/openings` Openings hub — tab semantics (tablist/tabpanel), 44px tabs, icons+labels, due counts visible, overflow-safe
+- [x] 39. Openings tab: Explore — icon+label tab, selected state non-color-only
+- [x] 40. Openings tab: Mine — icon+label tab, due count shown
+- [x] 41. Openings tab: Courses — icon+label tab
+- [x] 42. Openings tab: Traps — icon+label tab, due count shown
 - [ ] 43. `/openings/trainer/:color` Opening trainer
 - [ ] 44. `/openings/lesson/:packId` Opening lesson (pack)
 - [ ] 45. `/openings/drills/:packId/:kind` Opening drills
@@ -49,7 +49,7 @@
 - [ ] 47. `/openings/mine/:openingId` My opening detail
 - [ ] 48. `/openings/mine/:openingId/:lineId` My opening line player
 - [ ] 49. `/traps/:trapId` Trap lesson
-- [ ] 50. `/traps` Redirect to Openings (Traps tab)
+- [x] 50. `/traps` Redirect to Openings (Traps tab) — safe redirect
 - [ ] 51. `/endgames` Endgames
 - [ ] 52. `/endgames/:id` Endgame player
 - [ ] 53. `/analysis` Analysis
