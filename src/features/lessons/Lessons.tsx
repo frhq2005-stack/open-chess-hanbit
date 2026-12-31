@@ -60,7 +60,7 @@ export default function Lessons() {
             <span className="block font-bold">{t('openings.manual.addManual')}</span>
             <span className="mt-1 block text-sm text-fg-2">{t('openings.manual.editorIntro')}</span>
           </span>
-          <Plus className="shrink-0" size={24} weight="bold" />
+          <Plus className="shrink-0" size={24} weight="bold" aria-hidden="true" />
         </LinkCard>
         {manualOpenings.length > 0 && (
           <section className="mb-5 grid gap-2">
@@ -76,7 +76,7 @@ export default function Lessons() {
                     <span className="block truncate font-bold">{line.label || opening.name}</span>
                     <span className="block truncate text-sm text-fg-3">{opening.name}{opening.eco ? ` · ${opening.eco}` : ''}</span>
                   </span>
-                  <span className="btn btn-sm shrink-0">{t('openings.manual.study')}</span>
+                  <span className="btn btn-sm !min-h-11 shrink-0">{t('openings.manual.study')}</span>
                 </Link>
               )))}
             </Panel>
@@ -95,12 +95,12 @@ export default function Lessons() {
                   {t('lessons.manualLessons.edit')}
                 </Link>
                 <button
-                  className="btn btn-ghost btn-icon btn-sm shrink-0"
+                  className="btn btn-ghost btn-icon shrink-0"
                   onClick={() => void removeLesson(lesson.id)}
                   aria-label={`${t('common.delete')} ${lesson.title}`}
                   title={t('common.delete')}
                 >
-                  <Trash size={18} />
+                  <Trash size={18} aria-hidden="true" />
                 </button>
               </div>
             ))}

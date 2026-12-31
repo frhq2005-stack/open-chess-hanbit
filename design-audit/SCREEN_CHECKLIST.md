@@ -32,7 +32,7 @@
 - [x] 30. `/curriculum` Curriculum — loading state, next-up CTA, progress indicators with text tags (not color-only), 44px rows, icon a11y
 - [x] 31. `/courses/:slug` Course page — overflow fixed, insights/matchups, 44px rating buttons, aria-hidden icons, search label
 - [x] 32. `/courses/:slug/lesson/:lessonId` Course lesson — wrapper loading/error/back states; shared lesson view (no avatar/spotlight, larger board)
-- [ ] 33. `/lessons` Lessons (Study)
+- [x] 33. `/lessons` Lessons (Study) — clear CTA, icon a11y, 44px touch targets, empty state, delete/edit labels
 - [ ] 34. `/lessons/:id` Lesson player
 - [ ] 35. `/lessons/mine/:id` User opening lesson player
 - [ ] 36. `/lessons/create` Legacy opening lesson editor route
