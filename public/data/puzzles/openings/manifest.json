@@ -1,1 +1,880 @@
-{"format":"hanbit-opening-puzzles-manifest","version":1,"packages":[{"slug":"catalan-opening","side":"w","file":"catalan-opening.json","count":1274,"ratingMin":400,"ratingMax":2995,"version":1,"sha256":"a7d7e5164701da18d9c91e4abeec3b64ec6f09108ecf7af0207549d21024648c","bytes":368477}]}
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-31T13:13:49.659136Z",
+  "source": "lichess_db_puzzle.csv.zst (CC0)",
+  "maxPerCourse": 200,
+  "packages": [
+    {
+      "slug": "london-system",
+      "name": "London System",
+      "count": 200,
+      "file": "london-system.json"
+    },
+    {
+      "slug": "anti-london",
+      "name": "Anti-London",
+      "count": 200,
+      "file": "anti-london.json",
+      "derivedFrom": "london-system"
+    },
+    {
+      "slug": "french-defense",
+      "name": "French Defense",
+      "count": 200,
+      "file": "french-defense.json"
+    },
+    {
+      "slug": "sicilian-najdorf",
+      "name": "Sicilian Najdorf",
+      "count": 200,
+      "file": "sicilian-najdorf.json"
+    },
+    {
+      "slug": "queens-gambit-accepted",
+      "name": "Queen's Gambit Accepted",
+      "count": 200,
+      "file": "queens-gambit-accepted.json"
+    },
+    {
+      "slug": "queens-gambit-accepted-black",
+      "name": "Queen's Gambit Accepted (Black)",
+      "count": 200,
+      "file": "queens-gambit-accepted-black.json",
+      "derivedFrom": "queens-gambit-accepted"
+    },
+    {
+      "slug": "grunfeld",
+      "name": "Grünfeld Defense",
+      "count": 200,
+      "file": "grunfeld.json"
+    },
+    {
+      "slug": "englund-gambit",
+      "name": "Englund Gambit",
+      "count": 200,
+      "file": "englund-gambit.json"
+    },
+    {
+      "slug": "albin-counter-gambit",
+      "name": "Albin Counter-Gambit",
+      "count": 200,
+      "file": "albin-counter-gambit.json"
+    },
+    {
+      "slug": "anti-albin",
+      "name": "Anti-Albin",
+      "count": 200,
+      "file": "anti-albin.json",
+      "derivedFrom": "albin-counter-gambit"
+    },
+    {
+      "slug": "english-opening",
+      "name": "English Opening",
+      "count": 200,
+      "file": "english-opening.json"
+    },
+    {
+      "slug": "open-game-vs-english",
+      "name": "Open Game against English",
+      "count": 200,
+      "file": "open-game-vs-english.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "sicilian-vs-english",
+      "name": "Sicilian against English",
+      "count": 200,
+      "file": "sicilian-vs-english.json",
+      "derivedFrom": "sicilian-najdorf"
+    },
+    {
+      "slug": "indian-vs-english",
+      "name": "Indian against English",
+      "count": 200,
+      "file": "indian-vs-english.json"
+    },
+    {
+      "slug": "modern-benoni",
+      "name": "Modern Benoni",
+      "count": 200,
+      "file": "modern-benoni.json"
+    },
+    {
+      "slug": "benko-gambit",
+      "name": "Benko Gambit",
+      "count": 200,
+      "file": "benko-gambit.json"
+    },
+    {
+      "slug": "czech-benoni",
+      "name": "Czech Benoni",
+      "count": 123,
+      "file": "czech-benoni.json"
+    },
+    {
+      "slug": "budapest-gambit",
+      "name": "Budapest Gambit",
+      "count": 200,
+      "file": "budapest-gambit.json",
+      "derivedFrom": "queens-gambit-declined"
+    },
+    {
+      "slug": "budapest-gambit-black",
+      "name": "Budapest Gambit (Black)",
+      "count": 200,
+      "file": "budapest-gambit-black.json",
+      "derivedFrom": "queens-gambit-declined"
+    },
+    {
+      "slug": "nimzo-classical",
+      "name": "Nimzo-Indian: Classical 4.Qc2",
+      "count": 200,
+      "file": "nimzo-classical.json"
+    },
+    {
+      "slug": "nimzo-rubinstein",
+      "name": "Nimzo-Indian: Rubinstein 4.e3",
+      "count": 96,
+      "file": "nimzo-rubinstein.json"
+    },
+    {
+      "slug": "nimzo-kmoch",
+      "name": "Nimzo-Indian: Kmoch 4.f3",
+      "count": 200,
+      "file": "nimzo-kmoch.json"
+    },
+    {
+      "slug": "nimzo-samisch",
+      "name": "Nimzo-Indian: Sämisch 4.a3",
+      "count": 200,
+      "file": "nimzo-samisch.json"
+    },
+    {
+      "slug": "scotch-game",
+      "name": "Scotch Game",
+      "count": 200,
+      "file": "scotch-game.json"
+    },
+    {
+      "slug": "italian-modern",
+      "name": "Italian: Giuoco Pianissimo (d3)",
+      "count": 200,
+      "file": "italian-modern.json"
+    },
+    {
+      "slug": "italian-classical",
+      "name": "Italian: Classical c3+d4",
+      "count": 200,
+      "file": "italian-classical.json"
+    },
+    {
+      "slug": "italian-evans",
+      "name": "Italian: Evans Gambit",
+      "count": 200,
+      "file": "italian-evans.json"
+    },
+    {
+      "slug": "anti-benoni-modern",
+      "name": "Anti-Benoni: Modern 7.h3",
+      "count": 200,
+      "file": "anti-benoni-modern.json",
+      "derivedFrom": "modern-benoni"
+    },
+    {
+      "slug": "anti-benoni-taimanov",
+      "name": "Anti-Benoni: Taimanov 7.f4",
+      "count": 200,
+      "file": "anti-benoni-taimanov.json",
+      "derivedFrom": "modern-benoni"
+    },
+    {
+      "slug": "anti-benoni-classical",
+      "name": "Anti-Benoni: Classical 7.Nf3",
+      "count": 200,
+      "file": "anti-benoni-classical.json",
+      "derivedFrom": "modern-benoni"
+    },
+    {
+      "slug": "anti-benoni-fianchetto",
+      "name": "Anti-Benoni: Fianchetto g3",
+      "count": 200,
+      "file": "anti-benoni-fianchetto.json",
+      "derivedFrom": "modern-benoni"
+    },
+    {
+      "slug": "caro-kann-advance",
+      "name": "Caro-Kann: Advance (Short System)",
+      "count": 200,
+      "file": "caro-kann-advance.json"
+    },
+    {
+      "slug": "caro-kann-white",
+      "name": "Caro-Kann: Main Line 3.Nc3",
+      "count": 200,
+      "file": "caro-kann-white.json",
+      "derivedFrom": "french-defense"
+    },
+    {
+      "slug": "caro-kann-black",
+      "name": "Caro-Kann: Black Repertoire",
+      "count": 200,
+      "file": "caro-kann-black.json",
+      "derivedFrom": "french-defense"
+    },
+    {
+      "slug": "alien-martian-gambits",
+      "name": "Caro-Kann: Alien & Martian Gambits",
+      "count": 200,
+      "file": "alien-martian-gambits.json",
+      "derivedFrom": "french-defense"
+    },
+    {
+      "slug": "alien-gambit-refutation",
+      "name": "Caro-Kann: Refuting the Alien Gambit",
+      "count": 200,
+      "file": "alien-gambit-refutation.json",
+      "derivedFrom": "french-defense"
+    },
+    {
+      "slug": "martian-gambit-refutation",
+      "name": "Caro-Kann: Refuting the Martian Gambit",
+      "count": 200,
+      "file": "martian-gambit-refutation.json",
+      "derivedFrom": "french-defense"
+    },
+    {
+      "slug": "ruy-lopez-closed",
+      "name": "Ruy Lopez: Closed Main Line",
+      "count": 200,
+      "file": "ruy-lopez-closed.json"
+    },
+    {
+      "slug": "ruy-lopez-exchange",
+      "name": "Ruy Lopez: Exchange Variation",
+      "count": 200,
+      "file": "ruy-lopez-exchange.json"
+    },
+    {
+      "slug": "ruy-lopez-d3",
+      "name": "Ruy Lopez: Modern d3",
+      "count": 200,
+      "file": "ruy-lopez-d3.json"
+    },
+    {
+      "slug": "jobava-london",
+      "name": "Jobava London System",
+      "count": 200,
+      "file": "jobava-london.json",
+      "derivedFrom": "london-system"
+    },
+    {
+      "slug": "scandinavian-black",
+      "name": "Scandinavian Defense",
+      "count": 200,
+      "file": "scandinavian-black.json"
+    },
+    {
+      "slug": "scandinavian-white",
+      "name": "Scandinavian: White Repertoire",
+      "count": 200,
+      "file": "scandinavian-white.json",
+      "derivedFrom": "scandinavian-black"
+    },
+    {
+      "slug": "sicilian-alapin",
+      "name": "Sicilian: Alapin 2.c3",
+      "count": 200,
+      "file": "sicilian-alapin.json"
+    },
+    {
+      "slug": "vienna-game",
+      "name": "Vienna Gambit",
+      "count": 200,
+      "file": "vienna-game.json"
+    },
+    {
+      "slug": "queens-gambit",
+      "name": "Queen's Gambit",
+      "count": 200,
+      "file": "queens-gambit.json"
+    },
+    {
+      "slug": "kings-indian-defense",
+      "name": "King's Indian Defense",
+      "count": 200,
+      "file": "kings-indian-defense.json"
+    },
+    {
+      "slug": "blackmar-diemer",
+      "name": "Blackmar-Diemer Gambit",
+      "count": 200,
+      "file": "blackmar-diemer.json"
+    },
+    {
+      "slug": "queens-gambit-declined",
+      "name": "Queen's Gambit Declined",
+      "count": 200,
+      "file": "queens-gambit-declined.json"
+    },
+    {
+      "slug": "nimzo-leningrad",
+      "name": "Nimzo-Indian: Leningrad 4.Bg5",
+      "count": 200,
+      "file": "nimzo-leningrad.json"
+    },
+    {
+      "slug": "two-knights-defense",
+      "name": "Two Knights Defense",
+      "count": 200,
+      "file": "two-knights-defense.json"
+    },
+    {
+      "slug": "ruy-lopez-morphy",
+      "name": "Ruy Lopez: Morphy Defense",
+      "count": 200,
+      "file": "ruy-lopez-morphy.json"
+    },
+    {
+      "slug": "ruy-lopez-berlin",
+      "name": "Ruy Lopez: Berlin Defense",
+      "count": 200,
+      "file": "ruy-lopez-berlin.json"
+    },
+    {
+      "slug": "kings-indian-attack",
+      "name": "King's Indian Attack",
+      "count": 200,
+      "file": "kings-indian-attack.json"
+    },
+    {
+      "slug": "kings-indian-attack-e4",
+      "name": "King's Indian Attack via 1.e4",
+      "count": 200,
+      "file": "kings-indian-attack-e4.json"
+    },
+    {
+      "slug": "catalan-opening",
+      "name": "Catalan Opening",
+      "count": 3000,
+      "file": "catalan-opening.json"
+    },
+    {
+      "slug": "sicilian-accelerated-dragon",
+      "name": "Sicilian: Accelerated Dragon",
+      "count": 200,
+      "file": "sicilian-accelerated-dragon.json"
+    },
+    {
+      "slug": "philidor-modern",
+      "name": "Philidor: Modern 1…d6 2…Nf6",
+      "count": 200,
+      "file": "philidor-modern.json",
+      "derivedFrom": "modern-defense"
+    },
+    {
+      "slug": "colle-koltanowski",
+      "name": "Colle-Koltanowski System",
+      "count": 200,
+      "file": "colle-koltanowski.json",
+      "derivedFrom": "london-system"
+    },
+    {
+      "slug": "french-advance",
+      "name": "French: Advance 3.e5",
+      "count": 200,
+      "file": "french-advance.json"
+    },
+    {
+      "slug": "bird-opening",
+      "name": "Bird's Opening",
+      "count": 200,
+      "file": "bird-opening.json"
+    },
+    {
+      "slug": "colle-zukertort",
+      "name": "Colle-Zukertort System",
+      "count": 200,
+      "file": "colle-zukertort.json",
+      "derivedFrom": "london-system"
+    },
+    {
+      "slug": "nimzo-indian-black",
+      "name": "Nimzo-Indian Defense (Black)",
+      "count": 200,
+      "file": "nimzo-indian-black.json",
+      "derivedFrom": "nimzo-classical"
+    },
+    {
+      "slug": "bogo-indian-defense",
+      "name": "Bogo-Indian Defense",
+      "count": 200,
+      "file": "bogo-indian-defense.json"
+    },
+    {
+      "slug": "anti-benko-accepted",
+      "name": "Anti-Benko: Fully Accepted 5.bxa6",
+      "count": 200,
+      "file": "anti-benko-accepted.json",
+      "derivedFrom": "benko-gambit"
+    },
+    {
+      "slug": "anti-benko-e3",
+      "name": "Anti-Benko: Modern 5.e3",
+      "count": 200,
+      "file": "anti-benko-e3.json",
+      "derivedFrom": "benko-gambit"
+    },
+    {
+      "slug": "anti-benko-b6",
+      "name": "Anti-Benko: Pawn Return 5.b6",
+      "count": 200,
+      "file": "anti-benko-b6.json",
+      "derivedFrom": "benko-gambit"
+    },
+    {
+      "slug": "anti-benko-declined",
+      "name": "Anti-Benko: Declined 4.Nf3",
+      "count": 200,
+      "file": "anti-benko-declined.json",
+      "derivedFrom": "benko-gambit"
+    },
+    {
+      "slug": "petrov-defense",
+      "name": "Petrov's Defense",
+      "count": 200,
+      "file": "petrov-defense.json"
+    },
+    {
+      "slug": "slav-defense",
+      "name": "Slav Defense",
+      "count": 200,
+      "file": "slav-defense.json"
+    },
+    {
+      "slug": "caro-kann-two-knights",
+      "name": "Caro-Kann: Two Knights 3.Nf3",
+      "count": 200,
+      "file": "caro-kann-two-knights.json"
+    },
+    {
+      "slug": "bishops-opening",
+      "name": "Bishop's Opening",
+      "count": 200,
+      "file": "bishops-opening.json"
+    },
+    {
+      "slug": "englund-gambit-black",
+      "name": "Englund Gambit (Black)",
+      "count": 200,
+      "file": "englund-gambit-black.json",
+      "derivedFrom": "englund-gambit"
+    },
+    {
+      "slug": "philidor-bc4",
+      "name": "Philidor: 3.Bc4 (White)",
+      "count": 200,
+      "file": "philidor-bc4.json",
+      "derivedFrom": "london-system"
+    },
+    {
+      "slug": "center-game",
+      "name": "Center Game",
+      "count": 200,
+      "file": "center-game.json"
+    },
+    {
+      "slug": "four-knights-game",
+      "name": "Four Knights Game",
+      "count": 200,
+      "file": "four-knights-game.json"
+    },
+    {
+      "slug": "closed-sicilian",
+      "name": "Sicilian: Closed 2.Nc3",
+      "count": 200,
+      "file": "closed-sicilian.json"
+    },
+    {
+      "slug": "anti-london-nc6",
+      "name": "Anti-London: 2…Nc6",
+      "count": 200,
+      "file": "anti-london-nc6.json",
+      "derivedFrom": "london-system"
+    },
+    {
+      "slug": "alekhine-defense",
+      "name": "Alekhine Defense",
+      "count": 200,
+      "file": "alekhine-defense.json"
+    },
+    {
+      "slug": "nimzowitsch-defense",
+      "name": "Nimzowitsch Defense 1…Nc6",
+      "count": 200,
+      "file": "nimzowitsch-defense.json"
+    },
+    {
+      "slug": "giuoco-piano-black",
+      "name": "Giuoco Piano (Black)",
+      "count": 200,
+      "file": "giuoco-piano-black.json",
+      "derivedFrom": "italian-classical"
+    },
+    {
+      "slug": "pirc-defense",
+      "name": "Pirc Defense",
+      "count": 200,
+      "file": "pirc-defense.json"
+    },
+    {
+      "slug": "dutch-defense",
+      "name": "Dutch Defense",
+      "count": 200,
+      "file": "dutch-defense.json"
+    },
+    {
+      "slug": "open-sicilian-nc6",
+      "name": "Open Sicilian: 2…Nc6",
+      "count": 200,
+      "file": "open-sicilian-nc6.json",
+      "derivedFrom": "sicilian-najdorf"
+    },
+    {
+      "slug": "open-sicilian-d6",
+      "name": "Open Sicilian: 2…d6",
+      "count": 200,
+      "file": "open-sicilian-d6.json"
+    },
+    {
+      "slug": "open-sicilian-e6",
+      "name": "Open Sicilian: 2…e6",
+      "count": 200,
+      "file": "open-sicilian-e6.json"
+    },
+    {
+      "slug": "vienna-game-black",
+      "name": "Vienna Game (Black)",
+      "count": 200,
+      "file": "vienna-game-black.json",
+      "derivedFrom": "vienna-game"
+    },
+    {
+      "slug": "scotch-game-black",
+      "name": "Scotch Game (Black)",
+      "count": 200,
+      "file": "scotch-game-black.json",
+      "derivedFrom": "scotch-game"
+    },
+    {
+      "slug": "bishops-opening-black",
+      "name": "Bishop's Opening (Black)",
+      "count": 200,
+      "file": "bishops-opening-black.json",
+      "derivedFrom": "bishops-opening"
+    },
+    {
+      "slug": "center-game-black",
+      "name": "Center Game (Black)",
+      "count": 200,
+      "file": "center-game-black.json",
+      "derivedFrom": "center-game"
+    },
+    {
+      "slug": "pirc-white",
+      "name": "Pirc Defense (White)",
+      "count": 200,
+      "file": "pirc-white.json",
+      "derivedFrom": "pirc-defense"
+    },
+    {
+      "slug": "four-knights-black",
+      "name": "Four Knights Game (Black)",
+      "count": 200,
+      "file": "four-knights-black.json",
+      "derivedFrom": "four-knights-game"
+    },
+    {
+      "slug": "modern-defense",
+      "name": "Modern Defense",
+      "count": 200,
+      "file": "modern-defense.json"
+    },
+    {
+      "slug": "alekhine-white",
+      "name": "Alekhine Defense (White)",
+      "count": 200,
+      "file": "alekhine-white.json",
+      "derivedFrom": "alekhine-defense"
+    },
+    {
+      "slug": "owen-white",
+      "name": "Owen's Defense (White)",
+      "count": 200,
+      "file": "owen-white.json",
+      "derivedFrom": "french-defense"
+    },
+    {
+      "slug": "kings-gambit",
+      "name": "King's Gambit",
+      "count": 200,
+      "file": "kings-gambit.json"
+    },
+    {
+      "slug": "kings-gambit-black",
+      "name": "King's Gambit (Black)",
+      "count": 200,
+      "file": "kings-gambit-black.json",
+      "derivedFrom": "kings-gambit"
+    },
+    {
+      "slug": "smith-morra-gambit",
+      "name": "Smith-Morra Gambit",
+      "count": 200,
+      "file": "smith-morra-gambit.json"
+    },
+    {
+      "slug": "nimzowitsch-white",
+      "name": "Nimzowitsch Defense (White)",
+      "count": 200,
+      "file": "nimzowitsch-white.json",
+      "derivedFrom": "nimzowitsch-defense"
+    },
+    {
+      "slug": "modern-white",
+      "name": "Modern Defense (White)",
+      "count": 200,
+      "file": "modern-white.json",
+      "derivedFrom": "modern-defense"
+    },
+    {
+      "slug": "wayward-queen-black",
+      "name": "Wayward Queen Attack (Black)",
+      "count": 200,
+      "file": "wayward-queen-black.json",
+      "derivedFrom": "kings-gambit"
+    },
+    {
+      "slug": "bird-opening-black",
+      "name": "Bird's Opening (Black)",
+      "count": 200,
+      "file": "bird-opening-black.json",
+      "derivedFrom": "bird-opening"
+    },
+    {
+      "slug": "vant-kruijs-black",
+      "name": "Van't Kruijs Opening (Black)",
+      "count": 200,
+      "file": "vant-kruijs-black.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "reti-opening-black",
+      "name": "Reti Opening (Black)",
+      "count": 200,
+      "file": "reti-opening-black.json",
+      "derivedFrom": "catalan-opening"
+    },
+    {
+      "slug": "hungarian-opening-black",
+      "name": "Hungarian Opening (Black)",
+      "count": 200,
+      "file": "hungarian-opening-black.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "nimzo-larsen-black",
+      "name": "Nimzo-Larsen Attack (Black)",
+      "count": 200,
+      "file": "nimzo-larsen-black.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "mieses-opening-black",
+      "name": "Mieses Opening (Black)",
+      "count": 200,
+      "file": "mieses-opening-black.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "polish-opening-black",
+      "name": "Polish Opening (Black)",
+      "count": 200,
+      "file": "polish-opening-black.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "queens-pawn-e3-black",
+      "name": "Queen's Pawn Game 2.e3 (Black)",
+      "count": 200,
+      "file": "queens-pawn-e3-black.json",
+      "derivedFrom": "london-system"
+    },
+    {
+      "slug": "queens-pawn-nc3-black",
+      "name": "Queen's Pawn Game 2.Nc3 (Black)",
+      "count": 200,
+      "file": "queens-pawn-nc3-black.json",
+      "derivedFrom": "london-system"
+    },
+    {
+      "slug": "old-benoni-white",
+      "name": "Old Benoni (White)",
+      "count": 200,
+      "file": "old-benoni-white.json",
+      "derivedFrom": "modern-benoni"
+    },
+    {
+      "slug": "mikenas-defense-white",
+      "name": "Mikenas Defense (White)",
+      "count": 200,
+      "file": "mikenas-defense-white.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "van-geet-black",
+      "name": "Van Geet Opening (Black)",
+      "count": 200,
+      "file": "van-geet-black.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "grob-black",
+      "name": "Grob Opening (Black)",
+      "count": 200,
+      "file": "grob-black.json",
+      "derivedFrom": "london-system"
+    },
+    {
+      "slug": "saragossa-black",
+      "name": "Saragossa Opening (Black)",
+      "count": 200,
+      "file": "saragossa-black.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "kings-pawn-d3-black",
+      "name": "King's Pawn Game 2.d3 (Black)",
+      "count": 200,
+      "file": "kings-pawn-d3-black.json",
+      "derivedFrom": "vienna-game"
+    },
+    {
+      "slug": "busch-gass-white",
+      "name": "Busch-Gass Gambit (White)",
+      "count": 200,
+      "file": "busch-gass-white.json",
+      "derivedFrom": "kings-gambit"
+    },
+    {
+      "slug": "napoleon-attack-black",
+      "name": "Napoleon Attack (Black)",
+      "count": 200,
+      "file": "napoleon-attack-black.json",
+      "derivedFrom": "vienna-game"
+    },
+    {
+      "slug": "mcconnell-defense-white",
+      "name": "McConnell Defense (White)",
+      "count": 200,
+      "file": "mcconnell-defense-white.json",
+      "derivedFrom": "vienna-game"
+    },
+    {
+      "slug": "kadas-black",
+      "name": "Kadas Opening (Black)",
+      "count": 200,
+      "file": "kadas-black.json",
+      "derivedFrom": "vienna-game"
+    },
+    {
+      "slug": "damiano-defense-white",
+      "name": "Damiano Defense (White)",
+      "count": 200,
+      "file": "damiano-defense-white.json",
+      "derivedFrom": "vienna-game"
+    },
+    {
+      "slug": "bowdler-attack-black",
+      "name": "Sicilian Bowdler Attack (Black)",
+      "count": 200,
+      "file": "bowdler-attack-black.json",
+      "derivedFrom": "sicilian-najdorf"
+    },
+    {
+      "slug": "smith-morra-gambit-black",
+      "name": "Smith-Morra Gambit (Black)",
+      "count": 200,
+      "file": "smith-morra-gambit-black.json",
+      "derivedFrom": "smith-morra-gambit"
+    },
+    {
+      "slug": "queens-pawn-c3-black",
+      "name": "Queen's Pawn Game 2.c3 (Black)",
+      "count": 200,
+      "file": "queens-pawn-c3-black.json",
+      "derivedFrom": "london-system"
+    },
+    {
+      "slug": "closed-sicilian-black",
+      "name": "Sicilian: Closed 2.Nc3 (Black)",
+      "count": 200,
+      "file": "closed-sicilian-black.json",
+      "derivedFrom": "closed-sicilian"
+    },
+    {
+      "slug": "levitsky-attack-black",
+      "name": "Levitsky Attack (Black)",
+      "count": 200,
+      "file": "levitsky-attack-black.json",
+      "derivedFrom": "bishops-opening"
+    },
+    {
+      "slug": "st-george-defense-white",
+      "name": "St. George Defense (White)",
+      "count": 200,
+      "file": "st-george-defense-white.json",
+      "derivedFrom": "french-defense"
+    },
+    {
+      "slug": "barnes-opening-black",
+      "name": "Barnes Opening (Black)",
+      "count": 200,
+      "file": "barnes-opening-black.json",
+      "derivedFrom": "vienna-game"
+    },
+    {
+      "slug": "ponziani-opening-black",
+      "name": "Ponziani Opening (Black)",
+      "count": 200,
+      "file": "ponziani-opening-black.json",
+      "derivedFrom": "italian-classical"
+    },
+    {
+      "slug": "ware-opening-black",
+      "name": "Ware Opening (Black)",
+      "count": 200,
+      "file": "ware-opening-black.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "paris-defense-white",
+      "name": "Italian: Paris Defense (White)",
+      "count": 200,
+      "file": "paris-defense-white.json",
+      "derivedFrom": "italian-classical"
+    },
+    {
+      "slug": "anderssen-opening-black",
+      "name": "Anderssen's Opening (Black)",
+      "count": 200,
+      "file": "anderssen-opening-black.json",
+      "derivedFrom": "english-opening"
+    },
+    {
+      "slug": "lion-defense",
+      "name": "Lion Defense",
+      "count": 200,
+      "file": "lion-defense.json"
+    }
+  ]
+}

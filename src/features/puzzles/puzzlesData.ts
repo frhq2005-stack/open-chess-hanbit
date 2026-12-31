@@ -226,9 +226,15 @@ export async function loadOpeningPuzzlePack(slug: string): Promise<OpeningPuzzle
   let p = openingPackCache.get(slug)
   if (!p) {
     p = (async () => {
+      const courseLocal = `${import.meta.env.BASE_URL}data/courses/${encodeURIComponent(slug)}/puzzles.json`
       const local = `${import.meta.env.BASE_URL}data/puzzles/openings/${encodeURIComponent(slug)}.json`
-      return (await fetchJsonMaybe<OpeningPuzzlePack>(local))
+      const courseRemote = `https://huggingface.co/datasets/Haaaaaanzi/hanbit-curriculum-data/resolve/main/courses/${encodeURIComponent(slug)}/puzzles.json`
+      const gh = `https://raw.githubusercontent.com/frhq2005-stack/open-chess-hanbit/web/best/public/data/puzzles/openings/${encodeURIComponent(slug)}.json`
+      return (await fetchJsonMaybe<OpeningPuzzlePack>(courseLocal))
+        ?? (await fetchJsonMaybe<OpeningPuzzlePack>(local))
+        ?? (await fetchJsonMaybe<OpeningPuzzlePack>(courseRemote))
         ?? (await fetchJsonMaybe<OpeningPuzzlePack>(`${OPENING_PUZZLES_REMOTE}/${encodeURIComponent(slug)}.json`))
+        ?? (await fetchJsonMaybe<OpeningPuzzlePack>(gh))
         ?? null
     })()
     openingPackCache.set(slug, p)
