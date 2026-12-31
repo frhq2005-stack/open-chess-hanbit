@@ -141,7 +141,7 @@ export default function PuzzleMistakes() {
           >
             <AnalyzeButton puzzle={puzzle} />
             <button className="btn" onClick={() => puzzle && nav(`/review/${puzzle.gameId}?ply=${puzzle.ply}`)}>
-              <ChartLineUp size={20} weight="bold" /> {t('puzzles.seeGame')}
+              <ChartLineUp size={20} weight="bold" aria-hidden="true" /> {t('puzzles.seeGame')}
             </button>
           </PuzzleActions>
         </Panel>

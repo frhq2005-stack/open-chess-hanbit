@@ -26,8 +26,8 @@
 - [x] 24. Puzzle rush mode: 5 min — same RushRun component (timed)
 - [x] 25. Puzzle rush mode: Survival — same RushRun component (strikes)
 - [x] 26. Puzzle rush mode: Streak — same RushRun component (streak rules)
-- [ ] 27. `/puzzles/mistakes` Mistake puzzles
-- [ ] 28. `/puzzles/review` Puzzle review
+- [x] 27. `/puzzles/mistakes` Mistake puzzles — empty state, progress counts aria-live, status feedback, see-game/retry actions, icon a11y fix
+- [x] 28. `/puzzles/review` Puzzle review — empty state, progress, status/actions, back link
 - [ ] 29. `/puzzles/opening/:slug` Opening puzzles (per opening/course)
 - [ ] 30. `/curriculum` Curriculum
 - [ ] 31. `/courses/:slug` Course page

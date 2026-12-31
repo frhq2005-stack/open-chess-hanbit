@@ -34,7 +34,7 @@ export default function PuzzleReview() {
       <div className="mx-auto max-w-md p-6">
         <Panel>
           <h1 className="px-5 pt-5 text-lg font-extrabold">{t('puzzles.review', 'Review due')}</h1>
-          <EmptyState icon={<Target size={28} weight="bold" />} text={t('puzzles.reviewEmpty', 'No puzzles are due for review right now.')}>
+          <EmptyState icon={<Target size={28} weight="bold" aria-hidden="true" />} text={t('puzzles.reviewEmpty', 'No puzzles are due for review right now.')}>
             <Link to="/puzzles" className="btn btn-primary">{t('puzzles.back', 'Back to puzzles')}</Link>
           </EmptyState>
         </Panel>
