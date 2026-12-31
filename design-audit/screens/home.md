@@ -4,10 +4,11 @@
 Resume learning and show daily actions.
 
 ## Files
-src/features/home/Home.tsx
+- src/features/home/Home.tsx
+- src/ui/HubTabs.tsx (shared)
 
 ## States
-default, loading, due, empty
+default, loading, due, empty, error (daily puzzle)
 
 ## Findings / severity
 - High: duplicated continue subtitle/title when resume path existed. (fixed v1)
@@ -15,23 +16,32 @@ default, loading, due, empty
 - Medium: redundant Home/Today tab overlap. (fixed v1)
 - Medium: text-only top tabs lacked visual cues. (fixed v2)
 - Medium: inconsistent icon treatment (knight character vs Phosphor icons). (fixed v2)
-- Low: continue CTA due badge lacked explicit label/icon. (fixed v2)
+- Medium: goals/due showed misleading "0" while loading (status visibility). (fixed v2b)
+- Medium: no direct Play affordance on Home (discoverability/Jakob). (fixed v2b)
+- Low: decorative icons not marked aria-hidden. (fixed v2b)
+- Low: daily puzzle failure stayed as skeleton forever. (fixed v2b)
 
-## Research references
-- Nielsen heuristics (consistency/recognition/status visibility).
-- WCAG 2.2 (labels, non-color cues).
-- Gestalt similarity/proximity for row structure.
-- Fitts/touch targets (existing 44px+ rows/buttons).
+## Rules/principles applied
+- Nielsen: visibility of system status (loading skeletons, unavailable state), recognition over recall (icons+labels), consistency, aesthetic/minimalist.
+- Norman: clear signifiers/affordances (chevrons, icon slots, CTA badge).
+- Gestalt: similarity/proximity (consistent row structure/icon slots).
+- Fitts/Hick/Jakob: large CTA, limited choices, familiar chess-app shortcuts.
+- Accessibility/WCAG: aria-hidden decorative icons, text labels preserved, 44px+ targets via existing row/button classes.
+- Mobile: no fixed widths, max-w container, scroll-safe tabs.
+- Chess learning: routes to resume/review/puzzle/openings/play.
+
+## Resources used
+- Phosphor icons (`BookOpen`, `PuzzlePiece`, `Target`, `Crosshair`, `ClockCounterClockwise`, `CaretRight`, `Sword`).
 
 ## Changes
 - Distinct resume subtitle.
 - Removed redundant Today tab; renamed section to Daily plan.
-- Added icons to Home HubTabs.
+- Added icons to Home HubTabs; decorative icons aria-hidden.
 - Consistent Phosphor icon slots for daily plan rows (replaced text "♞").
-- Continue CTA now shows explicit due badge with icon or "Open" affordance.
-
-## Rationale
-Improve scanability and visual navigation without changing behavior.
+- Continue CTA shows explicit due badge with icon or "Open"/loading skeleton.
+- Goals/due loading no longer shows misleading zeros.
+- Daily puzzle error shows "Unavailable" instead of infinite skeleton.
+- Added Play quick row.
 
 ## Checklist results
 - function: PASS
@@ -40,26 +50,17 @@ Improve scanability and visual navigation without changing behavior.
 - ia: PASS
 - interaction: PASS
 - cognitive_load: PASS
-- accessibility: PASS (inspection)
+- accessibility: PASS (code inspection)
 - responsive: PASS
 - performance: PASS
-- states: PASS
-- visual_navigation: PASS (icons + labels + layout)
+- states: PASS (loading/empty/error/due handled)
+- visual_navigation: PASS
 - chess_learning: PASS
 - design_consistency: PASS
 
-## Verification methods
-Source inspection + tsc + build.
-
-## Test commands/results
+## Tests
 - `npx tsc -b --noEmit` — pass
 - `npm run build` — pass
 
-## Limitations
-No rendered visual/device verification (final step).
-
-## Regression assessment
-No known regressions.
-
 ## Status
-IMPLEMENTED (v2 deep pass)
+IMPLEMENTED (v2b deep pass)

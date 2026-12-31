@@ -502,7 +502,7 @@ function PlayBotGame({ bot }: { bot: Bot }) {
                 aside={
                   !rated && (
                     <button className="btn btn-ghost btn-icon -mr-1 shrink-0" onClick={() => setAssistOpen(true)} aria-label={t('play.assist')} title={t('play.assist')}>
-                      <SlidersHorizontal size={20} weight="bold" />
+                      <SlidersHorizontal size={20} weight="bold" aria-hidden="true" />
                     </button>
                   )
                 }

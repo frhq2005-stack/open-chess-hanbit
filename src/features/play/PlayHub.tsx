@@ -154,7 +154,7 @@ export default function PlayHub() {
           <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto overscroll-x-contain pb-3 pr-4 pt-4 [scrollbar-width:none] lg:justify-end lg:pr-6 lg:pt-6">
             {modes.map(({ to, icon: Icon, label }) => (
               <Link key={to} to={to} className="btn shrink-0 px-3 text-ui">
-                <Icon size={18} weight="bold" className="shrink-0" /> {label}
+                <Icon size={18} weight="bold" className="shrink-0" aria-hidden="true" /> {label}
               </Link>
             ))}
           </div>
@@ -167,7 +167,7 @@ export default function PlayHub() {
               <Panel className="flex flex-wrap items-center gap-3 p-3">
                 {/* phones have no room for the big board: a start position that isn't the usual one shows small, as in the variants */}
                 {!wide && startPosition !== START_FEN && <Thumbnail>{preview}</Thumbnail>}
-                <PuzzlePiece size={22} weight="bold" className="shrink-0 text-fg-3" />
+                <PuzzlePiece size={22} weight="bold" className="shrink-0 text-fg-3" aria-hidden="true" />
                 <div className="min-w-0 flex-1 text-ui font-semibold">{startFen ? t('play.customStart') : t('play.invalidStart')}</div>
                 {startFen && (
                   <button
@@ -232,10 +232,11 @@ export default function PlayHub() {
           <BotGrid selected={selected} onSelect={select} />
         ) : tab === 'clones' ? (
           <div className="space-y-1">
+            {cloneRows === undefined && <div className="px-2 py-4 text-sm text-fg-3">{t('common.loading', 'Loading...')}</div>}
             {cloneBots.length === 0 && cloneRows && (
               <EmptyState icon={<UsersThree size={28} weight="bold" />} text={t('clone.emptyHub')}>
                 <Link to="/clones" className="btn btn-primary">
-                  <UsersThree size={20} weight="bold" /> {t('clone.create')}
+                  <UsersThree size={20} weight="bold" aria-hidden="true" /> {t('clone.create')}
                 </Link>
               </EmptyState>
             )}
@@ -256,7 +257,7 @@ export default function PlayHub() {
             ))}
             {cloneBots.length > 0 && (
               <Link to="/clones" className="btn mt-2 w-full">
-                <UsersThree size={20} weight="bold" /> {t('clone.manage')}
+                <UsersThree size={20} weight="bold" aria-hidden="true" /> {t('clone.manage')}
               </Link>
             )}
           </div>
@@ -283,11 +284,11 @@ export default function PlayHub() {
           <ColorPicker value={side} onChange={pickColor} fixed={rules?.userColor} />
           <div className="grid grid-cols-2 gap-2">
             <button className="btn min-w-0 px-3" onClick={() => setTimeOpen(true)} aria-haspopup="dialog" aria-label={`${t('play.time')}: ${timeLabel}`}>
-              <Timer size={20} weight="bold" className="shrink-0 text-fg-3" />
+              <Timer size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden="true" />
               <span className="tabular truncate">{timeLabel}</span>
             </button>
             <button className="btn min-w-0 px-3" onClick={() => setAssistOpen(true)} aria-haspopup="dialog">
-              <SlidersHorizontal size={20} weight="bold" className="shrink-0 text-fg-3" />
+              <SlidersHorizontal size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden="true" />
               <span className="tabular truncate">{helps ? t('play.assistCount', { n: helps }) : t('play.assist')}</span>
             </button>
           </div>
