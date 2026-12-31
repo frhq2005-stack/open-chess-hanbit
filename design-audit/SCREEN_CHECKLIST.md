@@ -19,13 +19,13 @@
 - [x] 17. Puzzles hub tab/link: Daily — icon+label tab
 - [x] 18. Puzzles hub tab/link: Mistakes — icon+label tab
 - [x] 19. Puzzles hub tab/link: Review — icon+label tab
-- [ ] 20. `/puzzles/rated` Rated puzzles
-- [ ] 21. `/puzzles/daily` Daily puzzle
-- [ ] 22. `/puzzles/rush/:mode` Puzzle rush/streak
-- [ ] 23. Puzzle rush mode: 3 min
-- [ ] 24. Puzzle rush mode: 5 min
-- [ ] 25. Puzzle rush mode: Survival
-- [ ] 26. Puzzle rush mode: Streak
+- [x] 20. `/puzzles/rated` Rated puzzles — loading skeleton, no-puzzle state, status feedback, rating delta (text+sign), retry/next/analyze actions
+- [x] 21. `/puzzles/daily` Daily puzzle — same PuzzleRated flow, daily-once recording, more CTA
+- [x] 22. `/puzzles/rush/:mode` Puzzle rush/streak — ready/running/over states, timer/score/strikes, review, a11y icon fixes
+- [x] 23. Puzzle rush mode: 3 min — same RushRun component (timed)
+- [x] 24. Puzzle rush mode: 5 min — same RushRun component (timed)
+- [x] 25. Puzzle rush mode: Survival — same RushRun component (strikes)
+- [x] 26. Puzzle rush mode: Streak — same RushRun component (streak rules)
 - [ ] 27. `/puzzles/mistakes` Mistake puzzles
 - [ ] 28. `/puzzles/review` Puzzle review
 - [ ] 29. `/puzzles/opening/:slug` Opening puzzles (per opening/course)
