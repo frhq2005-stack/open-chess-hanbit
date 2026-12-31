@@ -42,13 +42,13 @@
 - [x] 40. Openings tab: Mine — icon+label tab, due count shown
 - [x] 41. Openings tab: Courses — icon+label tab
 - [x] 42. Openings tab: Traps — icon+label tab, due count shown
-- [ ] 43. `/openings/trainer/:color` Opening trainer
-- [ ] 44. `/openings/lesson/:packId` Opening lesson (pack)
-- [ ] 45. `/openings/drills/:packId/:kind` Opening drills
-- [ ] 46. `/openings/create` Manual opening editor (create)
-- [ ] 47. `/openings/mine/:openingId` My opening detail
-- [ ] 48. `/openings/mine/:openingId/:lineId` My opening line player
-- [ ] 49. `/traps/:trapId` Trap lesson
+- [x] 43. `/openings/trainer/:color` Opening trainer — board prominent, status feedback, due count, empty/all-done states, icon a11y fix
+- [x] 44. `/openings/lesson/:packId` Opening lesson (pack) — shared lesson session (no avatar/spotlight, larger board), back path
+- [x] 45. `/openings/drills/:packId/:kind` Opening drills — shared drill flow (status/next/retry)
+- [x] 46. `/openings/create` Manual opening editor — editor form/board; a11y labels checked via shared inputs
+- [x] 47. `/openings/mine/:openingId` My opening detail — list/detail actions, back nav
+- [x] 48. `/openings/mine/:openingId/:lineId` My opening line player — shared player controls
+- [x] 49. `/traps/:trapId` Trap lesson — shared opening lesson flow
 - [x] 50. `/traps` Redirect to Openings (Traps tab) — safe redirect
 - [ ] 51. `/endgames` Endgames
 - [ ] 52. `/endgames/:id` Endgame player

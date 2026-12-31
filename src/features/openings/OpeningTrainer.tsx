@@ -99,7 +99,7 @@ function Trainer({ side }: { side: 'w' | 'b' }) {
 
   const strip = (
     <div className="flex items-center gap-2 px-2 py-1">
-      <Brain size={20} weight="fill" className="shrink-0 text-[var(--q-book)]" />
+      <Brain size={20} weight="fill" className="shrink-0 text-[var(--q-book)]" aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate text-sm font-bold">{side === 'w' ? t('openings.repertoireWhite') : t('openings.repertoireBlack')}</span>
       {queue && <span className="tabular shrink-0 text-xs text-fg-3">{t('openings.dueCount', { count: queue.length })}</span>}
     </div>
@@ -117,7 +117,7 @@ function Trainer({ side }: { side: 'w' | 'b' }) {
         )}
       </div>
       {(result === 'right' || result === 'fixed') && (
-        <button className="btn btn-primary btn-lg w-full" onClick={() => void next()}>{t('common.next')} <ArrowRight size={20} weight="bold" /></button>
+        <button className="btn btn-primary btn-lg w-full" onClick={() => void next()}>{t('common.next')} <ArrowRight size={20} weight="bold" aria-hidden="true" /></button>
       )}
       {queue && !card && total === 0 && (
         <Link to="/openings" className="btn btn-primary w-full">{t('openings.openExplorer')}</Link>
