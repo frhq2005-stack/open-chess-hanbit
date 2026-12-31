@@ -55,9 +55,9 @@ export default function Endgames() {
               <button type="button" className="flex w-full items-center justify-between gap-3 p-4 text-left" onClick={() => setOpen((s) => { const n = new Set(s); if (n.has(g.id)) n.delete(g.id); else n.add(g.id); return n })} aria-expanded={isOpen}>
                 <div>
                   <div className="font-bold">{g.label}</div>
-                  <div className="text-xs text-fg-3">{g.items.length} techniques</div>
+                  <div className="text-xs text-fg-3">{g.items.length} {t('endgames.techniques', 'techniques')}</div>
                 </div>
-                <span className="text-fg-3">{isOpen ? '▾' : '▸'}</span>
+                <span className="text-fg-3" aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
               </button>
               {isOpen && (
                 <div className="grid gap-2 border-t border-line p-3">
@@ -72,9 +72,9 @@ export default function Endgames() {
                         </div>
                       </div>
                       <div className="mt-2 flex flex-wrap gap-1.5">
-                        <Link className="btn btn-sm" to={`/endgames/${lesson.id}`}>{t('endgames.lesson')}</Link>
+                        <Link className="btn btn-sm !min-h-11" to={`/endgames/${lesson.id}`}>{t('endgames.lesson')}</Link>
                         {lesson.levels.map((level) => (
-                          <Link key={level.id} className="btn btn-sm" to={`/endgames/${lesson.id}?level=${level.n}`} title={localize(level.name, lang, `endgames.${lesson.id}.${level.id}`)}>
+                          <Link key={level.id} className="btn btn-sm !min-h-11" to={`/endgames/${lesson.id}?level=${level.n}`} title={localize(level.name, lang, `endgames.${lesson.id}.${level.id}`)}>
                             {t('endgames.level', { n: level.n })}
                           </Link>
                         ))}

@@ -289,7 +289,7 @@ function RailLink({ item, current }: { item: NavItem; current: boolean }) {
     <Link
       to={item.to}
       aria-current={current ? 'page' : undefined}
-      className={`nav-bar-mark rail-item mx-2 flex h-10 items-center gap-3 rounded-ui px-3 text-ui ${
+      className={`nav-bar-mark rail-item mx-2 flex min-h-11 items-center gap-3 rounded-ui px-3 text-ui ${
         current ? 'bg-raise font-bold text-fg' : 'font-semibold text-fg-2 hover:bg-raise/60 hover:text-fg'
       }`}
     >

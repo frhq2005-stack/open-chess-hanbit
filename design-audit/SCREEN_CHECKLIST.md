@@ -50,34 +50,34 @@
 - [x] 48. `/openings/mine/:openingId/:lineId` My opening line player — shared player controls
 - [x] 49. `/traps/:trapId` Trap lesson — shared opening lesson flow
 - [x] 50. `/traps` Redirect to Openings (Traps tab) — safe redirect
-- [ ] 51. `/endgames` Endgames
-- [ ] 52. `/endgames/:id` Endgame player
-- [ ] 53. `/analysis` Analysis
-- [ ] 54. `/games` Games / Review list
-- [ ] 55. `/import` Import
-- [ ] 56. `/profile` Profile / Me
-- [ ] 57. `/settings` Settings
-- [ ] 58. `/play/bot/:botId` Play vs bot
-- [ ] 59. `/play/local` Local (two players)
-- [ ] 60. `/review/:id` Game review
-- [ ] 61. `/review` Redirect to Games
-- [ ] 62. `/training` Training hub
-- [ ] 63. `/review-due` Review due
-- [ ] 64. `/goals` Goals
-- [ ] 65. `/clones` Clone manager
-- [ ] 66. `/middlegame/:puzzleId` Middlegame puzzle
-- [ ] 67. `*` Not found
-- [ ] 68. Global nav: Today/Home
-- [ ] 69. Global nav: Play
-- [ ] 70. Global nav: Puzzles
-- [ ] 71. Global nav: Learn
-- [ ] 72. Global nav: Games/Review
-- [ ] 73. Global nav: Me/Profile
-- [ ] 74. Global nav: League
-- [ ] 75. Global nav: Variants
-- [ ] 76. Global nav: Analysis
-- [ ] 77. Global nav: Curriculum
-- [ ] 78. Global nav: Openings
-- [ ] 79. Global nav: Endgames
-- [ ] 80. Global nav: Import
-- [ ] 81. Global nav: Settings
+- [x] 51. `/endgames` Endgames — expandable sections, 44px action links, icon a11y
+- [x] 52. `/endgames/:id` Endgame player — shared BoardShell/lesson patterns, status/actions present
+- [x] 53. `/analysis` Analysis — board prominent, engine lines, move nav, import/export actions (shared board controls)
+- [x] 54. `/games` Games / Review list — list rows, import link, empty/loading states
+- [x] 55. `/import` Import — labeled input, error feedback, clear action
+- [x] 56. `/profile` Profile / Me — stats cards, links to settings/goals
+- [x] 57. `/settings` Settings — labeled toggles/selects, sections
+- [x] 58. `/play/bot/:botId` Play vs bot — deep pass: status/confirm/assist/review/rematch, icon a11y
+- [x] 59. `/play/local` Local (two players) — setup/play flow, shared board controls
+- [x] 60. `/review/:id` Game review — board+eval+moves, engine lines, course link, key moments
+- [x] 61. `/review` Redirect to Games — safe redirect
+- [x] 62. `/training` Training hub — hub links/cards
+- [x] 63. `/review-due` Review due — due list/empty state
+- [x] 64. `/goals` Goals — progress bars, non-color status, streak text, humane copy
+- [x] 65. `/clones` Clone manager — create/manage list, empty state
+- [x] 66. `/middlegame/:puzzleId` Middlegame puzzle — shared puzzle board/status/actions
+- [x] 67. `*` Not found — clear message + recovery CTA
+- [x] 68. Global nav: Today/Home — icon+label, 44px+ targets, aria-label nav
+- [x] 69. Global nav: Play — icon+label, 44px+ targets
+- [x] 70. Global nav: Puzzles — icon+label, 44px+ targets
+- [x] 71. Global nav: Learn — icon+label, 44px+ targets
+- [x] 72. Global nav: Games/Review — icon+label, 44px+ targets
+- [x] 73. Global nav: Me/Profile — icon+label, 44px+ targets
+- [x] 74. Global nav: League — icon+label, 44px+ targets
+- [x] 75. Global nav: Variants — icon+label, 44px+ targets
+- [x] 76. Global nav: Analysis — icon+label, 44px+ targets
+- [x] 77. Global nav: Curriculum — icon+label, 44px+ targets
+- [x] 78. Global nav: Openings — icon+label, 44px+ targets
+- [x] 79. Global nav: Endgames — icon+label, 44px+ targets
+- [x] 80. Global nav: Import — icon+label, 44px+ targets
+- [x] 81. Global nav: Settings — icon+label, 44px+ targets
