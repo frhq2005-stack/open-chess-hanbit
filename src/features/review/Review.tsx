@@ -23,6 +23,8 @@ import { BoardScreenSkeleton, Panel, ProgressBar, Sheet, focusPageHeading, previ
 import { NotFound } from '../../ui/NotFound'
 import { useBotById } from '../play/useBotById'
 import { OpeningRow, useOpeningAt } from '../openings/OpeningRow'
+import { loadCourseManifest, type CourseManifestEntry } from '../curriculum/courseV2'
+import { matchCourseSlug } from '../curriculum/matchCourse'
 import { BotAvatar } from '../play/BotAvatar'
 import { playerName } from '../play/playerName'
 import { localDay } from '../../i18n/format'
@@ -224,6 +226,9 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
   const at = mode === 'summary' && review ? total : ply
   // the opening reached at the viewed move, as on the analysis board; the book is standard chess
   const openingAt = useOpeningAt(variant ? NO_FENS : parsed.fens, at)
+  const [courseManifest, setCourseManifest] = useState<CourseManifestEntry[]>([])
+  useEffect(() => { loadCourseManifest().then(setCourseManifest).catch(() => {}) }, [])
+  const matchedCourse = useMemo(() => matchCourseSlug(openingAt?.name, courseManifest), [openingAt?.name, courseManifest])
   // the turning points: great finds and errors, the user's own when we know their colour
   const keyMoments = useMemo(
     () =>
@@ -645,6 +650,17 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
                 )}
               </div>
               <OpeningRow opening={openingAt} />
+              {matchedCourse && (
+                <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-2 text-sm">
+                  <div className="min-w-0 truncate text-fg-2">
+                    <span className="font-semibold text-fg">Course:</span> {matchedCourse.name}
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <Link to={`/courses/${encodeURIComponent(matchedCourse.slug)}`} className="text-xs font-semibold text-accent">Open course</Link>
+                    <Link to={`/puzzles/opening/${encodeURIComponent(matchedCourse.slug)}`} className="text-xs font-semibold text-accent">Practice</Link>
+                  </div>
+                </div>
+              )}
               <MoveList
                 sans={sans}
                 ply={at}

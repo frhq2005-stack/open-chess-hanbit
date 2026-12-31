@@ -5,6 +5,8 @@ import { CaretDown, CaretRight, MagnifyingGlass } from '@phosphor-icons/react'
 import { PageHeader, Panel } from '../../ui/kit'
 import { loadCourseIndex, loadCourseProfile, loadSelectedProfile, saveSelectedProfile, type CourseChapter, type CourseIndex, type CourseProfile } from './courseV2'
 import { loadOpeningPuzzleManifest } from '../puzzles/puzzlesData'
+import { CourseInsights } from './CourseInsights'
+import { loadCourseLessons, type CourseLesson } from './courseV2'
 
 function chapterLabel(ch: CourseChapter) {
   return ch.title || ch.metadata?.title || 'Chapter'
@@ -21,10 +23,11 @@ export default function CoursePage() {
   const [openModules, setOpenModules] = useState<Set<string>>(new Set())
   const [openChapters, setOpenChapters] = useState<Set<string>>(new Set())
   const [hasPuzzles, setHasPuzzles] = useState(false)
+  const [lessons, setLessons] = useState<Record<string, CourseLesson> | null>(null)
 
   useEffect(() => {
     let alive = true
-    setIndex(null); setProfile(null); setError(null)
+    setIndex(null); setProfile(null); setError(null); setLessons(null)
     loadCourseIndex(slug).then((idx) => {
       if (!alive) return
       setIndex(idx)
@@ -32,6 +35,7 @@ export default function CoursePage() {
       setRating(loadSelectedProfile(slug, available))
     }).catch((e) => { if (alive) setError(String(e)) })
     loadOpeningPuzzleManifest().then((m) => { if (alive) setHasPuzzles(!!m?.packages?.some((p:any) => p.slug === slug)) }).catch(() => {})
+    loadCourseLessons(slug).then((l) => { if (alive) setLessons(l) }).catch(() => {})
     return () => { alive = false }
   }, [slug])
 
@@ -169,6 +173,8 @@ export default function CoursePage() {
             {hasPuzzles && <Link to={`/puzzles/opening/${encodeURIComponent(slug)}`} className="btn w-fit">{t('courses.practicePuzzles', 'Practice puzzles')}</Link>}
           </div>
         </Panel>
+
+        <CourseInsights slug={slug} profile={profile} lessons={lessons} />
 
         <div className="relative">
           <MagnifyingGlass size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-3" />
