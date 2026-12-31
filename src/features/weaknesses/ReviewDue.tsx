@@ -67,8 +67,8 @@ export default function ReviewDue() {
             <Panel className="p-4">
               <p className="text-sm text-fg-2">{t('training.reviewDueIntro', 'These items are scheduled by FSRS. Review them now to strengthen memory (mistake → drill → re-test).')}</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Link to="/puzzles/review" className="btn btn-primary btn-sm"><ArrowsClockwise size={16} /> {t('puzzles.review', 'Review puzzles')}</Link>
-                <Link to="/puzzles/mistakes" className="btn btn-sm">{t('puzzles.mistakes', 'Mistakes')}</Link>
+                <Link to="/puzzles/review" className="btn btn-primary btn-sm"><ArrowsClockwise size={16} aria-hidden="true" /> {t('puzzles.review', 'Review puzzles')}</Link>
+                <Link to="/puzzles/mistakes" className="btn btn-sm !min-h-11">{t('puzzles.mistakes', 'Mistakes')}</Link>
               </div>
             </Panel>
             {groups.map(([kind, items]) => (
@@ -79,7 +79,7 @@ export default function ReviewDue() {
                   {items.slice(0, 12).map((r) => (
                     <li key={r.id} className="flex items-center justify-between gap-3 text-sm">
                       <span className="min-w-0 truncate capitalize text-fg-2">{labelFor(r)}</span>
-                      <Link to={linkFor(r)} className="btn btn-sm !min-h-8">{t('common.open', 'Open')}</Link>
+                      <Link to={linkFor(r)} className="btn btn-sm !min-h-11">{t('common.open', 'Open')}</Link>
                     </li>
                   ))}
                 </ul>

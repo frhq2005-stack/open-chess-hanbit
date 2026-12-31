@@ -143,7 +143,7 @@ export default function ExploreTab() {
     <div className="grid gap-3">
       <div className="flex gap-1 overflow-x-auto pb-1" role="tablist" aria-label="Explore sections">
         {([['explorer','Position Explorer'],['encyclopedia','Encyclopedia'],['traps','Traps'],['saved','Saved']] as const).map(([id,label]) => (
-          <button key={id} className={`btn btn-sm shrink-0 !rounded-full !px-3 ${section===id?'ring-1 ring-accent bg-raise text-fg':'text-fg-2'}`} onClick={() => setSection(id)}>{label}</button>
+          <button key={id} className={`btn btn-sm !min-h-11 shrink-0 !rounded-full !px-3 ${section===id?'ring-1 ring-accent bg-raise text-fg':'text-fg-2'}`} onClick={() => setSection(id)}>{label}</button>
         ))}
       </div>
 
@@ -154,17 +154,17 @@ export default function ExploreTab() {
               <Board fen={fen} orientation={orientation} movable="both" onMove={onMove} shapes={continuations.slice(0,4).map((c,i)=>({orig:c.uci.slice(0,2), dest:c.uci.slice(2,4), brush: i===0?'green':'blue'})) as any} />
             </div>
             <div className="flex flex-wrap gap-1.5">
-              <button className="btn btn-sm" onClick={undo}>Undo</button>
-              <button className="btn btn-sm" onClick={redo}>Redo</button>
-              <button className="btn btn-sm" onClick={reset}>Reset</button>
-              <button className="btn btn-sm" onClick={() => setOrientation(o=>o==='white'?'black':'white')}>Flip</button>
-              <button className="btn btn-sm" onClick={bookmark}>Save</button>
+              <button className="btn btn-sm !min-h-11" onClick={undo}>Undo</button>
+              <button className="btn btn-sm !min-h-11" onClick={redo}>Redo</button>
+              <button className="btn btn-sm !min-h-11" onClick={reset}>Reset</button>
+              <button className="btn btn-sm !min-h-11" onClick={() => setOrientation(o=>o==='white'?'black':'white')}>Flip</button>
+              <button className="btn btn-sm !min-h-11" onClick={bookmark}>Save</button>
             </div>
             <div className="card grid gap-2 p-3">
               <div className="text-xs font-semibold text-fg-3">FEN</div>
-              <div className="flex gap-2"><input className="input min-w-0 flex-1" value={fenInput} onChange={e=>setFenInput(e.target.value)} placeholder={fen} /><button className="btn btn-sm" onClick={loadFen}>Load</button></div>
+              <div className="flex gap-2"><input className="input min-w-0 flex-1" value={fenInput} onChange={e=>setFenInput(e.target.value)} placeholder={fen} /><button className="btn btn-sm !min-h-11" onClick={loadFen}>Load</button></div>
               <div className="text-xs font-semibold text-fg-3">PGN</div>
-              <div className="flex gap-2"><input className="input min-w-0 flex-1" value={pgnInput} onChange={e=>setPgnInput(e.target.value)} placeholder="1. d4 Nf6 2. c4 ..." /><button className="btn btn-sm" onClick={loadPgn}>Load</button></div>
+              <div className="flex gap-2"><input className="input min-w-0 flex-1" value={pgnInput} onChange={e=>setPgnInput(e.target.value)} placeholder="1. d4 Nf6 2. c4 ..." /><button className="btn btn-sm !min-h-11" onClick={loadPgn}>Load</button></div>
               {status && <div className="text-xs text-fg-3">{status}</div>}
             </div>
             <div className="card p-3 text-xs text-fg-2">
@@ -223,7 +223,7 @@ export default function ExploreTab() {
                             <div className="truncate text-sm font-medium">{chapter?.title ? `${chapter.title} — ` : ''}{line.t || 'Line'}</div>
                             <div className="truncate text-xs text-fg-3">{line.san || '(start)'}</div>
                           </div>
-                          <Link className="btn btn-sm" to={`/courses/${g.opening.slug}/lesson/${encodeURIComponent(line.lessonId)}`}>Open</Link>
+                          <Link className="btn btn-sm !min-h-11" to={`/courses/${g.opening.slug}/lesson/${encodeURIComponent(line.lessonId)}`}>Open</Link>
                         </div>
                         <div className="mt-1 flex flex-wrap gap-1">
                           {ratings.map(r => <span key={r} className="rounded-full bg-raise px-1.5 py-0.5 text-[10px] text-fg-2">{r}</span>)}
@@ -271,8 +271,8 @@ export default function ExploreTab() {
                 <div className="truncate text-xs text-fg-3">{p.fen}</div>
               </div>
               <div className="flex gap-2">
-                <button className="btn btn-sm" onClick={() => { setHistory([p.fen]); setHistIdx(0); setFen(p.fen); setSanHistory([]); setSection('explorer') }}>Load</button>
-                <button className="btn btn-sm" onClick={() => { const next=saved.filter(x=>x.id!==p.id); setSaved(next); saveSavedPositions(next) }}>Delete</button>
+                <button className="btn btn-sm !min-h-11" onClick={() => { setHistory([p.fen]); setHistIdx(0); setFen(p.fen); setSanHistory([]); setSection('explorer') }}>Load</button>
+                <button className="btn btn-sm !min-h-11" onClick={() => { const next=saved.filter(x=>x.id!==p.id); setSaved(next); saveSavedPositions(next) }}>Delete</button>
               </div>
             </div>
           ))}

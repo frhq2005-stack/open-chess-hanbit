@@ -106,7 +106,7 @@ function GroupCard({ group, t }: { group: TrapGroup; t: TFunction }) {
                   </span>
                   <p className="mt-1 line-clamp-1 text-xs text-fg-3">{trap.why}</p>
                 </div>
-                <Link to={`/traps/${trap.id}`} className="btn btn-sm shrink-0">
+                <Link to={`/traps/${trap.id}`} className="btn btn-sm !min-h-11 shrink-0">
                   {t('traps.learnTrap', 'Learn trap')}
                 </Link>
               </div>

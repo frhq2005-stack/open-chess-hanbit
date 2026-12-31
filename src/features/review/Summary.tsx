@@ -217,7 +217,7 @@ function MistakeList({ moves, userColor, onSelect, startFen }: { moves: MoveRevi
     <div className="mt-4 border-t border-line pt-3">
       <div className="mb-2 flex items-center justify-between gap-2">
         <h2 className="text-sm font-bold text-fg-3">{t('review.mistakesToFix', 'Mistakes to fix')}</h2>
-        <Link to="/puzzles/mistakes" className="btn btn-sm">{t('review.oneClickDrill', 'One-click drill')}</Link>
+        <Link to="/puzzles/mistakes" className="btn btn-sm !min-h-11">{t('review.oneClickDrill', 'One-click drill')}</Link>
       </div>
       <ul className="grid gap-2">
         {bad.map((m) => (

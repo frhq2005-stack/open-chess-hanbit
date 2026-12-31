@@ -90,7 +90,7 @@ export function TaxonomySelector<T extends string | number>({
             type="button"
             aria-pressed={value === option.value}
             onClick={() => onChange(option.value)}
-            className={`btn btn-sm shrink-0 !rounded-full !px-3 whitespace-nowrap ${value === option.value ? 'border-accent ring-2 ring-accent' : ''}`}
+            className={`btn btn-sm !min-h-11 shrink-0 !rounded-full !px-3 whitespace-nowrap ${value === option.value ? 'border-accent ring-2 ring-accent' : ''}`}
           >
             {option.label}
           </button>
