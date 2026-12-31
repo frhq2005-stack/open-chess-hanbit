@@ -149,7 +149,7 @@ export default function CoursePage() {
             </div>
             <div className="flex flex-wrap gap-1.5" aria-label={t('courses.profile', 'Elo profile')}>
               {available.map((r) => (
-                <button key={r} type="button" className={`btn btn-sm !rounded-full ${rating === r ? 'ring-1 ring-accent bg-raise text-fg' : ''}`} onClick={() => setRating(r)}>
+                <button key={r} type="button" className={`btn btn-sm !min-h-11 !rounded-full ${rating === r ? 'ring-1 ring-accent bg-raise text-fg' : ''}`} onClick={() => setRating(r)}>
                   {r}
                 </button>
               ))}
@@ -216,7 +216,7 @@ export default function CoursePage() {
         <CourseInsights slug={slug} profile={profile} lessons={lessons} />
 
         <div className="relative">
-          <MagnifyingGlass size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-3" />
+          <MagnifyingGlass size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-3" aria-hidden="true" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('courses.search', 'Search modules or variations')} className="input w-full !pl-9" aria-label={t('courses.search', 'Search modules or variations')} />
         </div>
 
@@ -228,7 +228,7 @@ export default function CoursePage() {
               return (
                 <Panel key={id} className="overflow-hidden">
                   <button type="button" className="flex w-full items-center gap-3 p-4 text-left hover:bg-raise" onClick={() => setOpenModules((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })} aria-expanded={open}>
-                    {open ? <CaretDown size={18} className="shrink-0 text-fg-3" /> : <CaretRight size={18} className="shrink-0 text-fg-3" />}
+                    <span aria-hidden="true">{open ? <CaretDown size={18} className="shrink-0 text-fg-3" /> : <CaretRight size={18} className="shrink-0 text-fg-3" />}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-bold">{num(id)}{chapterLabel(mod)}</span>
                       <span className="block text-xs text-fg-3">{total} lessons</span>
@@ -249,7 +249,7 @@ export default function CoursePage() {
                         return (
                           <div key={cid} className="mt-1 rounded-lg">
                             <button type="button" className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-raise" onClick={() => setOpenChapters((s) => { const n = new Set(s); if (n.has(cid)) n.delete(cid); else n.add(cid); return n })} aria-expanded={chOpen}>
-                              {chOpen ? <CaretDown size={14} className="shrink-0 text-fg-3" /> : <CaretRight size={14} className="shrink-0 text-fg-3" />}
+                              <span aria-hidden="true">{chOpen ? <CaretDown size={14} className="shrink-0 text-fg-3" /> : <CaretRight size={14} className="shrink-0 text-fg-3" />}</span>
                               <span className="min-w-0 flex-1 truncate text-sm font-semibold">{num(cid)}{chapterLabel(ch)}</span>
                               <span className="shrink-0 text-xs text-fg-3">{lessonCount(ch) + grand.reduce((n, g) => n + lessonCount(g), 0)}</span>
                             </button>

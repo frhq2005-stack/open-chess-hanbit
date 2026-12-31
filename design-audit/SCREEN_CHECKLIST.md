@@ -30,8 +30,8 @@
 - [x] 28. `/puzzles/review` Puzzle review — empty state, progress, status/actions, back link
 - [x] 29. `/puzzles/opening/:slug` Opening puzzles — side-aware loading, no debug leak, 44px filter buttons w/ aria-pressed, localized phase labels, recovery link on missing pack
 - [x] 30. `/curriculum` Curriculum — loading state, next-up CTA, progress indicators with text tags (not color-only), 44px rows, icon a11y
-- [ ] 31. `/courses/:slug` Course page
-- [ ] 32. `/courses/:slug/lesson/:lessonId` Course lesson
+- [x] 31. `/courses/:slug` Course page — overflow fixed, insights/matchups, 44px rating buttons, aria-hidden icons, search label
+- [x] 32. `/courses/:slug/lesson/:lessonId` Course lesson — wrapper loading/error/back states; shared lesson view (no avatar/spotlight, larger board)
 - [ ] 33. `/lessons` Lessons (Study)
 - [ ] 34. `/lessons/:id` Lesson player
 - [ ] 35. `/lessons/mine/:id` User opening lesson player
