@@ -53,15 +53,15 @@ export function Home() {
   }, [])
 
   const last = games?.[0]
+  const dueKnown = due !== undefined && goalsMet !== undefined
+  const dueCount = (due ?? 0) + openingLeaks + trapLeaks + lessonLeaks
   const continueTo = resumePath ?? (last ? `/review/${last.id}` : '/lessons')
   const continueTitle = resumePath ? t('home.continue', 'Continue where you left off') : last ? t('home.review') : t('lessons.continue', 'Continue learning')
   const continueSub = resumePath
-    ? t('home.pickUp', 'Pick up where you stopped')
+    ? (dueCount > 0 ? t('home.pickUpDue', 'Pick up where you stopped · {{count}} due', { count: dueCount }) : t('home.pickUp', 'Pick up where you stopped'))
     : last
     ? `${playerName(last.white, last.source, t)} ${t('games.vs')} ${playerName(last.black, last.source, t)} · ${formatResult(last.result)}`
-    : t('home.lessons', 'Pick up your next lesson')
-  const dueKnown = due !== undefined && goalsMet !== undefined
-  const dueCount = (due ?? 0) + openingLeaks + trapLeaks + lessonLeaks
+    : (dueCount > 0 ? t('home.lessonsDue', 'Next lesson · {{count}} due', { count: dueCount }) : t('home.lessons', 'Pick up your next lesson'))
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-8 pt-4 lg:px-6">
