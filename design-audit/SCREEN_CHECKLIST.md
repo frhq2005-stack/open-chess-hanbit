@@ -29,7 +29,7 @@
 - [x] 27. `/puzzles/mistakes` Mistake puzzles — empty state, progress counts aria-live, status feedback, see-game/retry actions, icon a11y fix
 - [x] 28. `/puzzles/review` Puzzle review — empty state, progress, status/actions, back link
 - [x] 29. `/puzzles/opening/:slug` Opening puzzles — side-aware loading, no debug leak, 44px filter buttons w/ aria-pressed, localized phase labels, recovery link on missing pack
-- [ ] 30. `/curriculum` Curriculum
+- [x] 30. `/curriculum` Curriculum — loading state, next-up CTA, progress indicators with text tags (not color-only), 44px rows, icon a11y
 - [ ] 31. `/courses/:slug` Course page
 - [ ] 32. `/courses/:slug/lesson/:lessonId` Course lesson
 - [ ] 33. `/lessons` Lessons (Study)

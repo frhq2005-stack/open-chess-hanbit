@@ -126,7 +126,7 @@ export default function Curriculum() {
               <div className="truncate text-xs font-semibold text-fg-3">{next.track.title}</div>
               <div className="truncate font-bold">{next.unit.title}</div>
             </div>
-            <Link to={next.unit.href} className="btn btn-primary w-fit">{t('curriculum.start', 'Start')} <ArrowRight size={18} weight="bold" /></Link>
+            <Link to={next.unit.href} className="btn btn-primary w-fit">{t('curriculum.start', 'Start')} <ArrowRight size={18} weight="bold" aria-hidden="true" /></Link>
           </Panel>
         )}
         {levels.map((level) => {
@@ -149,8 +149,8 @@ export default function Curriculum() {
                       const done = review ? unitDone(unit, review, doneLessons) : false
                       return (
                         <li key={unit.id}>
-                          <Link to={unit.href} className="row-link flex min-w-0 items-center gap-3 py-2 hover:bg-raise">
-                            {done ? <CheckCircle size={20} weight="fill" className="shrink-0 text-accent-mark" /> : <span className="h-5 w-5 shrink-0 rounded-full border-2 border-raise-2" />}
+                          <Link to={unit.href} className="row-link flex min-h-11 min-w-0 items-center gap-3 py-2 hover:bg-raise">
+                             {done ? <CheckCircle size={20} weight="fill" className="shrink-0 text-accent-mark" aria-hidden="true" /> : <span className="h-5 w-5 shrink-0 rounded-full border-2 border-raise-2" aria-hidden="true" />}
                             <span className="min-w-0 flex-1">
                               <span className="block truncate text-sm font-semibold">
                                 {unit.kind === 'lesson'
