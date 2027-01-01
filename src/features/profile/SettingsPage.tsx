@@ -6,7 +6,6 @@ import { useSettings, BOARD_THEMES, PIECE_SETS, SOUND_SETS, LANGS, LANG_NAMES } 
 import { play, preloadSounds } from '../../chess/sounds'
 import { REPO_URL } from '../../ui/links'
 import { loadAccounts, setAutoSync } from '../accounts/accounts'
-import { StudyTags } from '../catalog/StudyTaxonomy'
 
 const KNIGHTS = import.meta.glob('../../assets/pieces/*/wN.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
 const KINGS = import.meta.glob('../../assets/pieces/*/bK.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
@@ -21,13 +20,8 @@ export default function SettingsPage() {
   useEffect(() => { loadAccounts().then((a) => setAutoSyncState(a.autoSync !== false)).catch(() => {}) }, [])
   return (
     <div className="mx-auto max-w-2xl pb-8">
-      <PageHeader title={t('settings.title')} />
+      <PageHeader title={t('settings.title')} sub={t('settings.intro', 'Customize how the board looks, sounds, and behaves.')} />
       <div className="grid gap-4 px-4 lg:px-6">
-        <Panel className="grid gap-2 p-4">
-          <div className="text-sm font-bold">{t('settings.studyOrganization', 'Study organization')}</div>
-          <p className="text-xs text-fg-3">Shared tags organize the catalogue by domain, side, skill, intent, and review state.</p>
-          <StudyTags domain="lesson" side="universal" skill="foundation" state="new" />
-        </Panel>
         <Panel className="grid gap-4 p-4">
           <div>
             <div className="mb-1.5 text-sm font-bold text-fg-3">{t('settings.language')}</div>

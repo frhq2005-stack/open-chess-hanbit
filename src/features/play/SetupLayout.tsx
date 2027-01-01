@@ -8,6 +8,7 @@ import { botLine } from './botChat'
 /**
  * The screen before a game, shared by Play and the variants: on wide screens the start position under
  * the chosen bot's greeting, and a panel with that bot, the list to pick from and the start controls.
+ * On phones the page scrolls naturally so the start controls are never squeezed off or clipped.
  */
 export function SetupLayout({
   header,
@@ -30,7 +31,7 @@ export function SetupLayout({
   preview: ReactNode
   /** a short secondary line under the bot's name */
   tagline?: ReactNode
-  /** the text under the name, cut to three lines; left out when the list already shows it */
+  /** the text under the name, cut to two lines on phones; left out when the list already shows it */
   about?: ReactNode
   /** a line below that text */
   extra?: ReactNode
@@ -44,13 +45,12 @@ export function SetupLayout({
   const lang = useSettings((s) => s.lang)
   const greeting = useMemo(() => botLine(bot, 'greet', lang), [bot, lang])
   return (
-    // the page fills the screen: the bot list scrolls on its own so the play button never leaves it
-    <div className="mx-auto flex h-full max-w-6xl flex-col">
+    <div className="mx-auto flex min-h-full max-w-6xl flex-col lg:h-full">
       {header}
       {notices}
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] gap-5 px-4 pb-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:px-6 lg:pb-6">
-        <div className="hidden lg:block">
-          <div className="mx-auto max-w-[min(100%,calc(100dvh-160px))]">
+      <div className="grid flex-1 gap-4 px-4 pb-4 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[minmax(0,1fr)] lg:gap-5 lg:px-6 lg:pb-6">
+        <div className="hidden lg:block lg:min-h-0 lg:overflow-hidden">
+          <div className="mx-auto max-w-[min(100%,calc(100dvh-230px))]">
             <div className="mb-2 flex h-12 items-center gap-2.5">
               <BotAvatar bot={bot} size={40} />
               <div className="relative min-w-0 flex-1">
@@ -66,24 +66,24 @@ export function SetupLayout({
           </div>
         </div>
 
-        <Panel className="flex min-h-0 flex-col overflow-hidden">
-          <div className="flex shrink-0 items-center gap-3 border-b border-line p-3 lg:gap-4 lg:p-4">
-            <BotAvatar bot={bot} size={56} />
-            <div className="min-w-0">
-              <div className="text-lg font-extrabold lg:text-xl">
+        <Panel className="flex min-w-0 flex-col overflow-hidden lg:min-h-0">
+          <div className="flex shrink-0 items-start gap-3 border-b border-line p-3 lg:items-center lg:p-4">
+            <BotAvatar bot={bot} size={44} />
+            <div className="min-w-0 flex-1">
+              <div className="text-base font-extrabold leading-tight lg:text-xl">
                 {botName(bot, lang)} <span className="tabular font-semibold text-fg-3">{bot.elo}</span>
               </div>
-              {tagline && <div className="text-sm text-fg-2">{tagline}</div>}
-              {about && <p className="line-clamp-3 text-ui leading-snug text-fg-2">{about}</p>}
+              {tagline && <div className="mt-0.5 text-xs text-fg-2">{tagline}</div>}
+              {about && <p className="mt-1 line-clamp-2 text-sm leading-snug text-fg-2 lg:line-clamp-3">{about}</p>}
               {extra}
             </div>
           </div>
 
-          {tabs && <div className="shrink-0 border-b border-line p-2 lg:p-3">{tabs}</div>}
-          {/* contained: reaching the end of the list doesn't scroll or bounce the page behind it */}
-          <div className="min-h-[132px] flex-1 overflow-y-auto overscroll-contain p-3">{list}</div>
+          {tabs && <div className="shrink-0 border-b border-line p-2.5 lg:p-3">{tabs}</div>}
+          {/* phones scroll the page itself; wide screens scroll inside the panel so Play stays pinned */}
+          <div className="p-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">{list}</div>
 
-          <div className="shrink-0 space-y-3 border-t border-line p-3 lg:p-4">{footer}</div>
+          <div className="shrink-0 space-y-2.5 border-t border-line bg-panel p-3 lg:p-4">{footer}</div>
         </Panel>
       </div>
       {children}

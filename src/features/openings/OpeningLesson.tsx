@@ -110,6 +110,8 @@ function sameMove(uci: string, step: Step) {
   return uci === step.uci || uci.slice(0, 4) === step.uci.slice(0, 4)
 }
 
+
+
 function VirtualTreeChoices({
   choices,
   selectedKey,
@@ -134,22 +136,17 @@ function VirtualTreeChoices({
         {choices.slice(first, first + visible).map((choice, offset) => {
           const index = first + offset
           return (
-            <button
-              key={choice.key}
-              role="listitem"
-              className={`absolute left-0 flex w-full items-center gap-2 truncate px-2 text-left text-sm ${selectedKey === choice.key ? 'text-accent-mark' : 'text-fg-2'}`}
-              style={{ height: rowHeight, top: index * rowHeight }}
-              onClick={() => onSelect(choice)}
-            >
-              {choice.trap && <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--warn)]" aria-label="Trap line" />}
-              <span className="truncate">{choice.path[0]?.san} · {choice.path.length} moves</span>
-              {choice.sidelines.length > 0 && (
-                <span className="text-[10px] ml-2 text-fg-3 fade-in">Sidelines ({choice.sidelines.length})</span>
-              )}
-              {choice.subVariations.length > 0 && (
-                <span className="text-[10px] ml-2 text-fg-3 fade-in">Sub-variations ({choice.subVariations.length})</span>
-              )}
-            </button>
+            <>
+              <button
+                className={`absolute left-0 flex w-full items-center gap-2 truncate px-2 text-left text-sm ${selectedKey === choice.key ? 'text-accent-mark' : 'text-fg-2'}`}
+                style={{ height: rowHeight, top: index * rowHeight }}
+                onClick={() => onSelect(choice)}
+              >
+                {choice.trap && <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--warn)]" aria-label="Trap line" />}
+                <span className="truncate">{choice.path[0]?.san} · {choice.path.length} moves</span>
+              </button>
+
+            </>
           )
         })}
       </div>

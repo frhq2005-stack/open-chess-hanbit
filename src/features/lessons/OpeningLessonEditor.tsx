@@ -108,7 +108,7 @@ export default function OpeningLessonEditor() {
 
   return (
     <div className="mx-auto max-w-5xl pb-8">
-      <PageHeader title={t('lessons.manualLessons.editor')} back="/lessons" />
+      <PageHeader title={t('lessons.manualLessons.editor')} back="/lessons" sub={t('lessons.manualLessons.editorIntro', 'Build a lesson step by step with clear positions and notes.')} />
       <div className="grid gap-4 px-4 lg:px-6">
         <p className="max-w-[65ch] text-sm text-fg-2">{t('lessons.manualLessons.description')}</p>
         {loadingError && <p role="alert" className="rounded-lg border border-danger bg-panel p-3 text-sm">{t('lessons.manualLessons.loadError')}</p>}

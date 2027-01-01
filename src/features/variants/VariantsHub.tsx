@@ -12,9 +12,8 @@ export default function VariantsHub() {
   const { live, discard, sheet } = useVariantLive()
   return (
     <div className="mx-auto max-w-5xl pb-8">
-      <PageHeader title={t('variants.title')} />
+      <PageHeader title={t('variants.title')} sub={t('variants.intro')} />
       <div className="grid gap-6 px-4 lg:px-6">
-        <p className="-mt-1 max-w-[65ch] text-fg-2 text-pretty">{t('variants.intro')}</p>
         {live && <VariantResumeCard live={live} onDiscard={discard} />}
         {sheet}
         {FAMILIES.map((family) => (

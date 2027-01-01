@@ -552,7 +552,10 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
             ) : (
               <ChartLineUp size={20} weight="bold" className="text-accent" />
             )}
-            <h1 className="text-lg font-extrabold">{t('review.title')}</h1>
+            <div className="min-w-0">
+              <h1 className="text-lg font-extrabold">{t('review.title')}</h1>
+              <p className="text-xs text-fg-3 truncate">{t('review.intro', 'Key moments, mistakes, and better moves.')}</p>
+            </div>
             {inMoves && (
               <button
                 className="btn btn-ghost btn-icon ml-auto"

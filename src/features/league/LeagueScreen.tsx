@@ -51,7 +51,7 @@ export default function League() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('league.title')} />
+      <PageHeader title={t('league.title')} sub={t('league.subtitle', 'Play rated games against a steady rival pool and track your rating.')} />
       {/* minmax(0) lets a narrow screen shrink the cards instead of clipping them */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 px-4 lg:px-6">
         {league === undefined ? (

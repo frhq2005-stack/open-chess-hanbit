@@ -1,0 +1,13 @@
+{
+  "modules": {
+    "app": {
+      "type": "app",
+      "namespace": "com.openchess.app",
+      "applicationId": "com.openchess.app",
+      "minify": false,
+      "proguardFiles": [
+        "proguard-rules.pro"
+      ]
+    }
+  }
+}

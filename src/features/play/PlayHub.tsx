@@ -147,18 +147,22 @@ export default function PlayHub() {
   return (
     <SetupLayout
       header={
-        // the other places to play keep their names on phones too: beside the title, scrolling sideways when they
-        // don't fit (a row of their own would push Play below the fold on small phones)
-        <div className="flex min-w-0 shrink-0 items-center overflow-hidden">
-          <PageHeader title={t('play.title')} />
-          <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto overscroll-x-contain pb-3 pr-4 pt-4 [scrollbar-width:none] lg:justify-end lg:pr-6 lg:pt-6">
+        <>
+          <PageHeader title={t('play.title')} sub={t('play.setupIntro', 'Choose an opponent, time control, and start a game.')} />
+          <nav aria-label={t('play.otherModes', 'Other ways to play')} className="grid grid-cols-5 gap-1.5 px-4 pb-3 lg:px-6">
             {modes.map(({ to, icon: Icon, label }) => (
-              <Link key={to} to={to} className="btn shrink-0 px-3 text-ui">
-                <Icon size={18} weight="bold" className="shrink-0" aria-hidden="true" /> {label}
+              <Link
+                key={to}
+                to={to}
+                title={label}
+                className="flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-line bg-panel px-1 py-1.5 text-center text-fg-2 transition-colors hover:bg-raise hover:text-fg"
+              >
+                <Icon size={20} weight="bold" className="shrink-0 text-accent" aria-hidden="true" />
+                <span className="line-clamp-2 w-full text-[11px] font-semibold leading-tight">{label}</span>
               </Link>
             ))}
-          </div>
-        </div>
+          </nav>
+        </>
       }
       notices={
         <>
@@ -280,22 +284,41 @@ export default function PlayHub() {
         )
       }
       footer={
-        // colour on its own row; the clock and the helps are buttons with their value that open sheets; Play alone below
         <>
           <ColorPicker value={side} onChange={pickColor} fixed={rules?.userColor} />
           <div className="grid grid-cols-2 gap-2">
-            <button className="btn min-w-0 px-3" onClick={() => setTimeOpen(true)} aria-haspopup="dialog" aria-label={`${t('play.time')}: ${timeLabel}`}>
-              <Timer size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden="true" />
-              <span className="tabular truncate">{timeLabel}</span>
+            <button
+              type="button"
+              className="btn min-w-0 justify-start gap-2.5 !px-3"
+              onClick={() => setTimeOpen(true)}
+              aria-haspopup="dialog"
+              aria-label={`${t('play.time')}: ${timeLabel}`}
+            >
+              <Timer size={22} weight="bold" className="shrink-0 text-accent" aria-hidden="true" />
+              <span className="min-w-0 flex-1 text-left">
+                <span className="block text-[10px] font-bold uppercase tracking-wide text-fg-3">{t('play.time')}</span>
+                <span className="tabular block truncate text-sm font-bold leading-tight text-fg">{timeLabel}</span>
+              </span>
             </button>
-            <button className="btn min-w-0 px-3" onClick={() => setAssistOpen(true)} aria-haspopup="dialog">
-              <SlidersHorizontal size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden="true" />
-              <span className="tabular truncate">{helps ? t('play.assistCount', { n: helps }) : t('play.assist')}</span>
+            <button
+              type="button"
+              className="btn min-w-0 justify-start gap-2.5 !px-3"
+              onClick={() => setAssistOpen(true)}
+              aria-haspopup="dialog"
+              aria-label={`${t('play.assist')}: ${helps ? helps : t('play.assistOff', 'Off')}`}
+            >
+              <SlidersHorizontal size={22} weight="bold" className="shrink-0 text-accent" aria-hidden="true" />
+              <span className="min-w-0 flex-1 text-left">
+                <span className="block text-[10px] font-bold uppercase tracking-wide text-fg-3">{t('play.assist')}</span>
+                <span className="tabular block truncate text-sm font-bold leading-tight text-fg">
+                  {helps ? t('play.assistOnShort', { n: helps, defaultValue: '{{n}} on' }) : t('play.assistOff', 'Off')}
+                </span>
+              </span>
             </button>
           </div>
-          {/* with a saved game, Continue is the one primary action: a new game is the second choice */}
           <button
-            className={`btn btn-lg w-full ${hasSaved ? '' : 'btn-primary'}`}
+            type="button"
+            className="btn btn-primary btn-lg w-full"
             onClick={start}
             disabled={tab === 'clones' && !selected.clone}
           >

@@ -84,6 +84,7 @@ export default function Games() {
     <div className="mx-auto max-w-4xl pb-8">
       <PageHeader
         title={t('nav.games')}
+        sub={t('games.intro', 'Review your games, find mistakes, and track improvement.')}
         right={
           games?.length ? (
             <button className="btn" aria-label={total !== undefined ? t('games.exportCount', { count: total }) : t('review.exportPgn')} onClick={() => void exportPgn()}>
@@ -93,7 +94,6 @@ export default function Games() {
         }
       />
       <div className="px-4 lg:px-6">
-        <StudyTags className="mb-3" domain="review" state={games?.length ? 'in-progress' : 'new'} />
         <HubTabs
           ariaLabel={t('games.title')}
           tabs={[
@@ -103,6 +103,10 @@ export default function Games() {
             { to: '/import', label: t('nav.import', 'Import') },
           ]}
         />
+        <div className="mt-3 mb-3 flex items-center justify-between gap-3">
+          <p className="text-sm text-fg-2">{total !== undefined ? t('games.count', '{{count}} games', { count: total }) : t('common.loading', 'Loading...')}</p>
+          <StudyTags domain="review" state={games?.length ? 'in-progress' : 'new'} />
+        </div>
         <div className="mb-3 flex flex-wrap gap-2">
           <Segmented
             className="w-full sm:w-auto sm:min-w-72"

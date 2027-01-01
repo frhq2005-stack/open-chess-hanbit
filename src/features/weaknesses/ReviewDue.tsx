@@ -54,7 +54,7 @@ export default function ReviewDue() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('training.reviewDue', 'Due for review')} back="/training" />
+      <PageHeader title={t('training.reviewDue', 'Due for review')} back="/training" sub={t('training.reviewDueIntro', 'Clear due items to keep your learning fresh.')} />
       <div className="grid gap-4 px-4 lg:px-6">
         {!rows ? <Panel className="p-4 text-sm text-fg-3">…</Panel> : rows.length === 0 ? (
           <Panel>

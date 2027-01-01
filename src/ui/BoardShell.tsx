@@ -33,9 +33,11 @@ export function BottomSheet({ open, title, onClose, children }: { open: boolean;
 /**
  * Zero-scroll board cockpit (Sprint 1). 5 zones: header, coach/eval strip, board, context strip, action dock.
  * Secondary content lives in a slide-up bottom sheet so the board never leaves the viewport.
+ * Board is sized to fill the available vertical space proportionally.
  */
 export function BoardShell({
   title,
+  sub,
   back,
   headerRight,
   strip,
@@ -48,6 +50,7 @@ export function BoardShell({
   onSheetClose,
 }: {
   title: string
+  sub?: string
   back?: string
   headerRight?: ReactNode
   strip?: ReactNode
@@ -63,7 +66,7 @@ export function BoardShell({
     <div className="board-shell mx-auto max-w-5xl">
       <div className="board-shell__header px-2">
         <div className="flex items-center gap-2">
-          <div className="min-w-0 flex-1"><PageHeader title={title} back={back} /></div>
+          <div className="min-w-0 flex-1"><PageHeader title={title} sub={sub} back={back} /></div>
           {headerRight}
         </div>
       </div>
@@ -72,11 +75,11 @@ export function BoardShell({
           {coach ? <CoachStrip mood={coach.mood ?? 'neutral'} text={coach.text} mode={coach.mode ?? 'simple'} onModeChange={coach.onModeChange} hideAvatar={coach.hideAvatar} /> : strip}
         </div>
       )}
-      <div className="board-shell__board-wrap">
+      <div className="board-shell__board-wrap flex-1">
         <div className="board-shell__board">{board}</div>
       </div>
       {context && <div className="board-shell__context px-2">{context}</div>}
-      <div className="board-shell__actions">{actions}</div>
+      <div className="board-shell__actions px-2">{actions}</div>
       <BottomSheet open={!!sheet} title={sheet?.title ?? ''} onClose={onSheetClose ?? (() => {})}>
         {sheet?.content}
       </BottomSheet>

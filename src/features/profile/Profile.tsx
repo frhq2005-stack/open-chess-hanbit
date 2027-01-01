@@ -185,7 +185,7 @@ export default function Profile() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('profile.title')} />
+      <PageHeader title={t('profile.title')} sub={t('profile.intro', 'Your progress, accounts, and settings.')} />
       <div className="grid gap-4 px-4 lg:px-6">
         <StudyTags domain="review" state={hasResults ? 'mastered' : 'new'} />
         <HubTabs

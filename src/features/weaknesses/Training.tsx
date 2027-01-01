@@ -41,7 +41,7 @@ export default function Training() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('training.title')} back="/" />
+      <PageHeader title={t('training.title')} back="/" sub={t('training.intro', 'Practice weak spots with focused drills and review.')} />
       <div className="grid gap-4 px-4 lg:px-6">
         <StudyTags domain="review" state={(puzzleSrs?.due ?? 0) + (lessonSrs?.due ?? 0) + (endgameSrs?.due ?? 0) + (trapSrs?.due ?? 0) + (openingSrs?.due ?? 0) > 0 ? 'due' : 'in-progress'} />
         {(puzzleSrs?.due || lessonSrs?.due || endgameSrs?.due || trapSrs?.due || openingSrs?.due) ? (

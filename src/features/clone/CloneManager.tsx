@@ -98,7 +98,7 @@ export default function CloneManager() {
 
   return (
     <div className="mx-auto max-w-3xl pb-8">
-      <PageHeader title={t('clone.title')} back="/play?tab=clones" />
+      <PageHeader title={t('clone.title')} back="/play?tab=clones" sub={t('clone.intro', 'Create and manage bot clones for practice.')} />
       <div className="grid gap-4 px-4 lg:px-6">
         <Panel className="p-4">
           {/* a form, so Enter in the username field creates the clone */}

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { HubTabs } from '../../ui/HubTabs'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { BookOpen, PuzzlePiece, Target, Crosshair, ClockCounterClockwise, CaretRight, Sword } from '@phosphor-icons/react'
 import { Panel, RowChevron, SectionTitle, SkeletonText } from '../../ui/kit'
@@ -65,33 +64,49 @@ export function Home() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-8 pt-4 lg:px-6">
-      <div className="mb-4 flex items-center gap-3">
-        <Logo size={36} />
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">Hanbit Chess</h1>
-          <p className="text-sm text-fg-2">{t('home.greeting')}</p>
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <Logo size={38} />
+          <div>
+            <h1 className="text-2xl font-extrabold tracking-tight">Hanbit Chess</h1>
+            <p className="text-sm text-fg-2">{t('home.greeting')}</p>
+          </div>
         </div>
+        <Link to="/curriculum" className="btn btn-ghost btn-sm hidden sm:inline-flex">{t('curriculum.title', 'Learn path')}</Link>
       </div>
 
-      <HubTabs
-        ariaLabel={t('nav.home')}
-        tabs={[
-          { to: '/openings', label: t('nav.openings', 'Openings'), icon: <BookOpen size={16} weight="bold" /> },
-          { to: '/openings?tab=traps', label: t('traps.title', 'Traps'), icon: <Crosshair size={16} weight="bold" /> },
-          { to: '/puzzles', label: t('nav.puzzles', 'Puzzles'), icon: <PuzzlePiece size={16} weight="bold" /> },
-          { to: '/goals', label: t('goals.title', 'Goals'), icon: <Target size={16} weight="bold" /> },
-        ]}
-      />
-
-      <Link to={continueTo} className="btn btn-primary flex min-h-14 w-full items-center justify-between !rounded-xl px-4 text-left" aria-label={continueTitle}>
+      <Link to={continueTo} className="group relative flex min-h-[72px] w-full items-center justify-between overflow-hidden rounded-2xl border border-accent/30 bg-gradient-to-r from-accent/20 via-accent/10 to-transparent px-4 py-3 text-left transition hover:border-accent/50 hover:from-accent/25" aria-label={continueTitle}>
         <span className="min-w-0">
-          <span className="block font-bold">{continueTitle}</span>
-          <span className="block truncate text-sm font-medium opacity-85">{continueSub}</span>
+          <span className="block text-xs font-bold uppercase tracking-wide text-fg-3">{t('curriculum.upNext', 'Up next')}</span>
+          <span className="mt-0.5 block font-bold text-fg">{continueTitle}</span>
+          <span className="mt-0.5 block truncate text-sm text-fg-2">{continueSub}</span>
         </span>
-        <span className="ml-3 inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/15 px-2.5 py-1 text-sm font-bold">
+        <span className="ml-3 inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-sm font-bold text-on-accent shadow-sm">
           {dueCount > 0 ? <><ClockCounterClockwise size={16} weight="bold" aria-hidden="true" />{t('home.due', { count: dueCount })}</> : dueKnown ? <><span>{t('common.open', 'Open')}</span><CaretRight size={16} weight="bold" aria-hidden="true" /></> : <SkeletonText width="3ch" className="text-sm" />}
         </span>
       </Link>
+
+      <div className="mt-5">
+        <SectionTitle className="mb-2">{t('curriculum.title', 'Learn path')}</SectionTitle>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Link to="/curriculum" className="group rounded-2xl border border-line bg-panel p-4 transition hover:bg-raise">
+            <div className="flex items-start justify-between gap-3">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent-mark"><BookOpen size={20} weight="bold" /></div>
+              <RowChevron />
+            </div>
+            <div className="mt-3 font-bold">{t('curriculum.title', 'Learn path')}</div>
+            <p className="mt-1 text-sm text-fg-2">{t('curriculum.intro', 'A path through openings, traps and endgames, from the first idea to instinct.')}</p>
+          </Link>
+          <Link to="/openings" className="group rounded-2xl border border-line bg-panel p-4 transition hover:bg-raise">
+            <div className="flex items-start justify-between gap-3">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent-mark"><Crosshair size={20} weight="bold" /></div>
+              <RowChevron />
+            </div>
+            <div className="mt-3 font-bold">{t('nav.openings', 'Openings')}</div>
+            <p className="mt-1 text-sm text-fg-2">{t('openings.browse', 'Browse openings, traps, and drills.')}</p>
+          </Link>
+        </div>
+      </div>
 
       {/* Tier 3: short daily list */}
       <div className="mt-5">

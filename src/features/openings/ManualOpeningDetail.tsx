@@ -92,7 +92,7 @@ export default function ManualOpeningDetail() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={opening.name} back="/openings" />
+      <PageHeader title={opening.name} back="/openings" sub={t('openings.manual.detailIntro', 'Review this opening and its saved lines.')} />
       <div className="grid gap-4 px-4 lg:px-6">
         <Panel className="p-4">
           <div className="flex items-start gap-3">

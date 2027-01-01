@@ -7,19 +7,20 @@ export default function Traps() {
   const { t } = useTranslation()
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('traps.title')} />
-      <div className="grid gap-4 px-4 lg:px-6">
+      <PageHeader title={t('traps.title')} back="/curriculum" sub={t('traps.intro', 'Learn common traps so you can spot them and avoid them.')} />
+      <div className="px-4 lg:px-6">
         <HubTabs
-          ariaLabel={t('nav.study')}
+          ariaLabel={t('lessons.title', 'Lessons')}
           tabs={[
-            { to: '/lessons', label: t('nav.learn'), end: true },
+            { to: '/curriculum', label: t('curriculum.title', 'Learn path') },
+            { to: '/lessons', label: t('lessons.title', 'Lessons') },
             { to: '/openings', label: t('nav.openings') },
-            { to: '/traps', label: t('traps.title', 'Traps') },
+            { to: '/openings?tab=traps', label: t('traps.title', 'Traps'), end: true },
             { to: '/endgames', label: t('endgames.title', 'Endgames') },
-            { to: '/curriculum', label: t('curriculum.title', 'Path') },
-            { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
           ]}
         />
+      </div>
+      <div className="px-4 lg:px-6">
         <TrapsPanel />
       </div>
     </div>

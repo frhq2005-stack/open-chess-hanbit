@@ -265,7 +265,7 @@ export default function Import() {
 
   return (
     <div className="mx-auto max-w-3xl pb-8">
-      <PageHeader title={t('nav.import')} />
+      <PageHeader title={t('nav.import')} sub={t('import.intro', 'Bring in games from PGN to review and analyze.')} />
       <div className="px-4 lg:px-6">
         <Segmented
           className="mb-3"

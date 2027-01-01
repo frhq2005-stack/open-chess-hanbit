@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { CaretRight, Plus } from '@phosphor-icons/react'
+import { CaretRight, DownloadSimple, Plus, UploadSimple } from '@phosphor-icons/react'
 import { PieceIcon } from '../../board/PieceIcon'
 import { Panel, toast } from '../../ui/kit'
 import { saveTextFile } from '../../ui/files'
@@ -48,10 +48,12 @@ export function ManualOpeningsPanel() {
           <Link className="btn btn-primary" to="/openings/create">
             <Plus size={18} weight="bold" /> {t('openings.manual.addManual')}
           </Link>
-          <button className="btn btn-secondary" type="button" disabled={!openings.length} onClick={exportData}>
+          <button className="btn btn-sm !min-h-11" type="button" disabled={!openings.length} onClick={exportData}>
+            <DownloadSimple size={16} weight="bold" aria-hidden="true" />
             {t('openings.manual.exportJson')}
           </button>
-          <label className="btn btn-secondary cursor-pointer">
+          <label className="btn btn-sm !min-h-11 cursor-pointer">
+            <UploadSimple size={16} weight="bold" aria-hidden="true" />
             {t('openings.manual.importJson')}
             <input
               ref={input}
@@ -79,9 +81,9 @@ export function ManualOpeningsPanel() {
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-fg-3">
                 <span className="font-semibold text-fg-2">{opening.color === 'w' ? t('common.white') : t('common.black')}</span>
-                {opening.eco && <span className="font-mono text-[10px] text-fg-4">ECO {opening.eco}</span>}
-                <span>{opening.lines.length} {t('openings.manual.lines', 'lines')}</span>
-                {(opening.tags ?? []).slice(0,3).map(tag => <span key={tag} className="rounded-full bg-raise border border-line px-2 py-0.5">{tag}</span>)}
+                {opening.eco && <span className="font-mono text-xs text-fg-3">ECO {opening.eco}</span>}
+                <span className="tabular">{opening.lines.length} {t('openings.manual.lines', 'lines')}</span>
+                {(opening.tags ?? []).slice(0,3).map(tag => <span key={tag} className="rounded-full border border-line bg-panel-2 px-2 py-0.5 text-fg-2">{tag}</span>)}
               </div>
               {opening.summary && <p className="mt-1 truncate text-sm text-fg-2">{opening.summary}</p>}
             </div>

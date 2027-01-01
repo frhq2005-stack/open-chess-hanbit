@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { ArrowRight, CheckCircle } from '@phosphor-icons/react'
-import { PageHeader, Panel } from '../../ui/kit'
+import { PageHeader, Panel, RowChevron } from '../../ui/kit'
+import { HubTabs } from '../../ui/HubTabs'
 import { loadCatalog, groupByFamily, type PackEntry } from '../openings/packCatalog'
 import { loadTraps, trapsForOpeningSide, type Trap } from '../traps/trapsData'
 import { loadMiddlegame, puzzlesForOpening, type MiddlegamePuzzle } from '../openings/middlegameData'
@@ -13,7 +14,6 @@ import { LESSONS, type Lesson } from '../lessons/lessonData'
 import { db } from '../../db/db'
 import { useSettings } from '../../settings'
 import { localize } from '../../i18n/content'
-import { StudyTags, type StudyDomain } from '../catalog/StudyTaxonomy'
 
 type Unit = { id: string; kind: 'lesson' | 'opening' | 'traps' | 'middlegame' | 'endgame'; title: string; href: string; progressKeys: string[] }
 type Track = { id: string; kind: Unit['kind']; level: 1 | 2 | 3; title: string; lessonCategory?: Lesson['category']; side?: 'w' | 'b'; units: Unit[] }
@@ -69,7 +69,7 @@ function buildTracks(catalog: PackEntry[], traps: Trap[], middlegame: Record<str
 
   // Build lesson tracks for each category
   const lessonTracks: Track[] = []
-  ;['basics', 'positional', 'tactical', 'endgames'].forEach((category) => {
+  ;['basics', 'checkmates', 'tactics', 'endgames'].forEach((category) => {
     const track = buildLessonTrack(category)
     if (track) lessonTracks.push(track)
   })
@@ -98,10 +98,6 @@ function unitDone(unit: Unit, review: OpeningReviewMap, doneLessons: Set<string>
   return unit.progressKeys.some((k) => Object.keys(review[k] ?? {}).length > 0)
 }
 
-function unitDomain(kind: Unit['kind']): StudyDomain {
-  return kind === 'traps' ? 'trap' : kind
-}
-
 export default function Curriculum() {
   const { t } = useTranslation()
   const lang = useSettings((s) => s.lang)
@@ -126,58 +122,114 @@ export default function Curriculum() {
     return null
   }, [tracks, review, doneLessons])
 
-  if (!catalog || !traps || !middlegame || !review) return <div className="mx-auto max-w-4xl p-4"><Panel className="p-4">{t('common.loading', 'Loading...')}</Panel></div>
+  if (!catalog || !traps || !middlegame || !review) return <div className="mx-auto max-w-5xl p-4"><Panel className="p-4">{t('common.loading', 'Loading...')}</Panel></div>
 
   const levels = [1, 2, 3] as const
+  const totalUnits = tracks.reduce((sum, track) => sum + track.units.length, 0)
+  const doneUnits = tracks.reduce((sum, track) => sum + track.units.filter((unit) => unitDone(unit, review, doneLessons)).length, 0)
+  const pct = totalUnits > 0 ? Math.round((doneUnits / totalUnits) * 100) : 0
 
   return (
-    <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('curriculum.title', 'Learn path')} />
+    <div className="mx-auto max-w-5xl pb-8">
+      <PageHeader title={t('curriculum.title', 'Learn path')} sub={t('curriculum.intro', 'A path through openings, traps and endgames, from the first idea to instinct.')} />
+      <div className="px-4 lg:px-6">
+        <HubTabs
+          ariaLabel={t('curriculum.title', 'Learn path')}
+          tabs={[
+            { to: '/curriculum', label: t('curriculum.title', 'Learn path') },
+            { to: '/lessons', label: t('lessons.title', 'Lessons') },
+            { to: '/endgames', label: t('endgames.title', 'Endgames') },
+          ]}
+        />
+      </div>
       <div className="grid min-w-0 gap-4 overflow-x-hidden px-4 lg:px-6">
-        <p className="text-sm text-fg-2">{t('curriculum.intro', 'A path through openings, traps and endgames, from the first idea to instinct.')}</p>
         {next && (
-          <Panel className="grid min-w-0 gap-2 overflow-hidden p-4">
-            <div className="min-w-0 text-xs font-bold uppercase tracking-wide text-fg-3">{t('curriculum.upNext', 'Up next')}</div>
-            <div className="min-w-0">
-              <div className="truncate text-xs font-semibold text-fg-3">{next.track.title}</div>
-              <div className="truncate font-bold">{next.unit.title}</div>
+          <Panel className="overflow-hidden p-4 sm:p-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div className="min-w-0">
+                <div className="text-xs font-bold uppercase tracking-wide text-fg-3">{t('curriculum.upNext', 'Up next')}</div>
+                <div className="mt-0.5 line-clamp-2 text-lg font-extrabold text-fg">{next.unit.title}</div>
+                <div className="mt-1 text-sm text-fg-3">{t('curriculum.progressSummary', '{{done}} of {{total}} complete', { done: doneUnits, total: totalUnits })}</div>
+              </div>
+              <Link to={next.unit.href} className="btn btn-primary w-full justify-center sm:w-auto">{t('curriculum.start', 'Start')} <ArrowRight size={18} weight="bold" aria-hidden="true" /></Link>
             </div>
-            <Link to={next.unit.href} className="btn btn-primary w-fit">{t('curriculum.start', 'Start')} <ArrowRight size={18} weight="bold" aria-hidden="true" /></Link>
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-raise-2" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+              <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${pct}%` }} aria-hidden="true" />
+            </div>
           </Panel>
         )}
+
+        <div className="grid gap-3 sm:grid-cols-3">
+          {levels.map((level) => {
+            const levelTracks = tracks.filter((tr) => tr.level === level)
+            const levelUnits = levelTracks.reduce((sum, t) => sum + t.units.length, 0)
+            const levelDone = levelTracks.reduce((sum, t) => sum + t.units.filter((u) => unitDone(u, review, doneLessons)).length, 0)
+            const names = { 1: t('curriculum.level.foundations', 'Foundations'), 2: t('curriculum.level.developing', 'Developing'), 3: t('curriculum.level.advanced', 'Advanced') } as const
+            const desc = {
+              1: t('curriculum.levelDesc.foundations', 'Basics, key mates, and first openings.'),
+              2: t('curriculum.levelDesc.developing', 'Tactics, plans, and practical patterns.'),
+              3: t('curriculum.levelDesc.advanced', 'Sharper lines and deeper endgames.'),
+            } as const
+            return (
+              <Panel key={level} className="p-4">
+                <div className="text-xs font-bold uppercase tracking-wide text-fg-3">{names[level]}</div>
+                <div className="mt-2 text-2xl font-extrabold text-fg tabular">{levelDone}<span className="text-base font-semibold text-fg-3">/{levelUnits}</span></div>
+                <p className="mt-1 text-sm text-fg-2">{desc[level]}</p>
+              </Panel>
+            )
+          })}
+        </div>
+
         {levels.map((level) => {
           const levelTracks = tracks.filter((tr) => tr.level === level)
           if (levelTracks.length === 0) return null
-          const levelNames = { 1: t('curriculum.level.foundations', 'Foundations'), 2: t('curriculum.level.developing', 'Developing'), 3: t('curriculum.level.advanced', 'Advanced') }
+          const levelNames = { 1: t('curriculum.level.foundations', 'Foundations'), 2: t('curriculum.level.developing', 'Developing'), 3: t('curriculum.level.advanced', 'Advanced') } as const
           return (
-            <section key={level} className="grid min-w-0 gap-2">
-              <div className="min-w-0 text-xs font-bold uppercase tracking-wide text-fg-3">
-                {levelNames[level]}
+            <section key={level} className="grid min-w-0 gap-3">
+              <div className="flex items-end justify-between gap-3 border-b border-line pb-2">
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-wide text-fg-3">{t('curriculum.level', 'Level')} {level}</div>
+                  <h2 className="text-lg font-extrabold text-fg">{levelNames[level]}</h2>
+                </div>
+                <div className="text-sm font-semibold text-fg-3 tabular">
+                  {levelTracks.reduce((sum, t) => sum + t.units.filter((u) => unitDone(u, review, doneLessons)).length, 0)}/{levelTracks.reduce((sum, t) => sum + t.units.length, 0)}
+                </div>
               </div>
+              <div className="grid gap-3">
               {levelTracks.map((track) => {
+                const trackDone = track.units.filter((u) => unitDone(u, review, doneLessons)).length
+                const endgameItem = track.kind === 'endgame' ? ENDGAMES.find((e) => `endgame-${e.id}` === track.id) : undefined
+                const trackTitle = track.lessonCategory
+                  ? t(`lessons.category.${track.lessonCategory}`, track.title)
+                  : endgameItem
+                    ? localize(endgameItem.title, lang, '')
+                    : track.title
                 return (
-                  <Panel key={track.id} className="min-w-0 overflow-hidden p-4">
-                    <div className="truncate font-bold">
-                      {track.lessonCategory
-                        ? t(`lessons.category.${track.lessonCategory}`, track.title)
-                        : localize(track.kind === 'endgame' ? (ENDGAMES.find((e) => `endgame-${e.id}` === track.id)?.title ?? { en: track.title, es: track.title }) : { en: track.title, es: track.title }, lang, '') || track.title}
+                  <Panel key={track.id} className="min-w-0 overflow-hidden">
+                    <div className="flex items-center justify-between gap-3 border-b border-line bg-panel-2/60 px-4 py-3">
+                      <div className="min-w-0">
+                        <h3 className="truncate text-base font-bold text-fg">{trackTitle}</h3>
+                        <div className="mt-0.5 text-xs text-fg-3">
+                          {t(`curriculum.kind.${track.kind}`, track.kind)} · <span className="tabular">{trackDone}/{track.units.length}</span> {t('common.done', 'done')}
+                        </div>
+                      </div>
                     </div>
-                    <ul className="mt-2 divide-y divide-line">
+                    <ul className="divide-y divide-line">
                       {track.units.map((unit) => {
                         const done = review ? unitDone(unit, review, doneLessons) : false
+                        const lessonItem = unit.kind === 'lesson' ? LESSONS.find((lesson) => `lesson-${lesson.id}` === unit.id) : undefined
+                        const endgameLesson = unit.kind === 'endgame' ? ENDGAMES.find((e) => unit.id === `endgame-${e.id}`) : undefined
+                        const unitTitle = lessonItem
+                          ? localize(lessonItem.title, lang, `lessons.${lessonItem.id}.title`)
+                          : endgameLesson
+                            ? localize(endgameLesson.title, lang, '')
+                            : unit.title
                         return (
                           <li key={unit.id}>
-                            <Link to={unit.href} className="row-link flex min-h-11 min-w-0 items-center gap-3 py-2 hover:bg-raise">
-                              {done ? <CheckCircle size={20} weight="fill" className="shrink-0 text-accent-mark" aria-hidden="true" /> : <span className="h-5 w-5 shrink-0 rounded-full border-2 border-raise-2" aria-hidden="true" />}
-                              <span className="min-w-0 flex-1">
-                                <span className="block truncate text-sm font-semibold">
-                                  {unit.kind === 'lesson'
-                                    ? localize(LESSONS.find((lesson) => `lesson-${lesson.id}` === unit.id)?.title ?? { en: unit.title, es: unit.title }, lang, '') || unit.title
-                                    : unit.title}
-                                </span>
-                                <StudyTags className="mt-1" domain={unitDomain(unit.kind)} skill={track.level === 1 ? 'foundation' : track.level === 2 ? 'club' : 'sharp'} state={done ? 'mastered' : 'new'} />
-                              </span>
-                              <span className="shrink-0 text-xs text-fg-3">{t(`curriculum.kind.${unit.kind}`, unit.kind)}</span>
+                            <Link to={unit.href} className="row-link flex min-h-11 min-w-0 items-center gap-3 px-4 py-3 hover:bg-raise">
+                              {done ? <CheckCircle size={22} weight="fill" className="shrink-0 text-accent-mark" aria-hidden="true" /> : <span className="h-5 w-5 shrink-0 rounded-full border-2 border-line-strong/40" aria-hidden="true" />}
+                              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-fg">{unitTitle}</span>
+                              <RowChevron />
                             </Link>
                           </li>
                         )
@@ -186,6 +238,7 @@ export default function Curriculum() {
                   </Panel>
                 )
               })}
+              </div>
             </section>
           )
         })}

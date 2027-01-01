@@ -49,6 +49,7 @@ export default function OpeningDrills() {
   return (
     <BoardShell
       title={k === 'endgame' ? t('openings.endgameDrills', 'Endgame drills') : t('openings.middlegameDrills', 'Middlegame drills')}
+      sub={t('openings.drillsIntro', 'Solve tactics tied to your opening repertoire.')}
       back="/openings"
       strip={<div className="px-2 py-2"><p className="text-sm font-bold truncate">{data.name}</p><p className="text-xs text-fg-3">{k === 'endgame' ? t('openings.endgameDrillsHint', 'Practice endgames that fit this opening.') : t('openings.middlegameDrillsHint', 'Practice middlegame plans that fit this opening.')}</p></div>}
       board={<PuzzleBoard key={`${packId}-${k}-${idx}-${attempt}`} pz={pz} />}

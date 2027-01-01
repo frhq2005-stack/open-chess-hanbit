@@ -95,7 +95,7 @@ export default function PuzzlesHub() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('puzzles.title')} />
+      <PageHeader title={t('puzzles.title')} sub={t('puzzles.intro', 'Sharpen tactics with rated puzzles, daily challenges, and themed practice.')} />
       <div className="grid gap-3 px-4 lg:px-6">
         <HubTabs
           ariaLabel={t('puzzles.title')}

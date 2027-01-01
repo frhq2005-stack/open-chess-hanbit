@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
 import { Board } from '../../board/Board'
 import { BoardShell, useSheet } from '../../ui/BoardShell'
+import { Segmented } from '../../ui/kit'
+import { ArrowCounterClockwise, Info } from '@phosphor-icons/react'
+import { PieceIcon } from '../../board/PieceIcon'
 import { play, playMoveSound } from '../../chess/sounds'
 import { uciArrow } from '../../board/shapes'
 import { loadTraps, type Trap } from './trapsData'
@@ -165,13 +168,23 @@ export default function TrapLesson() {
     && (!lastMove || (!!prevStep || done) && lastMove[0].length === 2 && lastMove[1].length === 2)
     && (!showArrow || (!!step && shapes.length === 1 && shapes[0].orig === step.uci.slice(0, 2) && shapes[0].dest === step.uci.slice(2, 4)))
 
+  const openNotes = () => {
+    sheetApi.open(
+      t('traps.whyTitle', 'Why this works'),
+      <div className="space-y-3 text-sm text-fg-2">
+        <p className="font-semibold text-fg">{trap.name} · {trap.opening}</p>
+        {trap.why && <p>{trap.why}</p>}
+        {trap.refutation && <><p className="font-semibold text-fg">{t('traps.refutation', 'Refutation')}</p><p>{trap.refutation}</p></>}
+        <p className="text-xs text-fg-3">
+          {t('traps.yourSide', 'Your side')}: {userColor === 'w' ? t('common.white') : t('common.black')}{' '}
+          ({lessonMode === 'refute' ? t('traps.defendingSide', 'defending side') : t('traps.settingTrap', 'setting the trap')})
+        </p>
+      </div>,
+    )
+  }
+
   const strip = (
-    <div className="grid gap-1.5 px-2 py-1 min-h-0">
-      <div className="flex items-center gap-2 min-w-0">
-        <span className="min-w-0 flex-1 truncate text-xs font-bold text-fg-2">{trap.name}</span>
-        <span className="shrink-0 text-[11px] text-fg-3">{done ? t('lessons.completed', 'Done') : t('lessons.step', { n: Math.min(stepIdx + 1, steps.length), total: steps.length })}</span>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${userColor==='w' ? 'bg-raise border border-line text-fg' : 'bg-fg text-bg'}`}>{lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('traps.learnTrap', 'Learn trap')}</span>
-      </div>
+    <div className="px-1 py-1">
       <MascotBubble
         text={wrong ?? refuteWarning ?? explanation}
         label={lessonMode === 'refute' ? t('traps.refuteMode', 'Refute') : t('traps.learnTrap', 'Learn the trap')}
@@ -181,42 +194,71 @@ export default function TrapLesson() {
     </div>
   )
 
+  const context = (
+    <div className="flex items-center gap-3 py-1">
+      <div className="flex min-w-0 flex-1 gap-1" aria-hidden="true">
+        {steps.map((_, i) => (
+          <span key={i} className={`h-1.5 flex-1 rounded-full ${i < stepIdx || done ? 'bg-accent' : 'bg-raise-2'}`} />
+        ))}
+      </div>
+      <span className="tabular shrink-0 text-xs font-semibold text-fg-3">
+        {done ? t('lessons.completed', 'Done') : t('lessons.step', { n: Math.min(stepIdx + 1, steps.length), total: steps.length })}
+      </span>
+      <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-fg-2" title={userColor === 'w' ? t('common.white') : t('common.black')}>
+        <span className="flex" aria-hidden="true"><PieceIcon piece="k" color={userColor} size={16} /></span>
+        <span className="hidden min-[360px]:inline">{userColor === 'w' ? t('common.white') : t('common.black')}</span>
+      </span>
+    </div>
+  )
+
+  const headerRight = (
+    <div className="mr-1 flex items-center gap-1">
+      <button type="button" className="btn btn-ghost btn-icon !min-h-10 !min-w-10" onClick={restart} aria-label={t('common.retry', 'Retry')} title={t('common.retry', 'Retry')}>
+        <ArrowCounterClockwise size={20} weight="bold" />
+      </button>
+      <button type="button" className="btn btn-ghost btn-icon !min-h-10 !min-w-10" onClick={openNotes} aria-label={t('common.notes', 'Notes')} title={t('common.notes', 'Notes')}>
+        <Info size={20} weight="bold" />
+      </button>
+    </div>
+  )
+
   const actions = (
     <div className="grid gap-2">
-      <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('traps.lessonMode', 'Lesson mode')}>
-        <button
-          className={`btn !min-w-0 px-2 text-sm ${lessonMode === 'learn_trap' ? 'ring-2 ring-accent' : ''}`}
-          aria-pressed={lessonMode === 'learn_trap'}
-          onClick={() => setLessonMode('learn_trap')}
-        >{t('traps.learnTrap', 'Learn the trap')}</button>
-        <button
-          className={`btn !min-w-0 px-2 text-sm ${lessonMode === 'refute' ? 'ring-2 ring-accent' : ''}`}
-          aria-pressed={lessonMode === 'refute'}
-          onClick={() => setLessonMode('refute')}
-        >{t('traps.refuteMode', 'Refute')}</button>
-      </div>
-      <div className="grid grid-cols-2 gap-2">
-        <button
-          className={`btn !min-w-0 px-2 text-sm ${stepMode === 'practice' ? 'ring-2 ring-accent' : ''}`}
-          aria-pressed={stepMode === 'practice'}
-          onClick={() => setStepMode((mode) => mode === 'practice' ? 'learn' : 'practice')}
-        >{stepMode === 'practice' ? t('lessons.practiceLabel', 'Practice') : t('lessons.lesson', 'Learn')}</button>
-        <button
-          className="btn !min-w-0 px-2 text-sm"
-          onClick={() => sheetApi.open(t('traps.whyTitle', 'Why this works'), <div className="space-y-3 text-sm text-fg-2"><p className="font-semibold text-fg">{trap.name}</p><p>{trap.why}</p>{trap.refutation && <><p className="font-semibold text-fg">{t('traps.refutation', 'Refutation')}</p><p>{trap.refutation}</p></>}<p className="text-xs text-fg-3">{t('traps.yourSide', 'Your side')}: {userColor === 'w' ? t('common.white') : t('common.black')} ({lessonMode === 'refute' ? t('traps.defendingSide', 'defending side') : t('traps.settingTrap', 'setting the trap')})</p></div>)}
-        >{t('common.notes', 'Notes')}</button>
-      </div>
-      {done && <button className="btn btn-secondary w-full" onClick={restart}>{t('common.retry', 'Retry')}</button>}
+      <Segmented
+        label={t('traps.lessonMode', 'Lesson mode')}
+        value={lessonMode}
+        onChange={setLessonMode}
+        options={[
+          { value: 'learn_trap', label: t('traps.learnTrap', 'Learn the trap') },
+          { value: 'refute', label: t('traps.refuteMode', 'Refute') },
+        ]}
+      />
+      <Segmented
+        label={t('lessons.practiceLabel', 'Practice')}
+        value={stepMode}
+        onChange={setStepMode}
+        options={[
+          { value: 'learn', label: t('lessons.lesson', 'Learn') },
+          { value: 'practice', label: t('lessons.practiceLabel', 'Practice') },
+        ]}
+      />
+      {done && stepMode === 'learn' && (
+        <button type="button" className="btn btn-primary w-full" onClick={() => setStepMode('practice')}>
+          {t('traps.practiceNow', 'Now try it without arrows')}
+        </button>
+      )}
     </div>
   )
 
   return (
     <BoardShell
-      title={trap.opening}
-      back="/openings"
+      title={trap.name}
+      sub={trap.opening}
+      back="/openings?tab=traps"
+      headerRight={headerRight}
       strip={strip}
-      stripClassName="board-shell__strip--compact"
       board={synced ? <Board fen={fen} orientation={orientation === 'w' ? 'white' : 'black'} lastMove={lastMove} shapes={shapes} highlights={highlightSquares.length ? new Map(highlightSquares.map(sq => [sq, 'rgba(255,200,0,0.35)'])) : undefined} movable={isUserTurn ? (userColor === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} /> : <div className="aspect-square w-full rounded-xl bg-panel-2" />}
+      context={context}
       actions={actions}
       sheet={sheetApi.sheet}
       onSheetClose={sheetApi.close}

@@ -22,26 +22,13 @@ function lineKind(depth: number, indexInParent: number, lessonTotal: number): Li
   return 'rare'
 }
 const KIND_META: Record<LineKind, { dot: string; text: string; label: string; icon: string }> = {
-  main:   { dot: 'bg-emerald-400', text: 'text-emerald-300', label: 'Main',   icon: '●' },
-  common: { dot: 'bg-sky-400',     text: 'text-sky-300',     label: 'Common', icon: '◆' },
-  side:   { dot: 'bg-amber-400',   text: 'text-amber-300',   label: 'Side',   icon: '◇' },
-  rare:   { dot: 'bg-fg-3',        text: 'text-fg-3',        label: 'Rare',   icon: '·' },
+  main:   { dot: 'bg-emerald-500', text: 'text-[var(--win-text)]', label: 'Main',   icon: '●' },
+  common: { dot: 'bg-sky-500',     text: 'text-fg-2',             label: 'Common', icon: '◆' },
+  side:   { dot: 'bg-amber-500',   text: 'text-fg-2',             label: 'Side',   icon: '◇' },
+  rare:   { dot: 'bg-fg-3',        text: 'text-fg-3',             label: 'Rare',   icon: '·' },
 }
 
-const TAG_TONE: Record<string, string> = {
-  aggressive: 'bg-amber-500/15 text-amber-200 ring-amber-400/25',
-  tactical: 'bg-orange-500/15 text-orange-200 ring-orange-400/25',
-  positional: 'bg-sky-500/15 text-sky-200 ring-sky-400/25',
-  solid: 'bg-emerald-500/15 text-emerald-200 ring-emerald-400/25',
-  simple: 'bg-lime-500/15 text-lime-200 ring-lime-400/25',
-  'theory-heavy': 'bg-violet-500/15 text-violet-200 ring-violet-400/25',
-  'beginner-friendly': 'bg-green-500/15 text-green-200 ring-green-400/25',
-  sound: 'bg-teal-500/15 text-teal-200 ring-teal-400/25',
-  classical: 'bg-slate-400/15 text-slate-200 ring-slate-300/25',
-  risky: 'bg-rose-500/15 text-rose-200 ring-rose-400/25',
-  sharp: 'bg-red-500/15 text-red-200 ring-red-400/25',
-  system: 'bg-cyan-500/15 text-cyan-200 ring-cyan-400/25',
-}
+const TAG_CHIP = 'rounded-full border border-line bg-panel-2 px-2.5 py-1 text-[11px] font-semibold capitalize text-fg-2'
 
 export default function CoursePage() {
   const { slug = '' } = useParams()
@@ -177,12 +164,12 @@ export default function CoursePage() {
 
   return (
     <div className="mx-auto max-w-4xl overflow-x-hidden pb-8">
-      <PageHeader title={index.name} />
+      <PageHeader title={index.name} back="/curriculum" sub={t('courses.courseSub', 'Build your repertoire step by step, then practice with puzzles.')} />
       <div className="grid gap-4 px-4 lg:px-6">
 
         {/* Hero / summary */}
         <Panel className="overflow-hidden">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 p-4">
+          <div className="grid grid-cols-1 gap-4 p-4 lg:grid-cols-2">
             {/* Course overview */}
             <div>
               <div className="flex items-start gap-3">
@@ -195,7 +182,7 @@ export default function CoursePage() {
                     <span className="text-[11px] text-fg-3">{t('courses.course', 'Course')}</span>
                   </div>
                   <div className="mt-2 flex flex-wrap gap-1.5">
-                    {courseTags.map((tg) => <span key={tg} className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide capitalize ring-1 ${TAG_TONE[tg] ?? 'bg-raise text-fg-2 ring-line/30'}`}>{tg.replace(/-/g,' ')}</span>)}
+                    {courseTags.map((tg) => <span key={tg} className={TAG_CHIP}>{tg.replace(/-/g,' ')}</span>)}
                   </div>
                 </div>
               </div>
@@ -221,13 +208,13 @@ export default function CoursePage() {
 
               {/* Level selector */}
               <div className="mt-3">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-fg-3">
-                  {t('courses.profile', 'Your level')}
-                  {profileMeta && <span>{profileMeta.lessonCount} lessons · {profileMeta.modules.length} modules</span>}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-fg-3">
+                  <span className="uppercase tracking-wide">{t('courses.profile', 'Your level')}</span>
+                  {profileMeta && <span className="tabular text-fg-2">{profileMeta.lessonCount} {t('courses.lessonsShort', 'lessons')} · {profileMeta.modules.length} {t('courses.modulesShort', 'modules')}</span>}
                 </div>
-                <div className="flex flex-wrap gap-1.5" aria-label={t('courses.profile', 'Elo profile')}>
+                <div className="mt-2 flex flex-wrap gap-1.5" aria-label={t('courses.profile', 'Elo profile')}>
                   {available.map((r) => (
-                    <button key={r} type="button" aria-pressed={rating === r} className={`btn btn-sm !min-h-11 !rounded-full ${rating === r ? 'ring-1 ring-accent bg-raise text-fg' : ''}`} onClick={() => setRating(r)}>
+                    <button key={r} type="button" aria-pressed={rating === r} className={`btn btn-sm !min-h-11 !rounded-full ${rating === r ? 'btn-primary' : ''}`} onClick={() => setRating(r)}>
                       {r}
                     </button>
                   ))}
@@ -236,7 +223,7 @@ export default function CoursePage() {
 
               <div className="mt-3 flex flex-wrap gap-2">
                 {continueLessonId && (
-                  <Link to={`/courses/${slug}/lesson/${encodeURIComponent(continueLessonId)}`} className="btn btn-primary w-fit min-h-11">
+                  <Link to={`/courses/${slug}/lesson/${encodeURIComponent(continueLessonId)}`} className="btn btn-primary min-h-11 px-5">
                     {localStorage.getItem(`hanbit-course:${slug}:lastLesson`) ? t('courses.continue', 'Continue') : t('curriculum.start', 'Start')}
                   </Link>
                 )}
@@ -294,8 +281,8 @@ export default function CoursePage() {
 
         {/* Chapters */}
         <div className="grid gap-2">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-bold">{t('courses.chapters', 'Chapters')}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-extrabold">{t('courses.chapters', 'Chapters')}</h2>
             <div className="flex items-center gap-2 text-[10px] text-fg-3">
               <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-400" />{t('courses.main', 'Main')}</span>
               <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-sky-400" />{t('courses.common', 'Common')}</span>

@@ -17,36 +17,63 @@ export default function Openings() {
   const lessonDue = useLiveQuery(() => dueSrsCount('lesson'), []) ?? 0
   const trapDue = useLiveQuery(() => dueSrsCount('trap'), []) ?? 0
 
+  const tabs = [
+    { value: 'courses', label: t('courses.title', 'Courses'), icon: <GraduationCap size={18} weight="bold" aria-hidden="true" />, due: 0 },
+    { value: 'mine', label: t('openings.manual.myOpenings'), icon: <BookOpen size={18} weight="bold" aria-hidden="true" />, due: lessonDue },
+    { value: 'traps', label: t('traps.title', 'Traps'), icon: <Crosshair size={18} weight="bold" aria-hidden="true" />, due: trapDue },
+  ] as const
+
   return (
-    <div className="mx-auto min-h-full max-w-5xl overflow-x-hidden pb-[calc(var(--dock-height,72px)+var(--inset-bottom)+28px)]">
-      <PageHeader title={t('nav.openings')} />
-      <div className="px-3 lg:px-6">
-        <div className="mb-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label={t('openings.manual.libraryTabs')}>
-          {([
-            ['courses', t('courses.title', 'Courses'), <GraduationCap size={16} weight="bold" aria-hidden="true" />],
-            ['mine', t('openings.manual.myOpenings'), <BookOpen size={16} weight="bold" aria-hidden="true" />],
-            ['traps', t('traps.title', 'Traps'), <Crosshair size={16} weight="bold" aria-hidden="true" />],
-          ] as const).map(([value, label, icon]) => (
-            <button
-              key={value}
-              id={`opening-tab-${value}`}
-              role="tab"
-              aria-selected={tab === value}
-              aria-controls={`opening-panel-${value}`}
-              className={`btn btn-sm !min-h-11 shrink-0 !rounded-full !px-3 whitespace-nowrap ${tab === value ? 'ring-1 ring-accent bg-raise text-fg' : ''}`}
-              onClick={() => setTab(value)}
-            >
-              {icon}
-              {label}
-              {value === 'mine' && lessonDue > 0 ? <span className="ml-1 tabular text-xs opacity-80">{lessonDue}</span> : null}
-              {value === 'traps' && trapDue > 0 ? <span className="ml-1 tabular text-xs opacity-80">{trapDue}</span> : null}
-            </button>
-          ))}
+    <div className="mx-auto min-h-full max-w-5xl overflow-x-hidden pb-8">
+      <PageHeader title={t('nav.openings')} sub={t('openings.hubIntro', 'Study openings by course, build your own lines, and learn traps that actually happen.')} />
+      <div className="mb-4 px-4 lg:px-6">
+        <div className="flex flex-col sm:flex-row gap-2 rounded-xl border border-line bg-panel-2 p-1" role="tablist" aria-label={t('openings.manual.libraryTabs')}>
+          {tabs.map(({ value, label, icon, due }) => {
+            const active = tab === value
+            return (
+              <button
+                key={value}
+                id={`opening-tab-${value}`}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls={`opening-panel-${value}`}
+                className={`flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-bold transition-colors sm:flex-1 sm:pr-3 sm:text-sm ${
+                  active ? 'bg-accent text-[var(--on-accent)] shadow-sm' : 'text-fg-2 hover:bg-raise hover:text-fg'
+                }`}
+                onClick={() => setTab(value)}
+              >
+                <span className="shrink-0">{icon}</span>
+                <span className="truncate">{label}</span>
+                {due > 0 && (
+                  <span
+                    className={`shrink-0 rounded-full px-1.5 py-0.5 tabular text-[10px] font-bold leading-none ${
+                      active ? 'bg-white/20 text-[var(--on-accent)]' : 'bg-accent text-[var(--on-accent)]'
+                    }`}
+                  >
+                    {due}
+                  </span>
+                )}
+              </button>
+            )
+          })}
+          {tabs.length > 0 && (
+            <div className="sm:mt-0 sm:ml-auto">
+              <button
+                type="button"
+                onClick={() => setTab('courses')}
+                className={`btn btn-ghost text-xs sm:text-sm rounded-full px-2.5 py-0.5 transition-colors hover:bg-raise hover:text-fg`}
+                aria-label={t('common.reset', 'Reset')}
+              >
+                {t('common.reset', 'Reset')}
+              </button>
+            </div>
+          )}
         </div>
       </div>
       <div
         id={`opening-panel-${tab}`}
-        className="px-3 lg:px-6"
+        className="px-4 lg:px-6"
         role="tabpanel"
         aria-labelledby={`opening-tab-${tab}`}
       >

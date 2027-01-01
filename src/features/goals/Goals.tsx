@@ -28,7 +28,7 @@ export default function Goals() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('goals.title')} back="/" />
+      <PageHeader title={t('goals.title')} back="/" sub={t('goals.intro', 'Set a few clear targets and track your progress.')} />
       <div className="grid gap-5 px-4 lg:px-6">
         <p className="text-fg-2">{t('goals.intro')}</p>
         <AccountsPanel />

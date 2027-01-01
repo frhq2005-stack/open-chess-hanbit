@@ -144,7 +144,7 @@ export default function MiddlegamePuzzle() {
 
   return (
     <div className="mx-auto max-w-5xl pb-8">
-      <PageHeader title={`${puzzle.opening} · ${puzzle.rating}`} back="/curriculum" />
+      <PageHeader title={`${puzzle.opening} · ${puzzle.rating}`} back="/curriculum" sub={t('curriculum.middlegameIntro', 'Practice a tactical pattern from this opening.')} />
       <BoardLayout
         above={<div className="grid gap-2">{controls}</div>}
         board={<Board fen={view.fen} orientation={view.turn === 'w' ? 'w' : 'b'} lastMove={view.lastMove} movable={userTurn ? (view.turn === 'w' ? 'white' : 'black') : 'none'} onMove={onMove} shapes={shapes} />}

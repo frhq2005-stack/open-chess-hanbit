@@ -191,7 +191,7 @@ export default function PlayLocal() {
     const timeLabel = tcId === 'none' ? t('play.noTime') : tc.label
     return (
       <div className="mx-auto flex max-w-6xl flex-col lg:h-full">
-        <PageHeader title={t('play.local')} back="/play" />
+        <PageHeader title={t('play.local')} back="/play" sub={t('play.localIntro', 'Play both sides on one board.')} />
         {saved && (
           <div className="shrink-0 px-4 pb-3 lg:px-6">
             <SavedGameCard

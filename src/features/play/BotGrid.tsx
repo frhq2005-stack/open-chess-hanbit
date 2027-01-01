@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Shuffle } from '@phosphor-icons/react'
+import { Check, Shuffle } from '@phosphor-icons/react'
 import { PieceIcon } from '../../board/PieceIcon'
 import { Segmented } from '../../ui/kit'
 import { useSettings } from '../../settings'
@@ -8,37 +8,55 @@ import { botName, type Bot } from './bots'
 import { BotAvatar } from './BotAvatar'
 import { STANDARD_BOTS, STANDARD_GROUPS } from './standardBots'
 
-/** The look of a bot button: ringed when it is the picked one, tinted on hover otherwise. */
-export const pickedClass = (picked: boolean) => (picked ? 'bg-raise-2 ring-2 ring-accent' : 'hover:bg-raise')
+/** Shared selected look: constant 2px border so picking never shifts the layout, clear accent tint + ring-free border. */
+export const pickedClass = (picked: boolean) =>
+  picked
+    ? 'border-accent bg-accent/15 text-fg'
+    : 'border-line bg-panel-2 text-fg hover:bg-raise'
 
 /** The bots by group, each with its portrait and rating: where a game picks its opponent. */
 export function BotGrid({ selected, onSelect }: { selected: Bot; onSelect: (bot: Bot) => void }) {
   const { t } = useTranslation()
   const lang = useSettings((s) => s.lang)
   return (
-    // groups of three sit two to a row, so the whole list fits a desktop panel without scrolling
-    <div className="grid grid-cols-2 gap-x-2 gap-y-3 sm:gap-x-4">
-      {STANDARD_GROUPS.map((g) => (
-        <div key={g} className="min-w-0">
-          <h2 className="mb-1 px-1 text-sm font-bold text-fg-3">{t(`bots.group.${g}`)}</h2>
-          <div className="grid grid-cols-3 gap-1">
-            {STANDARD_BOTS.filter((b) => b.group === g).map((b) => (
-              <button
-                key={b.id}
-                onClick={() => onSelect(b)}
-                className={`flex min-w-0 flex-col items-center gap-1 rounded-lg p-1 transition-transform duration-150 active:scale-[0.97] ${pickedClass(
-                  b.id === selected.id,
-                )}`}
-                aria-pressed={b.id === selected.id}
-              >
-                <BotAvatar bot={b} size={40} />
-                <span className="w-full truncate text-center text-xs font-semibold">{botName(b, lang)}</span>
-                <span className="tabular -mt-1 text-xs text-fg-3">{b.elo}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      ))}
+    <div className="grid grid-cols-1 gap-4">
+      {STANDARD_GROUPS.map((g) => {
+        const bots = STANDARD_BOTS.filter((b) => b.group === g)
+        if (bots.length === 0) return null
+        const lo = Math.min(...bots.map((b) => b.elo))
+        const hi = Math.max(...bots.map((b) => b.elo))
+        return (
+          <section key={g} className="min-w-0">
+            <div className="mb-1.5 flex items-baseline justify-between gap-2 px-0.5">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-fg-2">{t(`bots.group.${g}`)}</h3>
+              <span className="tabular text-[11px] font-semibold text-fg-3">{lo === hi ? lo : `${lo}–${hi}`}</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {bots.map((b) => {
+                const active = b.id === selected.id
+                return (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => onSelect(b)}
+                    className={`relative flex min-h-[98px] min-w-0 flex-col items-center justify-center gap-1 rounded-xl border-2 px-1.5 py-2 text-center transition-colors ${pickedClass(active)}`}
+                    aria-pressed={active}
+                  >
+                    {active && (
+                      <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[var(--on-accent)]" aria-hidden="true">
+                        <Check size={11} weight="bold" />
+                      </span>
+                    )}
+                    <BotAvatar bot={b} size={44} />
+                    <span className={`w-full truncate text-xs leading-tight ${active ? 'font-bold' : 'font-semibold'}`}>{botName(b, lang)}</span>
+                    <span className="tabular text-[11px] font-medium leading-none text-fg-3">{b.elo}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+        )
+      })}
     </div>
   )
 }
@@ -65,26 +83,29 @@ export function BotRow({
   const picked = bot.id === selected.id
   return (
     <button
+      type="button"
       onClick={() => onSelect(bot)}
-      className={`flex w-full items-center gap-3 rounded-lg p-2 text-left transition-transform duration-150 active:scale-[0.99] ${pickedClass(picked)}`}
+      className={`flex w-full items-center gap-3 rounded-xl border-2 p-2.5 text-left transition-colors ${pickedClass(picked)}`}
       aria-pressed={picked}
     >
       <BotAvatar bot={bot} size={40} />
       <span className="min-w-0 flex-1">
-        <span className={`block ${wrapName ? '' : 'truncate '}text-ui font-bold leading-tight`}>{name}</span>
-        <span className={`${tabularDetail ? 'tabular ' : ''}block text-xs leading-snug text-fg-2`}>{detail}</span>
+        <span className={`block ${wrapName ? '' : 'truncate '}text-sm font-bold leading-tight`}>{name}</span>
+        <span className={`${tabularDetail ? 'tabular ' : ''}mt-0.5 block text-xs leading-snug text-fg-2`}>{detail}</span>
       </span>
+      {picked && <Check size={20} weight="bold" className="shrink-0 text-accent" aria-hidden="true" />}
     </button>
   )
 }
 
 export type ColorChoice = 'w' | 'r' | 'b'
 
-/** A colour option: the icon, with its name for screen readers and as a tooltip. */
-function ColorOption({ name, children }: { name: string; children: ReactNode }) {
+/** A colour option: piece icon and a short visible label, plus the full name for screen readers. */
+function ColorOption({ name, short, children }: { name: string; short: string; children: ReactNode }) {
   return (
-    <span className="flex items-center" title={name}>
-      {children}
+    <span className="flex items-center gap-1.5 text-xs font-bold" title={name}>
+      <span className="flex shrink-0" aria-hidden="true">{children}</span>
+      <span className="truncate">{short}</span>
       <span className="sr-only">{name}</span>
     </span>
   )
@@ -98,7 +119,7 @@ export function ColorPicker({ value, onChange, fixed }: { value: ColorChoice; on
   const { t } = useTranslation()
   if (fixed)
     return (
-      <div className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-panel-2 px-3 text-ui font-bold text-fg-2">
+      <div className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-panel-2 px-3 text-sm font-bold text-fg-2">
         <PieceIcon piece="k" color={fixed} size={24} />
         {t(fixed === 'w' ? 'play.youPlayWhite' : 'play.youPlayBlack')}
       </div>
@@ -112,24 +133,24 @@ export function ColorPicker({ value, onChange, fixed }: { value: ColorChoice; on
         {
           value: 'w',
           label: (
-            <ColorOption name={t('common.white')}>
-              <PieceIcon piece="k" color="w" size={24} />
+            <ColorOption name={t('common.white')} short={t('common.white')}>
+              <PieceIcon piece="k" color="w" size={20} />
             </ColorOption>
           ),
         },
         {
           value: 'r',
           label: (
-            <ColorOption name={t('common.random')}>
-              <Shuffle size={20} weight="bold" aria-hidden />
+            <ColorOption name={t('common.random')} short={t('common.random')}>
+              <Shuffle size={17} weight="bold" aria-hidden />
             </ColorOption>
           ),
         },
         {
           value: 'b',
           label: (
-            <ColorOption name={t('common.black')}>
-              <PieceIcon piece="k" color="b" size={24} />
+            <ColorOption name={t('common.black')} short={t('common.black')}>
+              <PieceIcon piece="k" color="b" size={20} />
             </ColorOption>
           ),
         },

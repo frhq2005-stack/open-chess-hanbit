@@ -546,7 +546,92 @@ h1[tabindex='-1']:focus,
   }
 }
 
-.field {
+/* Compact button: sits in chip rows, cards and toolbars without turning into a banner.
+   Two classes of specificity beat `.btn` and the narrow-screen `.btn` padding rule. */
+.btn.btn-sm {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 0 color-mix(in srgb, var(--line-strong) 55%, transparent);
+}
+.btn.btn-sm:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 transparent;
+}
+.btn-primary.btn-sm,
+.btn-danger.btn-sm {
+  box-shadow: 2px 2px 0 0 #23262F;
+}
+.btn-primary.btn-sm:active:not(:disabled),
+.btn-danger.btn-sm:active:not(:disabled) {
+  box-shadow: 0 0 0 0 #23262F;
+}
+.btn-ghost.btn-sm {
+  box-shadow: none;
+}
+
+/* Standalone secondary button (also composes cleanly with `btn btn-secondary`). */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  font-size: var(--text-ui);
+  line-height: 1.2;
+  white-space: nowrap;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--raise);
+  color: var(--text);
+  border: 2px solid var(--line-strong);
+  box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--line-strong) 50%, transparent);
+  transition: transform 80ms var(--ease-out);
+  cursor: pointer;
+  user-select: none;
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--raise-2);
+}
+.btn-secondary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 transparent;
+}
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn.btn-secondary {
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 0 color-mix(in srgb, var(--line-strong) 50%, transparent);
+}
+.btn.btn-secondary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 4px 4px 0 0 rgba(35, 38, 47, 0.10);
+  color: var(--text);
+}
+
+.field,
+.input {
   width: 100%;
   min-height: 2.75rem;
   padding: 0 0.85rem;
@@ -556,13 +641,16 @@ h1[tabindex='-1']:focus,
   color: var(--text);
   font-size: var(--text-base);
 }
-.field::placeholder {
+.field::placeholder,
+.input::placeholder {
   color: var(--text-3);
 }
-.field:focus {
+.field:focus,
+.input:focus {
   border-color: var(--accent);
 }
-.field:disabled {
+.field:disabled,
+.input:disabled {
   opacity: 0.45;
   background: var(--panel);
   cursor: not-allowed;
@@ -570,9 +658,23 @@ h1[tabindex='-1']:focus,
 
 }
 
+@layer utilities {
+  /* Legacy alias used by a few panels; matches the muted text token. */
+  .text-fg-4 {
+    color: var(--text-3);
+  }
+  .text-good {
+    color: var(--win-text);
+  }
+  .text-bad {
+    color: var(--loss-text);
+  }
+}
+
 /* Phones: iOS zooms into any field under 16px. Unlayered, so it wins over size utilities on a field. */
 @media (max-width: 1023.98px) {
-  .field {
+  .field,
+  .input {
     font-size: 1rem;
   }
 }
@@ -1222,10 +1324,16 @@ cg-board square.right {
 }
 .board-shell__context {
   flex: 0 0 auto;
-  min-height: 52px;
-  max-height: 52px;
-  overflow-x: auto;
+  min-height: 44px;
+  max-height: 64px;
+  display: flex;
+  align-items: center;
+  overflow-x: hidden;
   overflow-y: hidden;
+}
+.board-shell__context > * {
+  width: 100%;
+  min-width: 0;
 }
 .board-shell__scroll {
   flex: 1 1 auto;

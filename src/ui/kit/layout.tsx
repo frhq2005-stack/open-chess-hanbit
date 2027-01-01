@@ -17,22 +17,25 @@ export const previousIsInApp = () => ((window.history.state as { idx?: number } 
  * previous entry is inside the app, so the browser's back button and the arrow agree; from a deep link it opens
  * the parent in place of the current entry, which leaves no loop behind.
  */
-export function PageHeader({ title, back, right }: { title: string; back?: boolean | string; right?: ReactNode }) {
+export function PageHeader({ title, sub, back, right }: { title: string; sub?: string; back?: boolean | string; right?: ReactNode }) {
   const nav = useNavigate()
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const goBack = () => (previousIsInApp() ? nav(-1) : nav(typeof back === 'string' ? back : parentPath(pathname), { replace: true }))
   return (
-    <header className="flex items-center gap-2 px-4 pb-3 pt-4 lg:px-6 lg:pt-6">
-      {back && (
-        <button className="btn btn-ghost btn-icon -ml-2" onClick={goBack} aria-label={t('common.back')} title={t('common.back')}>
-          <ArrowLeft size={22} weight="bold" />
-        </button>
-      )}
-      <h1 tabIndex={-1} className="min-w-0 text-xl font-extrabold lg:text-2xl">
-        {title}
-      </h1>
-      <div className="ml-auto flex items-center gap-2">{right}</div>
+    <header className="px-4 pb-3 pt-4 lg:px-6 lg:pt-6">
+      <div className="flex items-center gap-2">
+        {back && (
+          <button className="btn btn-ghost btn-icon -ml-2" onClick={goBack} aria-label={t('common.back')} title={t('common.back')}>
+            <ArrowLeft size={22} weight="bold" />
+          </button>
+        )}
+        <h1 tabIndex={-1} className="min-w-0 text-xl font-extrabold lg:text-2xl">
+          {title}
+        </h1>
+        <div className="ml-auto flex items-center gap-2">{right}</div>
+      </div>
+      {sub && <p className="mt-1 max-w-[65ch] text-sm text-fg-2">{sub}</p>}
     </header>
   )
 }
@@ -189,7 +192,7 @@ export function Segmented<T extends string | number>({
     ;(e.currentTarget.children[next] as HTMLElement | undefined)?.focus()
   }
   return (
-    <div className={`flex gap-1 rounded-lg bg-panel-2 p-1 ${className}`} role="radiogroup" aria-label={label} onKeyDown={onKeyDown}>
+    <div className={`flex gap-1 rounded-xl border border-line bg-panel-2 p-1 ${className}`} role="radiogroup" aria-label={label} onKeyDown={onKeyDown}>
       {options.map((o) => (
         // 36px buttons in a 4px well; the ::before reaches the well's edges so the hit area is 44px
         <button
@@ -199,8 +202,8 @@ export function Segmented<T extends string | number>({
           aria-checked={o.value === value}
           tabIndex={o.value === value ? 0 : -1}
           onClick={() => onChange(o.value)}
-          className={`relative flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-ui font-bold before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] ${
-            o.value === value ? 'bg-raise-2 text-fg' : 'text-fg-3 hover:text-fg'
+          className={`relative flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-bold whitespace-nowrap transition-colors before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] ${
+            o.value === value ? 'bg-accent text-[var(--on-accent)] shadow-sm' : 'text-fg-2 hover:bg-raise hover:text-fg'
           }`}
         >
           {o.label}

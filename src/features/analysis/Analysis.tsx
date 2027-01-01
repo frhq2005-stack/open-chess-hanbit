@@ -212,7 +212,10 @@ export default function Analysis() {
           <Panel className="flex flex-col overflow-hidden lg:h-full">
             <div className="flex items-center gap-2 border-b border-line px-4 py-3">
               <MagnifyingGlass size={20} weight="bold" className="text-fg-2" />
-              <h1 className="text-lg font-extrabold">{t('analysis.title')}</h1>
+              <div className="min-w-0">
+                <h1 className="text-lg font-extrabold">{t('analysis.title')}</h1>
+                <p className="text-xs text-fg-3 truncate">{t('analysis.intro', 'Explore positions and test lines with the engine.')}</p>
+              </div>
               {/* where the review has it: the top corner of the panel */}
               <button className="btn btn-ghost btn-icon -mr-2 ml-auto" onClick={flip} aria-label={t('common.flip')} title={t('common.flip')}>
                 <ArrowsDownUp size={20} weight="bold" />
