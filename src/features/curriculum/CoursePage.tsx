@@ -182,108 +182,115 @@ export default function CoursePage() {
 
         {/* Hero / summary */}
         <Panel className="overflow-hidden">
-          <div className="grid gap-4 p-4">
-            <div className="flex items-start gap-3">
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-raise-2 ring-1 ring-line/50">
-                <PieceIcon piece="k" color={index.color} size={34} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-accent">{sideLabel}</span>
-                  <span className="text-[11px] text-fg-3">{t('courses.course', 'Course')}</span>
-                </div>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {courseTags.map((tg) => <span key={tg} className={`rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize ring-1 ${TAG_TONE[tg] ?? 'bg-raise text-fg-2 ring-line/30'}`}>{tg.replace(/-/g,' ')}</span>)}
-                </div>
-              </div>
-            </div>
-
-            {/* Key facts: visual, low text */}
-            <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-xl bg-panel-2 p-2.5 text-center">
-                <BookOpen size={18} className="mx-auto text-accent" aria-hidden="true" />
-                <div className="mt-1 text-lg font-bold tabular-nums leading-none">{index.counts.lessons}</div>
-                <div className="mt-1 text-[10px] font-medium text-fg-3">{t('courses.lessons', 'Lessons')}</div>
-              </div>
-              <div className="rounded-xl bg-panel-2 p-2.5 text-center">
-                <TreeStructure size={18} className="mx-auto text-accent" aria-hidden="true" />
-                <div className="mt-1 text-lg font-bold tabular-nums leading-none">{index.counts.positions}</div>
-                <div className="mt-1 text-[10px] font-medium text-fg-3">{t('courses.positions', 'Positions')}</div>
-              </div>
-              <div className="rounded-xl bg-panel-2 p-2.5 text-center">
-                <Target size={18} className="mx-auto text-accent" aria-hidden="true" />
-                <div className="mt-1 text-lg font-bold tabular-nums leading-none">{Object.keys(index.profiles).length}</div>
-                <div className="mt-1 text-[10px] font-medium text-fg-3">{t('courses.levels', 'Levels')}</div>
-              </div>
-            </div>
-
-            {/* Level selector */}
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 p-4">
+            {/* Course overview */}
             <div>
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wide text-fg-3">{t('courses.profile', 'Your level')}</span>
-                {profileMeta && <span className="text-[11px] text-fg-3">{profileMeta.lessonCount} {t('courses.lessons', 'lessons')} · {profileMeta.modules.length} {t('courses.modules', 'modules')}</span>}
+              <div className="flex items-start gap-3">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-raise-2 ring-1 ring-line/50">
+                  <PieceIcon piece="k" color={index.color} size={34} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-accent">{sideLabel}</span>
+                    <span className="text-[11px] text-fg-3">{t('courses.course', 'Course')}</span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {courseTags.map((tg) => <span key={tg} className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide capitalize ring-1 ${TAG_TONE[tg] ?? 'bg-raise text-fg-2 ring-line/30'}`}>{tg.replace(/-/g,' ')}</span>)}
+                  </div>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-1.5" aria-label={t('courses.profile', 'Elo profile')}>
-                {available.map((r) => (
-                  <button key={r} type="button" aria-pressed={rating === r} className={`btn btn-sm !min-h-11 !rounded-full ${rating === r ? 'ring-1 ring-accent bg-raise text-fg' : ''}`} onClick={() => setRating(r)}>
-                    {r}
-                  </button>
-                ))}
+
+              {/* Key facts */}
+              <div className="grid grid-cols-3 gap-3 mt-4">
+                <div className="rounded-xl bg-panel-2 p-3 text-center">
+                  <BookOpen size={18} className="mx-auto text-accent" aria-hidden="true" />
+                  <div className="mt-1 text-lg font-bold tabular-nums leading-none">{index.counts.lessons}</div>
+                  <div className="mt-1 text-[10px] font-medium text-fg-3">{t('courses.lessons', 'Lessons')}</div>
+                </div>
+                <div className="rounded-xl bg-panel-2 p-3 text-center">
+                  <TreeStructure size={18} className="mx-auto text-accent" aria-hidden="true" />
+                  <div className="mt-1 text-lg font-bold tabular-nums leading-none">{index.counts.positions}</div>
+                  <div className="mt-1 text-[10px] font-medium text-fg-3">{t('courses.positions', 'Positions')}</div>
+                </div>
+                <div className="rounded-xl bg-panel-2 p-3 text-center">
+                  <Target size={18} className="mx-auto text-accent" aria-hidden="true" />
+                  <div className="mt-1 text-lg font-bold tabular-nums leading-none">{Object.keys(index.profiles).length}</div>
+                  <div className="mt-1 text-[10px] font-medium text-fg-3">{t('courses.levels', 'Levels')}</div>
+                </div>
+              </div>
+
+              {/* Level selector */}
+              <div className="mt-3">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-fg-3">
+                  {t('courses.profile', 'Your level')}
+                  {profileMeta && <span>{profileMeta.lessonCount} lessons · {profileMeta.modules.length} modules</span>}
+                </div>
+                <div className="flex flex-wrap gap-1.5" aria-label={t('courses.profile', 'Elo profile')}>
+                  {available.map((r) => (
+                    <button key={r} type="button" aria-pressed={rating === r} className={`btn btn-sm !min-h-11 !rounded-full ${rating === r ? 'ring-1 ring-accent bg-raise text-fg' : ''}`} onClick={() => setRating(r)}>
+                      {r}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                {continueLessonId && (
+                  <Link to={`/courses/${slug}/lesson/${encodeURIComponent(continueLessonId)}`} className="btn btn-primary w-fit min-h-11">
+                    {localStorage.getItem(`hanbit-course:${slug}:lastLesson`) ? t('courses.continue', 'Continue') : t('curriculum.start', 'Start')}
+                  </Link>
+                )}
+                {hasPuzzles && <Link to={`/puzzles/opening/${encodeURIComponent(slug)}`} className="btn w-fit min-h-11">{t('courses.practicePuzzles', 'Practice puzzles')}</Link>}
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {continueLessonId && (
-                <Link to={`/courses/${slug}/lesson/${encodeURIComponent(continueLessonId)}`} className="btn btn-primary w-fit min-h-11">
-                  {localStorage.getItem(`hanbit-course:${slug}:lastLesson`) ? t('courses.continue', 'Continue') : t('curriculum.start', 'Start')}
-                </Link>
-              )}
-              {hasPuzzles && <Link to={`/puzzles/opening/${encodeURIComponent(slug)}`} className="btn w-fit min-h-11">{t('courses.practicePuzzles', 'Practice puzzles')}</Link>}
-            </div>
+            {/* Matchups */}
+            {(matchups.goodAgainst.length > 0 || matchups.badAgainst.length > 0) && (
+              <Panel className="p-4">
+                <div className="mb-3 flex items-center gap-2">
+                  <Sword size={16} className="text-fg-2" aria-hidden="true" />
+                  <h2 className="text-sm font-bold">{t('courses.matchups', 'Matchups')}</h2>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-emerald-400">
+                      <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />{t('courses.goodAgainst', 'Good against')}
+                    </div>
+                    <div className="space-y-2">
+                      {matchups.goodAgainst.map((m) => (
+                        <div key={m.name} className="grid grid-cols-[1fr_auto] items-center gap-2">
+                          <div className="min-w-0">
+                            <div className="truncate text-sm text-fg">{m.name}</div>
+                            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line/70" aria-hidden="true"><div className="h-full rounded-full bg-emerald-500" style={{width:`${Math.max(1,Math.min(3,m.score))/3*100}%`}} /></div>
+                          </div>
+                          <div className="flex gap-0.5" aria-label={`${m.score} / 3`}>{[1,2,3].map(i => <span key={i} className={`h-1.5 w-3 rounded-full ${i<=m.score?'bg-emerald-500':'bg-line/70'}`} />)}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-amber-400">
+                      <span className="inline-block h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />{t('courses.badAgainst', 'Tough against')}
+                    </div>
+                    <div className="space-y-2">
+                      {matchups.badAgainst.map((m) => (
+                        <div key={m.name} className="grid grid-cols-[1fr_auto] items-center gap-2">
+                          <div className="min-w-0">
+                            <div className="truncate text-sm text-fg">{m.name}</div>
+                            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line/70" aria-hidden="true"><div className="h-full rounded-full bg-amber-500" style={{width:`${Math.max(1,Math.min(3,m.score))/3*100}%`}} /></div>
+                          </div>
+                          <div className="flex gap-0.5" aria-label={`${m.score} / 3`}>{[1,2,3].map(i => <span key={i} className={`h-1.5 w-3 rounded-full ${i<=m.score?'bg-amber-500':'bg-line/70'}`} />)}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Panel>
+            )}
+
+            <CourseInsights slug={slug} profile={profile} lessons={lessons} />
           </div>
         </Panel>
-
-        {/* Matchups */}
-        {(matchups.goodAgainst.length > 0 || matchups.badAgainst.length > 0) && (
-          <Panel className="p-4">
-            <div className="mb-3 flex items-center gap-2">
-              <Sword size={16} className="text-fg-2" aria-hidden="true" />
-              <h2 className="text-sm font-bold">{t('courses.matchups', 'Matchups')}</h2>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-emerald-400"><span className="inline-block h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />{t('courses.goodAgainst', 'Good against')}</div>
-                <div className="space-y-2">
-                  {matchups.goodAgainst.map((m) => (
-                    <div key={m.name} className="grid grid-cols-[1fr_auto] items-center gap-2">
-                      <div className="min-w-0">
-                        <div className="truncate text-sm text-fg">{m.name}</div>
-                        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line/70" aria-hidden="true"><div className="h-full rounded-full bg-emerald-500" style={{width:`${Math.max(1,Math.min(3,m.score))/3*100}%`}} /></div>
-                      </div>
-                      <div className="flex gap-0.5" aria-label={`${m.score} / 3`}>{[1,2,3].map(i => <span key={i} className={`h-1.5 w-3 rounded-full ${i<=m.score?'bg-emerald-500':'bg-line/70'}`} />)}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-amber-400"><span className="inline-block h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />{t('courses.badAgainst', 'Tough against')}</div>
-                <div className="space-y-2">
-                  {matchups.badAgainst.map((m) => (
-                    <div key={m.name} className="grid grid-cols-[1fr_auto] items-center gap-2">
-                      <div className="min-w-0">
-                        <div className="truncate text-sm text-fg">{m.name}</div>
-                        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line/70" aria-hidden="true"><div className="h-full rounded-full bg-amber-500" style={{width:`${Math.max(1,Math.min(3,m.score))/3*100}%`}} /></div>
-                      </div>
-                      <div className="flex gap-0.5" aria-label={`${m.score} / 3`}>{[1,2,3].map(i => <span key={i} className={`h-1.5 w-3 rounded-full ${i<=m.score?'bg-amber-500':'bg-line/70'}`} />)}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Panel>
-        )}
-
-        <CourseInsights slug={slug} profile={profile} lessons={lessons} />
 
         {/* Chapters */}
         <div className="grid gap-2">

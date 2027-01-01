@@ -29,6 +29,8 @@ interface TreeChoice {
   key: string
   path: TreeNode[]
   trap: boolean
+  sidelines: TreeNode[][]
+  subVariations: TreeNode[][]
 }
 
 function mainPath(nodes: TreeNode[]): TreeNode[] {
@@ -41,6 +43,23 @@ function mainPath(nodes: TreeNode[]): TreeNode[] {
   return path
 }
 
+function collectAllVariations(nodes: TreeNode[]): TreeNode[][] {
+  // Collect all sub-variations at all depths
+  const result: TreeNode[][] = []
+  function visit(nodes: TreeNode[], prefix: TreeNode[]) {
+    if (nodes.length > 0) {
+      result.push([...prefix, ...nodes])
+    }
+    for (const node of nodes) {
+      visit(node.children ?? [], [...prefix, node])
+    }
+  }
+  for (const node of nodes) {
+    visit([node], [node])
+  }
+  return result
+}
+
 function treeChoices(nodes: TreeNode[], trapMoves: Set<string>): TreeChoice[] {
   const choices = new Map<string, TreeChoice>()
   const visit = (siblings: TreeNode[], prefix: TreeNode[]) => {
@@ -48,7 +67,9 @@ function treeChoices(nodes: TreeNode[], trapMoves: Set<string>): TreeChoice[] {
       const path = [...prefix, node, ...mainPath(node.children ?? [])]
       if (index > 0) {
         const key = path.map((move) => move.san).join(' ')
-        choices.set(key, { key, path, trap: path.some((move) => trapMoves.has(move.san)) })
+        const sidelines: TreeNode[][] = []
+        const subVariations: TreeNode[][] = collectAllVariations(node.children ?? [])
+        choices.set(key, { key, path, trap: path.some((move) => trapMoves.has(move.san)), sidelines, subVariations })
       }
       visit(node.children ?? [], [...prefix, node])
     })
@@ -100,14 +121,12 @@ function VirtualTreeChoices({
 }) {
   const rowHeight = 44
   const viewportHeight = 264
-  const [scrollTop, setScrollTop] = useState(0)
-  const first = Math.max(0, Math.floor(scrollTop / rowHeight) - 1)
+  const first = 0
   const visible = Math.ceil(viewportHeight / rowHeight) + 2
   return (
     <div
       className="max-h-[264px] overflow-y-auto"
       style={{ height: viewportHeight }}
-      onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
       role="list"
       aria-label="Opening variations"
     >
@@ -124,6 +143,12 @@ function VirtualTreeChoices({
             >
               {choice.trap && <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--warn)]" aria-label="Trap line" />}
               <span className="truncate">{choice.path[0]?.san} · {choice.path.length} moves</span>
+              {choice.sidelines.length > 0 && (
+                <span className="text-[10px] ml-2 text-fg-3 fade-in">Sidelines ({choice.sidelines.length})</span>
+              )}
+              {choice.subVariations.length > 0 && (
+                <span className="text-[10px] ml-2 text-fg-3 fade-in">Sub-variations ({choice.subVariations.length})</span>
+              )}
             </button>
           )
         })}
@@ -257,10 +282,10 @@ export function CourseSession({
       : isUserTurn
         ? (mode === 'learn'
             ? (step.comment || t('openings.playMovePrompt', 'Play the move shown.'))
-            : t('openings.findMove', 'Find the best move.'))
+            : t('lessons.findMove', 'Find the best move.'))
         : (mode === 'learn'
             ? (step.comment || t('openings.opponentMove', 'Opponent plays...'))
-            : t('openings.opponentMove', 'Opponent plays...'))
+            : t('lessons.opponentMove', 'Opponent plays...'))
 
   const planText = localized(chapter?.plan, lang)
   const playVsBotHref = `/play?fen=${encodeURIComponent(fen)}`
