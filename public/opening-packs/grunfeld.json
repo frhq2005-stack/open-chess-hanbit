@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "grunfeld",
-  "version": 2,
+  "version": 5,
   "name": "Grünfeld Defence",
   "eco": "D80",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-cxd5",
@@ -217,7 +217,49 @@
                                                                                 "positionGames": 4136,
                                                                                 "score": 43
                                                                               },
-                                                                              "children": []
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "O-O",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Bg4",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "f3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Na5",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Bxf7+",
+                                                                                                  "children": [],
+                                                                                                  "comment": {
+                                                                                                    "en": "D87 Grünfeld Defense: Exchange Variation, Seville Variation",
+                                                                                                    "es": "D87 Grünfeld Defense: Exchange Variation, Seville Variation"
+                                                                                                  }
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    },
+                                                                                    {
+                                                                                      "san": "cxd4",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "cxd4",
+                                                                                          "children": [],
+                                                                                          "comment": {
+                                                                                            "en": "D88 Grünfeld Defense: Exchange Variation, Spassky Variation",
+                                                                                            "es": "D88 Grünfeld Defense: Exchange Variation, Spassky Variation"
+                                                                                          }
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
                                                                             }
                                                                           ]
                                                                         },
@@ -236,6 +278,14 @@
                                                                           "children": []
                                                                         }
                                                                       ]
+                                                                    },
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "D87 Grünfeld Defense: Exchange Variation, Spassky Variation",
+                                                                        "es": "D87 Grünfeld Defense: Exchange Variation, Spassky Variation"
+                                                                      }
                                                                     }
                                                                   ]
                                                                 },
@@ -265,6 +315,315 @@
                                                                         "score": 24
                                                                       },
                                                                       "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "san": "O-O",
+                                                              "comment": {
+                                                                "en": "Castle",
+                                                                "es": "Castle"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Ne2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "c5",
+                                                                      "comment": {
+                                                                        "en": "Let's make a key move!",
+                                                                        "es": "Let's make a key move!"
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Be3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nc6",
+                                                                              "comment": {
+                                                                                "en": "We need a new attacker to put on the pressure.",
+                                                                                "es": "We need a new attacker to put on the pressure."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "O-O",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Bg4",
+                                                                                      "comment": {
+                                                                                        "en": "The idea here is again connected with the center, and our light-squared bishop helps to remove the knight on e2.",
+                                                                                        "es": "The idea here is again connected with the center, and our light-squared bishop helps to remove the knight on e2."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "f3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Na5",
+                                                                                              "comment": {
+                                                                                                "en": "We have two options here: knight to a5 or bishop to d7. I don't like bishop to d7, since it would be really hard for us to play because White has a solid center and space control.\n",
+                                                                                                "es": "We have two options here: knight to a5 or bishop to d7. I don't like bishop to d7, since it would be really hard for us to play because White has a solid center and space control.\n"
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Bd3",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "cxd4",
+                                                                                                      "comment": {
+                                                                                                        "en": "pawn c5 is hanging if we move back our bishop, so first we'll take the pawn and attack their bishop too",
+                                                                                                        "es": "pawn c5 is hanging if we move back our bishop, so first we'll take the pawn and attack their bishop too"
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "cxd4",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Be6",
+                                                                                                              "comment": {
+                                                                                                                "en": "The idea of playing the bishop to e6 is to push White to advance the pawn to d5.",
+                                                                                                                "es": "The idea of playing the bishop to e6 is to push White to advance the pawn to d5."
+                                                                                                              },
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "d5",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Bxa1",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "If we play bishop to d7, White simply plays rook to c1, and they might gain more space while our pieces also end up worse placed compared to White's. That's why taking the rook and",
+                                                                                                                        "es": "If we play bishop to d7, White simply plays rook to c1, and they might gain more space while our pieces also end up worse placed compared to White's. That's why taking the rook and"
+                                                                                                                      },
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "Qxa1",
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "f6",
+                                                                                                                              "comment": {
+                                                                                                                                "en": "This variation is actually a bit crazy, and it usually happens at top level since the variation is really forcing. On move 25 it might still be part of the opening, where the two p",
+                                                                                                                                "es": "This variation is actually a bit crazy, and it usually happens at top level since the variation is really forcing. On move 25 it might still be part of the opening, where the two p"
+                                                                                                                              },
+                                                                                                                              "children": [
+                                                                                                                                {
+                                                                                                                                  "san": "Bh6",
+                                                                                                                                  "children": [
+                                                                                                                                    {
+                                                                                                                                      "san": "Re8",
+                                                                                                                                      "comment": {
+                                                                                                                                        "en": "Defending the rook",
+                                                                                                                                        "es": "Defending the rook"
+                                                                                                                                      },
+                                                                                                                                      "children": []
+                                                                                                                                    }
+                                                                                                                                  ]
+                                                                                                                                }
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                },
+                                                                                                {
+                                                                                                  "san": "Bxf7+",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Rxf7",
+                                                                                                      "comment": {
+                                                                                                        "en": "Of course taking with a king is not a good move, cause for no reason we're wasting tempos",
+                                                                                                        "es": "Of course taking with a king is not a good move, cause for no reason we're wasting tempos"
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "fxg4",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Rxf1+",
+                                                                                                              "comment": {
+                                                                                                                "en": "Trying to make White's king vulnerable",
+                                                                                                                "es": "Trying to make White's king vulnerable"
+                                                                                                              },
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Kxf1",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Qd6",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "Since the king moved to f1, we can target White's h2 pawn, which is left undefended",
+                                                                                                                        "es": "Since the king moved to f1, we can target White's h2 pawn, which is left undefended"
+                                                                                                                      },
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "e5",
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "Qd5",
+                                                                                                                              "comment": {
+                                                                                                                                "en": "The center is free, so let's occupy it",
+                                                                                                                                "es": "The center is free, so let's occupy it"
+                                                                                                                              },
+                                                                                                                              "children": []
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                          "san": "Kg1",
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "Qe6",
+                                                                                                                              "comment": {
+                                                                                                                                "en": "The h2 pawn is now defended, and we'll continue targeting the center",
+                                                                                                                                "es": "The h2 pawn is now defended, and we'll continue targeting the center"
+                                                                                                                              },
+                                                                                                                              "children": [
+                                                                                                                                {
+                                                                                                                                  "san": "Ng3",
+                                                                                                                                  "children": [
+                                                                                                                                    {
+                                                                                                                                      "san": "cxd4",
+                                                                                                                                      "comment": {
+                                                                                                                                        "en": "Making d4 vulnerable by exchanging the pawns",
+                                                                                                                                        "es": "Making d4 vulnerable by exchanging the pawns"
+                                                                                                                                      },
+                                                                                                                                      "children": [
+                                                                                                                                        {
+                                                                                                                                          "san": "cxd4",
+                                                                                                                                          "children": [
+                                                                                                                                            {
+                                                                                                                                              "san": "Rd8",
+                                                                                                                                              "comment": {
+                                                                                                                                                "en": "The target remains the same",
+                                                                                                                                                "es": "The target remains the same"
+                                                                                                                                              },
+                                                                                                                                              "children": []
+                                                                                                                                            }
+                                                                                                                                          ]
+                                                                                                                                        }
+                                                                                                                                      ]
+                                                                                                                                    }
+                                                                                                                                  ]
+                                                                                                                                }
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                },
+                                                                                                                {
+                                                                                                                  "san": "Qxf1",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Nc4",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "Can't do anything with the knight on e2, but with the bishop, yessss",
+                                                                                                                        "es": "Can't do anything with the knight on e2, but with the bishop, yessss"
+                                                                                                                      },
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "Bf2",
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "Nd2",
+                                                                                                                              "comment": {
+                                                                                                                                "en": "Plan A was to win the d4 pawn, but the opponent defended it well, and now plan B is to go for the e4 pawn.",
+                                                                                                                                "es": "Plan A was to win the d4 pawn, but the opponent defended it well, and now plan B is to go for the e4 pawn."
+                                                                                                                              },
+                                                                                                                              "children": [
+                                                                                                                                {
+                                                                                                                                  "san": "Qd1",
+                                                                                                                                  "children": [
+                                                                                                                                    {
+                                                                                                                                      "san": "Nxe4",
+                                                                                                                                      "comment": {
+                                                                                                                                        "en": "Free pawn in the center",
+                                                                                                                                        "es": "Free pawn in the center"
+                                                                                                                                      },
+                                                                                                                                      "children": []
+                                                                                                                                    }
+                                                                                                                                  ]
+                                                                                                                                }
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "san": "Qd7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "O-O",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "b6",
+                                                                              "children": [],
+                                                                              "comment": {
+                                                                                "en": "D86 Grünfeld Defense: Exchange Variation, Larsen Variation",
+                                                                                "es": "D86 Grünfeld Defense: Exchange Variation, Larsen Variation"
+                                                                              }
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ],
+                                                                      "comment": {
+                                                                        "en": "D86 Grünfeld Defense: Exchange Variation, Larsen Variation",
+                                                                        "es": "D86 Grünfeld Defense: Exchange Variation, Larsen Variation"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "san": "Nc6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "D86 Grünfeld Defense: Exchange Variation, Simagin's Improved Variation",
+                                                                        "es": "D86 Grünfeld Defense: Exchange Variation, Simagin's Improved Variation"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "D86 Grünfeld Defense: Exchange Variation, Simagin's Lesser Variation",
+                                                                        "es": "D86 Grünfeld Defense: Exchange Variation, Simagin's Lesser Variation"
+                                                                      }
                                                                     }
                                                                   ]
                                                                 }
@@ -313,7 +672,128 @@
                                                                     "positionGames": 10702,
                                                                     "score": 30
                                                                   },
-                                                                  "children": []
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Be2",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nc6",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "d5",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Bxc3+",
+                                                                                      "children": [],
+                                                                                      "comment": {
+                                                                                        "en": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation, Pawn Grab Line",
+                                                                                        "es": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation, Pawn Grab Line"
+                                                                                      }
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "san": "O-O",
+                                                              "comment": {
+                                                                "en": "Please check the pawn takes on d5 on move 4 and knight to f3 on move 7 - it will transpose to that variation",
+                                                                "es": "Please check the pawn takes on d5 on move 4 and knight to f3 on move 7 - it will transpose to that variation"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Be2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "c5",
+                                                                      "comment": {
+                                                                        "en": "The key move of this opening, pawn to c5! Without it, it's hard to challenge the center.",
+                                                                        "es": "The key move of this opening, pawn to c5! Without it, it's hard to challenge the center."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "O-O",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nc6",
+                                                                              "comment": {
+                                                                                "en": "We'll keep challenging the center by adding another attacker",
+                                                                                "es": "We'll keep challenging the center by adding another attacker"
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Be3",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "cxd4",
+                                                                                      "comment": {
+                                                                                        "en": "We have to take the pawn.",
+                                                                                        "es": "We have to take the pawn."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "cxd4",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bg4",
+                                                                                              "comment": {
+                                                                                                "en": "The defender of the d4 pawn that we can remove is the knight",
+                                                                                                "es": "The defender of the d4 pawn that we can remove is the knight"
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "e5",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Rc8",
+                                                                                                      "comment": {
+                                                                                                        "en": "Adding another fighter to the game",
+                                                                                                        "es": "Adding another fighter to the game"
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "h3",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Be6",
+                                                                                                              "comment": {
+                                                                                                                "en": "Of course, taking the knight doesn't make sense, since we won't win a pawn after that, so it's better to retreat.",
+                                                                                                                "es": "Of course, taking the knight doesn't make sense, since we won't win a pawn after that, so it's better to retreat."
+                                                                                                              },
+                                                                                                              "children": []
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
                                                                 }
                                                               ]
                                                             }
@@ -547,6 +1027,379 @@
                                               ]
                                             }
                                           ]
+                                        },
+                                        {
+                                          "san": "Na4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "D85 Grünfeld Defense: Exchange Variation, Nadanian Attack",
+                                            "es": "D85 Grünfeld Defense: Exchange Variation, Nadanian Attack"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "White captures the pawn on d5, changing the material balance and opening lines.",
+                                    "es": "Las blancas capturan el pieza en d5, cambiando el balance material y abriendo líneas."
+                                  }
+                                },
+                                {
+                                  "san": "g4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D80 Grünfeld Defense: Gibbon Gambit",
+                                    "es": "D80 Grünfeld Defense: Gibbon Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "Bg5",
+                                  "children": [
+                                    {
+                                      "san": "Ne4",
+                                      "children": [
+                                        {
+                                          "san": "Nxe4",
+                                          "children": [
+                                            {
+                                              "san": "dxe4",
+                                              "children": [
+                                                {
+                                                  "san": "Qd2",
+                                                  "children": [
+                                                    {
+                                                      "san": "c5",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "D80 Grünfeld Defense: Lundin Variation",
+                                                        "es": "D80 Grünfeld Defense: Lundin Variation"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "f3",
+                                  "children": [
+                                    {
+                                      "san": "c5",
+                                      "children": [
+                                        {
+                                          "san": "cxd5",
+                                          "children": [
+                                            {
+                                              "san": "Nxd5",
+                                              "children": [
+                                                {
+                                                  "san": "Na4",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "D80 Grünfeld Defense: Lutikov Variation, Murrey Attack",
+                                                    "es": "D80 Grünfeld Defense: Lutikov Variation, Murrey Attack"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "D80 Grünfeld Defense: Lutikov Variation",
+                                    "es": "D80 Grünfeld Defense: Lutikov Variation"
+                                  }
+                                },
+                                {
+                                  "san": "h4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D80 Grünfeld Defense: Zaitsev Gambit",
+                                    "es": "D80 Grünfeld Defense: Zaitsev Gambit"
+                                  }
+                                },
+                                {
+                                  "san": "Qb3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D81 Grünfeld Defense: Russian Variation, Accelerated Variation",
+                                    "es": "D81 Grünfeld Defense: Russian Variation, Accelerated Variation"
+                                  }
+                                },
+                                {
+                                  "san": "Bf4",
+                                  "children": [
+                                    {
+                                      "san": "Bg7",
+                                      "children": [
+                                        {
+                                          "san": "e3",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "Rc1",
+                                                  "children": [
+                                                    {
+                                                      "san": "c5",
+                                                      "children": [
+                                                        {
+                                                          "san": "dxc5",
+                                                          "children": [
+                                                            {
+                                                              "san": "Be6",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "D83 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit, Botvinnik Variation",
+                                                                "es": "D83 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit, Botvinnik Variation"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "cxd5",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nxd5",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nxd5",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qxd5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bxc7",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "D84 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit Accepted",
+                                                                    "es": "D84 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit Accepted"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ],
+                                              "comment": {
+                                                "en": "D83 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit",
+                                                "es": "D83 Grünfeld Defense: Brinckmann Attack, Grünfeld Gambit"
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Rc1",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "e3",
+                                                  "children": [
+                                                    {
+                                                      "san": "c5",
+                                                      "children": [
+                                                        {
+                                                          "san": "dxc5",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qa5",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "D83 Grünfeld Defense: Brinckmann Attack, Reshevsky Gambit",
+                                                                "es": "D83 Grünfeld Defense: Brinckmann Attack, Reshevsky Gambit"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "D82 Grünfeld Defense: Brinckmann Attack",
+                                    "es": "D82 Grünfeld Defense: Brinckmann Attack"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+                              }
+                            }
+                          ],
+                          "comment": {
+                            "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                            "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "Black plays g6, improving the position and keeping the plan flexible.",
+                        "es": "Las negras juegan g6, mejorando la posición y manteniendo el plan flexible."
+                      }
+                    },
+                    {
+                      "san": "c5",
+                      "children": [
+                        {
+                          "san": "e3",
+                          "children": [
+                            {
+                              "san": "g6",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "Bg7",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "Be2",
+                                                  "children": [
+                                                    {
+                                                      "san": "cxd4",
+                                                      "children": [
+                                                        {
+                                                          "san": "exd4",
+                                                          "children": [
+                                                            {
+                                                              "san": "d5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "O-O",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nc6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "A56 Grünfeld Defense: Three Knights Variation, Burille Variation, Reversed Tarrasch",
+                                                                        "es": "A56 Grünfeld Defense: Three Knights Variation, Burille Variation, Reversed Tarrasch"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "g6",
+                      "children": [
+                        {
+                          "san": "c4",
+                          "children": [
+                            {
+                              "san": "Bg7",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "d5",
+                                      "children": [
+                                        {
+                                          "san": "cxd5",
+                                          "children": [
+                                            {
+                                              "san": "Nxd5",
+                                              "children": [
+                                                {
+                                                  "san": "e4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nxc3",
+                                                      "children": [
+                                                        {
+                                                          "san": "bxc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "c5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Rb1",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation",
+                                                                    "es": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation"
+                                                                  }
+                                                                },
+                                                                {
+                                                                  "san": "h3",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation, Kramnik's Line",
+                                                                    "es": "D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation, Kramnik's Line"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
                                         }
                                       ]
                                     }
@@ -560,11 +1413,23 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Grünfeld Defence 1: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Grünfeld Defence 1: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-1-Nf3",
@@ -1068,21 +1933,53 @@
                                         }
                                       ]
                                     }
-                                  ]
+                                  ],
+                                  "comment": {
+                                    "en": "White develops the knight to f3, improving piece activity and preparing castling.",
+                                    "es": "Las blancas desarrollan el pieza a f3, mejorando la actividad y preparando el enroque."
+                                  }
                                 }
-                              ]
+                              ],
+                              "comment": {
+                                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+                              }
                             }
-                          ]
+                          ],
+                          "comment": {
+                            "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                            "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                          }
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black plays g6, improving the position and keeping the plan flexible.",
+                        "es": "Las negras juegan g6, mejorando la posición y manteniendo el plan flexible."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Grünfeld Defense: Three Knights Variation: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Grünfeld Defense: Three Knights Variation: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-2-Bf4",
@@ -1585,21 +2482,53 @@
                                         }
                                       ]
                                     }
-                                  ]
+                                  ],
+                                  "comment": {
+                                    "en": "White develops the bishop to f4, improving piece activity and preparing castling.",
+                                    "es": "Las blancas desarrollan el pieza a f4, mejorando la actividad y preparando el enroque."
+                                  }
                                 }
-                              ]
+                              ],
+                              "comment": {
+                                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+                              }
                             }
-                          ]
+                          ],
+                          "comment": {
+                            "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                            "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                          }
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black plays g6, improving the position and keeping the plan flexible.",
+                        "es": "Las negras juegan g6, mejorando la posición y manteniendo el plan flexible."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Grünfeld Defense: Brinckmann Attack: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Grünfeld Defense: Brinckmann Attack: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-3-Bg5",
@@ -2097,21 +3026,53 @@
                                         }
                                       ]
                                     }
-                                  ]
+                                  ],
+                                  "comment": {
+                                    "en": "White develops the bishop to g5, improving piece activity and preparing castling.",
+                                    "es": "Las blancas desarrollan el pieza a g5, mejorando la actividad y preparando el enroque."
+                                  }
                                 }
-                              ]
+                              ],
+                              "comment": {
+                                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+                              }
                             }
-                          ]
+                          ],
+                          "comment": {
+                            "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                            "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                          }
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black plays g6, improving the position and keeping the plan flexible.",
+                        "es": "Las negras juegan g6, mejorando la posición y manteniendo el plan flexible."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Grünfeld Defense: Stockholm Variation: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Grünfeld Defense: Stockholm Variation: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-4-e3",
@@ -2611,21 +3572,53 @@
                                         }
                                       ]
                                     }
-                                  ]
+                                  ],
+                                  "comment": {
+                                    "en": "White plays e3, supporting the center and shaping the pawn structure.",
+                                    "es": "Las blancas juegan e3, apoyando el centro y definiendo la estructura de peones."
+                                  }
                                 }
-                              ]
+                              ],
+                              "comment": {
+                                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+                              }
                             }
-                          ]
+                          ],
+                          "comment": {
+                            "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                            "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                          }
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black plays g6, improving the position and keeping the plan flexible.",
+                        "es": "Las negras juegan g6, mejorando la posición y manteniendo el plan flexible."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Grünfeld Defence 5: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Grünfeld Defence 5: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     }
   ],
   "ratingIndex": {
@@ -3936,5 +4929,15 @@
       "score": 6,
       "bestScore": 46
     }
-  ]
+  ],
+  "ecoName": "Grünfeld Defense",
+  "middlegamePlan": {
+    "goal": "Black should finish development, castle, and place pieces toward the center in Grünfeld Defence.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push ...d5 or ...c5 to challenge the center when your pieces are ready."
+  },
+  "stats": {
+    "positions": 326,
+    "moves": 326
+  }
 }

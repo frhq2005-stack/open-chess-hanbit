@@ -52,8 +52,14 @@ export function App() {
   const pieces = useSettings((s) => s.pieces)
   const highContrast = useSettings((s) => s.highContrast)
   useEffect(() => applyDocumentSettings({ theme, board, lang, pieces, highContrast }), [theme, board, lang, pieces, highContrast])
-  useEffect(() => startSync(), [])
-  useEffect(() => requestPersistentStorage(), [])
+  useEffect(() => {
+    const id = setTimeout(() => startSync(), 1500)
+    return () => clearTimeout(id)
+  }, [])
+  useEffect(() => {
+    const id = setTimeout(() => { void requestPersistentStorage() }, 2000)
+    return () => clearTimeout(id)
+  }, [])
   const soundSet = useSettings((s) => s.soundSet)
   // sounds can only play after a user gesture anyway; fetching them then keeps startup light
   useEffect(() => {

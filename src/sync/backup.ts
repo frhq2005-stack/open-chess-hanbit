@@ -29,6 +29,7 @@ const REQUIRED: Record<SyncTable, (r: Fields) => boolean> = {
   repertoire: (r) => (r.color === 'w' || r.color === 'b') && str(r.epd) && str(r.fen) && str(r.uci) && num(r.due),
   lessonProgress: (r) => str(r.lessonId),
   kv: (r) => 'value' in r,
+  srs: (r) => str(r.kind) && str(r.refId) && num(r.due) && num(r.reps),
 }
 
 /**

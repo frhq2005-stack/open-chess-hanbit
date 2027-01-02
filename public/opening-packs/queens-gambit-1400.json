@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "queens-gambit-1400",
-  "version": 1,
+  "version": 5,
   "name": "Queen's Gambit",
   "eco": "D06",
   "color": "w",
@@ -50,7 +50,7 @@
     ]
   },
   "source": "Open Chess: masters for the repertoire, Lichess 1400 sample for the opponent",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-dxc4",
@@ -179,6 +179,234 @@
                                                         "score": 36
                                                       },
                                                       "children": []
+                                                    },
+                                                    {
+                                                      "san": "cxd4",
+                                                      "comment": {
+                                                        "en": "White has completed the development of his kingside, and we have now reached the critical position of the entire course. We have several good options at our disposal. The most comm",
+                                                        "es": "White has completed the development of his kingside, and we have now reached the critical position of the entire course. We have several good options at our disposal. The most comm"
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "exd4",
+                                                          "children": [
+                                                            {
+                                                              "san": "Be7",
+                                                              "comment": {
+                                                                "en": "Now White has an IQP (isolated queen's pawn). In the long run, we would like to trade pieces so that there will be fewer pieces for White to defend the weak pawn. Let's get our kin",
+                                                                "es": "Now White has an IQP (isolated queen's pawn). In the long run, we would like to trade pieces so that there will be fewer pieces for White to defend the weak pawn. Let's get our kin"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nc3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "comment": {
+                                                                        "en": "And suddenly we transpose back to the main lines.",
+                                                                        "es": "And suddenly we transpose back to the main lines."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Re1",
+                                                                          "comment": {
+                                                                            "en": "We have finished our kingside development. Next, we will focus on queenside development with pawn to a6, pawn to b5, and bishop to b7.",
+                                                                            "es": "We have finished our kingside development. Next, we will focus on queenside development with pawn to a6, pawn to b5, and bishop to b7."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "a6",
+                                                                              "comment": {
+                                                                                "en": "White has nothing better than this when we transpose back to the 8.Nc3 lines.",
+                                                                                "es": "White has nothing better than this when we transpose back to the 8.Nc3 lines."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Bg5",
+                                                                                  "comment": {
+                                                                                    "en": "Now we can follow up with our typical expansion on the queenside: pawn to b5 and bishop to b7, after which we have great control of the d5 square.",
+                                                                                    "es": "Now we can follow up with our typical expansion on the queenside: pawn to b5 and bishop to b7, after which we have great control of the d5 square."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "b5",
+                                                                                      "comment": {
+                                                                                        "en": "This is the most active square for the bishop; however, White does not do anything about our plan.",
+                                                                                        "es": "This is the most active square for the bishop; however, White does not do anything about our plan."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Bb3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bb7",
+                                                                                              "comment": {
+                                                                                                "en": "Let's develop our light-squared bishop.",
+                                                                                                "es": "Let's develop our light-squared bishop."
+                                                                                              },
+                                                                                              "children": []
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "san": "Re1",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "comment": {
+                                                                        "en": "White can start with this move too, but sooner rather than later, we will transpose to 8.Nc3, the main line.",
+                                                                        "es": "White can start with this move too, but sooner rather than later, we will transpose to 8.Nc3, the main line."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nc3",
+                                                                          "children": []
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "Nxd4",
+                                                          "children": [
+                                                            {
+                                                              "san": "Be7",
+                                                              "comment": {
+                                                                "en": "White does not want to be stuck with a weak IQP on d4 and takes back with the knight. However, we're doing well with simple moves.",
+                                                                "es": "White does not want to be stuck with a weak IQP on d4 and takes back with the knight. However, we're doing well with simple moves."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nc3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "comment": {
+                                                                        "en": "Let's bring our king to safety.",
+                                                                        "es": "Let's bring our king to safety."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "a3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "a6",
+                                                                              "comment": {
+                                                                                "en": "White wants to push the pawn to b4 and bring the bishop to b2 next. This is another way for White to complete the development of his queenside pieces. Our plan remains the same.",
+                                                                                "es": "White wants to push the pawn to b4 and bring the bishop to b2 next. This is another way for White to complete the development of his queenside pieces. Our plan remains the same."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "b4",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "b5",
+                                                                                      "comment": {
+                                                                                        "en": "The pawn structure gets very symmetrical.",
+                                                                                        "es": "The pawn structure gets very symmetrical."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Bb3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bb7",
+                                                                                              "comment": {
+                                                                                                "en": "And we are finally going to activate our worst-placed piece: the light-squared bishop.",
+                                                                                                "es": "And we are finally going to activate our worst-placed piece: the light-squared bishop."
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Bb2",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Nbd7",
+                                                                                                      "comment": {
+                                                                                                        "en": "Here we get to a critical moment. Where to develop the b8 knight? We have two possible squares.\n\nThe more active square seems to be c6; however, the knight on c6 blocks our strong ",
+                                                                                                        "es": "Here we get to a critical moment. Where to develop the b8 knight? We have two possible squares.\n\nThe more active square seems to be c6; however, the knight on c6 blocks our strong "
+                                                                                                      },
+                                                                                                      "children": []
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        },
+                                                                        {
+                                                                          "san": "b3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "a6",
+                                                                              "comment": {
+                                                                                "en": "Since we have finished the development of the kingside pieces, we should now develop our queenside with a thematic move!",
+                                                                                "es": "Since we have finished the development of the kingside pieces, we should now develop our queenside with a thematic move!"
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Bb2",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "b5",
+                                                                                      "comment": {
+                                                                                        "en": "Now, we should really activate our light-squared bishop with the typical QGA expansion on the queenside!",
+                                                                                        "es": "Now, we should really activate our light-squared bishop with the typical QGA expansion on the queenside!"
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Be2",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bb7",
+                                                                                              "comment": {
+                                                                                                "en": "Take control of the h1-a8 diagonal!",
+                                                                                                "es": "Take control of the h1-a8 diagonal!"
+                                                                                              },
+                                                                                              "children": []
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
                                                     }
                                                   ]
                                                 }
@@ -432,15 +660,655 @@
                             }
                           ]
                         }
+                      ],
+                      "comment": {
+                        "en": "Black captures the pawn on c4, changing the material balance and opening lines.",
+                        "es": "Las negras capturan el pieza en c4, cambiando el balance material y abriendo líneas."
+                      }
+                    },
+                    {
+                      "san": "e6",
+                      "comment": {
+                        "en": "White challenges the d5-pawn and enters Queen's Gambit territory. We should stay solid with pawn to e6 and keep the central structure under control. This is the foundation of the w",
+                        "es": "White challenges the d5-pawn and enters Queen's Gambit territory. We should stay solid with pawn to e6 and keep the central structure under control. This is the foundation of the w"
+                      },
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "Be7",
+                              "comment": {
+                                "en": "White develops naturally and keeps the Catalan option available. We should continue with bishop to e7 and avoid committing too early. The idea is to build a flexible QGD setup firs",
+                                "es": "White develops naturally and keeps the Catalan option available. We should continue with bishop to e7 and avoid committing too early. The idea is to build a flexible QGD setup firs"
+                              },
+                              "children": [
+                                {
+                                  "san": "g3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "White goes for a Catalan-style setup with the bishop on the long diagonal. We shouldn't panic about the bishop on g2. Complete development and keep the centre strong.",
+                                        "es": "White goes for a Catalan-style setup with the bishop on the long diagonal. We shouldn't panic about the bishop on g2. Complete development and keep the centre strong."
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Bg2",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "comment": {
+                                                "en": "White places the bishop on the long diagonal. We should castle and remove any tactical issues around our king. After that, the focus is simple development and central control.",
+                                                "es": "White places the bishop on the long diagonal. We should castle and remove any tactical issues around our king. After that, the focus is simple development and central control."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "c6",
+                                                      "comment": {
+                                                        "en": "White castles and finishes basic king safety. We should continue with pawn to c6 and make the centre harder to break. The setup should stay compact before we look for active play.",
+                                                        "es": "White castles and finishes basic king safety. We should continue with pawn to c6 and make the centre harder to break. The setup should stay compact before we look for active play."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Qc2",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nbd7",
+                                                              "comment": {
+                                                                "en": "White supports a future e4 break. We should continue with the b8-knight to d7 and complete development before reacting to White's plans. The main priority is to prepare counterplay",
+                                                                "es": "White supports a future e4 break. We should continue with the b8-knight to d7 and complete development before reacting to White's plans. The main priority is to prepare counterplay"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Rd1",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "comment": {
+                                                                        "en": "White places the rook behind the d-pawn and prepares central play. We should continue with pawn to b6 and bishop to b7 rather than changing plans. Queenside development remains the",
+                                                                        "es": "White places the rook behind the d-pawn and prepares central play. We should continue with pawn to b6 and bishop to b7 rather than changing plans. Queenside development remains the"
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "Nc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nbd7",
+                                                              "comment": {
+                                                                "en": "White develops the knight and puts more pressure on the centre. We should continue with the b8-knight to d7 and keep the position solid. The goal is to finish development before Wh",
+                                                                "es": "White develops the knight and puts more pressure on the centre. We should continue with the b8-knight to d7 and keep the position solid. The goal is to finish development before Wh"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bf4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nh5",
+                                                                      "comment": {
+                                                                        "en": "White develops the bishop to an active square. We should continue with knight to h5 and challenge one of White's most important pieces. Exchanging or chasing this bishop often make",
+                                                                        "es": "White develops the bishop to an active square. We should continue with knight to h5 and challenge one of White's most important pieces. Exchanging or chasing this bishop often make"
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "san": "b3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "comment": {
+                                                                        "en": "White prepares bishop to b2 and a solid queenside setup. We should answer with pawn to b6 and meet development with development. Do not rush; just make sure White does not get the ",
+                                                                        "es": "White prepares bishop to b2 and a solid queenside setup. We should answer with pawn to b6 and meet development with development. Do not rush; just make sure White does not get the "
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bb2",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bb7",
+                                                                              "comment": {
+                                                                                "en": "White develops the bishop to the long diagonal. We should continue with bishop to b7 and match White's setup. The key is to keep the centre stable before choosing a break.",
+                                                                                "es": "White develops the bishop to the long diagonal. We should continue with bishop to b7 and match White's setup. The key is to keep the centre stable before choosing a break."
+                                                                              },
+                                                                              "children": []
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                },
+                                                                {
+                                                                  "san": "Qc2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "comment": {
+                                                                        "en": "White supports e4 and prepares central expansion. We should strike with pawn to b6 and develop the queenside before White gets too comfortable. The centre must be challenged, not a",
+                                                                        "es": "White supports e4 and prepares central expansion. We should strike with pawn to b6 and develop the queenside before White gets too comfortable. The centre must be challenged, not a"
+                                                                      },
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "b3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nbd7",
+                                                              "comment": {
+                                                                "en": "White chooses a quieter Catalan setup with bishop to b2. We should continue with the b8-knight to d7 and develop without rushing. The plan is to complete the setup and only then de",
+                                                                "es": "White chooses a quieter Catalan setup with bishop to b2. We should continue with the b8-knight to d7 and develop without rushing. The plan is to complete the setup and only then de"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bb2",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "b6",
+                                                                      "comment": {
+                                                                        "en": "White develops the bishop to the long diagonal. We should answer with pawn to b6 and prepare bishop to b7. Matching White's development keeps the position easy to play.",
+                                                                        "es": "White develops the bishop to the long diagonal. We should answer with pawn to b6 and prepare bishop to b7. Matching White's development keeps the position easy to play."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nbd2",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bb7",
+                                                                              "comment": {
+                                                                                "en": "White develops the knight and supports future central play. We should continue with bishop to b7 and keep everything coordinated. There is no need to force the issue yet.",
+                                                                                "es": "White develops the knight and supports future central play. We should continue with bishop to b7 and keep everything coordinated. There is no need to force the issue yet."
+                                                                              },
+                                                                              "children": []
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "c5",
+                      "children": [
+                        {
+                          "san": "dxc5",
+                          "children": [
+                            {
+                              "san": "d4",
+                              "children": [],
+                              "comment": {
+                                "en": "D06 Queen's Gambit Declined: Austrian Attack, Salvio Countergambit",
+                                "es": "D06 Queen's Gambit Declined: Austrian Attack, Salvio Countergambit"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "e4",
+                                  "children": [
+                                    {
+                                      "san": "Nxe4",
+                                      "children": [
+                                        {
+                                          "san": "dxc5",
+                                          "children": [
+                                            {
+                                              "san": "Qa5+",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D06 Queen's Gambit Declined: Austrian Defense, Haberditz Variation",
+                                                "es": "D06 Queen's Gambit Declined: Austrian Defense, Haberditz Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "D06 Queen's Gambit Declined: Austrian Defense, Gusev Countergambit",
+                                "es": "D06 Queen's Gambit Declined: Austrian Defense, Gusev Countergambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Bf5",
+                      "children": [
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "Bxb1",
+                              "children": [
+                                {
+                                  "san": "Qa4+",
+                                  "children": [
+                                    {
+                                      "san": "c6",
+                                      "children": [
+                                        {
+                                          "san": "dxc6",
+                                          "children": [
+                                            {
+                                              "san": "Nxc6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D06 Queen's Gambit Declined: Baltic Defense, Argentinian Gambit",
+                                                "es": "D06 Queen's Gambit Declined: Baltic Defense, Argentinian Gambit"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "e6",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Nc6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "D06 Queen's Gambit Declined: Baltic Defense, Pseudo-Chigorin",
+                                        "es": "D06 Queen's Gambit Declined: Baltic Defense, Pseudo-Chigorin"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Qb3",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D06 Queen's Gambit Declined: Baltic Defense, Queen Attack Deferred",
+                                    "es": "D06 Queen's Gambit Declined: Baltic Defense, Queen Attack Deferred"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Qb3",
+                          "children": [],
+                          "comment": {
+                            "en": "D06 Queen's Gambit Declined: Baltic Defense, Queen Attack",
+                            "es": "D06 Queen's Gambit Declined: Baltic Defense, Queen Attack"
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "D06 Queen's Gambit Declined: Baltic Defense",
+                        "es": "D06 Queen's Gambit Declined: Baltic Defense"
+                      }
+                    },
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "c6",
+                              "children": [],
+                              "comment": {
+                                "en": "D06 Queen's Gambit Declined: Marshall Defense, Tan Gambit",
+                                "es": "D06 Queen's Gambit Declined: Marshall Defense, Tan Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "D06 Queen's Gambit Declined: Marshall Defense",
+                        "es": "D06 Queen's Gambit Declined: Marshall Defense"
+                      }
+                    },
+                    {
+                      "san": "b5",
+                      "children": [],
+                      "comment": {
+                        "en": "D06 Queen's Gambit Declined: Zilbermints Gambit",
+                        "es": "D06 Queen's Gambit Declined: Zilbermints Gambit"
+                      }
+                    },
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "dxc4",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "D07 Queen's Gambit Declined: Chigorin Defense, Modern Gambit",
+                                        "es": "D07 Queen's Gambit Declined: Chigorin Defense, Modern Gambit"
+                                      }
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "D07 Queen's Gambit Declined: Chigorin Defense, Janowski Variation",
+                                    "es": "D07 Queen's Gambit Declined: Chigorin Defense, Janowski Variation"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "D07 Queen's Gambit Declined: Chigorin Defense",
+                                "es": "D07 Queen's Gambit Declined: Chigorin Defense"
+                              }
+                            },
+                            {
+                              "san": "e6",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "a3",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "D07 Queen's Gambit Declined: Chigorin Defense",
+                                            "es": "D07 Queen's Gambit Declined: Chigorin Defense"
+                                          }
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "D07 Queen's Gambit Declined: Chigorin Defense",
+                                        "es": "D07 Queen's Gambit Declined: Chigorin Defense"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "e5",
+                              "children": [],
+                              "comment": {
+                                "en": "D07 Queen's Gambit Declined: Chigorin Defense, Tartakower Gambit",
+                                "es": "D07 Queen's Gambit Declined: Chigorin Defense, Tartakower Gambit"
+                              }
+                            }
+                          ],
+                          "comment": {
+                            "en": "D07 Queen's Gambit Declined: Chigorin Defense",
+                            "es": "D07 Queen's Gambit Declined: Chigorin Defense"
+                          }
+                        },
+                        {
+                          "san": "cxd5",
+                          "children": [
+                            {
+                              "san": "Qxd5",
+                              "children": [
+                                {
+                                  "san": "e3",
+                                  "children": [
+                                    {
+                                      "san": "e5",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [
+                                            {
+                                              "san": "Bb4",
+                                              "children": [
+                                                {
+                                                  "san": "Bd2",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bxc3",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bxc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "exd4",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Ne2",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "D07 Queen's Gambit Declined: Chigorin Defense, Exchange Variation, Costa's Line",
+                                                                    "es": "D07 Queen's Gambit Declined: Chigorin Defense, Exchange Variation, Costa's Line"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "D07 Queen's Gambit Declined: Chigorin Defense, Exchange Variation",
+                                "es": "D07 Queen's Gambit Declined: Chigorin Defense, Exchange Variation"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "e5",
+                              "children": [],
+                              "comment": {
+                                "en": "D07 Queen's Gambit Declined: Chigorin Defense, Lazard Gambit",
+                                "es": "D07 Queen's Gambit Declined: Chigorin Defense, Lazard Gambit"
+                              }
+                            },
+                            {
+                              "san": "Bg4",
+                              "children": [
+                                {
+                                  "san": "Qa4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "D07 Queen's Gambit Declined: Chigorin Defense, Main Line, Alekhine Variation",
+                                    "es": "D07 Queen's Gambit Declined: Chigorin Defense, Main Line, Alekhine Variation"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "D07 Queen's Gambit Declined: Chigorin Defense, Main Line",
+                                "es": "D07 Queen's Gambit Declined: Chigorin Defense, Main Line"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "D07 Queen's Gambit Declined: Chigorin Defense",
+                        "es": "D07 Queen's Gambit Declined: Chigorin Defense"
+                      }
+                    },
+                    {
+                      "san": "e5",
+                      "children": [
+                        {
+                          "san": "dxe5",
+                          "children": [
+                            {
+                              "san": "d4",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Nc6",
+                                      "children": [
+                                        {
+                                          "san": "Nbd2",
+                                          "children": [
+                                            {
+                                              "san": "Qe7",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D08 Queen's Gambit Declined: Albin Countergambit, Balogh Variation",
+                                                "es": "D08 Queen's Gambit Declined: Albin Countergambit, Balogh Variation"
+                                              }
+                                            },
+                                            {
+                                              "san": "f6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "D08 Queen's Gambit Declined: Albin Countergambit, Janowski Variation",
+                                                "es": "D08 Queen's Gambit Declined: Albin Countergambit, Janowski Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "D08 Queen's Gambit Declined: Albin Countergambit",
+                        "es": "D08 Queen's Gambit Declined: Albin Countergambit"
+                      }
+                    }
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "Bf5",
+                      "children": [
+                        {
+                          "san": "c4",
+                          "children": [
+                            {
+                              "san": "e6",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "c6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "D02 Queen's Gambit Declined: Baltic Defense, Pseudo-Slav",
+                                        "es": "D02 Queen's Gambit Declined: Baltic Defense, Pseudo-Slav"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
                       ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Queen's Gambit 1: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object]; [object Object].",
+        "es": "Queen's Gambit 1: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-1-c6",
@@ -822,15 +1690,35 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black plays c6, supporting the center and shaping the pawn structure.",
+                        "es": "Las negras juegan c6, apoyando el centro y definiendo la estructura de peones."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Queen's Gambit 2: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object]; [object Object].",
+        "es": "Queen's Gambit 2: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-2-e6",
@@ -1209,15 +2097,35 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black plays e6, supporting the center and shaping the pawn structure.",
+                        "es": "Las negras juegan e6, apoyando el centro y definiendo la estructura de peones."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Queen's Gambit 3: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object]; [object Object].",
+        "es": "Queen's Gambit 3: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-3-Nf6",
@@ -1516,15 +2424,35 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                        "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Queen's Gambit 4: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object]; [object Object].",
+        "es": "Queen's Gambit 4: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-4-Nc6",
@@ -1901,15 +2829,35 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black develops the knight to c6, improving piece activity and preparing castling.",
+                        "es": "Las negras desarrollan el pieza a c6, mejorando la actividad y preparando el enroque."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Queen's Gambit 5: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object]; [object Object].",
+        "es": "Queen's Gambit 5: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]; [object Object]."
+      }
     }
   ],
   "ratingIndex": {
@@ -2452,5 +3400,15 @@
       "score": 3,
       "bestScore": 32
     }
-  ]
+  ],
+  "ecoName": "Queen's Gambit",
+  "middlegamePlan": {
+    "goal": "Use the space advantage to develop pieces and press on the queenside or center.",
+    "watchFor": "Watch for ...c5 or ...e5 breaks that free Black’s pieces.",
+    "pawnBreak": "Push e4 (or a4 on the queenside) to claim more space and open files."
+  },
+  "stats": {
+    "positions": 261,
+    "moves": 261
+  }
 }

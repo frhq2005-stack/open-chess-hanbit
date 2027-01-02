@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-30",
+  "canonical": "endgame-data-v3.json",
+  "sources": [
+    "endgame-data-v3.json",
+    "endgame-data-v2.json",
+    "endgame-data.json"
+  ],
+  "counts": {
+    "v3": 26,
+    "v2": 9,
+    "v1": 7,
+    "unified": 26
+  },
+  "recovered": 2,
+  "recoveredDetails": [
+    {
+      "id": "bishop-knight-checkmate",
+      "recovered": [
+        {
+          "from": "v1",
+          "lineId": "w-manoeuvre"
+        },
+        {
+          "from": "v1",
+          "lineId": "net"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "errorCount": 0
+}

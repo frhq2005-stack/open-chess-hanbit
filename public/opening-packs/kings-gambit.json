@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "kings-gambit",
-  "version": 2,
+  "version": 5,
   "name": "King's Gambit",
   "eco": "C30",
   "color": "w",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-exf4",
@@ -176,7 +176,166 @@
                                                 "positionGames": 431,
                                                 "score": 17
                                               },
-                                              "children": []
+                                              "children": [
+                                                {
+                                                  "san": "Nxg4",
+                                                  "comment": {
+                                                    "en": "With their last move, Black's hoping for quick development. They don't want to give up the initiative so easily. That being said, we recover the lost pawn while retaining good chan",
+                                                    "es": "With their last move, Black's hoping for quick development. They don't want to give up the initiative so easily. That being said, we recover the lost pawn while retaining good chan"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Bxg4",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qxg4",
+                                                          "comment": {
+                                                            "en": "I think this natural move is a big mistake. We now enjoy the advantage of the bishop pair in an open position. Once our queen takes on g4, the f4-pawn is attacked with tempo!",
+                                                            "es": "I think this natural move is a big mistake. We now enjoy the advantage of the bishop pair in an open position. Once our queen takes on g4, the f4-pawn is attacked with tempo!"
+                                                          },
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "san": "Be7",
+                                                      "children": [
+                                                        {
+                                                          "san": "d4",
+                                                          "comment": {
+                                                            "en": "Black wants to not just win the pawn back but deliver a check to our king. This can be slightly dangerous, as we don't want to lose our right to castle. \n\nHowever, we never comprom",
+                                                            "es": "Black wants to not just win the pawn back but deliver a check to our king. This can be slightly dangerous, as we don't want to lose our right to castle. \n\nHowever, we never comprom"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Bxh4+",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nf2",
+                                                                  "comment": {
+                                                                    "en": "We are forced to block the check now.",
+                                                                    "es": "We are forced to block the check now."
+                                                                  },
+                                                                  "children": []
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "san": "h5",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nf2",
+                                                          "comment": {
+                                                            "en": "I find this to be slightly weaker for Black. Now, even if they capture the h-pawn by bringing their bishop to e7 and then taking on h4, we'll end up with a target on h5 to attack.",
+                                                            "es": "I find this to be slightly weaker for Black. Now, even if they capture the h-pawn by bringing their bishop to e7 and then taking on h4, we'll end up with a target on h5 to attack."
+                                                          },
+                                                          "children": []
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "h5",
+                                              "children": [
+                                                {
+                                                  "san": "Bc4",
+                                                  "comment": {
+                                                    "en": "Our compensation comes in the form of an initiative, which is why we ought to bring our pieces out and make threats on every single move!",
+                                                    "es": "Our compensation comes in the form of an initiative, which is why we ought to bring our pieces out and make threats on every single move!"
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "Nh6",
+                                                      "children": [
+                                                        {
+                                                          "san": "d4",
+                                                          "comment": {
+                                                            "en": "We'll stabilise our knight on e5 and threaten to win the pawn back by taking on f4 with our bishop. Look at how active our pieces are!",
+                                                            "es": "We'll stabilise our knight on e5 and threaten to win the pawn back by taking on f4 with our bishop. Look at how active our pieces are!"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "d6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nd3",
+                                                                  "comment": {
+                                                                    "en": "They force our knight back. We're hoping to take on f4 with our bishop next and keep some pressure due to our active piece placement combined with a huge space advantage!",
+                                                                    "es": "They force our knight back. We're hoping to take on f4 with our bishop next and keep some pressure due to our active piece placement combined with a huge space advantage!"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "f3",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "gxf3",
+                                                                          "comment": {
+                                                                            "en": "Winning the pawn back. ",
+                                                                            "es": "Winning the pawn back. "
+                                                                          },
+                                                                          "children": []
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "san": "Be7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bxf4",
+                                                                          "comment": {
+                                                                            "en": "Surprisingly, their last move is a big mistake! We're now able to bring our pieces out with full force!",
+                                                                            "es": "Surprisingly, their last move is a big mistake! We're now able to bring our pieces out with full force!"
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bxh4+",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "g3",
+                                                                                  "comment": {
+                                                                                    "en": "The next move of ours shows why they had to push their pawn to f3 on move 8. Now, we're able to kick the bishop back with a tempo, allowing our rook to grab the h5-pawn!",
+                                                                                    "es": "The next move of ours shows why they had to push their pawn to f3 on move 8. Now, we're able to kick the bishop back with a tempo, allowing our rook to grab the h5-pawn!"
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Bg5",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Rxh5",
+                                                                                          "comment": {
+                                                                                            "en": "Let's grab the free pawn on h5.",
+                                                                                            "es": "Let's grab the free pawn on h5."
+                                                                                          },
+                                                                                          "children": []
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
                                             }
                                           ]
                                         }
@@ -294,15 +453,483 @@
                             }
                           ]
                         }
+                      ],
+                      "comment": {
+                        "en": "Black captures the pawn on f4, changing the material balance and opening lines.",
+                        "es": "Las negras capturan el pieza en f4, cambiando el balance material y abriendo líneas."
+                      }
+                    },
+                    {
+                      "san": "Bc5",
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "d6",
+                              "children": [
+                                {
+                                  "san": "c3",
+                                  "children": [
+                                    {
+                                      "san": "Bg4",
+                                      "children": [
+                                        {
+                                          "san": "fxe5",
+                                          "children": [
+                                            {
+                                              "san": "dxe5",
+                                              "children": [
+                                                {
+                                                  "san": "Qa4+",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C30 King's Gambit Declined: Classical Variation, Euwe Attack",
+                                                    "es": "C30 King's Gambit Declined: Classical Variation, Euwe Attack"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "f5",
+                                      "children": [
+                                        {
+                                          "san": "fxe5",
+                                          "children": [
+                                            {
+                                              "san": "dxe5",
+                                              "children": [
+                                                {
+                                                  "san": "d4",
+                                                  "children": [
+                                                    {
+                                                      "san": "exd4",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bc4",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "C30 King's Gambit Declined: Classical, Réti Variation",
+                                                            "es": "C30 King's Gambit Declined: Classical, Réti Variation"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "C30 King's Gambit Declined: Classical Variation, Rubinstein Countergambit",
+                                        "es": "C30 King's Gambit Declined: Classical Variation, Rubinstein Countergambit"
+                                      }
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "C30 King's Gambit Declined: Classical Variation",
+                                    "es": "C30 King's Gambit Declined: Classical Variation"
+                                  }
+                                },
+                                {
+                                  "san": "b4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C30 King's Gambit Declined: Classical Variation, Rotlewi Countergambit",
+                                    "es": "C30 King's Gambit Declined: Classical Variation, Rotlewi Countergambit"
+                                  }
+                                },
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "Nd7",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C30 King's Gambit Declined: Classical, Hanham Variation",
+                                        "es": "C30 King's Gambit Declined: Classical, Hanham Variation"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "fxe5",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C30 King's Gambit Declined: Classical, Soldatenkov Variation",
+                                    "es": "C30 King's Gambit Declined: Classical, Soldatenkov Variation"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "san": "g5",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Senechaud Countergambit",
+                                "es": "C30 King's Gambit Declined: Senechaud Countergambit"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Qh5",
+                          "children": [],
+                          "comment": {
+                            "en": "C30 King's Gambit Declined: Classical Variation, Walthoffen Attack",
+                            "es": "C30 King's Gambit Declined: Classical Variation, Walthoffen Attack"
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "C30 King's Gambit Declined: Classical Variation",
+                        "es": "C30 King's Gambit Declined: Classical Variation"
+                      }
+                    },
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "g5",
+                              "children": [
+                                {
+                                  "san": "fxg5",
+                                  "children": [
+                                    {
+                                      "san": "h6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C30 King's Gambit Declined: Hobbs-Zilbermints Gambit",
+                                        "es": "C30 King's Gambit Declined: Hobbs-Zilbermints Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "f5",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Miles Defense",
+                                "es": "C30 King's Gambit Declined: Miles Defense"
+                              }
+                            }
+                          ]
+                        }
                       ]
+                    },
+                    {
+                      "san": "Qh4+",
+                      "children": [
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "Qe7",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Keene Defense",
+                                "es": "C30 King's Gambit Declined: Keene Defense"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Qf6",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "Qxf4",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Bb4",
+                                      "children": [
+                                        {
+                                          "san": "Bc4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C30 King's Gambit Declined: Norwalde Variation, Bücker Gambit",
+                                            "es": "C30 King's Gambit Declined: Norwalde Variation, Bücker Gambit"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "C30 King's Gambit Declined: Norwalde Variation, Schubert Variation",
+                                    "es": "C30 King's Gambit Declined: Norwalde Variation, Schubert Variation"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "C30 King's Gambit Declined: Norwalde Variation",
+                        "es": "C30 King's Gambit Declined: Norwalde Variation"
+                      }
+                    },
+                    {
+                      "san": "f5",
+                      "children": [
+                        {
+                          "san": "exf5",
+                          "children": [
+                            {
+                              "san": "Qh4+",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Panteldakis Countergambit, Greco Variation",
+                                "es": "C30 King's Gambit Declined: Panteldakis Countergambit, Greco Variation"
+                              }
+                            },
+                            {
+                              "san": "exf4",
+                              "children": [
+                                {
+                                  "san": "Qh5+",
+                                  "children": [
+                                    {
+                                      "san": "g6",
+                                      "children": [
+                                        {
+                                          "san": "fxg6",
+                                          "children": [
+                                            {
+                                              "san": "Qe7+",
+                                              "children": [
+                                                {
+                                                  "san": "Kd1",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C30 King's Gambit Declined: Panteldakis Countergambit, Pawn Sacrifice Line",
+                                                    "es": "C30 King's Gambit Declined: Panteldakis Countergambit, Pawn Sacrifice Line"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Ke7",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C30 King's Gambit Declined: Panteldakis Countergambit, Shirazi Line",
+                                        "es": "C30 King's Gambit Declined: Panteldakis Countergambit, Shirazi Line"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "d5",
+                                      "children": [
+                                        {
+                                          "san": "d4",
+                                          "children": [
+                                            {
+                                              "san": "Bd6",
+                                              "children": [
+                                                {
+                                                  "san": "Bd3",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "C30 King's Gambit Declined: Panteldakis Countergambit, Symmetrical Variation",
+                                                    "es": "C30 King's Gambit Declined: Panteldakis Countergambit, Symmetrical Variation"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bc5",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Panteldakis Countergambit, Schiller's Defense",
+                                "es": "C30 King's Gambit Declined: Panteldakis Countergambit, Schiller's Defense"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "C30 King's Gambit Declined: Panteldakis Countergambit",
+                        "es": "C30 King's Gambit Declined: Panteldakis Countergambit"
+                      }
+                    },
+                    {
+                      "san": "Nf6",
+                      "children": [],
+                      "comment": {
+                        "en": "C30 King's Gambit Declined: Petrov's Defense",
+                        "es": "C30 King's Gambit Declined: Petrov's Defense"
+                      }
+                    },
+                    {
+                      "san": "f6",
+                      "children": [
+                        {
+                          "san": "fxe5",
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "children": [],
+                              "comment": {
+                                "en": "C30 King's Gambit Declined: Soller-Zilbermints Gambit",
+                                "es": "C30 King's Gambit Declined: Soller-Zilbermints Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "White plays f4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan f4, apoyando el centro y definiendo la estructura de peones."
+                  }
+                },
+                {
+                  "san": "Bc4",
+                  "children": [
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "d3",
+                                  "children": [
+                                    {
+                                      "san": "Bc5",
+                                      "children": [
+                                        {
+                                          "san": "f4",
+                                          "children": [
+                                            {
+                                              "san": "d6",
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bg4",
+                                                      "children": [
+                                                        {
+                                                          "san": "h3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Bxf3",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qxf3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "exf4",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "C30 King's Gambit Declined: Classical, Svenonius Variation",
+                                                                        "es": "C30 King's Gambit Declined: Classical, Svenonius Variation"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "comment": {
+                "en": "Black occupies the center with e5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
+              }
+            },
+            {
+              "san": "c5",
+              "children": [
+                {
+                  "san": "f4",
+                  "children": [
+                    {
+                      "san": "e5",
+                      "children": [],
+                      "comment": {
+                        "en": "C30 King's Gambit Declined: Mafia Defense",
+                        "es": "C30 King's Gambit Declined: Mafia Defense"
+                      }
                     }
                   ]
                 }
               ]
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "King's Gambit Accepted: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "King's Gambit Accepted: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-1-d5",
@@ -562,15 +1189,35 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                        "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays f4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan f4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with e5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "King's Gambit Declined: Falkbeer Countergambit: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "King's Gambit Declined: Falkbeer Countergambit: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-2-Bc5",
@@ -779,15 +1426,35 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black develops the bishop to c5, improving piece activity and preparing castling.",
+                        "es": "Las negras desarrollan el pieza a c5, mejorando la actividad y preparando el enroque."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays f4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan f4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with e5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "King's Gambit Declined: Classical Variation: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "King's Gambit Declined: Classical Variation: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-3-Nc6",
@@ -924,15 +1591,35 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black develops the knight to c6, improving piece activity and preparing castling.",
+                        "es": "Las negras desarrollan el pieza a c6, mejorando la actividad y preparando el enroque."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays f4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan f4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with e5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "King's Gambit Declined: Queen's Knight Defense: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "King's Gambit Declined: Queen's Knight Defense: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     }
   ],
   "ratingIndex": {
@@ -2242,5 +2929,15 @@
       "score": 14,
       "bestScore": 23
     }
-  ]
+  ],
+  "ecoName": "King's Gambit",
+  "middlegamePlan": {
+    "goal": "White should finish development, castle, and place pieces toward the center in King's Gambit.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push d4 or e4 when your pieces are ready to open the center."
+  },
+  "stats": {
+    "positions": 164,
+    "moves": 164
+  }
 }

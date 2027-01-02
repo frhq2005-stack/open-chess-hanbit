@@ -234,6 +234,39 @@ export const BOTS: Bot[] = [
     book: { white: ['e4', 'd4', 'c4', 'Nf3'], vsE4: ['c5', 'e5'], vsD4: ['Nf6', 'd5'] },
   },
   {
+    id: 'arna',
+    name: 'Arna',
+    elo: 1700,
+    group: 'advanced',
+    hue: 280,
+    style: 'calm',
+    bio: { es: 'Aficionada a los sacrificios tácticos. Siempre sorprende con el movimiento inesperado.', en: 'Tactical enthusiast. Always surprises with the unexpected move.' },
+    says: {
+      greet: {
+        es: ['Atrévete a sacrificar. El final merece la pena.', 'Hola! Hoy jugamos con fuego.'],
+        en: [' Dare to sacrifice. The end is worth it.', 'Hi! Today we play with fire.'],
+      },
+      win: { es: ['¡El sacrificio valió la pena!'], en: ['The sacrifice was worth it!'] },
+      lose: { es: ['Mejor la próxima. Hay más peces en el mar.'], en: ['Better next time. More fish in the sea.'] },
+    },
+    book: { white: ['e4', 'c4'], vsE4: ['c5', 'e5'], vsD4: ['d5', 'Nf6'] },
+  },
+  {
+    id: 'cyp',
+    name: 'Cyp',
+    elo: 1900,
+    group: 'master',
+    hue: 150,
+    style: 'bold',
+    bio: { es: 'Jugadora experimentada que castiga los errores. Fuerte en finales.', en: 'Experienced player who punishes mistakes. Strong in endgames.' },
+    says: {
+      greet: { es: ['Buena suerte. Juega con cabeza.'], en: ['Good luck. Play with your head.'] },
+      win: { es: ['El final es mío.'], en: ['The endgame is mine.'] },
+      lose: { es: ['Una partida difícil. Aprendí algo.'], en: ['A tough game. I learned something.'] },
+    },
+    book: { white: ['d4', 'Nf3'], vsE4: ['c5', 'e6'], vsD4: ['Nf6'] },
+  },
+  {
     id: 'stockfish',
     name: 'Stockfish',
     elo: 3200,
@@ -261,6 +294,8 @@ export const BOTS: Bot[] = [
     ['sf-symmetry', 'symmetry', 1800, 210, 'Mirrorfish', 'Mirrorfish', 'Copia tus jugadas en espejo mientras sean legales. Cuando no puede, piensa por su cuenta a 1800. Tú llevas blancas.', 'Copies your moves in the mirror while they are legal. When it cannot, it thinks for itself at 1800. You play White.'],
     ['sf-panic', 'panic', 3200, 10, 'Panicfish', 'Panicfish', 'Juega a 3200 con el reloj lleno y peor cuanto menos tiempo le queda. Siempre con reloj: 5 minutos si no eliges otro.', 'Plays at 3200 with a full clock and worse the less time it has left. Always on a clock: 5 minutes unless you pick another.'],
     ['sf-grudge', 'grudge', 3200, 350, 'Grudgefish', 'Grudgefish', 'Si le capturas una pieza, irá a por tus piezas de ese tipo siempre que no le cueste demasiado.', 'Take one of its pieces and it goes after yours of that type, as long as it does not cost too much.'],
+    ['brute', 'brute', 3200, 100, 'BruteFish', 'BruteFish', 'Juega a máxima fuerza y resta 100 de Elo en cada jugada.', 'Plays at full strength and loses 100 Elo every move.'],
+    ['evasion', 'evasion', 0, 80, 'EvasionFish', 'EvasionFish', 'Comienza en 0 de Elo y gana 80 por jugada, evitando el jaque mate.', 'Starts at 0 Elo and gains 80 per move, avoiding checkmate.'],
   ]),
 ]
 

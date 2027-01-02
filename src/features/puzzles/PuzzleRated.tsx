@@ -85,7 +85,10 @@ export default function PuzzleRated({ daily = false }: { daily?: boolean }) {
     return (
       <div className="mx-auto max-w-md p-6">
         <Panel>
-          <h1 className="px-5 pt-5 text-lg font-extrabold">{title}</h1>
+          <div className="px-5 pt-5">
+            <h1 className="text-lg font-extrabold">{title}</h1>
+            <p className="mt-1 text-sm text-fg-2">{t('puzzles.ratedIntro', 'Solve tactics at your level and build rating.')}</p>
+          </div>
           <NoPuzzles reason={empty} theme={theme} onRetry={() => void load()} onIncludePlayed={daily ? undefined : setIncludeSeen} />
         </Panel>
       </div>

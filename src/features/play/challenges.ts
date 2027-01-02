@@ -30,6 +30,8 @@ export type ChallengeKind =
   | 'symmetry'
   | 'panic'
   | 'grudge'
+  | 'brute'
+  | 'evasion'
 
 export interface ChallengeRules {
   startElo: number
@@ -73,6 +75,8 @@ export const CHALLENGES: Record<ChallengeKind, ChallengeRules> = {
   symmetry: { startElo: SYMMETRY_ELO, startFen: START_FEN, userColor: 'w' },
   panic: { startElo: MAX_ELO, dynamic: true, clock: '5+0' },
   grudge: { startElo: MAX_ELO },
+  brute: { startElo: MAX_ELO, dynamic: true },
+  evasion: { startElo: 0, dynamic: true },
 }
 
 /** The time control a game against `kind` is played at: its own clock when it needs one and `tc` has none. */

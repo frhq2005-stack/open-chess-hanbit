@@ -1,6 +1,7 @@
 import { Chess } from 'chess.js'
 import type { TFunction } from 'i18next'
 import { db, kvGet, kvSet, put, type PuzzleAttemptRow } from '../../db/db'
+import { dueSrsItems, recordSrsResult } from '../../srs/scheduler'
 import { playUci, uid } from '../../chess/util'
 import { DEFAULT_GLICKO, updateGlicko, type Glicko } from './glicko'
 
@@ -16,14 +17,23 @@ export interface Puzzle {
 
 /** The position the solver sees: after the opponent's setup move. */
 export function puzzleStartFen(p: Puzzle): string {
-  const c = new Chess(p.fen)
-  playUci(c, p.moves[0])
-  return c.fen()
+  try {
+    const c = new Chess(p.fen)
+    playUci(c, p.moves[0])
+    return c.fen()
+  } catch {
+    return p.fen
+  }
 }
 
 /** The side the solver plays: the one that answers the setup move. */
-export function solverColor(p: Pick<Puzzle, 'fen'>): 'w' | 'b' {
-  return new Chess(p.fen).turn() === 'w' ? 'b' : 'w'
+export function solverColor(p: Pick<Puzzle, 'fen' | 'moves'>): 'w' | 'b' {
+  try {
+    return new Chess(p.fen).turn() === 'w' ? 'b' : 'w'
+  } catch {
+    const parts = (p.fen || '').split(' ')
+    return parts[1] === 'w' ? 'b' : 'w'
+  }
 }
 
 /** The first `max` themes of a puzzle, translated, for a one-line caption. */
@@ -130,6 +140,165 @@ function seenPuzzles(): Promise<Set<string>> {
 
 export type NoPuzzleReason = 'offline' | 'missing' | 'exhausted' | 'none'
 
+// --- Opening-themed puzzle packs (Hanbit) ---
+
+export interface OpeningPuzzle extends Puzzle {
+  motifs?: string[]
+  phase?: 'opening' | 'middlegame' | 'endgame'
+  solver?: 'w' | 'b'
+  solutionLength?: number
+}
+export interface OpeningPuzzlePack {
+  format?: string
+  schemaVersion?: number
+  version: number
+  slug: string
+  side?: 'w' | 'b'
+  name?: string
+  count: number
+  ratingMin: number
+  ratingMax: number
+  themes?: string[]
+  puzzles: OpeningPuzzle[]
+  fullCount?: number
+  source?: any
+}
+export interface OpeningPuzzlePackEntry {
+  slug: string
+  side: 'w' | 'b'
+  file: string
+  count: number
+  ratingMin: number
+  ratingMax: number
+  version: number
+  sha256?: string
+  bytes?: number
+}
+export interface OpeningPuzzleManifest {
+  format: string
+  version: number
+  packages: OpeningPuzzlePackEntry[]
+}
+
+const OPENING_PUZZLES_REMOTE = 'https://huggingface.co/datasets/Haaaaaanzi/hanbit-curriculum-data/resolve/main/puzzles/openings'
+const openingPackCache = new Map<string, Promise<OpeningPuzzlePack | null>>()
+let openingManifestP: Promise<OpeningPuzzleManifest | null> | null = null
+
+
+function resolveLocalUrl(url: string): string {
+  if (/^https?:\/\//i.test(url)) return url
+  const base = import.meta.env.BASE_URL || '/'
+  const root = base === './' ? window.location.origin + '/' : new URL(base, window.location.origin).toString()
+  return new URL(url.replace(/^\.\//, ''), root).toString()
+}
+async function fetchJsonMaybe<T>(url: string): Promise<T | null> {
+  const cap = (globalThis as any).Capacitor
+  const isRemote = /^https?:\/\//i.test(url) && !url.includes('localhost')
+  const tryFetch = async (u: string) => {
+    if (isRemote && cap?.isNativePlatform?.() && cap?.Plugins?.CapacitorHttp?.get) {
+      const res = await cap.Plugins.CapacitorHttp.get({ url: u, headers: { Accept: 'application/json' } })
+      if (res.status >= 200 && res.status < 300) return (typeof res.data === 'string' ? JSON.parse(res.data) : res.data) as T
+      return null
+    }
+    const r = await fetch(resolveLocalUrl(u))
+    if (r.ok) return (await r.json()) as T
+    return null
+  }
+  try {
+    const v = await tryFetch(url)
+    if (v) return v
+  } catch { /* ignore */ }
+  // Fallback: try absolute URL for local assets
+  if (!isRemote && url.startsWith('/')) {
+    try {
+      const v = await tryFetch(window.location.origin + url)
+      if (v) return v
+    } catch { /* ignore */ }
+  }
+  // Final fallback for remote: plain fetch (may work on web)
+  if (isRemote) {
+    try {
+      const r = await fetch(resolveLocalUrl(url))
+      if (r.ok) return (await r.json()) as T
+    } catch { /* ignore */ }
+  }
+  return null
+}
+
+export function loadOpeningPuzzleManifest(): Promise<OpeningPuzzleManifest | null> {
+  openingManifestP ??= (async () => {
+    const local = `${import.meta.env.BASE_URL}data/puzzles/openings/manifest.json`
+    return (await fetchJsonMaybe<OpeningPuzzleManifest>(local))
+      ?? (await fetchJsonMaybe<OpeningPuzzleManifest>(`${OPENING_PUZZLES_REMOTE}/manifest.json`))
+      ?? null
+  })()
+  return openingManifestP
+}
+
+export async function loadOpeningPuzzlePack(slug: string): Promise<OpeningPuzzlePack | null> {
+  let p = openingPackCache.get(slug)
+  if (!p) {
+    p = (async () => {
+      const courseLocal = `${import.meta.env.BASE_URL}data/courses/${encodeURIComponent(slug)}/puzzles.json`
+      const local = `${import.meta.env.BASE_URL}data/puzzles/openings/${encodeURIComponent(slug)}.json`
+      const courseRemote = `https://huggingface.co/datasets/Haaaaaanzi/hanbit-curriculum-data/resolve/main/courses/${encodeURIComponent(slug)}/puzzles.json`
+      const gh = `https://raw.githubusercontent.com/frhq2005-stack/open-chess-hanbit/web/best/public/data/puzzles/openings/${encodeURIComponent(slug)}.json`
+      return (await fetchJsonMaybe<OpeningPuzzlePack>(courseLocal))
+        ?? (await fetchJsonMaybe<OpeningPuzzlePack>(local))
+        ?? (await fetchJsonMaybe<OpeningPuzzlePack>(courseRemote))
+        ?? (await fetchJsonMaybe<OpeningPuzzlePack>(`${OPENING_PUZZLES_REMOTE}/${encodeURIComponent(slug)}.json`))
+        ?? (await fetchJsonMaybe<OpeningPuzzlePack>(gh))
+        ?? null
+    })()
+    openingPackCache.set(slug, p)
+  }
+  return p
+}
+
+export interface OpeningPuzzleFilter {
+  minRating?: number
+  maxRating?: number
+  theme?: string
+  phase?: 'opening' | 'middlegame' | 'endgame'
+  difficulty?: 'very-easy' | 'easy' | 'balanced' | 'hard' | 'very-hard'
+}
+
+const DIFFICULTY_OFFSET: Record<NonNullable<OpeningPuzzleFilter['difficulty']>, number> = {
+  'very-easy': -300,
+  'easy': -150,
+  'balanced': 0,
+  'hard': 150,
+  'very-hard': 300,
+}
+
+export function openingPuzzleTarget(baseRating: number, difficulty: OpeningPuzzleFilter['difficulty'] = 'balanced') {
+  return baseRating + (DIFFICULTY_OFFSET[difficulty] ?? 0)
+}
+
+export async function nextOpeningPuzzle(slug: string, target: number, opts: { filter?: OpeningPuzzleFilter; exclude?: Set<string>; includeSeen?: boolean; side?: 'w' | 'b' } = {}): Promise<OpeningPuzzle | null> {
+  const pack = await loadOpeningPuzzlePack(slug)
+  if (!pack || !pack.puzzles.length) { lastMiss = { failed: !pack, seen: false }; return null }
+  const tried = opts.includeSeen ? null : await seenPuzzles()
+  const f = opts.filter ?? {}
+  let list = pack.puzzles
+  if (opts.side) list = list.filter((p) => (p.solver ?? solverColor(p)) === opts.side)
+  if (f.theme) list = list.filter((p) => p.themes.includes(f.theme!))
+  if (f.phase) list = list.filter((p) => p.phase === f.phase)
+  if (typeof f.minRating === 'number') list = list.filter((p) => p.rating >= f.minRating!)
+  if (typeof f.maxRating === 'number') list = list.filter((p) => p.rating <= f.maxRating!)
+  if (!list.length) { lastMiss = { failed: false, seen: false }; return null }
+  const seen = { has: (id: string) => !!tried?.has(id) || !!opts.exclude?.has(id) }
+  const fresh = list.filter((p) => !seen.has(p.id))
+  const pool = fresh.length ? fresh : (opts.includeSeen ? list.filter((p) => !opts.exclude?.has(p.id)) : [])
+  lastMiss = { failed: false, seen: !fresh.length && list.length > 0 }
+  if (!pool.length) return null
+  // pick closest to target rating with some randomness
+  const sorted = [...pool].sort((a, b) => Math.abs(a.rating - target) - Math.abs(b.rating - target))
+  const window = sorted.slice(0, Math.min(40, sorted.length))
+  return window[Math.floor(Math.random() * window.length)] ?? null
+}
+
+
 /** What the last empty pick ran into: a bucket that didn't load, or matching puzzles all tried before. */
 let lastMiss = { failed: false, seen: false }
 
@@ -202,6 +371,27 @@ export async function rushPuzzle(n: number, run: Set<string>): Promise<Puzzle | 
   return runPuzzle(600 + n * 70, run)
 }
 
+/** Puzzles due for spaced-repetition review. */
+export async function dueReviewPuzzles(limit = 30): Promise<Puzzle[]> {
+  const due = await dueSrsItems('puzzle', Date.now(), limit)
+  const ids = due.map((r) => r.refId)
+  if (ids.length === 0) return []
+  const idx = await loadIndex()
+  if (!idx) return []
+  const wanted = new Set(ids)
+  const found = new Map<string, Puzzle>()
+  // scan buckets from low to high until all found (bounded)
+  const buckets = Object.keys(idx.buckets).map(Number).sort((a, b) => a - b)
+  for (const b of buckets) {
+    if (found.size >= wanted.size) break
+    const list = await loadBucket(b).catch(() => [] as Puzzle[])
+    for (const p of list) {
+      if (wanted.has(p.id)) found.set(p.id, p)
+    }
+  }
+  return ids.map((id) => found.get(id)).filter((p): p is Puzzle => !!p)
+}
+
 /** Whether this puzzle was already tried in a mode, e.g. today's daily puzzle on a second visit. */
 export async function triedIn(puzzleId: string, mode: PuzzleAttemptRow['mode']): Promise<boolean> {
   return (await db.puzzleAttempts.where('puzzleId').equals(puzzleId).filter((a) => a.mode === mode && !a.deleted).count()) > 0
@@ -232,6 +422,7 @@ export async function recordAttempt(p: Puzzle, solved: boolean, mode: PuzzleAtte
       date: Date.now(),
       ratingAfter,
     })
+    void recordSrsResult('puzzle', p.id, solved).catch(() => {})
     return ratingAfter
   })
 }

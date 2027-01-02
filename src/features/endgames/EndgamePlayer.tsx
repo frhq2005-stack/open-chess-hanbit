@@ -2,10 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
-import { Trophy } from '@phosphor-icons/react'
 import { Board } from '../../board/Board'
-import { BoardLayout } from '../../board/BoardLayout'
-import { Panel, toast } from '../../ui/kit'
+import { LessonLayout } from '../../ui/LessonLayout'
+import { toast } from '../../ui/kit'
 import { NotFound } from '../../ui/NotFound'
 import { useSettings } from '../../settings'
 import { fenTurn, parseUci, playUci } from '../../chess/util'
@@ -13,19 +12,30 @@ import { play, playMoveSound } from '../../chess/sounds'
 import { sharedEngine } from '../../engine/engine'
 import { localize } from '../../i18n/content'
 import { usePuzzle, type PuzzleStatus } from '../puzzles/usePuzzle'
-import { TrainerStatus } from '../puzzles/TrainerStatus'
-import { ActionGrid, HintButton, NextButton, RetryButton, SolutionButton } from '../puzzles/PuzzleBoard'
 import { ENDGAMES, type EndgameStep } from './endgamesData'
+import { recordSrsResult } from '../../srs/scheduler'
 
 type State = 'playing' | 'wrong' | 'stepDone' | 'failed' | 'thinking'
+type Mode = 'learn' | 'practice'
 /** An engine score below this (centipawns, for the attacker) means a held draw is really held. */
 const HOLD_MARGIN = 150
 
-/** A puzzle step's progress in the player's terms: the reply on its way still counts as playing. */
 function puzzleState(status: PuzzleStatus): State {
   if (status === 'wrong') return 'wrong'
   if (status === 'solved' || status === 'failed') return 'stepDone'
   return 'playing'
+}
+
+function MascotBubble({ text, label }: { text: string; label: string }) {
+  return (
+    <div className="flex items-start gap-3 rounded-xl border border-line bg-panel p-3 shadow-sm">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-xl text-bg" aria-hidden>♞</div>
+      <div className="min-w-0">
+        <div className="text-[11px] font-bold uppercase tracking-wide text-accent-mark">{label}</div>
+        <p className="mt-0.5 text-[15px] font-medium leading-snug text-fg">{text}</p>
+      </div>
+    </div>
+  )
 }
 
 /** One endgame lesson, or one of its levels (`?level=N`), step by step on the board. */
@@ -40,19 +50,18 @@ export default function EndgamePlayer() {
   const steps: EndgameStep[] = level ? level.steps : (lesson?.lesson ?? [])
   const [stepIdx, setStepIdx] = useState(0)
   const [finished, setFinished] = useState(false)
+  const [mode, setMode] = useState<Mode>('learn')
   const step = steps[stepIdx]
   const [attempt, setAttempt] = useState(0)
-  /** bumped with each try, so an engine reply still on its way is dropped */
   const round = useRef(0)
-  useEffect(() => () => {
-    round.current++
-  }, [stepIdx, attempt])
-  // practice steps play against the engine here; puzzle steps run through usePuzzle below
+  useEffect(() => () => { round.current++ }, [stepIdx, attempt])
   const chess = useRef(new Chess())
   const [fen, setFen] = useState(step?.fen ?? '')
   const [lastMove, setLastMove] = useState<[string, string] | null>(null)
   const [practiceState, setState] = useState<State>('playing')
   const [highlights, setHighlights] = useState<Map<string, string> | undefined>()
+  const hinted = useRef(false)
+  const [spotlightOff, setSpotlightOff] = useState(false)
 
   const solver = step ? fenTurn(step.fen) : 'w'
 
@@ -63,15 +72,16 @@ export default function EndgamePlayer() {
     setLastMove(null)
     setHighlights(undefined)
     setState('playing')
+    hinted.current = false
     if (step.kind === 'practice') void sharedEngine().newGame()
   }, [step, attempt])
 
   const stepComplete = () => {
     play('correct')
     setState('stepDone')
+    void recordSrsResult('endgame', `${lesson?.id ?? 'endgame'}:${stepIdx}`, true).catch(() => {})
   }
 
-  // a fresh line per try: Retry restarts it, so `attempt` is part of the identity
   const line = useMemo(() => {
     void attempt
     return step?.kind === 'puzzle' ? { fen: step.fen, moves: step.moves, also: step.also } : null
@@ -79,6 +89,14 @@ export default function EndgamePlayer() {
   const pz = usePuzzle(line, { setupMove: false })
   const state: State = line ? puzzleState(pz.status) : practiceState
   const board = line ? pz : { fen, lastMove, highlights }
+  const stepHighlights = useMemo(() => {
+    const base = new Map<string, string>(board.highlights ?? [])
+    if (step?.kind === 'puzzle' && step.highlights) {
+      for (const [sq, col] of Object.entries(step.highlights)) if (!base.has(sq)) base.set(sq, col)
+    }
+    return base.size ? base : undefined
+  }, [board.highlights, step])
+  const stepShapes = useMemo(() => (step?.kind === 'puzzle' && step.arrows?.length ? step.arrows as any : undefined), [step])
 
   const engineReply = async () => {
     if (!step || step.kind !== 'practice') return
@@ -87,7 +105,6 @@ export default function EndgamePlayer() {
     try {
       await engineMove(step, mine)
     } catch {
-      // a crashed engine must not leave the board waiting: fail the try so Retry restarts the step
       if (mine !== round.current) return
       toast(t('common.error'), 'error')
       setState('failed')
@@ -104,19 +121,16 @@ export default function EndgamePlayer() {
       setFen(chess.current.fen())
     }
     if (chess.current.isGameOver()) {
-      // a draw the engine's move forces still meets a draw goal; being mated never does
       if (step.goal === 'draw' && !chess.current.isCheckmate()) return stepComplete()
       play('wrong')
       setState('failed')
       return
     }
-    // a promote goal with no pawn left (captured, or promoted somewhere it does not count) cannot be met
     if (step.goal === 'promote' && !chess.current.board().some((row) => row.some((sq) => sq?.type === 'p' && sq.color === solver))) {
       play('wrong')
       setState('failed')
       return
     }
-    // a drawn ending rarely ends by itself: after holding long enough, ask the engine whether it still sees a win
     if (step.goal === 'draw' && step.hold && Math.ceil(chess.current.history().length / 2) >= step.hold) {
       const check = await sharedEngine().search(chess.current.fen(), { depth: 16 })
       if (mine !== round.current) return
@@ -143,22 +157,18 @@ export default function EndgamePlayer() {
       play('wrong')
       return setState('failed')
     }
-    // a promotion the defender cannot capture at once is the point of a promote goal
     if (step.goal === 'promote' && m.promotion === 'q' && !chess.current.moves({ verbose: true }).some((x) => x.to === m.to)) return stepComplete()
     void engineReply()
   }
-  // Board keeps the handler from its last render; a puzzle step starts with identical board props
-  // before and after usePuzzle's reset, so the call goes through a ref to reach the current one
   const onMoveRef = useRef(onMove)
   onMoveRef.current = onMove
   const boardMove = useCallback((from: string, to: string, promotion?: string) => onMoveRef.current(from, to, promotion), [])
 
-  const hint = () => {
+  const hint = useCallback(() => {
     if (!step || state !== 'playing') return
     if (step.kind === 'puzzle') {
       pz.hint()
     } else {
-      // a hint that arrives after the position moved on (the user played, the engine replied) is stale
       const asked = chess.current.fen()
       const mine = round.current
       void sharedEngine()
@@ -168,7 +178,26 @@ export default function EndgamePlayer() {
         })
         .catch(() => undefined)
     }
-  }
+  }, [step, state, pz])
+
+  useEffect(() => { setSpotlightOff(false) }, [stepIdx, attempt, mode])
+
+  // Learn mode: show a hint automatically once per step attempt.
+  useEffect(() => {
+    if (mode !== 'learn' || !step || state !== 'playing' || hinted.current) return
+    hinted.current = true
+    const id = window.setTimeout(() => hint(), 350)
+    return () => window.clearTimeout(id)
+  }, [mode, step, state, attempt, stepIdx, hint])
+
+  const spotlightSquares = useMemo(() => {
+    if (spotlightOff || mode !== 'learn' || !step) return null
+    if (step.kind === 'puzzle' && step.moves?.[0]) {
+      const u = step.moves[0]
+      return [u.slice(0, 2), u.slice(2, 4)]
+    }
+    return null
+  }, [spotlightOff, mode, step])
 
   if (!lesson || !step) {
     return (
@@ -187,86 +216,82 @@ export default function EndgamePlayer() {
     if (stepIdx < steps.length - 1) setStepIdx((s) => s + 1)
     else setFinished(true)
   }
-  /** a puzzle step finished after a miss, a hint or the solution is done, not "well done" */
   const cleanStep = pz.status === 'solved'
   const heading = level ? localize(level.name, lang, `endgames.${lesson.id}.${level.id}`) : localize(lesson.title, lang, `endgames.${lesson.id}.title`)
 
+  const prompt = finished
+    ? t('endgames.completed')
+    : localize(step.text, lang, `endgames.${lesson.id}.text`)
+
+  const showLessonInfo = !level && stepIdx === 0 && !finished
+  const comment = (
+    <div className="grid gap-2">
+      <MascotBubble text={prompt} label={mode === 'learn' ? t('lessons.lesson', 'Learn') : t('lessons.practice', 'Practice')} />
+      {state === 'wrong' && <p className="text-sm font-semibold text-bad">{t('puzzles.incorrect')}{step?.kind === 'puzzle' && step.explain ? ` ${localize(step.explain, lang, '')}` : ''}</p>}
+      {state === 'failed' && <p className="text-sm font-semibold text-bad">{t('lessons.failure')}</p>}
+      {state === 'stepDone' && <p className="text-sm font-semibold text-good">{step.kind === 'practice' ? t('lessons.success') : cleanStep ? t('lessons.wellDone') : t('lessons.stepDone')}</p>}
+      {state === 'stepDone' && step?.kind === 'puzzle' && step.replySay && <p className="text-sm text-fg-2">{localize(step.replySay, lang, '')}</p>}
+      {step.kind === 'practice' && !finished && (
+        <p className="text-xs text-fg-3">{t('lessons.practice')} · {t('lessons.practiceGoal', { goal: t(`endgames.goal.${step.goal}`) })}</p>
+      )}
+      {showLessonInfo && lesson.summary && <p className="text-sm text-fg-2">{localize(lesson.summary, lang, '')}</p>}
+      {showLessonInfo && lesson.keyIdeas && (lesson.keyIdeas[lang === 'es' ? 'es' : 'en']?.length ?? 0) > 0 && (
+        <div className="rounded-lg border border-line bg-bg/40 p-3">
+          <div className="text-xs font-bold uppercase tracking-wide text-fg-3">Key ideas</div>
+          <ul className="mt-1 list-disc pl-4 text-sm text-fg-2">{(lesson.keyIdeas[lang === 'es' ? 'es' : 'en'] ?? []).slice(0,5).map((x,i)=><li key={i}>{x}</li>)}</ul>
+        </div>
+      )}
+      {showLessonInfo && lesson.commonMistakes && (lesson.commonMistakes[lang === 'es' ? 'es' : 'en']?.length ?? 0) > 0 && (
+        <div className="rounded-lg border border-line bg-bg/40 p-3">
+          <div className="text-xs font-bold uppercase tracking-wide text-fg-3">Common mistakes</div>
+          <ul className="mt-1 list-disc pl-4 text-sm text-fg-2">{(lesson.commonMistakes[lang === 'es' ? 'es' : 'en'] ?? []).slice(0,4).map((x,i)=><li key={i}>{x}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  )
+
+  const actions = finished ? (
+    <Link to="/endgames" className="btn btn-primary">{t('endgames.backToAll')}</Link>
+  ) : (
+    <div className="flex flex-wrap gap-2">
+      <button className={`btn ${mode === 'learn' ? 'btn-primary' : ''}`} onClick={() => setMode('learn')}>{t('lessons.lesson', 'Learn')}</button>
+      <button className={`btn ${mode === 'practice' ? 'btn-primary' : ''}`} onClick={() => setMode('practice')}>{t('lessons.practice', 'Practice')}</button>
+      {state === 'stepDone' ? (
+        <button className="btn btn-primary" onClick={next}>{stepIdx < steps.length - 1 ? t('common.next') : t('endgames.done')}</button>
+      ) : (
+        <button className="btn" onClick={hint} disabled={state !== 'playing'}>{t('common.hint', 'Hint')}</button>
+      )}
+      {line && <button className="btn" onClick={pz.showSolution} disabled={state !== 'playing'}>{t('puzzles.showSolution', 'Solution')}</button>}
+      <button className="btn" onClick={() => setAttempt((a) => a + 1)}>{t('common.retry', 'Retry')}</button>
+    </div>
+  )
+
   return (
-    <BoardLayout
+    <LessonLayout
+      title={heading}
+      back="/endgames"
       board={
         <Board
           key={`${stepIdx}-${attempt}`}
           fen={board.fen}
           orientation={solver}
           lastMove={board.lastMove}
-          highlights={board.highlights}
+          highlights={stepHighlights}
+          shapes={stepShapes}
           movable={state === 'playing' && !finished ? solver : 'none'}
           onMove={boardMove}
+          spotlight={spotlightSquares}
+          onSpotlightDismiss={() => setSpotlightOff(true)}
         />
       }
-      side={
-        <Panel className="overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-line p-4">
-            <Trophy size={22} weight="fill" className="text-fg-2" />
-            <div className="min-w-0 flex-1">
-              <div className="text-xs font-bold text-fg-3">{t('endgames.title')}</div>
-              <h1 className="truncate text-lg font-extrabold">{heading}</h1>
-            </div>
-            <span className="tabular text-sm text-fg-3">
-              {stepIdx + 1}/{steps.length}
-            </span>
-          </div>
-          <div className="flex gap-1 px-4 pt-3" aria-hidden>
-            {steps.map((_, i) => (
-              <span key={i} className={`h-1.5 flex-1 rounded-full ${i < stepIdx || (i === stepIdx && (state === 'stepDone' || finished)) ? 'bg-accent' : 'bg-raise'}`} />
-            ))}
-          </div>
-          <div className="p-4">
-            {finished ? (
-              <div className="pop text-center">
-                <Trophy size={44} weight="fill" className="mx-auto text-accent-mark" />
-                <p className="mt-2 text-xl font-extrabold">{t('endgames.completed')}</p>
-                <Link to="/endgames" className="btn btn-primary btn-lg mt-4">
-                  {t('endgames.backToAll')}
-                </Link>
-              </div>
-            ) : (
-              <>
-                {stepIdx === 0 && <p className="mb-3 max-w-[60ch] text-ui text-fg-2">{localize(lesson.intro, lang, `endgames.${lesson.id}.intro`)}</p>}
-                <p className="text-lg font-bold">{localize(step.text, lang, `endgames.${lesson.id}.text`)}</p>
-                {step.kind === 'practice' && (
-                  <p className="mt-1 text-sm text-fg-3">
-                    {t('lessons.practice')} · {t('lessons.practiceGoal', { goal: t(`endgames.goal.${step.goal}`) })}
-                  </p>
-                )}
-                <div className="mt-4 min-h-10" role="status">
-                  {state === 'wrong' && <TrainerStatus size="sm" tone="wrong" title={t('puzzles.incorrect')} />}
-                  {state === 'stepDone' && (
-                    <TrainerStatus size="sm" tone="right" title={step.kind === 'practice' ? t('lessons.success') : cleanStep ? t('lessons.wellDone') : t('lessons.stepDone')} />
-                  )}
-                  {state === 'failed' && <TrainerStatus size="sm" tone="wrong" title={t('lessons.failure')} />}
-                </div>
-              </>
-            )}
-          </div>
-          {!finished && (
-            <ActionGrid>
-              {state === 'stepDone' ? (
-                <>
-                  <NextButton onClick={next}>{stepIdx < steps.length - 1 ? t('common.next') : t('endgames.done')}</NextButton>
-                  {line && !cleanStep && <RetryButton className="col-span-2" onClick={() => setAttempt((a) => a + 1)} />}
-                </>
-              ) : (
-                <>
-                  <HintButton onClick={hint} disabled={state !== 'playing'} />
-                  {line ? <SolutionButton pz={pz} /> : <RetryButton onClick={() => setAttempt((a) => a + 1)}>{t('common.retry')}</RetryButton>}
-                  {line && <RetryButton className="col-span-2" onClick={() => setAttempt((a) => a + 1)} />}
-                </>
-              )}
-            </ActionGrid>
-          )}
-        </Panel>
+      meta={
+        <div className="flex items-center justify-between gap-2 text-xs text-fg-3">
+          <span>{t('lessons.progress', 'Progress')}: {stepIdx + (state === 'stepDone' || finished ? 1 : 0)} / {steps.length}</span>
+          <span>{t('endgames.title')}</span>
+        </div>
       }
+      comment={comment}
+      actions={actions}
     />
   )
 }

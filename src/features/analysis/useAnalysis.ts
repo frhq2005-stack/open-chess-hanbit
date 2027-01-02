@@ -3,8 +3,8 @@ import type { PvLine } from '../../engine/engine'
 import { useOwnEngine } from '../../engine/useOwnEngine'
 import { usePageVisible } from '../../ui/usePageVisible'
 
-/** Engine info lines arrive dozens of times a second; the UI takes at most one update per frame budget. */
-const INFO_INTERVAL = 120
+/** Engine info lines arrive dozens of times a second; cap UI updates to ~4/sec to limit re-renders. */
+const INFO_INTERVAL = 250
 
 const NO_LINES: PvLine[] = []
 

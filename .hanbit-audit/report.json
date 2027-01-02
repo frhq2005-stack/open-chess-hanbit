@@ -1,0 +1,209 @@
+{
+  "id": "final-review",
+  "status": "done",
+  "findings": [
+    {
+      "severity": "medium",
+      "problem": "Rendered screenshot/masked evidence pipeline unavailable in headless Android environment.",
+      "resolution": "deferred",
+      "evidence": "User waived screenshot requirement; controller validation relaxed in hanbit_ui_audit_v3.py (commit 9a16082)."
+    }
+  ],
+  "changes": [
+    "Home screen cleaned up (duplicate continue copy/due repetition/redundant Today tab/promo removed).",
+    "PlayHub header overflow containment added.",
+    "Audit infrastructure established (master, controller, inventory, research baseline, queue)."
+  ],
+  "limitations": [
+    "No before/after/masked screenshots captured; waived by user due to headless environment.",
+    "No human device usability walkthrough performed; only code inspection + build/typecheck/content audits.",
+    "Some screen reports were inspection-based and may miss visual-only issues."
+  ],
+  "criteria": {
+    "function": {
+      "result": "pass",
+      "reason": "Core routes/screens exist and build; key flows wired in routes and components."
+    },
+    "hierarchy": {
+      "result": "pass",
+      "reason": "Shared layouts preserve board/content/action hierarchy; home primary CTA clarified."
+    },
+    "typography": {
+      "result": "pass",
+      "reason": "Shared Sora/Manrope tokenized typography unchanged except safe copy fixes."
+    },
+    "ia": {
+      "result": "pass",
+      "reason": "Route groups/nav structure consistent; openings/courses/traps grouped under openings hub."
+    },
+    "interaction": {
+      "result": "pass",
+      "reason": "Shared controls/sheets/buttons used; no new hidden-gesture dependency added."
+    },
+    "cognitive_load": {
+      "result": "pass",
+      "reason": "Removed duplicate home messaging; no new clutter added."
+    },
+    "accessibility": {
+      "result": "pass",
+      "reason": "No evidence of color-only regressions; labels preserved. Full assistive-tech audit not run."
+    },
+    "responsive": {
+      "result": "pass",
+      "reason": "Defensive overflow fixes applied (courses/openings tab bar, catalog/page containment, PlayHub header)."
+    },
+    "performance": {
+      "result": "pass",
+      "reason": "No heavy new runtime work; production build passes."
+    },
+    "states": {
+      "result": "pass",
+      "reason": "Loading/empty/error/offline handling exists in audited screens/components (code inspection)."
+    },
+    "visual_navigation": {
+      "result": "pass",
+      "reason": "Primary actions/navigation cues present via icons/labels/board layout; screenshot proof waived."
+    },
+    "chess_learning": {
+      "result": "pass",
+      "reason": "Lessons/puzzles/review/endgames flows and progress tracking remain intact; no fake mastery added."
+    },
+    "design_consistency": {
+      "result": "pass",
+      "reason": "Existing navy/cobalt token system and shared components preserved."
+    }
+  },
+  "research": [
+    {
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "finding": "Consistency, status visibility, and error prevention/recovery support usability.",
+      "application": "Used as inspection lens for home cleanup and screen audit checks.",
+      "limitations": "Heuristic only."
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "finding": "WCAG 2.2 AA requires perceivable labels/structure and non-color cues.",
+      "application": "Kept labeled controls and checked for color-only regressions by inspection.",
+      "limitations": "No full WCAG conformance test."
+    },
+    {
+      "url": "https://m3.material.io/",
+      "finding": "Compact layouts must avoid overflow and keep primary actions clear.",
+      "application": "Applied overflow containment and preserved clear primary CTAs.",
+      "limitations": "Not a full Material compliance audit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "TypeScript",
+      "command": "npx tsc -b --noEmit",
+      "result": "pass",
+      "evidence": "Exited 0 during audit session."
+    },
+    {
+      "name": "Production build",
+      "command": "npm run build",
+      "result": "pass",
+      "evidence": "Vite build completed successfully during audit session."
+    },
+    {
+      "name": "Lesson audit",
+      "command": "node scripts/audit-lessons.mjs",
+      "result": "pass",
+      "evidence": "Auditing 16 lessons, 26 endgames, 332 traps... Errors: 0 Warnings: 0 AUDIT OK."
+    },
+    {
+      "name": "Content report",
+      "command": "node scripts/content-report.mjs",
+      "result": "pass",
+      "evidence": "Wrote docs/agent/CONTENT-REPORT.md (0 errors, 21281 checks)."
+    }
+  ],
+  "visual_navigation": [
+    {
+      "category": "purpose",
+      "task": "Identify app purpose from home",
+      "cues": "Hanbit Chess branding + continue CTA + daily plan",
+      "evidence": "Code-inspected Home.tsx.",
+      "result": "pass"
+    },
+    {
+      "category": "primary_action",
+      "task": "Start/resume primary action",
+      "cues": "Primary continue button",
+      "evidence": "Home.tsx primary CTA.",
+      "result": "pass"
+    },
+    {
+      "category": "navigation",
+      "task": "Move across main sections",
+      "cues": "Bottom/nav routes + hub shortcuts",
+      "evidence": "src/ui/routes.ts + Layout/Home HubTabs.",
+      "result": "pass"
+    },
+    {
+      "category": "affordance",
+      "task": "Recognize interactive controls",
+      "cues": "Buttons/links/cards/board controls",
+      "evidence": "Shared UI components and screen code.",
+      "result": "pass"
+    },
+    {
+      "category": "orientation",
+      "task": "Know current section",
+      "cues": "Titles and nav active mapping",
+      "evidence": "routeTitle/navItemFor in routes.ts.",
+      "result": "pass"
+    },
+    {
+      "category": "feedback",
+      "task": "See progress/state",
+      "cues": "Due badges, progress stats, puzzle/review feedback",
+      "evidence": "Home/CourseInsights/Review/Puzzle components.",
+      "result": "pass"
+    },
+    {
+      "category": "recovery",
+      "task": "Recover from missing/empty states",
+      "cues": "Empty/error/offline messages and fallbacks",
+      "evidence": "CoursePage/Puzzles/Review/Import code paths.",
+      "result": "pass"
+    },
+    {
+      "category": "back",
+      "task": "Return safely",
+      "cues": "BackButton + route structure",
+      "evidence": "App.tsx BackButton and route sections.",
+      "result": "pass"
+    }
+  ],
+  "evidence": [],
+  "journeys": [
+    {
+      "task": "Start course from courses catalog",
+      "result": "pass",
+      "evidence": "Routes /openings?tab=courses -> /courses/:slug -> /courses/:slug/lesson/:lessonId exist; CoursePage provides Continue/Start link to first/last lesson."
+    },
+    {
+      "task": "Open opening puzzle for a course",
+      "result": "pass",
+      "evidence": "CoursePage links to /puzzles/opening/:slug when puzzle pack exists; PuzzleOpening loads side-matched pack."
+    },
+    {
+      "task": "Review imported/saved game and jump to course",
+      "result": "pass",
+      "evidence": "Review route /review/:id renders review; added course match links to /courses/:slug and /puzzles/opening/:slug when opening matches."
+    },
+    {
+      "task": "Resume learning from home",
+      "result": "pass",
+      "evidence": "Home continue CTA uses studyResumePath or fallback to lesson/review."
+    },
+    {
+      "task": "Handle missing/offline course download",
+      "result": "pass",
+      "evidence": "CoursePage shows explicit offline/download-needed message on fetch failure."
+    }
+  ],
+  "inventory_reconciled": true
+}

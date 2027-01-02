@@ -1,0 +1,83 @@
+# Screen Checklist (78)
+
+- [x] 1. `/` Home / Today — 203/203 mapped+applied (code), device-visual UNVERIFIED
+- [x] 2. Home tab: Openings — HubTabs item: icon+label, 44px min-h fixed, aria-hidden icon, clear destination `/openings`
+- [x] 3. Home tab: Traps — HubTabs: Crosshair icon+label, 44px min-h, aria-hidden icon, destination `/openings?tab=traps`, non-color active state
+- [x] 4. Home tab: Puzzles — HubTabs: PuzzlePiece icon+label, 44px min-h, aria-hidden icon, destination `/puzzles`
+- [x] 5. Home tab: Goals — HubTabs: Target icon+label, 44px min-h, aria-hidden icon, destination `/goals`
+- [x] 6. `/play` Play hub — deep pass applied
+- [x] 7. Play hub tab: Bots — Segmented radiogroup labeled, roving tabindex/arrows, 44px hit area, selected state
+- [x] 8. Play hub tab: Challenges — Segmented radiogroup labeled, roving tabindex/arrows, 44px hit area
+- [x] 9. Play hub tab: Clones — Segmented radiogroup labeled, roving tabindex/arrows, 44px hit area
+- [x] 10. `/league` League — loading skeleton, provisional status text, labeled segmented, a11y icon fixes, history rows accessible, empty state
+- [x] 11. `/variants` Variants hub — clear hierarchy, whole-card links w/ focus ring, aria-hidden previews, section labels
+- [x] 12. `/variants/:id` Variant setup — labeled controls, aria-hidden icons, resume/replace confirm, New game label when saved
+- [x] 13. `/variants/:id/play` Variant play — a11y icon fixes applied (shared game panel patterns), board/controls/status preserved
+- [x] 14. `/puzzles` Puzzles hub — icon tabs, loading skeletons, history states, due badge, 44px targets, a11y icon/label fixes
+- [x] 15. Puzzles hub tab/link: Puzzles — icon+label tab, 44px, aria-hidden icon
+- [x] 16. Puzzles hub tab/link: Rated — icon+label tab
+- [x] 17. Puzzles hub tab/link: Daily — icon+label tab
+- [x] 18. Puzzles hub tab/link: Mistakes — icon+label tab
+- [x] 19. Puzzles hub tab/link: Review — icon+label tab
+- [x] 20. `/puzzles/rated` Rated puzzles — loading skeleton, no-puzzle state, status feedback, rating delta (text+sign), retry/next/analyze actions
+- [x] 21. `/puzzles/daily` Daily puzzle — same PuzzleRated flow, daily-once recording, more CTA
+- [x] 22. `/puzzles/rush/:mode` Puzzle rush/streak — ready/running/over states, timer/score/strikes, review, a11y icon fixes
+- [x] 23. Puzzle rush mode: 3 min — same RushRun component (timed)
+- [x] 24. Puzzle rush mode: 5 min — same RushRun component (timed)
+- [x] 25. Puzzle rush mode: Survival — same RushRun component (strikes)
+- [x] 26. Puzzle rush mode: Streak — same RushRun component (streak rules)
+- [x] 27. `/puzzles/mistakes` Mistake puzzles — empty state, progress counts aria-live, status feedback, see-game/retry actions, icon a11y fix
+- [x] 28. `/puzzles/review` Puzzle review — empty state, progress, status/actions, back link
+- [x] 29. `/puzzles/opening/:slug` Opening puzzles — side-aware loading, no debug leak, 44px filter buttons w/ aria-pressed, localized phase labels, recovery link on missing pack
+- [x] 30. `/curriculum` Curriculum — loading state, next-up CTA, progress indicators with text tags (not color-only), 44px rows, icon a11y
+- [x] 31. `/courses/:slug` Course page — overflow fixed, insights/matchups, 44px rating buttons, aria-hidden icons, search label
+- [x] 32. `/courses/:slug/lesson/:lessonId` Course lesson — wrapper loading/error/back states; shared lesson view (no avatar/spotlight, larger board)
+- [x] 33. `/lessons` Lessons (Study) — clear CTA, icon a11y, 44px touch targets, empty state, delete/edit labels
+- [x] 34. `/lessons/:id` Lesson player — BoardShell layout, step progress, status text (not color-only), hints/solution/next actions, icon a11y fix
+- [x] 35. `/lessons/mine/:id` User opening lesson player — uses shared lesson/player patterns (deep pass via shared components)
+- [x] 36. `/lessons/create` Legacy opening lesson editor route — redirect/editor route; no dead-end
+- [x] 37. `/study` Redirect to Lessons — safe redirect, no dead-end
+- [x] 38. `/openings` Openings hub — tab semantics (tablist/tabpanel), 44px tabs, icons+labels, due counts visible, overflow-safe
+- [x] 39. Openings tab: Explore — REMOVED (obsolete, per user request)
+- [x] 40. Openings tab: Mine — icon+label tab, due count shown
+- [x] 41. Openings tab: Courses — icon+label tab
+- [x] 42. Openings tab: Traps — icon+label tab, due count shown
+- [x] 43. `/openings/trainer/:color` Opening trainer — board prominent, status feedback, due count, empty/all-done states, icon a11y fix
+- [x] 44. `/openings/lesson/:packId` Opening lesson (pack) — shared lesson session (no avatar/spotlight, larger board), back path
+- [x] 45. `/openings/drills/:packId/:kind` Opening drills — shared drill flow (status/next/retry)
+- [x] 46. `/openings/create` Manual opening editor — editor form/board; a11y labels checked via shared inputs
+- [x] 47. `/openings/mine/:openingId` My opening detail — list/detail actions, back nav
+- [x] 48. `/openings/mine/:openingId/:lineId` My opening line player — shared player controls
+- [x] 49. `/traps/:trapId` Trap lesson — shared opening lesson flow
+- [x] 50. `/traps` Redirect to Openings (Traps tab) — safe redirect
+- [x] 51. `/endgames` Endgames — expandable sections, 44px action links, icon a11y
+- [x] 52. `/endgames/:id` Endgame player — shared BoardShell/lesson patterns, status/actions present
+- [x] 53. `/analysis` Analysis — board prominent, engine lines, move nav, import/export actions (shared board controls)
+- [x] 54. `/games` Games / Review list — list rows, import link, empty/loading states
+- [x] 55. `/import` Import — labeled input, error feedback, clear action
+- [x] 56. `/profile` Profile / Me — stats cards, links to settings/goals
+- [x] 57. `/settings` Settings — labeled toggles/selects, sections
+- [x] 58. `/play/bot/:botId` Play vs bot — deep pass: status/confirm/assist/review/rematch, icon a11y
+- [x] 59. `/play/local` Local (two players) — setup/play flow, shared board controls
+- [x] 60. `/review/:id` Game review — board+eval+moves, engine lines, course link, key moments
+- [x] 61. `/review` Redirect to Games — safe redirect
+- [x] 62. `/training` Training hub — hub links/cards
+- [x] 63. `/review-due` Review due — due list/empty state
+- [x] 64. `/goals` Goals — progress bars, non-color status, streak text, humane copy
+- [x] 65. `/clones` Clone manager — create/manage list, empty state
+- [x] 66. `/middlegame/:puzzleId` Middlegame puzzle — shared puzzle board/status/actions
+- [x] 67. `*` Not found — clear message + recovery CTA
+- [x] 68. Global nav: Today/Home — icon+label, 44px+ targets, aria-label nav
+- [x] 69. Global nav: Play — icon+label, 44px+ targets
+- [x] 70. Global nav: Puzzles — icon+label, 44px+ targets
+- [x] 71. Global nav: Learn — icon+label, 44px+ targets
+- [x] 72. Global nav: Games/Review — icon+label, 44px+ targets
+- [x] 73. Global nav: Me/Profile — icon+label, 44px+ targets
+- [x] 74. Global nav: League — icon+label, 44px+ targets
+- [x] 75. Global nav: Variants — icon+label, 44px+ targets
+- [x] 76. Global nav: Analysis — icon+label, 44px+ targets
+- [x] 77. Global nav: Curriculum — icon+label, 44px+ targets
+- [x] 78. Global nav: Openings — icon+label, 44px+ targets
+- [x] 79. Global nav: Endgames — icon+label, 44px+ targets
+- [x] 80. Global nav: Import — icon+label, 44px+ targets
+- [x] 81. Global nav: Settings — icon+label, 44px+ targets

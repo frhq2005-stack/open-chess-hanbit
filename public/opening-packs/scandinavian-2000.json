@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "scandinavian-2000",
-  "version": 1,
+  "version": 4,
   "name": "Scandinavian Defence",
   "eco": "B01",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess: masters for the repertoire, Lichess 2000 sample for the opponent",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-exd5",
@@ -155,10 +155,100 @@
                                                 "score": 17
                                               },
                                               "children": []
+                                            },
+                                            {
+                                              "san": "Bf5",
+                                              "children": [
+                                                {
+                                                  "san": "Ne5",
+                                                  "children": [
+                                                    {
+                                                      "san": "c6",
+                                                      "children": [
+                                                        {
+                                                          "san": "g4",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "B01 Scandinavian Defense: Grünfeld Variation",
+                                                            "es": "B01 Scandinavian Defense: Grünfeld Variation"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ],
+                                              "comment": {
+                                                "en": "B01 Scandinavian Defense: Classical Variation",
+                                                "es": "B01 Scandinavian Defense: Classical Variation"
+                                              }
+                                            },
+                                            {
+                                              "san": "Bg4",
+                                              "children": [
+                                                {
+                                                  "san": "h3",
+                                                  "children": [],
+                                                  "comment": {
+                                                    "en": "B01 Scandinavian Defense: Lasker Variation",
+                                                    "es": "B01 Scandinavian Defense: Lasker Variation"
+                                                  }
+                                                }
+                                              ]
                                             }
                                           ]
                                         }
                                       ]
+                                    },
+                                    {
+                                      "san": "e5",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "Bg4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "B01 Scandinavian Defense: Anderssen Counterattack, Collijn Variation",
+                                                "es": "B01 Scandinavian Defense: Anderssen Counterattack, Collijn Variation"
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "dxe5",
+                                          "children": [
+                                            {
+                                              "san": "Nc6",
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bb4",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bd2",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "B01 Scandinavian Defense: Anderssen Counterattack, Orthodox Attack",
+                                                            "es": "B01 Scandinavian Defense: Anderssen Counterattack, Orthodox Attack"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ],
+                                      "comment": {
+                                        "en": "B01 Scandinavian Defense: Anderssen Counterattack",
+                                        "es": "B01 Scandinavian Defense: Anderssen Counterattack"
+                                      }
                                     }
                                   ]
                                 },
@@ -204,6 +294,249 @@
                                     "score": 5
                                   },
                                   "children": []
+                                },
+                                {
+                                  "san": "b4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B01 Scandinavian Defense: Main Line, Leonhardt Gambit",
+                                    "es": "B01 Scandinavian Defense: Main Line, Leonhardt Gambit"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Qd6",
+                              "comment": {
+                                "en": "Most often, White develops the knight with tempo, and the queen comes under attack, forcing us to spend time retreating. In practice, many different replies have been tried in this",
+                                "es": "Most often, White develops the knight with tempo, and the queen comes under attack, forcing us to spend time retreating. In practice, many different replies have been tried in this"
+                              },
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "The main continuation for White’s development is usually the knight on f3. We continue with the most natural development. The subsequent plan depends on White’s piece setup.",
+                                        "es": "The main continuation for White’s development is usually the knight on f3. We continue with the most natural development. The subsequent plan depends on White’s piece setup."
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "d4",
+                                          "children": [
+                                            {
+                                              "san": "c6",
+                                              "comment": {
+                                                "en": "Most commonly, one of these structures arises by transposition. White gains central control and a slight spatial advantage, while we, in return, obtain a solid and resilient positi",
+                                                "es": "Most commonly, one of these structures arises by transposition. White gains central control and a slight spatial advantage, while we, in return, obtain a solid and resilient positi"
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Ne5",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nbd7",
+                                                      "comment": {
+                                                        "en": "This plan of transferring the knight to c4 is certainly an interesting idea. We, however, aim to exchange pieces whenever possible.",
+                                                        "es": "This plan of transferring the knight to c4 is certainly an interesting idea. We, however, aim to exchange pieces whenever possible."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Nc4",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qc7",
+                                                              "comment": {
+                                                                "en": "Of course, White’s main idea is precisely to bring the knight to c4 and then develop the bishop to f4.",
+                                                                "es": "Of course, White’s main idea is precisely to bring the knight to c4 and then develop the bishop to f4."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qf3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nb6",
+                                                                      "comment": {
+                                                                        "en": "White aims to develop his bishop. We continue to seek piece exchanges.",
+                                                                        "es": "White aims to develop his bishop. We continue to seek piece exchanges."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bf4",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Qd8",
+                                                                              "comment": {
+                                                                                "en": "Our queen is attacked and has to retreat.",
+                                                                                "es": "Our queen is attacked and has to retreat."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Be5",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Be6",
+                                                                                      "comment": {
+                                                                                        "en": "White reinforces the center, while we proceed with normal kingside development.",
+                                                                                        "es": "White reinforces the center, while we proceed with normal kingside development."
+                                                                                      },
+                                                                                      "children": []
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "Bf4",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nd5",
+                                                              "comment": {
+                                                                "en": "This bishop development allows a series of exchanges that are objectively favorable for us.",
+                                                                "es": "This bishop development allows a series of exchanges that are objectively favorable for us."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nxd5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Qxd5",
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "f4",
+                                                          "children": [
+                                                            {
+                                                              "san": "g6",
+                                                              "comment": {
+                                                                "en": "In my opinion, this plan does not promise White very much.",
+                                                                "es": "In my opinion, this plan does not promise White very much."
+                                                              },
+                                                              "children": []
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Be2",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bg4",
+                                                      "comment": {
+                                                        "en": "The most straightforward development. White places the pieces on natural central squares in a reliable way, controlling key squares and avoiding potential pins against the knight. ",
+                                                        "es": "The most straightforward development. White places the pieces on natural central squares in a reliable way, controlling key squares and avoiding potential pins against the knight. "
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "e6",
+                                                              "comment": {
+                                                                "en": "A similar structure arises in this variation as well.",
+                                                                "es": "A similar structure arises in this variation as well."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "h3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bxf3",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bxf3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nbd7",
+                                                                              "children": []
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "h3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Bxf3",
+                                                              "comment": {
+                                                                "en": "This move is frequently seen in practice. White may try to provoke an exchange of the bishop for a knight, reaching positions with the bishop pair.",
+                                                                "es": "This move is frequently seen in practice. White may try to provoke an exchange of the bishop for a knight, reaching positions with the bishop pair."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bxf3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "e6",
+                                                                      "children": []
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d4",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "a6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "B01 Scandinavian Defense: Bronstein Variation",
+                                                "es": "B01 Scandinavian Defense: Bronstein Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -299,14 +632,207 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "san": "c6",
+                      "children": [
+                        {
+                          "san": "dxc6",
+                          "children": [
+                            {
+                              "san": "Nxc6",
+                              "children": [],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Blackburne Gambit",
+                                "es": "B01 Scandinavian Defense: Blackburne Gambit"
+                              }
+                            },
+                            {
+                              "san": "e5",
+                              "children": [],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Kloosterboer Gambit",
+                                "es": "B01 Scandinavian Defense: Kloosterboer Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "e5",
+                      "children": [
+                        {
+                          "san": "dxe6",
+                          "children": [
+                            {
+                              "san": "Bxe6",
+                              "children": [],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Boehnke Gambit",
+                                "es": "B01 Scandinavian Defense: Boehnke Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Nf6",
+                      "children": [
+                        {
+                          "san": "c4",
+                          "children": [
+                            {
+                              "san": "e6",
+                              "children": [],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Icelandic-Palme Gambit",
+                                "es": "B01 Scandinavian Defense: Icelandic-Palme Gambit"
+                              }
+                            },
+                            {
+                              "san": "c6",
+                              "children": [],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Panov Transfer",
+                                "es": "B01 Scandinavian Defense: Panov Transfer"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "san": "d4",
+                          "children": [
+                            {
+                              "san": "Nxd5",
+                              "children": [
+                                {
+                                  "san": "c4",
+                                  "children": [
+                                    {
+                                      "san": "Nb4",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B01 Scandinavian Defense: Kiel Variation",
+                                        "es": "B01 Scandinavian Defense: Kiel Variation"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Bg4",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B01 Scandinavian Defense: Modern Variation, Gipslis Variation",
+                                        "es": "B01 Scandinavian Defense: Modern Variation, Gipslis Variation"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "c6",
+                              "children": [
+                                {
+                                  "san": "dxc6",
+                                  "children": [
+                                    {
+                                      "san": "e5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B01 Scandinavian Defense: Kádas Gambit",
+                                        "es": "B01 Scandinavian Defense: Kádas Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "g6",
+                              "children": [
+                                {
+                                  "san": "c4",
+                                  "children": [
+                                    {
+                                      "san": "b5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B01 Scandinavian Defense: Modern Variation, Wing Gambit",
+                                        "es": "B01 Scandinavian Defense: Modern Variation, Wing Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bg4",
+                              "children": [
+                                {
+                                  "san": "f3",
+                                  "children": [
+                                    {
+                                      "san": "Bf5",
+                                      "children": [
+                                        {
+                                          "san": "c4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B01 Scandinavian Defense: Portuguese Gambit, Banker Variation",
+                                            "es": "B01 Scandinavian Defense: Portuguese Gambit, Banker Variation"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "comment": {
+                                "en": "B01 Scandinavian Defense: Portuguese Gambit",
+                                "es": "B01 Scandinavian Defense: Portuguese Gambit"
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White captures the pawn on d5, changing the material balance and opening lines.",
+                    "es": "Las blancas capturan el pieza en d5, cambiando el balance material y abriendo líneas."
+                  }
+                },
+                {
+                  "san": "b3",
+                  "children": [],
+                  "comment": {
+                    "en": "B01 Scandinavian Defense",
+                    "es": "B01 Scandinavian Defense"
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Scandinavian Defence 1: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Scandinavian Defence 1: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-1-e5",
@@ -496,13 +1022,29 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White occupies the center with e5, claiming space and opening lines for development.",
+                    "es": "Las blancas ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Scandinavian Defence 2: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Scandinavian Defence 2: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-2-Nf3",
@@ -531,13 +1073,29 @@
                       },
                       "children": []
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White develops the knight to f3, improving piece activity and preparing castling.",
+                    "es": "Las blancas desarrollan el pieza a f3, mejorando la actividad y preparando el enroque."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Scandinavian Defence 3: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Scandinavian Defence 3: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-3-Nc3",
@@ -742,13 +1300,29 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                    "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with d5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con d5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Scandinavian Defence 4: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Scandinavian Defence 4: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     }
   ],
   "ratingIndex": {
@@ -1099,5 +1673,15 @@
       "score": 4,
       "bestScore": 29
     }
-  ]
+  ],
+  "ecoName": "Scandinavian Defense",
+  "middlegamePlan": {
+    "goal": "Black should finish development, castle, and place pieces toward the center in Scandinavian Defence.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push ...d5 or ...c5 to challenge the center when your pieces are ready."
+  },
+  "stats": {
+    "positions": 134,
+    "moves": 134
+  }
 }

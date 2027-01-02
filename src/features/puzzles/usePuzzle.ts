@@ -87,7 +87,14 @@ export function usePuzzle(puzzle: PuzzleLine | null, opts: PuzzleOptions = {}) {
       setHighlights(undefined)
       return
     }
-    chess.current = new Chess(puzzle.fen)
+    try {
+      chess.current = new Chess(puzzle.fen)
+    } catch {
+      chess.current = new Chess()
+      setOwner(puzzle)
+      setStatus('failed')
+      return clearTimers
+    }
     step.current = 0
     setOwner(puzzle)
     setFailed(false)
@@ -100,11 +107,13 @@ export function usePuzzle(puzzle: PuzzleLine | null, opts: PuzzleOptions = {}) {
     }
     setStatus('loading')
     later(() => {
-      const m = playUci(chess.current, puzzle.moves[0])
-      if (m) {
-        playMoveSound(m)
-        setLastMove([m.from, m.to])
-      }
+      try {
+        const m = playUci(chess.current, puzzle.moves?.[0] ?? '')
+        if (m) {
+          playMoveSound(m)
+          setLastMove([m.from, m.to])
+        }
+      } catch {}
       step.current = 1
       sync()
       setStatus('playing')
@@ -158,6 +167,11 @@ export function usePuzzle(puzzle: PuzzleLine | null, opts: PuzzleOptions = {}) {
           step.current++
           setHighlights(undefined)
           sync()
+          if (step.current >= puzzle.moves.length) {
+            if (!failed) play('correct')
+            finish(!failed)
+            return
+          }
           setStatus('playing')
         }, REPLY_DELAY)
       }

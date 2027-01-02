@@ -50,6 +50,7 @@ import { Chess } from 'chess.js'
 import { CrowdedEngine } from './crowded'
 import { bestmoveOf, lineCollector } from './info'
 import { stockfishTakes } from './material'
+import { INFO_THROTTLE_MS, throttleLatest } from './throttle'
 import { UciWorker } from './uci'
 import { fenTurn } from '../chess/util'
 
@@ -80,7 +81,9 @@ export class Engine {
       await this.uci.waitFor((l) => l === 'uciok')
       // phones with little memory get a smaller hash (several engines can be alive at once)
       const lowMemory = ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) <= 4
-      this.send(`setoption name Hash value ${lowMemory ? 16 : 32}`)
+      const cores = Math.max(1, Math.min((navigator.hardwareConcurrency ?? 1), lowMemory ? 1 : 2))
+      this.send(`setoption name Threads value ${cores}`)
+      this.send(`setoption name Hash value ${lowMemory ? 16 : 64}`)
       await this.isReady()
     })()
     // callers see the failure through search(); this only keeps it from being reported as unhandled
@@ -162,12 +165,13 @@ export class Engine {
     // a newer search may have arrived while waiting for readyok
     if (gen !== this.gen) return NOT_RUN
 
-    const found = lineCollector(fenTurn(fen) === 'w', multipv, opts.onInfo)
+    const throttled = opts.onInfo ? throttleLatest(opts.onInfo, INFO_THROTTLE_MS) : null
+    const found = lineCollector(fenTurn(fen) === 'w', multipv, throttled?.call ?? opts.onInfo)
     // stop() moves the generation on: a bestmove that comes after it answers a stopped search
     const done = this.uci.waitFor(found.take).then((l) => {
       const r = found.result(bestmoveOf(l))
       return gen === this.gen ? r : { ...r, stopped: true as const }
-    })
+    }).finally(() => throttled?.flush())
 
     const h = opts.history
     this.send(h?.moves.length ? `position fen ${h.startFen} moves ${h.moves.join(' ')}` : `position fen ${fen}`)

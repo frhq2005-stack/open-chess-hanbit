@@ -2,10 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Chess } from 'chess.js'
-import { ArrowRight, CheckCircle, GraduationCap } from '@phosphor-icons/react'
+import { ArrowCounterClockwise, ArrowRight, BookOpen, CheckCircle, Eye, Lightbulb } from '@phosphor-icons/react'
 import { Board } from '../../board/Board'
-import { BoardLayout } from '../../board/BoardLayout'
-import { Panel, toast } from '../../ui/kit'
+import { toast } from '../../ui/kit'
 import { NotFound } from '../../ui/NotFound'
 import { LESSONS, type LessonStep } from './lessonData'
 import { useSettings } from '../../settings'
@@ -13,12 +12,13 @@ import { fenTurn, parseUci, playUci } from '../../chess/util'
 import { play, playMoveSound } from '../../chess/sounds'
 import { sharedEngine } from '../../engine/engine'
 import { db, put, type LessonProgressRow } from '../../db/db'
+import { recordSrsResult } from '../../srs/scheduler'
 import { localize } from '../../i18n/content'
 import { usePuzzle, type PuzzleStatus } from '../puzzles/usePuzzle'
-import { TrainerStatus } from '../puzzles/TrainerStatus'
-import { ActionGrid, HintButton, NextButton, RetryButton, SolutionButton } from '../puzzles/PuzzleBoard'
+import { BoardShell, useSheet } from '../../ui/BoardShell'
 
 type State = 'playing' | 'wrong' | 'stepDone' | 'failed' | 'thinking'
+/** Pause on a finished step so the learner sees why it worked before the next one starts. */
 /** An engine score below this (centipawns, for the attacker) means a held draw is really held. */
 const HOLD_MARGIN = 150
 
@@ -51,6 +51,7 @@ export default function LessonPlayer() {
   const [lastMove, setLastMove] = useState<[string, string] | null>(null)
   const [practiceState, setState] = useState<State>('playing')
   const [highlights, setHighlights] = useState<Map<string, string> | undefined>()
+  const sheetApi = useSheet()
 
   const solver = step ? fenTurn(step.fen) : 'w'
 
@@ -78,7 +79,10 @@ export default function LessonPlayer() {
     [lesson],
   )
 
-  const saveStep = () => void saveProgress(stepIdx + 1, stepIdx === lesson!.steps.length - 1)
+  const saveStep = () => {
+    void saveProgress(stepIdx + 1, stepIdx === lesson!.steps.length - 1)
+    void recordSrsResult('lesson', `${lesson!.id}:${stepIdx}`, true).catch(() => {})
+  }
 
   const stepComplete = () => {
     play('correct')
@@ -158,6 +162,7 @@ export default function LessonPlayer() {
     if (chess.current.isGameOver()) {
       if (step.goal === 'draw') return stepComplete()
       play('wrong')
+      void recordSrsResult('lesson', `${lesson!.id}:${stepIdx}`, false).catch(() => {})
       return setState('failed')
     }
     // a promotion the defender cannot capture at once is the point of a promote goal
@@ -187,30 +192,140 @@ export default function LessonPlayer() {
     }
   }
 
+  const next = useCallback(() => {
+    if (lesson && stepIdx < lesson.steps.length - 1) setStepIdx((s) => s + 1)
+    else setFinished(true)
+  }, [lesson, stepIdx])
+
+  // Progress was already saved when the step finished; only advance the view here.
+  useEffect(() => {
+    if (finished || state !== 'stepDone') return
+    next()
+  }, [finished, state, stepIdx, next])
+
   if (!lesson || !step) {
     return (
       <NotFound
         title={t('lessons.notFound')}
         action={
           <Link to="/lessons" className="btn btn-primary">
-            {t('nav.learn')}
+            {t('lessons.title', 'Lessons')}
           </Link>
         }
       />
     )
   }
 
-  const next = () => {
-    if (stepIdx < lesson.steps.length - 1) setStepIdx((s) => s + 1)
-    else setFinished(true)
+  const retry = () => {
+    setAttempt((a) => a + 1)
   }
   const nextLesson = LESSONS[idx + 1]
   /** a puzzle step finished after a miss, a hint or the solution is done, not "well done" */
   const cleanStep = pz.status === 'solved'
 
+  const stepText = localize(step.text, lang, `lessons.${lesson.id}.steps.${stepIdx}`)
+  const introText = localize(lesson.intro, lang, `lessons.${lesson.id}.intro`)
+
+  const openNotes = () => {
+    sheetApi.open(
+      t('lessons.lesson', 'Lesson'),
+      <div className="space-y-3 text-sm">
+        <p className="text-base font-semibold text-fg">{stepText}</p>
+        {stepIdx === 0 && <p className="text-fg-2">{introText}</p>}
+        {step.kind === 'practice' && (
+          <p className="text-xs text-fg-3">{t('lessons.practice')} · {t('lessons.practiceGoal', { goal: t(`lessons.goal.${step.goal}`) })}</p>
+        )}
+      </div>,
+    )
+  }
+
+  const strip = finished ? (
+    <div className="flex items-center gap-2.5 rounded-xl border border-line bg-panel px-3 py-2.5">
+      <CheckCircle size={26} weight="fill" className="shrink-0 text-accent-mark" aria-hidden="true" />
+      <div className="min-w-0">
+        <p className="text-sm font-bold text-fg">{t('lessons.finished')}</p>
+        <p className="truncate text-xs text-fg-2">{localize(lesson.title, lang, `lessons.${lesson.id}.title`)}</p>
+      </div>
+    </div>
+  ) : (
+    <button type="button" className="flex w-full items-center gap-2.5 rounded-xl border border-line bg-panel px-3 py-2 text-left hover:bg-raise" onClick={openNotes}>
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-base text-[var(--on-accent)]" aria-hidden="true">♞</div>
+      <div className="min-w-0 flex-1">
+        <p className="line-clamp-2 text-sm font-semibold leading-snug text-fg">{stepText}</p>
+        {step.kind === 'practice' && <p className="mt-0.5 text-xs text-fg-3">{t('lessons.practice')} · {t(`lessons.goal.${step.goal}`)}</p>}
+      </div>
+      <BookOpen size={18} weight="bold" className="shrink-0 text-fg-3" aria-hidden="true" />
+    </button>
+  )
+
+  const statusLine = state === 'wrong' ? t('puzzles.incorrect') : state === 'failed' ? t('lessons.failure') : state === 'stepDone' ? (step.kind === 'practice' ? t('lessons.success') : cleanStep ? t('lessons.wellDone') : t('lessons.stepDone')) : state === 'thinking' ? t('common.loading', '…') : null
+  const context = (
+    <div className="flex items-center gap-3 py-1">
+      <div className="flex min-w-0 flex-1 gap-1" aria-hidden>
+        {lesson.steps.map((_, i) => (
+          <span key={i} className={`h-1.5 flex-1 rounded-full ${i < stepIdx || (i === stepIdx && (state === 'stepDone' || finished)) ? 'bg-accent' : 'bg-raise-2'}`} />
+        ))}
+      </div>
+      {statusLine ? (
+        <span className={`shrink-0 truncate text-xs font-bold ${state === 'stepDone' ? 'text-good' : state === 'thinking' ? 'text-fg-3' : 'text-bad'}`} style={{ maxWidth: '48%' }}>{statusLine}</span>
+      ) : (
+        <span className="tabular shrink-0 text-xs font-semibold text-fg-3">{t('lessons.step', { n: stepIdx + 1, total: lesson.steps.length })}</span>
+      )}
+    </div>
+  )
+
+  const headerRight = !finished ? (
+    <button type="button" className="btn btn-ghost btn-icon mr-1 !min-h-10 !min-w-10 shrink-0" onClick={openNotes} aria-label={t('lessons.lesson', 'Lesson notes')} title={t('lessons.lesson', 'Lesson notes')}>
+      <BookOpen size={20} weight="bold" />
+    </button>
+  ) : undefined
+
+  const actions = finished ? (
+    <div className="grid gap-2">
+      {nextLesson && (
+        <button type="button" className="btn btn-primary w-full" onClick={() => { setStepIdx(0); setFinished(false); nav(`/lessons/${nextLesson.id}`) }}>
+          {t('lessons.nextLesson')} <ArrowRight size={20} weight="bold" aria-hidden="true" />
+        </button>
+      )}
+      <button type="button" className="btn w-full justify-center" onClick={() => nav('/lessons')}>{t('lessons.title', 'All lessons')}</button>
+    </div>
+  ) : state === 'stepDone' ? (
+    <div className="grid gap-1.5">
+      <button type="button" className="btn btn-primary w-full" onClick={next}>
+        {stepIdx < lesson.steps.length - 1 ? t('common.next') : t('lessons.finished', 'Finish')} <ArrowRight size={20} weight="bold" aria-hidden="true" />
+      </button>
+      {line && !cleanStep ? (
+        <button type="button" className="btn btn-ghost btn-sm mx-auto" onClick={retry}>
+          <ArrowCounterClockwise size={15} weight="bold" aria-hidden="true" /> {t('common.retry')}
+        </button>
+      ) : null}
+    </div>
+  ) : (
+    <div className="grid grid-cols-3 gap-2">
+      <button type="button" className="btn btn-sm !min-h-11 !px-2 gap-1.5 text-xs" onClick={hint} disabled={state !== 'playing'}>
+        <Lightbulb size={18} weight="bold" className="shrink-0" aria-hidden="true" /> {t('puzzles.hint')}
+      </button>
+      {line ? (
+        <button type="button" className="btn btn-sm !min-h-11 !px-2 gap-1.5 text-xs" onClick={pz.showSolution} disabled={pz.status === 'loading' || (state !== 'playing' && state !== 'wrong')}>
+          <Eye size={18} weight="bold" className="shrink-0" aria-hidden="true" /> {t('puzzles.solution')}
+        </button>
+      ) : (
+        <button type="button" className="btn btn-sm !min-h-11 !px-2 gap-1.5 text-xs" onClick={openNotes}>
+          <BookOpen size={18} weight="bold" className="shrink-0" aria-hidden="true" /> {t('lessons.lesson', 'Lesson')}
+        </button>
+      )}
+      <button type="button" className={`btn btn-sm !min-h-11 !px-2 gap-1.5 text-xs ${state === 'failed' ? 'btn-primary' : ''}`} onClick={retry}>
+        <ArrowCounterClockwise size={18} weight="bold" className="shrink-0" aria-hidden="true" /> {t('puzzles.retry')}
+      </button>
+    </div>
+  )
+
   return (
-    <BoardLayout
-      finished={finished}
+    <BoardShell
+      title={localize(lesson.title, lang, `lessons.${lesson.id}.title`)}
+      back="/lessons"
+      headerRight={headerRight}
+      strip={strip}
       board={
         <Board
           key={`${stepIdx}-${attempt}`}
@@ -222,78 +337,10 @@ export default function LessonPlayer() {
           onMove={boardMove}
         />
       }
-      side={
-        <Panel className="overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-line p-4">
-            <GraduationCap size={22} weight="fill" className="text-fg-2" />
-            <h1 className="min-w-0 flex-1 truncate text-lg font-extrabold">{localize(lesson.title, lang, `lessons.${lesson.id}.title`)}</h1>
-            <span className="tabular text-sm text-fg-3">{t('lessons.step', { n: stepIdx + 1, total: lesson.steps.length })}</span>
-          </div>
-          <div className="flex gap-1 px-4 pt-3" aria-hidden>
-            {lesson.steps.map((_, i) => (
-              <span key={i} className={`h-1.5 flex-1 rounded-full ${i < stepIdx || (i === stepIdx && (state === 'stepDone' || finished)) ? 'bg-accent' : 'bg-raise'}`} />
-            ))}
-          </div>
-          <div className="p-4">
-            {finished ? (
-              <div className="pop text-center">
-                <CheckCircle size={44} weight="fill" className="mx-auto text-accent-mark" />
-                <p className="mt-2 text-xl font-extrabold">{t('lessons.finished')}</p>
-                <div className="mt-4 grid gap-2">
-                  {nextLesson && (
-                    <button
-                      className="btn btn-primary btn-lg"
-                      onClick={() => {
-                        setStepIdx(0)
-                        setFinished(false)
-                        nav(`/lessons/${nextLesson.id}`)
-                      }}
-                    >
-                      {t('lessons.nextLesson')} <ArrowRight size={20} weight="bold" />
-                    </button>
-                  )}
-                  <button className="btn" onClick={() => nav('/lessons')}>
-                    {t('nav.learn')}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <>
-                {stepIdx === 0 && <p className="mb-3 max-w-[60ch] text-ui text-fg-2">{localize(lesson.intro, lang, `lessons.${lesson.id}.intro`)}</p>}
-                <p className="text-lg font-bold">{localize(step.text, lang, `lessons.${lesson.id}.steps.${stepIdx}`)}</p>
-                {step.kind === 'practice' && (
-                  <p className="mt-1 text-sm text-fg-3">
-                    {t('lessons.practice')} · {t('lessons.practiceGoal', { goal: t(`lessons.goal.${step.goal}`) })}
-                  </p>
-                )}
-                <div className="mt-4 min-h-10" role="status">
-                  {state === 'wrong' && <TrainerStatus size="sm" tone="wrong" title={t('puzzles.incorrect')} />}
-                  {state === 'stepDone' && (
-                    <TrainerStatus size="sm" tone="right" title={step.kind === 'practice' ? t('lessons.success') : cleanStep ? t('lessons.wellDone') : t('lessons.stepDone')} />
-                  )}
-                  {state === 'failed' && <TrainerStatus size="sm" tone="wrong" title={t('lessons.failure')} />}
-                </div>
-              </>
-            )}
-          </div>
-          {!finished && (
-            <ActionGrid>
-              {state === 'stepDone' ? (
-                <>
-                  <NextButton onClick={next}>{t('common.next')}</NextButton>
-                  {line && !cleanStep && <RetryButton className="col-span-2" onClick={() => setAttempt((a) => a + 1)} />}
-                </>
-              ) : (
-                <>
-                  <HintButton onClick={hint} disabled={state !== 'playing'} />
-                  {line ? <SolutionButton pz={pz} /> : <RetryButton onClick={() => setAttempt((a) => a + 1)}>{t('common.retry')}</RetryButton>}
-                  {line && <RetryButton className="col-span-2" onClick={() => setAttempt((a) => a + 1)} />}
-                </>
-              )}
-            </ActionGrid>
-          )}
-        </Panel>
-      }
+      context={context}
+      actions={actions}
+      sheet={sheetApi.sheet}
+      onSheetClose={sheetApi.close}
     />
   )
 }

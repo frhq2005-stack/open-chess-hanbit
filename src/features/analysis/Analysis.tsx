@@ -11,6 +11,7 @@ import {
   MagnifyingGlass,
   Robot,
   WarningCircle,
+  Camera,
 } from '@phosphor-icons/react'
 import type { DrawShape } from '@lichess-org/chessground/draw'
 import { Board } from '../../board/Board'
@@ -33,8 +34,12 @@ import { MoveNav } from './MoveNav'
 import { useAssist } from '../play/useAssist'
 import { customStartFen } from '../play/startPosition'
 import { readJson, writeJson } from '../../storage'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { db } from '../../db/db'
+import { playerName } from '../play/playerName'
+import { formatResult } from '../../chess/util'
 
-const RATE_ONLY = { eval: false, threats: false, suggest: false, feedback: true, engine: false }
+const RATE_ONLY = { eval: false, threats: false, suggest: false, feedback: true, engine: false, coach: false, coachLevel: 1 }
 const RATE_OFF = { ...RATE_ONLY, feedback: false }
 
 const SAVE_KEY = 'oc-analysis'
@@ -69,6 +74,8 @@ export default function Analysis() {
   const [multipv, setMultipv] = useState(3)
   const [editing, setEditing] = useState(false)
   const [loader, setLoader] = useState(false)
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null)
+  const photoInput = useRef<HTMLInputElement>(null)
   const [rateMoves, setRateMoves] = useState(true)
   const [showThreat, setShowThreat] = useState(false)
   // read once, before the save effect below overwrites it
@@ -205,7 +212,10 @@ export default function Analysis() {
           <Panel className="flex flex-col overflow-hidden lg:h-full">
             <div className="flex items-center gap-2 border-b border-line px-4 py-3">
               <MagnifyingGlass size={20} weight="bold" className="text-fg-2" />
-              <h1 className="text-lg font-extrabold">{t('analysis.title')}</h1>
+              <div className="min-w-0">
+                <h1 className="text-lg font-extrabold">{t('analysis.title')}</h1>
+                <p className="text-xs text-fg-3 truncate">{t('analysis.intro', 'Explore positions and test lines with the engine.')}</p>
+              </div>
               {/* where the review has it: the top corner of the panel */}
               <button className="btn btn-ghost btn-icon -mr-2 ml-auto" onClick={flip} aria-label={t('common.flip')} title={t('common.flip')}>
                 <ArrowsDownUp size={20} weight="bold" />
@@ -268,11 +278,20 @@ export default function Analysis() {
               className="min-h-[120px] flex-1 py-1"
             />
             <MoveNav ply={game.ply} total={game.moves.length} goto={game.goto} />
-            <div className="grid grid-cols-3 gap-2 border-t border-line p-2.5">
+            <div className="grid grid-cols-4 gap-2 border-t border-line p-2.5">
               <ActionButton icon={<PencilSimple size={20} weight="bold" />} label={t('analysis.editorShort')} onClick={() => setEditing(true)} />
+              <ActionButton icon={<Camera size={20} weight="bold" />} label={t('analysis.photo', 'Photo')} onClick={() => photoInput.current?.click()} />
               <ActionButton icon={<UploadSimple size={20} weight="bold" />} label={t('analysis.loadPgn')} onClick={() => setLoader(true)} />
               <ActionButton icon={<Copy size={20} weight="bold" />} label={t('analysis.copyPgn')} onClick={() => void copy(game.moves.length ? game.chess.pgn() : game.fen)} />
             </div>
+            <input ref={photoInput} type="file" accept="image/*" capture="environment" className="hidden" aria-label={t('analysis.photo', 'Board photo')} onChange={(e) => {
+              const f = e.currentTarget.files?.[0]
+              e.currentTarget.value = ''
+              if (!f) return
+              if (photoUrl) URL.revokeObjectURL(photoUrl)
+              setPhotoUrl(URL.createObjectURL(f))
+              setEditing(true)
+            }} />
             <div className="border-t border-line p-2.5 pt-0 lg:pt-2.5">
               <button
                 className="btn w-full"
@@ -294,11 +313,18 @@ export default function Analysis() {
           </Panel>
         }
       />
-      <Sheet open={editing} onClose={() => setEditing(false)} title={t('analysis.editor')}>
+      <Sheet open={editing} onClose={() => { setEditing(false); if (photoUrl) { URL.revokeObjectURL(photoUrl); setPhotoUrl(null) } }} title={t('analysis.editor')}>
+        {photoUrl && (
+          <div className="mb-3 grid gap-2 rounded-xl border border-line bg-panel-2 p-3">
+            <p className="text-xs font-semibold text-fg-3">{t('analysis.photoReference', 'Photo reference — set up the board to match, then press Done.')}</p>
+            <img src={photoUrl} alt={t('analysis.photo', 'Board photo')} className="max-h-48 w-full rounded-lg object-contain bg-bg" />
+          </div>
+        )}
         <BoardEditor
           initialFen={game.fen}
           onDone={(fen) => {
             setEditing(false)
+            if (photoUrl) { URL.revokeObjectURL(photoUrl); setPhotoUrl(null) }
             game.reset(fen)
           }}
         />
@@ -352,8 +378,33 @@ function Loader({
   // the error stays next to its field until the text changes
   const [fenError, setFenError] = useState<string | null>(null)
   const [pgnError, setPgnError] = useState<string | null>(null)
+  const nav = useNavigate()
+  const recentGames = useLiveQuery(async () => {
+    const rows = await (db as any).games?.orderBy?.('date')?.reverse?.().limit?.(8)?.toArray?.()
+    return rows ?? []
+  }, [])
   return (
     <Sheet open={open} onClose={onClose} title={t('analysis.loadPgn')}>
+      <div className="mb-4 grid gap-2">
+        <div className="text-sm font-bold text-fg-3">{t('analysis.reviewGame', 'Review a game')}</div>
+        {recentGames && recentGames.length > 0 ? (
+          <div className="grid gap-1.5">
+            {recentGames.map((g: any) => (
+              <div key={g.id} className="flex items-center gap-2 rounded-lg border border-line bg-panel-2 px-3 py-2">
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-semibold">{playerName(g.white, g.source, t)} {t('games.vs')} {playerName(g.black, g.source, t)}</div>
+                  <div className="text-xs text-fg-3">{formatResult(g.result)}</div>
+                </div>
+                <button className="btn btn-sm" onClick={() => { onClose(); nav(`/review/${g.id}`) }}>{t('review.title', 'Review')}</button>
+                <button className="btn btn-sm" onClick={() => { if (g.pgn) { onPgn(g.pgn) } else { onClose(); nav(`/review/${g.id}`) } }}>{t('analysis.loadPgn', 'Load')}</button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm text-fg-3">{t('home.noGames', 'No games yet.')}</p>
+        )}
+        <button className="btn btn-secondary w-fit" onClick={() => { onClose(); nav('/games') }}>{t('nav.games', 'All games')}</button>
+      </div>
       <label className="mb-1.5 block text-sm font-bold text-fg-3" htmlFor="fen-in">
         FEN
       </label>

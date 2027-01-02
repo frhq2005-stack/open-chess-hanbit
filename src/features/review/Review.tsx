@@ -23,10 +23,13 @@ import { BoardScreenSkeleton, Panel, ProgressBar, Sheet, focusPageHeading, previ
 import { NotFound } from '../../ui/NotFound'
 import { useBotById } from '../play/useBotById'
 import { OpeningRow, useOpeningAt } from '../openings/OpeningRow'
+import { loadCourseManifest, type CourseManifestEntry } from '../curriculum/courseV2'
+import { matchCourseSlug } from '../curriculum/matchCourse'
 import { BotAvatar } from '../play/BotAvatar'
 import { playerName } from '../play/playerName'
 import { localDay } from '../../i18n/format'
 import { put } from '../../db/db'
+import { recordSrsResult } from '../../srs/scheduler'
 import { saveTextFile } from '../../ui/files'
 import { annotatedPgn } from './pgnExport'
 import { aboutReply, bestLineAt, explainPly, positionScore } from './explain'
@@ -223,6 +226,9 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
   const at = mode === 'summary' && review ? total : ply
   // the opening reached at the viewed move, as on the analysis board; the book is standard chess
   const openingAt = useOpeningAt(variant ? NO_FENS : parsed.fens, at)
+  const [courseManifest, setCourseManifest] = useState<CourseManifestEntry[]>([])
+  useEffect(() => { loadCourseManifest().then(setCourseManifest).catch(() => {}) }, [])
+  const matchedCourse = useMemo(() => matchCourseSlug(openingAt?.name, courseManifest), [openingAt?.name, courseManifest])
   // the turning points: great finds and errors, the user's own when we know their colour
   const keyMoments = useMemo(
     () =>
@@ -408,15 +414,21 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
 
   const onRetryMove = async (from: string, to: string, promotion?: string) => {
     if (!current || !review) return
-    const before = parsed.fens[at - 1]
+    const before = variation?.fen ?? parsed.fens[at - 1]
     const uci = from + to + (promotion ?? '')
     const m = rules.play(before, uci)
     if (!m) return
     playMoveSound(m)
     setPlayed(m.fen)
+    const lastMove: [string, string] = [m.from, m.to]
+    // free exploration (not a graded retry): just show the move on the board
+    if (retry !== 'waiting') {
+      cancelRetry()
+      dispatch({ type: 'retry', phase: 'right', variation: { fen: m.fen, lastMove } })
+      return
+    }
     cancelRetry()
     const gen = retryGen.current
-    const lastMove: [string, string] = [m.from, m.to]
     // the move stays on the board, locked, while the engine looks at it
     dispatch({ type: 'retry', phase: 'checking', variation: { fen: m.fen, lastMove } })
     let good = uci === current.bestUci && uci !== current.uci
@@ -435,9 +447,17 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
       good = retryAccepted(evalBefore(review, parsed.fens, at), { fen: m.fen, lines: [], score: after }, uci, current.uci, rules.grade)
     }
     if (good) {
+      void recordSrsResult('review', `${game.id}:${at}:${uci}`, true, Date.now(), {
+        openingId: game.opening,
+        trapId: game.tags?.find((tag) => tag.startsWith('trap:'))?.slice(5),
+      }).catch(() => {})
       play('correct')
       dispatch({ type: 'retry', phase: 'right', variation: { fen: m.fen, lastMove } })
     } else {
+      void recordSrsResult('review', `${game.id}:${at}:${uci}`, false, Date.now(), {
+        openingId: game.opening,
+        trapId: game.tags?.find((tag) => tag.startsWith('trap:'))?.slice(5),
+      }).catch(() => {})
       play('wrong')
       dispatch({ type: 'retry', phase: 'wrong', variation: { fen: m.fen, lastMove } })
       // back to the position to try again, at the pace of the other trainers
@@ -451,8 +471,9 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
   // the video draws a standard board
   const onVideo = !variant && canExportVideo() ? () => setVideoOpen(true) : undefined
   const variantName = variant ? t(`variants.v.${variant.id}.name`) : undefined
-  // a retry is one move: none while the one just tried is being looked at
-  const movable = retry === 'waiting' && !variation && !!current
+  // a retry is one move: none while the one just tried is being looked at; otherwise free exploration
+  const canExplore = !variant && inMoves && !!current && !lineView && retry !== 'checking'
+  const movable = (retry === 'waiting' && !variation && !!current) || canExplore
   // a variant's letters are read with that variant's names, as during the game ("Ac4" is an archbishop)
   const spokenPiece = variant ? (letter: string) => t(pieceNameKey(letter, variant.fairy)) : undefined
   const announcement = !inMoves
@@ -511,7 +532,7 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
             highlights={highlights}
             badge={badge}
             outcome={outcome}
-            movable={movable ? (current.color === 'w' ? 'white' : 'black') : 'none'}
+            movable={movable ? (fen.split(' ')[1] === 'w' ? 'white' : 'black') : 'none'}
             onMove={onRetryMove}
           />
         )
@@ -531,7 +552,10 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
             ) : (
               <ChartLineUp size={20} weight="bold" className="text-accent" />
             )}
-            <h1 className="text-lg font-extrabold">{t('review.title')}</h1>
+            <div className="min-w-0">
+              <h1 className="text-lg font-extrabold">{t('review.title')}</h1>
+              <p className="text-xs text-fg-3 truncate">{t('review.intro', 'Key moments, mistakes, and better moves.')}</p>
+            </div>
             {inMoves && (
               <button
                 className="btn btn-ghost btn-icon ml-auto"
@@ -629,6 +653,17 @@ function ReviewScreen({ row, source }: { row: GameRow; source: ReviewSource }) {
                 )}
               </div>
               <OpeningRow opening={openingAt} />
+              {matchedCourse && (
+                <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-2 text-sm">
+                  <div className="min-w-0 truncate text-fg-2">
+                    <span className="font-semibold text-fg">Course:</span> {matchedCourse.name}
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <Link to={`/courses/${encodeURIComponent(matchedCourse.slug)}`} className="text-xs font-semibold text-accent">Open course</Link>
+                    <Link to={`/puzzles/opening/${encodeURIComponent(matchedCourse.slug)}`} className="text-xs font-semibold text-accent">Practice</Link>
+                  </div>
+                </div>
+              )}
               <MoveList
                 sans={sans}
                 ply={at}

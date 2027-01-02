@@ -1,0 +1,56 @@
+{
+  "analysis": "ניתוח",
+  "accounts": "חשבונות",
+  "goals": {
+    "goal": {
+      "lessons": "השלם {{n}} שיעורים"
+    }
+  },
+  "lessons": "שיעורים",
+  "openings": {
+    "exploring": "Exploring — reset to return to the line.",
+    "yourMove": "Play the next move on the board."
+  },
+  "play": "משחק",
+  "profile": "פרופיל",
+  "puzzles": "חידות",
+  "review": "סקירה",
+  "home": "בית",
+  "traps": {
+    "title": "Traps",
+    "intro": "Opening traps: learn the pattern, then learn the refutation.",
+    "search": "Search traps...",
+    "count": "{{count}} traps",
+    "notFound": "Trap not found",
+    "refutation": "Refutation",
+    "expectedMove": "Expected move",
+    "keepExploring": "Keep exploring or reset to the line.",
+    "playMove": "Play the next move on the board (or step through)."
+  },
+  "curriculum": {
+    "title": "Learn path",
+    "intro": "A path through openings, traps and endgames, from the first idea to instinct.",
+    "upNext": "Up next",
+    "start": "Start",
+    "level": {
+      "foundations": "Foundations",
+      "developing": "Developing",
+      "advanced": "Advanced"
+    },
+    "kind": {
+      "opening": "Opening",
+      "traps": "Trap",
+      "middlegame": "Middlegame",
+      "endgame": "Endgame"
+    }
+  },
+  "common": {
+    "all": "All",
+    "noResults": "No results",
+    "reset": "Reset"
+  },
+  "settings": {
+    "autoSync": "Auto-sync linked accounts",
+    "autoSyncHint": "Check Chess.com/Lichess for new games every 6 hours."
+  }
+}

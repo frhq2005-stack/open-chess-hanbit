@@ -1,5 +1,7 @@
 # AGENTS.md
 
+Read docs/agent/AUTOPILOT.md and docs/agent/PROGRESS.md, then continue the next task.
+
 Instructions for coding agents working on Open Chess: what the project is, how work is done in this repository and how versions work. If something here conflicts with an old habit in the git history, this file wins.
 
 `CLAUDE.md` imports this file, so there is one set of rules whichever agent reads them. How the project is built with agents is described in [docs/built-with-agents.md](docs/built-with-agents.md).
@@ -103,3 +105,7 @@ Merging the release PR is a public step (tag, release and APK): an agent confirm
 - `.promo/`: video material and promotional screenshots, excluded in `.git/info/exclude`.
 - `.claude/worktrees/`: worktrees of agents. They are deleted when the work is done (`git worktree remove`), because each one brings its own `node_modules`.
 - `dist/`, `test-results/`, `public/stockfish/`, `*.tsbuildinfo`, `android/keystore.properties`: generated or secret.
+
+Read docs/agent/MASTER.md by section, then NEXT.md.
+
+For the personal-coach roadmap/spec, also read docs/DREAM-COACH-BLUEPRINT.md (and docs/APP-REPORT.md for baseline).

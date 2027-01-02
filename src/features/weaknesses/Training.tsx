@@ -5,11 +5,13 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { ArrowsClockwise, CheckCircle, Target, TrendDown, TrendUp } from '@phosphor-icons/react'
 import { EmptyState, PageHeader, Panel, ProgressBar, RowChevron, SectionTitle, SkeletonText } from '../../ui/kit'
 import { db, kvGet, kvSet } from '../../db/db'
+import { srsStats } from '../../srs/scheduler'
 import { reviewedUserGames } from '../../db/games'
 import { dayFromKey, fmtDecimal, localDay } from '../../i18n/format'
 import { useSettings } from '../../settings'
 import { FORM_MIN_GAMES, recentForm, type Form, type FormSample } from './form'
 import { PHASES, TREND_GAMES, buildPlan, buildProfile, dayProgress, planIsCurrent, weekStart, type PlanDay, type Profile, type WeeklyPlan } from './profile'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 
 /** Below this many reviewed games the profile is mostly noise. */
 const MIN_GAMES = 3
@@ -22,6 +24,12 @@ export default function Training() {
   const ready = !!profile && profile.games >= MIN_GAMES
   const form = useMemo(() => (games ? recentForm(games) : undefined), [games])
 
+  const puzzleSrs = useLiveQuery(() => srsStats('puzzle'), [])
+  const lessonSrs = useLiveQuery(() => srsStats('lesson'), [])
+  const endgameSrs = useLiveQuery(() => srsStats('endgame'), [])
+  const trapSrs = useLiveQuery(() => srsStats('trap'), [])
+  const openingSrs = useLiveQuery(() => srsStats('opening'), [])
+
   // the stored plan, live (a sync pull or another tab may write it) and only while it is this week's;
   // a new one is made once the profile can back it
   const stored = useLiveQuery(() => kvGet<WeeklyPlan | null>(PLAN_KEY, null), [])
@@ -33,8 +41,24 @@ export default function Training() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('training.title')} back="/" />
+      <PageHeader title={t('training.title')} back="/" sub={t('training.intro', 'Practice weak spots with focused drills and review.')} />
       <div className="grid gap-4 px-4 lg:px-6">
+        <StudyTags domain="review" state={(puzzleSrs?.due ?? 0) + (lessonSrs?.due ?? 0) + (endgameSrs?.due ?? 0) + (trapSrs?.due ?? 0) + (openingSrs?.due ?? 0) > 0 ? 'due' : 'in-progress'} />
+        {(puzzleSrs?.due || lessonSrs?.due || endgameSrs?.due || trapSrs?.due || openingSrs?.due) ? (
+          <Panel className="p-4">
+            <div className="flex items-center justify-between gap-2">
+              <SectionTitle>{t('training.reviewDue', 'Due for review')}</SectionTitle>
+              <Link to="/review-due" className="btn btn-sm !min-h-11">{t('common.open', 'Open')}</Link>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-2 text-sm text-fg-2">
+               {puzzleSrs && puzzleSrs.due > 0 && <Link to="/puzzles/review" className="btn btn-sm !min-h-11">{t('training.puzzlesDue', 'Puzzles')}: {puzzleSrs.due}</Link>}
+              {lessonSrs && lessonSrs.due > 0 && <Link to="/lessons" className="btn btn-sm !min-h-11">{t('training.lessonsDue', 'Lessons')}: {lessonSrs.due}</Link>}
+              {endgameSrs && endgameSrs.due > 0 && <Link to="/endgames" className="btn btn-sm !min-h-11">{t('training.endgamesDue', 'Endgames')}: {endgameSrs.due}</Link>}
+              {trapSrs && trapSrs.due > 0 && <Link to="/traps" className="btn btn-sm !min-h-11">{t('training.trapsDue', 'Traps')}: {trapSrs.due}</Link>}
+              {openingSrs && openingSrs.due > 0 && <Link to="/openings" className="btn btn-sm !min-h-11">{t('training.openingsDue', 'Openings')}: {openingSrs.due}</Link>}
+            </div>
+          </Panel>
+        ) : null}
         {!profile ? (
           <Panel className="space-y-3 p-4">
             <SkeletonText width="60%" />

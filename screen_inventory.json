@@ -1,0 +1,560 @@
+[
+  {
+    "id": "home",
+    "screen": "Home / Today",
+    "files": [
+      "src/features/home/Home.tsx"
+    ],
+    "states": [
+      "default",
+      "loading",
+      "due",
+      "empty"
+    ],
+    "routes": [
+      "/"
+    ]
+  },
+  {
+    "id": "play-hub",
+    "screen": "Play hub",
+    "files": [
+      "src/features/play/PlayHub.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/play"
+    ]
+  },
+  {
+    "id": "play-bot",
+    "screen": "Play vs bot",
+    "files": [
+      "src/features/play/PlayBot.tsx"
+    ],
+    "states": [
+      "setup",
+      "playing",
+      "game-over"
+    ],
+    "routes": [
+      "/play/bot/:botId"
+    ]
+  },
+  {
+    "id": "play-local",
+    "screen": "Play local",
+    "files": [
+      "src/features/play/PlayLocal.tsx"
+    ],
+    "states": [
+      "setup",
+      "playing"
+    ],
+    "routes": [
+      "/play/local"
+    ]
+  },
+  {
+    "id": "league",
+    "screen": "League",
+    "files": [
+      "src/features/league/LeagueScreen.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/league"
+    ]
+  },
+  {
+    "id": "variants-hub",
+    "screen": "Variants hub",
+    "files": [
+      "src/features/variants/VariantsHub.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/variants"
+    ]
+  },
+  {
+    "id": "variant-setup",
+    "screen": "Variant setup",
+    "files": [
+      "src/features/variants/VariantSetup.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/variants/:id"
+    ]
+  },
+  {
+    "id": "variant-play",
+    "screen": "Variant play",
+    "files": [
+      "src/features/variants/VariantPlay.tsx"
+    ],
+    "states": [
+      "playing"
+    ],
+    "routes": [
+      "/variants/:id/play"
+    ]
+  },
+  {
+    "id": "puzzles-hub",
+    "screen": "Puzzles hub",
+    "files": [
+      "src/features/puzzles/PuzzlesHub.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/puzzles"
+    ]
+  },
+  {
+    "id": "puzzle-rated",
+    "screen": "Puzzle rated",
+    "files": [
+      "src/features/puzzles/PuzzleRated.tsx",
+      "src/features/puzzles/PuzzleBoard.tsx"
+    ],
+    "states": [
+      "loading",
+      "playing",
+      "solved",
+      "failed"
+    ],
+    "routes": [
+      "/puzzles/rated"
+    ]
+  },
+  {
+    "id": "puzzle-daily",
+    "screen": "Puzzle daily",
+    "files": [
+      "src/features/puzzles/PuzzleRated.tsx"
+    ],
+    "states": [
+      "loading",
+      "playing",
+      "solved"
+    ],
+    "routes": [
+      "/puzzles/daily"
+    ]
+  },
+  {
+    "id": "puzzle-rush",
+    "screen": "Puzzle rush/streak",
+    "files": [
+      "src/features/puzzles/PuzzleRush.tsx"
+    ],
+    "states": [
+      "playing",
+      "game-over"
+    ],
+    "routes": [
+      "/puzzles/rush/:mode"
+    ]
+  },
+  {
+    "id": "puzzle-mistakes",
+    "screen": "Puzzle mistakes",
+    "files": [
+      "src/features/puzzles/PuzzleMistakes.tsx"
+    ],
+    "states": [
+      "empty",
+      "reviewing"
+    ],
+    "routes": [
+      "/puzzles/mistakes"
+    ]
+  },
+  {
+    "id": "puzzle-review",
+    "screen": "Puzzle review",
+    "files": [
+      "src/features/puzzles/PuzzleReview.tsx"
+    ],
+    "states": [
+      "empty",
+      "reviewing"
+    ],
+    "routes": [
+      "/puzzles/review"
+    ]
+  },
+  {
+    "id": "puzzle-opening",
+    "screen": "Opening puzzle",
+    "files": [
+      "src/features/puzzles/PuzzleOpening.tsx",
+      "src/features/puzzles/PuzzleBoard.tsx"
+    ],
+    "states": [
+      "loading",
+      "playing",
+      "solved",
+      "failed",
+      "none"
+    ],
+    "routes": [
+      "/puzzles/opening/:slug"
+    ]
+  },
+  {
+    "id": "openings-hub",
+    "screen": "Openings hub (explore/mine/courses/traps)",
+    "files": [
+      "src/features/openings/Openings.tsx",
+      "src/features/explore/ExploreTab.tsx",
+      "src/features/curriculum/CourseCatalog.tsx",
+      "src/features/traps/TrapsPanel.tsx"
+    ],
+    "states": [
+      "default",
+      "search",
+      "empty"
+    ],
+    "routes": [
+      "/openings"
+    ]
+  },
+  {
+    "id": "course-page",
+    "screen": "Course page",
+    "files": [
+      "src/features/curriculum/CoursePage.tsx",
+      "src/features/curriculum/CourseInsights.tsx"
+    ],
+    "states": [
+      "loading",
+      "loaded",
+      "error",
+      "offline"
+    ],
+    "routes": [
+      "/courses/:slug"
+    ]
+  },
+  {
+    "id": "course-lesson",
+    "screen": "Course lesson",
+    "files": [
+      "src/features/curriculum/CourseLesson.tsx",
+      "src/features/openings/OpeningLesson.tsx"
+    ],
+    "states": [
+      "loading",
+      "learn",
+      "practice",
+      "complete"
+    ],
+    "routes": [
+      "/courses/:slug/lesson/:lessonId"
+    ]
+  },
+  {
+    "id": "curriculum",
+    "screen": "Curriculum",
+    "files": [
+      "src/features/curriculum/Curriculum.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/curriculum"
+    ]
+  },
+  {
+    "id": "lessons",
+    "screen": "Lessons list",
+    "files": [
+      "src/features/lessons/Lessons.tsx"
+    ],
+    "states": [
+      "default",
+      "empty"
+    ],
+    "routes": [
+      "/lessons"
+    ]
+  },
+  {
+    "id": "lesson-player",
+    "screen": "Lesson player",
+    "files": [
+      "src/features/lessons/LessonPlayer.tsx"
+    ],
+    "states": [
+      "playing",
+      "complete"
+    ],
+    "routes": [
+      "/lessons/:id"
+    ]
+  },
+  {
+    "id": "endgames",
+    "screen": "Endgames list",
+    "files": [
+      "src/features/endgames/Endgames.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/endgames"
+    ]
+  },
+  {
+    "id": "endgame-player",
+    "screen": "Endgame player",
+    "files": [
+      "src/features/endgames/EndgamePlayer.tsx"
+    ],
+    "states": [
+      "demo",
+      "practice",
+      "complete"
+    ],
+    "routes": [
+      "/endgames/:id"
+    ]
+  },
+  {
+    "id": "analysis",
+    "screen": "Analysis",
+    "files": [
+      "src/features/analysis/Analysis.tsx"
+    ],
+    "states": [
+      "default",
+      "engine-on"
+    ],
+    "routes": [
+      "/analysis"
+    ]
+  },
+  {
+    "id": "games",
+    "screen": "Games / review list",
+    "files": [
+      "src/features/profile/Games.tsx"
+    ],
+    "states": [
+      "default",
+      "empty"
+    ],
+    "routes": [
+      "/games"
+    ]
+  },
+  {
+    "id": "review",
+    "screen": "Game review",
+    "files": [
+      "src/features/review/Review.tsx"
+    ],
+    "states": [
+      "loading",
+      "summary",
+      "moves",
+      "error"
+    ],
+    "routes": [
+      "/review/:id"
+    ]
+  },
+  {
+    "id": "import",
+    "screen": "Import",
+    "files": [
+      "src/features/import/Import.tsx"
+    ],
+    "states": [
+      "default",
+      "loading",
+      "error"
+    ],
+    "routes": [
+      "/import"
+    ]
+  },
+  {
+    "id": "profile",
+    "screen": "Profile / Me",
+    "files": [
+      "src/features/profile/Profile.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/profile"
+    ]
+  },
+  {
+    "id": "settings",
+    "screen": "Settings",
+    "files": [
+      "src/features/profile/SettingsPage.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/settings"
+    ]
+  },
+  {
+    "id": "goals",
+    "screen": "Goals",
+    "files": [
+      "src/features/goals/Goals.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/goals"
+    ]
+  },
+  {
+    "id": "training",
+    "screen": "Training hub",
+    "files": [
+      "src/features/weaknesses/Training.tsx"
+    ],
+    "states": [
+      "default",
+      "empty"
+    ],
+    "routes": [
+      "/training"
+    ]
+  },
+  {
+    "id": "opening-trainer",
+    "screen": "Opening trainer",
+    "files": [
+      "src/features/openings/OpeningTrainer.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/openings/trainer/:color"
+    ]
+  },
+  {
+    "id": "opening-lesson",
+    "screen": "Opening lesson (pack)",
+    "files": [
+      "src/features/openings/OpeningLesson.tsx"
+    ],
+    "states": [
+      "learn",
+      "practice"
+    ],
+    "routes": [
+      "/openings/lesson/:packId"
+    ]
+  },
+  {
+    "id": "manual-opening-editor",
+    "screen": "Manual opening editor",
+    "files": [
+      "src/features/openings/ManualOpeningEditor.tsx"
+    ],
+    "states": [
+      "editing"
+    ],
+    "routes": [
+      "/openings/create"
+    ]
+  },
+  {
+    "id": "manual-opening-detail",
+    "screen": "Manual opening detail",
+    "files": [
+      "src/features/openings/ManualOpeningDetail.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/openings/mine/:openingId"
+    ]
+  },
+  {
+    "id": "manual-opening-player",
+    "screen": "Manual opening player",
+    "files": [
+      "src/features/openings/ManualOpeningPlayer.tsx"
+    ],
+    "states": [
+      "playing"
+    ],
+    "routes": [
+      "/openings/mine/:openingId/:lineId"
+    ]
+  },
+  {
+    "id": "clone-manager",
+    "screen": "Clone manager",
+    "files": [
+      "src/features/clone/CloneManager.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "/clones"
+    ]
+  },
+  {
+    "id": "not-found",
+    "screen": "Not found",
+    "files": [
+      "src/ui/NotFound.tsx"
+    ],
+    "states": [
+      "default"
+    ],
+    "routes": [
+      "*"
+    ]
+  },
+  {
+    "id": "layout-nav",
+    "screen": "Global layout/navigation",
+    "files": [
+      "src/ui/Layout.tsx",
+      "src/ui/routes.ts",
+      "src/ui/HubTabs.tsx",
+      "src/ui/kit.tsx"
+    ],
+    "states": [
+      "default",
+      "mobile",
+      "desktop"
+    ],
+    "routes": [
+      "*"
+    ]
+  }
+]

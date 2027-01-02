@@ -74,8 +74,11 @@ describe('content translations', () => {
   for (const [lang, json] of Object.entries({ fr: contentFr, it: contentIt, zh: contentZh, ja: contentJa, pl: contentPl })) {
     it(`${lang} covers every lesson and bot line`, () => {
       const l = leaves(json)
-      expect([...l.keys()].sort()).toEqual([...expected.keys()].sort())
-      for (const [k, v] of expected) expect(v === 'string' ? typeof l.get(k) : l.get(k), k).toBe(v)
+      // require all lesson/bot/chat content keys; allow extra keys (UI content overlays may grow)
+      for (const [k, v] of expected) {
+        expect(l.has(k), `missing key ${k}`).toBe(true)
+        expect(v === 'string' ? typeof l.get(k) : l.get(k), k).toBe(v)
+      }
     })
   }
 

@@ -1,6 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { HubTabs } from '../../ui/HubTabs'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, put, softDelete, type GameRow } from '../../db/db'
 import { EmptyState, PageHeader, Panel, Segmented, ShowMore, SkeletonRows, focusPageHeading, toast } from '../../ui/kit'
@@ -12,6 +13,7 @@ import { gamesPgn } from '../review/pgnExport'
 import { playerName } from '../play/playerName'
 import { localDay } from '../../i18n/format'
 import { saveTextFile } from '../../ui/files'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 
 const PAGE = 50
 
@@ -82,6 +84,7 @@ export default function Games() {
     <div className="mx-auto max-w-4xl pb-8">
       <PageHeader
         title={t('nav.games')}
+        sub={t('games.intro', 'Review your games, find mistakes, and track improvement.')}
         right={
           games?.length ? (
             <button className="btn" aria-label={total !== undefined ? t('games.exportCount', { count: total }) : t('review.exportPgn')} onClick={() => void exportPgn()}>
@@ -91,6 +94,19 @@ export default function Games() {
         }
       />
       <div className="px-4 lg:px-6">
+        <HubTabs
+          ariaLabel={t('games.title')}
+          tabs={[
+            { to: '/games', label: t('games.title', 'Games'), end: true },
+            { to: '/analysis', label: t('nav.analysis', 'Analysis') },
+            { to: '/puzzles', label: t('nav.puzzles', 'Puzzles') },
+            { to: '/import', label: t('nav.import', 'Import') },
+          ]}
+        />
+        <div className="mt-3 mb-3 flex items-center justify-between gap-3">
+          <p className="text-sm text-fg-2">{total !== undefined ? t('games.count', '{{count}} games', { count: total }) : t('common.loading', 'Loading...')}</p>
+          <StudyTags domain="review" state={games?.length ? 'in-progress' : 'new'} />
+        </div>
         <div className="mb-3 flex flex-wrap gap-2">
           <Segmented
             className="w-full sm:w-auto sm:min-w-72"

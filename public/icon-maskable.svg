@@ -1,81 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Hanbit obsidian knight">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1A1424"/>
-      <stop offset="100%" stop-color="#09070D"/>
-    </linearGradient>
-    <linearGradient id="obs" x1="0.15" y1="0.1" x2="0.9" y2="1">
-      <stop offset="0%" stop-color="#3A2D52"/>
-      <stop offset="28%" stop-color="#17121F"/>
-      <stop offset="55%" stop-color="#0E0B14"/>
-      <stop offset="78%" stop-color="#2A203D"/>
-      <stop offset="100%" stop-color="#120F1A"/>
-    </linearGradient>
-    <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#B69AFF" stop-opacity="0.55"/>
-      <stop offset="45%" stop-color="#7C5CDB" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="0.3" y2="1">
-      <stop offset="0%" stop-color="#D7C8FF" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.05"/>
-    </linearGradient>
-    <filter id="glow" x="-10%" y="-10%" width="130%" height="140%">
-      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.55"/>
-    </filter>
-    <radialGradient id="halo" cx="35%" cy="28%" r="70%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
-    </radialGradient>
+    <style>.s{stroke:#191C33;stroke-width:18;stroke-linejoin:round;stroke-linecap:round}</style>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <rect width="512" height="512" rx="112" fill="url(#halo)"/>
-  <g filter="url(#glow)">
-    <!-- base -->
-    <path d="M148 392 L364 392 L344 430 L168 430 Z" fill="#14101C" stroke="#4C3B61" stroke-width="2"/>
-    <path d="M148 392 L364 392 L350 410 L162 410 Z" fill="#2A203A"/>
-    <path d="M162 410 L350 410 L344 430 L168 430 Z" fill="#0D0A12"/>
-    <!-- pedestal -->
-    <path d="M182 352 L330 352 L350 392 L162 392 Z" fill="url(#obs)" stroke="#513777" stroke-width="2"/>
-    <path d="M182 352 L250 338 L330 352 L256 372 Z" fill="#231B31" opacity="0.9"/>
-    <path d="M256 372 L330 352 L350 392 L256 404 Z" fill="#120E19" opacity="0.95"/>
-    <!-- neck/body -->
-    <path d="M214 352 L298 352 L286 272 L228 272 Z" fill="url(#obs)" stroke="#4C3B61" stroke-width="2"/>
-    <path d="M228 272 L286 272 L272 240 L238 236 Z" fill="#1D1728"/>
-    <path d="M256 236 L286 272 L298 352 L256 362 Z" fill="#100D16" opacity="0.9"/>
-    <!-- knight head -->
-    <path d="M176 252 L238 236 L272 240 L332 214 L356 236 L344 286 L304 314 L286 352 L214 352 L196 312 L168 294 L156 266 Z" fill="url(#obs)" stroke="#5A4380" stroke-width="2.2" stroke-linejoin="round"/>
-    <!-- mane facets -->
-    <path d="M286 272 L332 214 L344 286 L304 314 Z" fill="#1A1424"/>
-    <path d="M304 314 L344 286 L318 334 L286 352 Z" fill="#120E19"/>
-    <path d="M332 214 L356 236 L344 286 Z" fill="#2D2342"/>
-    <!-- face facets -->
-    <path d="M176 252 L238 236 L228 272 L196 312 Z" fill="#2B213C"/>
-    <path d="M176 252 L196 312 L168 294 Z" fill="#20192D"/>
-    <path d="M168 294 L196 312 L214 352 L186 332 Z" fill="#15111D"/>
-    <path d="M228 272 L272 240 L286 272 Z" fill="#342846"/>
-    <path d="M238 236 L272 240 L332 214 L286 206 Z" fill="#3A2D52" opacity="0.95"/>
-    <path d="M286 206 L332 214 L272 240 Z" fill="#4A3668" opacity="0.55"/>
-    <!-- ear -->
-    <path d="M286 206 L332 214 L312 176 Z" fill="#2D2240" stroke="#6D55A0" stroke-width="1.5"/>
-    <path d="M286 206 L312 176 L300 214 Z" fill="#B69AFF" opacity="0.12"/>
-    <!-- eye -->
-    <path d="M232 282 L266 274 L262 292 L236 298 Z" fill="#0A0810"/>
-    <path d="M238 286 L258 280 L256 289 L240 294 Z" fill="#8B5CF6" opacity="0.85"/>
-    <path d="M242 286 L250 284 L249 288 Z" fill="#E6DDFF"/>
-    <!-- muzzle/jaw -->
-    <path d="M156 266 L176 252 L168 294 Z" fill="#3B2E52" opacity="0.7"/>
-    <path d="M156 266 L168 294 L150 288 Z" fill="#241C33"/>
-    <path d="M150 288 L168 294 L186 332 L164 322 Z" fill="#1A1524"/>
-    <!-- purple facet sheen -->
-    <path d="M176 252 L238 236 L228 272 L196 312 Z" fill="url(#facet)"/>
-    <path d="M238 236 L286 206 L332 214 L272 240 Z" fill="url(#facet)" opacity="0.8"/>
-    <path d="M214 352 L298 352 L286 272 L228 272 Z" fill="url(#facet)" opacity="0.25"/>
-    <!-- edge highlights -->
-    <path d="M156 266 L176 252 L238 236 L286 206 L312 176" fill="none" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
-    <path d="M312 176 L332 214 L356 236" fill="none" stroke="#CBB8FF" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M176 252 L196 312 L214 352" fill="none" stroke="#B69AFF" stroke-opacity="0.25" stroke-width="2"/>
-    <path d="M238 236 L228 272 L214 352" fill="none" stroke="#D7C8FF" stroke-opacity="0.18" stroke-width="1.8"/>
-    <path d="M182 352 L330 352" fill="none" stroke="#CBB8FF" stroke-opacity="0.28" stroke-width="2"/>
-  </g>
+  <rect width="512" height="512" fill="#191C33"/>
+  <circle cx="256" cy="256" r="256" fill="#262A48"/>
+  <path class="s" d="M170 392h172v24a16 16 0 0 1-16 16H186a16 16 0 0 1-16-16v-24Z" fill="#191C33" opacity=".25"/>
+  <path class="s" d="M150 392V176l44-64 44 40 30-112 62 24 34 86 42 42v200H150Z" fill="#262A48"/>
+  <rect x="188" y="170" width="136" height="136" rx="28" fill="#FFFCF5" class="s"/>
+  <path class="s" d="M322 148l40-18 10 44-38 10" fill="#FFC93C"/>
+  <path class="s" d="M256 62l20 52h-40l20-52Z" fill="#FFC93C"/>
+  <circle cx="226" cy="228" r="14" fill="#191C33"/>
+  <circle cx="286" cy="228" r="14" fill="#191C33"/>
+  <path d="M236 266q20 18 40 0" fill="none" stroke="#191C33" stroke-width="14" stroke-linecap="round"/>
+  <path d="M188 346h136" stroke="#FFC93C" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="256" cy="356" r="18" fill="#3560DA" stroke="#191C33" stroke-width="12"/>
 </svg>

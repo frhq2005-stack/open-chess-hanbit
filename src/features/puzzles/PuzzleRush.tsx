@@ -186,7 +186,7 @@ function RushRun({ mode }: { mode: string }) {
       side={
         <Panel className="overflow-hidden">
           <div className="flex items-center gap-2 border-b border-line p-4">
-            {streak ? <Fire size={22} weight="fill" className="text-warn" /> : <Lightning size={22} weight="fill" className="text-warn" />}
+            <span aria-hidden="true">{streak ? <Fire size={22} weight="fill" className="text-warn" /> : <Lightning size={22} weight="fill" className="text-warn" />}</span>
             <h1 className="text-lg font-extrabold">
               {streak
                 ? t('puzzles.streakMode')
@@ -230,7 +230,7 @@ function RushRun({ mode }: { mode: string }) {
                       key={i}
                       className={`grid h-8 w-8 place-items-center rounded-md transition-colors duration-200 ${i < strikes ? 'bg-danger text-white' : 'bg-panel-2 text-fg-3'}`}
                     >
-                      <X size={18} weight="bold" />
+                      <X size={18} weight="bold" aria-hidden="true" />
                     </span>
                   ))}
                 </div>
@@ -245,7 +245,7 @@ function RushRun({ mode }: { mode: string }) {
               </div>
               {streak && (
                 <button className="btn mt-4 w-full" onClick={skip} disabled={skipped || !puzzle || pz.status !== 'playing'}>
-                  <SkipForward size={20} weight="bold" /> {skipped ? t('puzzles.skipUsed') : t('puzzles.skip')}
+                  <SkipForward size={20} weight="bold" aria-hidden="true" /> {skipped ? t('puzzles.skipUsed') : t('puzzles.skip')}
                 </button>
               )}
             </div>
@@ -268,7 +268,7 @@ function RushRun({ mode }: { mode: string }) {
                 <RetryButton onClick={() => openReview(reviewing)} />
                 <AnalyzeButton puzzle={reviewing} />
                 <button className="btn col-span-2" onClick={() => setReviewing(null)}>
-                  <CaretLeft size={20} weight="bold" /> {t('puzzles.results')}
+                  <CaretLeft size={20} weight="bold" aria-hidden="true" /> {t('puzzles.results')}
                 </button>
               </ActionGrid>
             </div>
@@ -277,7 +277,7 @@ function RushRun({ mode }: { mode: string }) {
           {phase === 'over' && !reviewing && (
             <>
               <div className="pop p-5 text-center">
-                <Trophy size={40} weight="fill" className="mx-auto text-warn" />
+                <Trophy size={40} weight="fill" className="mx-auto text-warn" aria-hidden="true" />
                 <div className="mt-2 text-base font-bold text-fg-2">{streak ? t('puzzles.streakOver') : t('puzzles.rushOver')}</div>
                 <div className="tabular text-display font-extrabold leading-tight">{score}</div>
                 {record ? (

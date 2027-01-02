@@ -92,6 +92,15 @@ export const LESSONS: Lesson[] = [
         text: { es: 'El rey no tiene casillas libres. Busca el salto de caballo.', en: 'The king has no free squares. Find the knight jump.' },
         moves: ['g5f7'],
       },
+      {
+        kind: 'puzzle',
+        fen: 'r4r1k/5ppp/8/4N3/8/1Q6/5PPP/6K1 w - - 0 1',
+        text: {
+          es: 'El mate ahogado completo: jaque con caballo, doble jaque, sacrifica la dama en g8 y remata con el caballo.',
+          en: 'The full smothered mate: knight check, double check, sacrifice the queen on g8, then finish with the knight.',
+        },
+        moves: ['e5f7', 'h8g8', 'f7h6', 'g8h8', 'b3g8', 'f8g8', 'h6f7'],
+      },
     ],
   },
   {
@@ -108,6 +117,12 @@ export const LESSONS: Lesson[] = [
         fen: '7k/R7/5N2/8/8/8/8/6K1 w - - 0 1',
         text: { es: 'Lleva la torre junto al rey. El caballo la protege.', en: 'Bring the rook next to the king. The knight protects it.' },
         moves: ['a7h7'],
+      },
+      {
+        kind: 'puzzle',
+        fen: '7k/8/5N2/8/8/8/7R/6K1 w - - 0 1',
+        text: { es: 'Otra vez: sube la torre para dar el mate árabe. El caballo tapa las salidas.', en: 'Again: drive the rook up to deliver the Arabian mate. The knight covers the escape squares.' },
+        moves: ['h2h7'],
       },
     ],
   },
@@ -178,6 +193,12 @@ export const LESSONS: Lesson[] = [
         text: { es: 'Da jaque en la columna del rey y la dama quedará detrás.', en: 'Check on the king’s file and the queen will be left behind it.' },
         moves: ['a1e1', 'e4d5', 'e1e8'],
       },
+      {
+        kind: 'puzzle',
+        fen: 'k3r3/8/8/8/8/8/8/1R5K w - - 0 1',
+        text: { es: 'Otro ejemplo: da jaque al rey y recoge la torre que queda detrás.', en: 'Another example: check the king and pick up the rook left behind it.' },
+        moves: ['b1b8', 'a8a7', 'b8e8'],
+      },
     ],
   },
   {
@@ -192,8 +213,14 @@ export const LESSONS: Lesson[] = [
       {
         kind: 'puzzle',
         fen: 'q3k3/8/8/8/4B3/8/8/4R1K1 w - - 0 1',
-        text: { es: 'Mueve el alfil para descubrir el jaque de la torre y gana la dama.', en: 'Move the bishop to uncover the rook check and win the queen.' },
+        text: { es: 'Mueve el alfil para descubrir el ataque de la torre y ganar la dama.', en: 'Move the bishop to uncover the rook’s attack and win the queen.' },
         moves: ['e4a8'],
+      },
+      {
+        kind: 'puzzle',
+        fen: '4qk2/8/8/8/8/8/4N3/4R1K1 w - - 0 1',
+        text: { es: 'Mueve el caballo para destapar el ataque de la torre a la dama.', en: 'Move the knight to uncover the rook’s attack on the queen.' },
+        moves: ['e2c3'],
       },
     ],
   },
@@ -202,15 +229,45 @@ export const LESSONS: Lesson[] = [
     category: 'endgames',
     title: { es: 'Rey y dama contra rey', en: 'King and queen vs king' },
     intro: {
-      es: 'Usa la dama para encerrar al rey contrario en una caja cada vez más pequeña, acerca tu rey y da mate en el borde. Cuidado con el ahogado.',
-      en: 'Use the queen to box the enemy king into a shrinking area, bring your king closer and mate on the edge. Watch out for stalemate.',
+      es: 'Método de la caja: encierra al rey con la dama, acércate con tu rey y da mate. Ojo con el ahogado: si el rey no tiene casillas pero no está en jaque, es tablas.',
+      en: 'Box method: trap the king with your queen, bring your king closer, then checkmate. Watch for stalemate: if the king has no legal moves but is not in check, it is a draw.',
     },
     steps: [
       {
-        kind: 'practice',
+        kind: 'puzzle',
         fen: '8/8/8/4k3/8/8/8/4K2Q w - - 0 1',
-        text: { es: 'Da jaque mate al rey negro.', en: 'Checkmate the black king.' },
-        goal: 'win',
+        text: {
+          es: 'Paso 1: construye la caja. No persigas con jaques al azar. Pon la dama a salto de caballo del rey para encerrarlo en una caja invisible.',
+          en: "Step 1: build the box. Don't chase with random checks. Put your queen a knight's move away from the enemy king to trap it inside an invisible box.",
+        },
+        moves: ['h1f3', 'e5d4'],
+      },
+      {
+        kind: 'puzzle',
+        fen: '8/8/8/8/3k4/5Q2/8/4K3 w - - 0 1',
+        text: {
+          es: 'Paso 2: encoge la caja. Copia el movimiento del rey y mantén la misma distancia de caballo hasta empujarlo al borde.',
+          en: "Step 2: shrink the box. Copy the enemy king's move, keeping the same knight's distance, until it is pushed toward the edge.",
+        },
+        moves: ['f3e2', 'd4c3'],
+      },
+      {
+        kind: 'puzzle',
+        fen: '8/8/8/8/8/2k5/4Q3/4K3 w - - 0 1',
+        text: {
+          es: 'Paso 3: ¡congela la dama! No la acerques más o dejarás al rey sin jugadas y será ahogado (tablas). Ahora acerca tu propio rey.',
+          en: "Step 3: freeze the queen! Don't move it closer or you will leave the king with no legal moves—that is stalemate (a draw). Now walk your own king closer.",
+        },
+        moves: ['e1d1', 'c3b3'],
+      },
+      {
+        kind: 'puzzle',
+        fen: '8/8/8/8/8/1k6/4Q3/3K4 w - - 0 1',
+        text: {
+          es: 'Paso 4: tu rey ya ayuda. Lleva la dama a dar el jaque final con apoyo del rey: jaque mate en el borde.',
+          en: 'Step 4: your king is close now. Use the queen to give the final check with your king guarding the escape squares—checkmate on the edge.',
+        },
+        moves: ['e2b5', 'b3a3', 'd1c2', 'a3a2', 'b5b2'],
       },
     ],
   },
@@ -224,10 +281,16 @@ export const LESSONS: Lesson[] = [
     },
     steps: [
       {
-        kind: 'practice',
-        fen: '8/8/8/4k3/8/8/8/R3K3 w - - 0 1',
-        text: { es: 'Da jaque mate al rey negro.', en: 'Checkmate the black king.' },
-        goal: 'win',
+        kind: 'puzzle',
+        fen: '3k4/R7/3K4/8/8/8/8/8 w - - 0 1',
+        text: { es: 'Tu rey ya tapa las salidas. Da jaque mate con la torre en la última fila.', en: 'Your king already covers the escape squares. Deliver checkmate with the rook on the back rank.' },
+        moves: ['a7a8'],
+      },
+      {
+        kind: 'puzzle',
+        fen: '7k/R7/6K1/8/8/8/8/8 w - - 0 1',
+        text: { es: 'Mismo patrón en la esquina: el rey defiende las casillas y la torre da mate.', en: 'Same pattern in the corner: your king guards the squares and the rook gives mate.' },
+        moves: ['a7a8'],
       },
     ],
   },
@@ -241,10 +304,16 @@ export const LESSONS: Lesson[] = [
     },
     steps: [
       {
-        kind: 'practice',
-        fen: '8/8/8/3k4/8/8/8/R3K2R w - - 0 1',
-        text: { es: 'Da jaque mate con las dos torres.', en: 'Checkmate with the two rooks.' },
-        goal: 'win',
+        kind: 'puzzle',
+        fen: '7k/R7/8/8/8/8/8/1R5K w - - 0 1',
+        text: { es: 'Una torre corta la fila; la otra da el jaque final en el borde.', en: 'One rook cuts off the rank; the other gives the final check on the edge.' },
+        moves: ['b1b8'],
+      },
+      {
+        kind: 'puzzle',
+        fen: 'k7/8/1R6/8/8/8/8/R5K1 w - - 0 1',
+        text: { es: 'Termina la escalera: la torre de b6 ya tapa las salidas, da mate con la otra.', en: 'Finish the ladder: the rook on b6 already covers the escapes, deliver mate with the other rook.' },
+        moves: ['a1a8'],
       },
     ],
   },
@@ -260,8 +329,14 @@ export const LESSONS: Lesson[] = [
       {
         kind: 'practice',
         fen: '4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',
-        text: { es: 'Corona el peón y gana la partida.', en: 'Promote the pawn and win the game.' },
+        text: { es: 'Corona el peón y gana la partida. Mantén tu rey delante del peón.', en: 'Promote the pawn and win the game. Keep your king in front of the pawn.' },
         goal: 'win',
+      },
+      {
+        kind: 'practice',
+        fen: '8/8/8/4k3/8/4K3/4P3/8 w - - 0 1',
+        text: { es: 'Otra posición: gana espacio con tu rey y escolta el peón hasta coronar.', en: 'Another position: gain space with your king and escort the pawn to promotion.' },
+        goal: 'promote',
       },
     ],
   },

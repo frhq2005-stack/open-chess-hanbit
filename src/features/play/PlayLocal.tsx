@@ -5,9 +5,13 @@ import { ArrowCounterClockwise, Flag, Handshake, Timer, X } from '@phosphor-icon
 import { Board } from '../../board/Board'
 import { useBoardKeys } from '../../board/useBoardKeys'
 import { BoardLayout } from '../../board/BoardLayout'
+import { EvalBar, EvalStrip } from '../../board/EvalBar'
 import { PlayerBar, SideAvatar, sideBar } from '../../board/PlayerBar'
 import { useGame } from '../../chess/useGame'
 import { useClock } from '../../chess/useClock'
+import { uciArrow } from '../../board/shapes'
+import { useAssist } from './useAssist'
+import { AssistToggles } from './AssistToggles'
 import { START_FEN, capturedPieces, moveNumbering, timeoutResult } from '../../chess/util'
 import { play } from '../../chess/sounds'
 import type { Side } from '../../chess/types'
@@ -22,6 +26,7 @@ import { TimeControlPicker } from './TimeControlPicker'
 import { ConfirmSheet, PageHeader, Panel, Sheet, Toggle, toast } from '../../ui/kit'
 import { ActionButton, ActionRow, EndActions, GameHeading, GameMoves, GameNav, GameSidePanel, ResignSidesSheet } from './game/GamePanel'
 import { cloneWithHistory } from './game/cloneWithHistory'
+import { useSettings } from '../../settings'
 import { refocusIfLost, useGameEnd } from './game/useGameEnd'
 import { useLiveGameAutosave } from './game/useLiveGameAutosave'
 import { clearLiveGame, loadLiveGame, type LiveGame } from './liveGame'
@@ -150,6 +155,24 @@ export default function PlayLocal() {
 
   const turn = game.turn
   const orientation = (autoFlip ? turn === 'b' : false) !== flip ? 'b' : 'w'
+  const assist = useSettings((s) => s.assist)
+  const userTurn = !end && game.atLive && started
+  const help = useAssist({
+    assist,
+    fen: game.fen,
+    moves: game.moves,
+    ply: game.ply,
+    rate: turn,
+    userTurn,
+    paused: false,
+    backgroundReview: started && game.moves.length > 0,
+  })
+  const shapes = useMemo(() => {
+    const out = []
+    if (assist.suggest && help.lines[0]?.pv[0]) out.push(uciArrow(help.lines[0].pv[0], 'green'))
+    if (assist.threats && help.threat) out.push(uciArrow(help.threat, 'red'))
+    return out
+  }, [assist.suggest, assist.threats, help.lines, help.threat])
   const cap = useMemo(() => capturedPieces(game.fen, game.startFen), [game.fen, game.startFen])
   const numbering = useMemo(() => moveNumbering(game.startFen), [game.startFen])
 
@@ -168,7 +191,7 @@ export default function PlayLocal() {
     const timeLabel = tcId === 'none' ? t('play.noTime') : tc.label
     return (
       <div className="mx-auto flex max-w-6xl flex-col lg:h-full">
-        <PageHeader title={t('play.local')} back="/play" />
+        <PageHeader title={t('play.local')} back="/play" sub={t('play.localIntro', 'Play both sides on one board.')} />
         {saved && (
           <div className="shrink-0 px-4 pb-3 lg:px-6">
             <SavedGameCard
@@ -293,6 +316,8 @@ export default function PlayLocal() {
       <BoardLayout
         top={bar(orientation === 'w' ? 'b' : 'w')}
         bottom={bar(orientation)}
+        above={assist.eval ? <EvalStrip score={help.score} orientation={orientation} /> : undefined}
+        evalBar={assist.eval ? <EvalBar score={help.score} orientation={orientation} /> : undefined}
         board={
           <Board
             fen={game.fen}
@@ -300,6 +325,7 @@ export default function PlayLocal() {
             movable={end || !game.atLive ? 'none' : 'both'}
             outcome={end && game.atLive ? end : null}
             lastMove={game.lastMove}
+            shapes={shapes}
             onMove={onMove}
           />
         }
@@ -317,7 +343,9 @@ export default function PlayLocal() {
               />
             }
             actions={
-              <ActionRow cols={3} ordered note={!end && canAbort ? t('play.abortNote') : undefined}>
+              <>
+                <AssistToggles />
+                <ActionRow cols={3} ordered note={!end && canAbort ? t('play.abortNote') : undefined}>
                 {end ? (
                   <EndActions savedId={savedId} onReview={(id) => nav(`/review/${id}`)} onRematch={newGame} onNew={toSetup} />
                 ) : (
@@ -349,6 +377,7 @@ export default function PlayLocal() {
                   </>
                 )}
               </ActionRow>
+              </>
             }
           />
         }

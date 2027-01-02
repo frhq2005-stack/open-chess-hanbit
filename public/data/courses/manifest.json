@@ -1,0 +1,4114 @@
+{
+  "format": "hanbit-course-catalog",
+  "version": 1,
+  "courses": [
+    {
+      "slug": "london-system",
+      "name": "London System",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "beginner-friendly",
+        "simple",
+        "sound",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "King's Indian setups",
+          "score": 2
+        },
+        {
+          "name": "Queen's Gambit Declined setups",
+          "score": 1
+        },
+        {
+          "name": "Dutch Defense",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Benoni / early ...c5 breaks",
+          "score": 2
+        },
+        {
+          "name": "King's Indian Defense (fighting)",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "anti-london",
+      "name": "Anti-London",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "beginner-friendly",
+        "simple",
+        "sound",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "London System players",
+          "score": 2
+        },
+        {
+          "name": "Slow setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Solid London structures",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "french-defense",
+      "name": "French Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.e4 space-gain systems",
+          "score": 2
+        },
+        {
+          "name": "Exchange French",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Advance French pressure",
+          "score": 1
+        },
+        {
+          "name": "Tarrasch (active)",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "sicilian-najdorf",
+      "name": "Sicilian Najdorf",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.e4 open games",
+          "score": 2
+        },
+        {
+          "name": "English Attack setups if prepared",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "6.Bg5 / heavy theory lines",
+          "score": 2
+        },
+        {
+          "name": "Anti-Sicilians (practical)",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "queens-gambit-accepted",
+      "name": "Queen's Gambit Accepted",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Queen's Gambit players",
+          "score": 2
+        },
+        {
+          "name": "Slow white setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Central pressure with e4",
+          "score": 2
+        },
+        {
+          "name": "3.e4 lines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "queens-gambit-accepted-black",
+      "name": "Queen's Gambit Accepted (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accepted/declined accurately",
+          "score": 2
+        },
+        {
+          "name": "Solid development",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "grunfeld",
+      "name": "Grünfeld Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "positional",
+        "sharp",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.d4/c4 systems",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Critical white mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "englund-gambit",
+      "name": "Englund Gambit",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared defenders",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate defense",
+          "score": 2
+        },
+        {
+          "name": "Declined solid lines",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "albin-counter-gambit",
+      "name": "Albin Counter-Gambit",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accepted/declined accurately",
+          "score": 2
+        },
+        {
+          "name": "Solid development",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "anti-albin",
+      "name": "Anti-Albin",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "english-opening",
+      "name": "English Opening",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "solid",
+        "positional"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1...e5 flexible setups",
+          "score": 1
+        },
+        {
+          "name": "King's Indian setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "1...c5 Sicilian-style",
+          "score": 1
+        },
+        {
+          "name": "Reversed Sicilian theory",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "open-game-vs-english",
+      "name": "Open Game against English",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "English Opening players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Reversed Sicilian pressure",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "sicilian-vs-english",
+      "name": "Sicilian against English",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.e4 open games",
+          "score": 2
+        },
+        {
+          "name": "Aggressive white attackers",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Anti-Sicilians",
+          "score": 1
+        },
+        {
+          "name": "Heavy open-Sicilian theory",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "indian-vs-english",
+      "name": "Indian against English",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.d4/c4 systems",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Critical white mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "modern-benoni",
+      "name": "Modern Benoni",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.d4/c4 systems",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Critical white mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "benko-gambit",
+      "name": "Benko Gambit",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accepted/declined accurately",
+          "score": 2
+        },
+        {
+          "name": "Solid development",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "czech-benoni",
+      "name": "Czech Benoni",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.d4/c4 systems",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Critical white mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "budapest-gambit",
+      "name": "Budapest Gambit",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared defenders",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate defense",
+          "score": 2
+        },
+        {
+          "name": "Declined solid lines",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "budapest-gambit-black",
+      "name": "Budapest Gambit (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accepted/declined accurately",
+          "score": 2
+        },
+        {
+          "name": "Solid development",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "nimzo-classical",
+      "name": "Nimzo-Indian: Classical 4.Qc2",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "nimzo-rubinstein",
+      "name": "Nimzo-Indian: Rubinstein 4.e3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "nimzo-kmoch",
+      "name": "Nimzo-Indian: Kmoch 4.f3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "nimzo-samisch",
+      "name": "Nimzo-Indian: Sämisch 4.a3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "scotch-game",
+      "name": "Scotch Game",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1...e5 players",
+          "score": 2
+        },
+        {
+          "name": "Petrov avoiders",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Well-prepared 1...e5 mainlines",
+          "score": 1
+        },
+        {
+          "name": "Berlin/Ruy Lopez transpositions",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "italian-modern",
+      "name": "Italian: Giuoco Pianissimo (d3)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "italian-classical",
+      "name": "Italian: Classical c3+d4",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "italian-evans",
+      "name": "Italian: Evans Gambit",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "anti-benoni-modern",
+      "name": "Anti-Benoni: Modern 7.h3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Indian Defense setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Theory-heavy mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "anti-benoni-taimanov",
+      "name": "Anti-Benoni: Taimanov 7.f4",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Indian Defense setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Theory-heavy mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "anti-benoni-classical",
+      "name": "Anti-Benoni: Classical 7.Nf3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Indian Defense setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Theory-heavy mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "anti-benoni-fianchetto",
+      "name": "Anti-Benoni: Fianchetto g3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "positional",
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Indian Defense setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Theory-heavy mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "caro-kann-advance",
+      "name": "Caro-Kann: Advance (Short System)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Caro-Kann structures",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Solid endgames",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "caro-kann-white",
+      "name": "Caro-Kann: Main Line 3.Nc3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Caro-Kann structures",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Solid endgames",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "caro-kann-black",
+      "name": "Caro-Kann: Black Repertoire",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.e4 tactical players",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Advance Variation space",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "alien-martian-gambits",
+      "name": "Caro-Kann: Alien & Martian Gambits",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared defenders",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate defense",
+          "score": 2
+        },
+        {
+          "name": "Declined solid lines",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "alien-gambit-refutation",
+      "name": "Caro-Kann: Refuting the Alien Gambit",
+      "color": "b",
+      "profiles": [
+        1800
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accepted/declined accurately",
+          "score": 2
+        },
+        {
+          "name": "Solid development",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "martian-gambit-refutation",
+      "name": "Caro-Kann: Refuting the Martian Gambit",
+      "color": "b",
+      "profiles": [
+        1800
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accepted/declined accurately",
+          "score": 2
+        },
+        {
+          "name": "Solid development",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "ruy-lopez-closed",
+      "name": "Ruy Lopez: Closed Main Line",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1...e5 players",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Berlin/Marshall theory",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "ruy-lopez-exchange",
+      "name": "Ruy Lopez: Exchange Variation",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "beginner-friendly",
+        "sound",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1...e5 players",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Berlin/Marshall theory",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "ruy-lopez-d3",
+      "name": "Ruy Lopez: Modern d3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1...e5 players",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Berlin/Marshall theory",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "jobava-london",
+      "name": "Jobava London System",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "beginner-friendly",
+        "simple",
+        "sound",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Many Black setups",
+          "score": 2
+        },
+        {
+          "name": "Low-theory games",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Early ...c5 breaks",
+          "score": 2
+        },
+        {
+          "name": "Sharp anti-system play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "scandinavian-black",
+      "name": "Scandinavian Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.e4 players",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Mainline 3.Nc3 pressure",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "scandinavian-white",
+      "name": "Scandinavian: White Repertoire",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Scandinavian setups",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Active queen recaptures",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "sicilian-alapin",
+      "name": "Sicilian: Alapin 2.c3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Sicilian Defense players",
+          "score": 2
+        },
+        {
+          "name": "Unprepared Black sidelines",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Najdorf/Dragon theory",
+          "score": 2
+        },
+        {
+          "name": "Prepared Sicilian mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "vienna-game",
+      "name": "Vienna Gambit",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "King's Gambit declined players",
+          "score": 1
+        },
+        {
+          "name": "Petrov sidelines",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Petrov mainline",
+          "score": 2
+        },
+        {
+          "name": "Strong 1...e5 theory",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "queens-gambit",
+      "name": "Queen's Gambit",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared defenders",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate defense",
+          "score": 2
+        },
+        {
+          "name": "Declined solid lines",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "kings-indian-defense",
+      "name": "King's Indian Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "positional",
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Queen's pawn quiet systems",
+          "score": 2
+        },
+        {
+          "name": "London/Colle setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Sämisch / Fianchetto pressure",
+          "score": 2
+        },
+        {
+          "name": "Bayonet-style attacks",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "blackmar-diemer",
+      "name": "Blackmar-Diemer Gambit",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "queens-gambit-declined",
+      "name": "Queen's Gambit Declined",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "solid",
+        "aggressive",
+        "tactical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.d4 positional games",
+          "score": 2
+        },
+        {
+          "name": "London System",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Catalan pressure",
+          "score": 2
+        },
+        {
+          "name": "Exchange QGD minority attack",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "nimzo-leningrad",
+      "name": "Nimzo-Indian: Leningrad 4.Bg5",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "two-knights-defense",
+      "name": "Two Knights Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Italian Game players",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Fried Liver/Traxler prep (both ways)",
+          "score": 2
+        },
+        {
+          "name": "Mainline 4.d3 slow play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "ruy-lopez-morphy",
+      "name": "Ruy Lopez: Morphy Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1...e5 open games",
+          "score": 2
+        },
+        {
+          "name": "Sidelines",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Berlin Defense",
+          "score": 2
+        },
+        {
+          "name": "Heavy Marshall/Closed theory",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "ruy-lopez-berlin",
+      "name": "Ruy Lopez: Berlin Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "solid",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Ruy Lopez players",
+          "score": 2
+        },
+        {
+          "name": "1.e5 mainline players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Anti-Berlin 4.d3 systems",
+          "score": 1
+        },
+        {
+          "name": "Early endgame comfort needed",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "kings-indian-attack",
+      "name": "King's Indian Attack",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "beginner-friendly",
+        "simple",
+        "solid",
+        "system"
+      ],
+      "goodAgainst": [
+        {
+          "name": "French setups",
+          "score": 2
+        },
+        {
+          "name": "Sicilian setups (closed)",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Early central breaks",
+          "score": 1
+        },
+        {
+          "name": "Well-prepared ...c5/...d5",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "kings-indian-attack-e4",
+      "name": "King's Indian Attack via 1.e4",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "beginner-friendly",
+        "simple",
+        "solid",
+        "system"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Indian Defense setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Theory-heavy mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "catalan-opening",
+      "name": "Catalan Opening",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "solid",
+        "positional"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Queen's Gambit Declined",
+          "score": 2
+        },
+        {
+          "name": "Slav setups (solid)",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Open defenses with ...c5/...e5 breaks",
+          "score": 1
+        },
+        {
+          "name": "Sharp Benoni structures",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "sicilian-accelerated-dragon",
+      "name": "Sicilian: Accelerated Dragon",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "positional",
+        "sharp",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.e4 open games",
+          "score": 2
+        },
+        {
+          "name": "Aggressive white attackers",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Anti-Sicilians",
+          "score": 1
+        },
+        {
+          "name": "Heavy open-Sicilian theory",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "philidor-modern",
+      "name": "Philidor: Modern 1…d6 2…Nf6",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "solid",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "colle-koltanowski",
+      "name": "Colle-Koltanowski System",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "beginner-friendly",
+        "simple",
+        "sound",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Many Black setups",
+          "score": 2
+        },
+        {
+          "name": "Low-theory games",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Early ...c5 breaks",
+          "score": 2
+        },
+        {
+          "name": "Sharp anti-system play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "french-advance",
+      "name": "French: Advance 3.e5",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "French Defense structures",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Winawer/Poisoned Pawn theory",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "bird-opening",
+      "name": "Bird's Opening",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "colle-zukertort",
+      "name": "Colle-Zukertort System",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "beginner-friendly",
+        "simple",
+        "sound",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Many Black setups",
+          "score": 2
+        },
+        {
+          "name": "Low-theory games",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Early ...c5 breaks",
+          "score": 2
+        },
+        {
+          "name": "Sharp anti-system play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "nimzo-indian-black",
+      "name": "Nimzo-Indian Defense (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.d4/c4 systems",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Critical white mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "bogo-indian-defense",
+      "name": "Bogo-Indian Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.d4/c4 systems",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Critical white mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "anti-benko-accepted",
+      "name": "Anti-Benko: Fully Accepted 5.bxa6",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "anti-benko-e3",
+      "name": "Anti-Benko: Modern 5.e3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "anti-benko-b6",
+      "name": "Anti-Benko: Pawn Return 5.b6",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "anti-benko-declined",
+      "name": "Anti-Benko: Declined 4.Nf3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "petrov-defense",
+      "name": "Petrov's Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "solid",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.e4 aggressive attackers",
+          "score": 2
+        },
+        {
+          "name": "Italian/Ruy Lopez avoiders",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Quiet symmetric lines",
+          "score": 1
+        },
+        {
+          "name": "Cozio/Stafford sidelines (tricks)",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "slav-defense",
+      "name": "Slav Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Queen's Gambit",
+          "score": 2
+        },
+        {
+          "name": "Catalan (solid lines)",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Critical Semi-Slav theory",
+          "score": 2
+        },
+        {
+          "name": "Exchange Slav pressure",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "caro-kann-two-knights",
+      "name": "Caro-Kann: Two Knights 3.Nf3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Caro-Kann structures",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Solid endgames",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "bishops-opening",
+      "name": "Bishop's Opening",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "englund-gambit-black",
+      "name": "Englund Gambit (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accepted/declined accurately",
+          "score": 2
+        },
+        {
+          "name": "Solid development",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "philidor-bc4",
+      "name": "Philidor: 3.Bc4 (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "solid",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "center-game",
+      "name": "Center Game",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "four-knights-game",
+      "name": "Four Knights Game",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1...e5 beginners",
+          "score": 2
+        },
+        {
+          "name": "Quiet players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Spanish Four Knights theory",
+          "score": 2
+        },
+        {
+          "name": "Dynamic Sicilian-style hopes (none)",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "closed-sicilian",
+      "name": "Sicilian: Closed 2.Nc3",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Sicilian Defense players",
+          "score": 2
+        },
+        {
+          "name": "Unprepared Black sidelines",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Najdorf/Dragon theory",
+          "score": 2
+        },
+        {
+          "name": "Prepared Sicilian mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "anti-london-nc6",
+      "name": "Anti-London: 2…Nc6",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "beginner-friendly",
+        "simple",
+        "sound",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "London System players",
+          "score": 2
+        },
+        {
+          "name": "Slow setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Solid London structures",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "alekhine-defense",
+      "name": "Alekhine Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Overextended 1.e4 pawns",
+          "score": 2
+        },
+        {
+          "name": "Unprepared opponents",
+          "score": 2
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Four Pawns Attack",
+          "score": 2
+        },
+        {
+          "name": "Exchange/Modern main lines",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "nimzowitsch-defense",
+      "name": "Nimzowitsch Defense 1…Nc6",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "giuoco-piano-black",
+      "name": "Giuoco Piano (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "pirc-defense",
+      "name": "Pirc Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "positional"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Quiet 1.e4 systems",
+          "score": 2
+        },
+        {
+          "name": "King's Indian Attack by White",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Austrian Attack",
+          "score": 3
+        },
+        {
+          "name": "150 Attack",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "dutch-defense",
+      "name": "Dutch Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.d4 positional players",
+          "score": 2
+        },
+        {
+          "name": "London sidelines",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "2.Bg5 / aggressive anti-Dutch",
+          "score": 2
+        },
+        {
+          "name": "Staunton Gambit",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "open-sicilian-nc6",
+      "name": "Open Sicilian: 2…Nc6",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Sicilian Defense players",
+          "score": 2
+        },
+        {
+          "name": "Unprepared Black sidelines",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Najdorf/Dragon theory",
+          "score": 2
+        },
+        {
+          "name": "Prepared Sicilian mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "open-sicilian-d6",
+      "name": "Open Sicilian: 2…d6",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Sicilian Defense players",
+          "score": 2
+        },
+        {
+          "name": "Unprepared Black sidelines",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Najdorf/Dragon theory",
+          "score": 2
+        },
+        {
+          "name": "Prepared Sicilian mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "open-sicilian-e6",
+      "name": "Open Sicilian: 2…e6",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp",
+        "theory-heavy"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Sicilian Defense players",
+          "score": 2
+        },
+        {
+          "name": "Unprepared Black sidelines",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Najdorf/Dragon theory",
+          "score": 2
+        },
+        {
+          "name": "Prepared Sicilian mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "vienna-game-black",
+      "name": "Vienna Game (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "scotch-game-black",
+      "name": "Scotch Game (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sound",
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "bishops-opening-black",
+      "name": "Bishop's Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "center-game-black",
+      "name": "Center Game (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "pirc-white",
+      "name": "Pirc Defense (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "positional"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "four-knights-black",
+      "name": "Four Knights Game (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "modern-defense",
+      "name": "Modern Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "positional",
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.e4 closed players",
+          "score": 1
+        },
+        {
+          "name": "Unprepared attackers",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Austrian Attack",
+          "score": 2
+        },
+        {
+          "name": "Early space grabs",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "alekhine-white",
+      "name": "Alekhine Defense (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "owen-white",
+      "name": "Owen's Defense (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "kings-gambit",
+      "name": "King's Gambit",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared 1...e5 players",
+          "score": 2
+        },
+        {
+          "name": "King's Gambit declined lines",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Falkbeer Countergambit",
+          "score": 2
+        },
+        {
+          "name": "Modern ...d5 defenses",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "kings-gambit-black",
+      "name": "King's Gambit (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accepted/declined accurately",
+          "score": 2
+        },
+        {
+          "name": "Solid development",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "smith-morra-gambit",
+      "name": "Smith-Morra Gambit",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared defenders",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate defense",
+          "score": 2
+        },
+        {
+          "name": "Declined solid lines",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "nimzowitsch-white",
+      "name": "Nimzowitsch Defense (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "modern-white",
+      "name": "Modern Defense (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "wayward-queen-black",
+      "name": "Wayward Queen Attack (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "bird-opening-black",
+      "name": "Bird's Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "vant-kruijs-black",
+      "name": "Van't Kruijs Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "reti-opening-black",
+      "name": "Reti Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "solid",
+        "positional"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "hungarian-opening-black",
+      "name": "Hungarian Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "nimzo-larsen-black",
+      "name": "Nimzo-Larsen Attack (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "mieses-opening-black",
+      "name": "Mieses Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "polish-opening-black",
+      "name": "Polish Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "queens-pawn-e3-black",
+      "name": "Queen's Pawn Game 2.e3 (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "queens-pawn-nc3-black",
+      "name": "Queen's Pawn Game 2.Nc3 (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "old-benoni-white",
+      "name": "Old Benoni (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Indian Defense setups",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Theory-heavy mainlines",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "mikenas-defense-white",
+      "name": "Mikenas Defense (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "van-geet-black",
+      "name": "Van Geet Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "grob-black",
+      "name": "Grob Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "saragossa-black",
+      "name": "Saragossa Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "kings-pawn-d3-black",
+      "name": "King's Pawn Game 2.d3 (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "busch-gass-white",
+      "name": "Busch-Gass Gambit (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "napoleon-attack-black",
+      "name": "Napoleon Attack (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "mcconnell-defense-white",
+      "name": "McConnell Defense (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "kadas-black",
+      "name": "Kadas Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "damiano-defense-white",
+      "name": "Damiano Defense (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "bowdler-attack-black",
+      "name": "Sicilian Bowdler Attack (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "smith-morra-gambit-black",
+      "name": "Smith-Morra Gambit (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "aggressive",
+        "tactical",
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 2
+        },
+        {
+          "name": "Tactical games",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accepted/declined accurately",
+          "score": 2
+        },
+        {
+          "name": "Solid development",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "queens-pawn-c3-black",
+      "name": "Queen's Pawn Game 2.c3 (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "closed-sicilian-black",
+      "name": "Sicilian: Closed 2.Nc3 (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "sharp"
+      ],
+      "goodAgainst": [
+        {
+          "name": "1.e4 open games",
+          "score": 2
+        },
+        {
+          "name": "Aggressive white attackers",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Anti-Sicilians",
+          "score": 1
+        },
+        {
+          "name": "Heavy open-Sicilian theory",
+          "score": 2
+        }
+      ]
+    },
+    {
+      "slug": "levitsky-attack-black",
+      "name": "Levitsky Attack (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "st-george-defense-white",
+      "name": "St. George Defense (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "barnes-opening-black",
+      "name": "Barnes Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "ponziani-opening-black",
+      "name": "Ponziani Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "ware-opening-black",
+      "name": "Ware Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "risky"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "paris-defense-white",
+      "name": "Italian: Paris Defense (White)",
+      "color": "w",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "sound"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared opponents",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline defense",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "anderssen-opening-black",
+      "name": "Anderssen's Opening (Black)",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "slug": "lion-defense",
+      "name": "Lion Defense",
+      "color": "b",
+      "profiles": [
+        1400,
+        1600,
+        1800,
+        2000,
+        2200
+      ],
+      "tags": [
+        "classical",
+        "solid"
+      ],
+      "goodAgainst": [
+        {
+          "name": "Unprepared white players",
+          "score": 1
+        }
+      ],
+      "badAgainst": [
+        {
+          "name": "Accurate mainline play",
+          "score": 1
+        }
+      ]
+    }
+  ]
+}

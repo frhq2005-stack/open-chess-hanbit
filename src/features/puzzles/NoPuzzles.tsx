@@ -32,7 +32,7 @@ export function NoPuzzles({
           {t('puzzles.includePlayed')}
         </button>
       )}
-      {(reason === 'offline' || (reason === 'exhausted' && !onIncludePlayed)) && (
+      {(reason === 'offline' || reason === 'exhausted') && (
         <button className="btn btn-primary" onClick={onRetry}>
           <ArrowCounterClockwise size={20} weight="bold" /> {t('common.retry')}
         </button>

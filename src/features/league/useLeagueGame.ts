@@ -7,7 +7,7 @@ import { LEAGUE_CLOCKS, isProvisional, recordResult, settlePending, type LeagueS
 import { updateLeague, useLeague } from './store'
 
 /** league games are rated: no help of any kind */
-const NO_ASSIST: AssistSettings = { eval: false, threats: false, suggest: false, feedback: false, engine: false }
+const NO_ASSIST: AssistSettings = { eval: false, threats: false, suggest: false, feedback: false, engine: false, coach: false, coachLevel: 1 }
 
 /**
  * What a game against `bot` owes the league. Against a league rival the game is rated: no help,

@@ -3,6 +3,7 @@ import {
   clearCatalogCache,
   loadCatalog,
   loadPack,
+  isMainPackLine,
   packLines,
   packToPgn,
   packUrl,
@@ -124,5 +125,20 @@ describe('opening pack catalogue', () => {
     const pgn = packToPgn(e, pack, 'en')
     expect(pgn).toContain('[ECO "A00"]')
     expect(pgn).toContain('1. e4 e5 *')
+  })
+
+  it('exposes every leaf in the main line and sideline tree for manual lessons', () => {
+    const chapter = {
+      id: 'branches',
+      title: 'Branches',
+      tree: [
+        { san: 'Nf3', children: [{ san: 'd5' }, { san: 'Nf6' }] },
+        { san: 'd4' },
+      ],
+    }
+    const branchedPack = { ...pack, chapters: [chapter] }
+    const lines = packLines(branchedPack, 'en')
+    expect(lines.map((line) => line.sans)).toEqual([['Nf3', 'd5'], ['Nf3', 'Nf6'], ['d4']])
+    expect(lines.filter((line) => isMainPackLine(chapter, line)).map((line) => line.sans)).toEqual([['Nf3', 'd5']])
   })
 })

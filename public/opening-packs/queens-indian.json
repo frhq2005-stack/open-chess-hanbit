@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "queens-indian",
-  "version": 2,
+  "version": 4,
   "name": "Queen's Indian Defence",
   "eco": "E15",
   "color": "b",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-g3",
@@ -314,6 +314,528 @@
                                         }
                                       ]
                                     }
+                                  ],
+                                  "comment": {
+                                    "en": "White plays g3, improving the position and keeping the plan flexible.",
+                                    "es": "Las blancas juegan g3, mejorando la posición y manteniendo el plan flexible."
+                                  }
+                                },
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "Bb7",
+                                      "children": [
+                                        {
+                                          "san": "Bg5",
+                                          "children": [
+                                            {
+                                              "san": "h6",
+                                              "children": [
+                                                {
+                                                  "san": "Bh4",
+                                                  "children": [
+                                                    {
+                                                      "san": "g5",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bg3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Nh5",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "E12 Queen's Indian Defense: Kasparov Variation, Botvinnik Attack",
+                                                                "es": "E12 Queen's Indian Defense: Kasparov Variation, Botvinnik Attack"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "a3",
+                                          "children": [
+                                            {
+                                              "san": "d5",
+                                              "children": [
+                                                {
+                                                  "san": "cxd5",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nxd5",
+                                                      "children": [
+                                                        {
+                                                          "san": "e4",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Polovodin Gambit",
+                                                            "es": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Polovodin Gambit"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Bb4",
+                                      "children": [
+                                        {
+                                          "san": "Bg5",
+                                          "children": [
+                                            {
+                                              "san": "h6",
+                                              "children": [
+                                                {
+                                                  "san": "Bh4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Bb7",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E13 Queen's Indian Defense: Kasparov Variation",
+                                                        "es": "E13 Queen's Indian Defense: Kasparov Variation"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "E12 Queen's Indian Defense: Kasparov Variation",
+                                    "es": "E12 Queen's Indian Defense: Kasparov Variation"
+                                  }
+                                },
+                                {
+                                  "san": "a3",
+                                  "children": [
+                                    {
+                                      "san": "Bb7",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [
+                                            {
+                                              "san": "Ne4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Andersson Variation",
+                                                "es": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Andersson Variation"
+                                              }
+                                            },
+                                            {
+                                              "san": "d5",
+                                              "children": [
+                                                {
+                                                  "san": "cxd5",
+                                                  "children": [
+                                                    {
+                                                      "san": "exd5",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Classical Variation",
+                                                        "es": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Classical Variation"
+                                                      }
+                                                    },
+                                                    {
+                                                      "san": "Nxd5",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qc2",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Kasparov Attack",
+                                                            "es": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Kasparov Attack"
+                                                          }
+                                                        },
+                                                        {
+                                                          "san": "e3",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Petrosian Attack",
+                                                            "es": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Petrosian Attack"
+                                                          }
+                                                        },
+                                                        {
+                                                          "san": "Qa4+",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Rashkovsky Attack",
+                                                            "es": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Rashkovsky Attack"
+                                                          }
+                                                        },
+                                                        {
+                                                          "san": "Bd2",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Romanishin Attack",
+                                                            "es": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Romanishin Attack"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "g6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Hedgehog Variation",
+                                                "es": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Hedgehog Variation"
+                                              }
+                                            },
+                                            {
+                                              "san": "Be7",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Marco Defense",
+                                                "es": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation, Marco Defense"
+                                              }
+                                            }
+                                          ],
+                                          "comment": {
+                                            "en": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation",
+                                            "es": "E12 Queen's Indian Defense: Kasparov-Petrosian Variation"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Ba6",
+                                      "children": [
+                                        {
+                                          "san": "Qc2",
+                                          "children": [
+                                            {
+                                              "san": "Bb7",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E12 Queen's Indian Defense: Petrosian Variation, Farago Defense",
+                                                "es": "E12 Queen's Indian Defense: Petrosian Variation, Farago Defense"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "Bf4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "E12 Queen's Indian Defense: Miles Variation",
+                                    "es": "E12 Queen's Indian Defense: Miles Variation"
+                                  }
+                                }
+                              ],
+                              "comment": {
+                                "en": "Black plays b6, improving the position and keeping the plan flexible.",
+                                "es": "Las negras juegan b6, mejorando la posición y manteniendo el plan flexible."
+                              }
+                            },
+                            {
+                              "san": "d5",
+                              "children": [
+                                {
+                                  "san": "e3",
+                                  "children": [
+                                    {
+                                      "san": "b6",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [
+                                            {
+                                              "san": "Bb7",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "E14 Queen's Indian Defense, with e3",
+                                                "es": "E14 Queen's Indian Defense, with e3"
+                                              }
+                                            },
+                                            {
+                                              "san": "Bd6",
+                                              "children": [
+                                                {
+                                                  "san": "Bd3",
+                                                  "children": [
+                                                    {
+                                                      "san": "O-O",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "Bb7",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "E14 Queen's Indian Defense, with e3",
+                                                                "es": "E14 Queen's Indian Defense, with e3"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "comment": {
+                                                    "en": "E14 Queen's Indian Defense, with e3",
+                                                    "es": "E14 Queen's Indian Defense, with e3"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "san": "Be7",
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "b3",
+                                                  "children": [
+                                                    {
+                                                      "san": "b6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E14 Queen's Indian Defense, with e3",
+                                                        "es": "E14 Queen's Indian Defense, with e3"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "b3",
+                                          "children": [
+                                            {
+                                              "san": "O-O",
+                                              "children": [
+                                                {
+                                                  "san": "Bd3",
+                                                  "children": [
+                                                    {
+                                                      "san": "b6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E14 Queen's Indian Defense, with e3",
+                                                        "es": "E14 Queen's Indian Defense, with e3"
+                                                      }
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Bb2",
+                                                  "children": [
+                                                    {
+                                                      "san": "b6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nbd2",
+                                                          "children": [
+                                                            {
+                                                              "san": "Bb7",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bd3",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "E14 Queen's Indian Defense, with e3",
+                                                                    "es": "E14 Queen's Indian Defense, with e3"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "comment": {
+                            "en": "White develops the knight to f3, improving piece activity and preparing castling.",
+                            "es": "Las blancas desarrollan el pieza a f3, mejorando la actividad y preparando el enroque."
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "Black plays e6, supporting the center and shaping the pawn structure.",
+                        "es": "Las negras juegan e6, apoyando el centro y definiendo la estructura de peones."
+                      }
+                    }
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
+                },
+                {
+                  "san": "Nf3",
+                  "children": [
+                    {
+                      "san": "e6",
+                      "children": [
+                        {
+                          "san": "e3",
+                          "children": [
+                            {
+                              "san": "b6",
+                              "children": [
+                                {
+                                  "san": "Bd3",
+                                  "children": [
+                                    {
+                                      "san": "Bb7",
+                                      "children": [
+                                        {
+                                          "san": "O-O",
+                                          "children": [
+                                            {
+                                              "san": "c5",
+                                              "children": [
+                                                {
+                                                  "san": "c4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Be7",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E14 Queen's Indian Defense, with e3",
+                                                        "es": "E14 Queen's Indian Defense, with e3"
+                                                      }
+                                                    },
+                                                    {
+                                                      "san": "g6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "E14 Queen's Indian Defense, with e3",
+                                                        "es": "E14 Queen's Indian Defense, with e3"
+                                                      }
+                                                    }
+                                                  ],
+                                                  "comment": {
+                                                    "en": "E14 Queen's Indian Defense, with e3",
+                                                    "es": "E14 Queen's Indian Defense, with e3"
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "Be7",
+                                              "children": [
+                                                {
+                                                  "san": "c4",
+                                                  "children": [
+                                                    {
+                                                      "san": "O-O",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nc3",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "E14 Queen's Indian Defense, with e3",
+                                                            "es": "E14 Queen's Indian Defense, with e3"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Nbd2",
+                                          "children": [
+                                            {
+                                              "san": "c5",
+                                              "children": [
+                                                {
+                                                  "san": "b3",
+                                                  "children": [
+                                                    {
+                                                      "san": "Be7",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bb2",
+                                                          "children": [
+                                                            {
+                                                              "san": "d6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "O-O",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "c4",
+                                                                          "children": [],
+                                                                          "comment": {
+                                                                            "en": "E14 Queen's Indian Defense, with e3",
+                                                                            "es": "E14 Queen's Indian Defense, with e3"
+                                                                          }
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
                                   ]
                                 }
                               ]
@@ -324,11 +846,23 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Queen's Indian Defense: Fianchetto Variation: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Queen's Indian Defense: Fianchetto Variation: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-1-a3",
@@ -595,21 +1129,53 @@
                                         }
                                       ]
                                     }
-                                  ]
+                                  ],
+                                  "comment": {
+                                    "en": "White plays a3, improving the position and keeping the plan flexible.",
+                                    "es": "Las blancas juegan a3, mejorando la posición y manteniendo el plan flexible."
+                                  }
                                 }
-                              ]
+                              ],
+                              "comment": {
+                                "en": "Black plays b6, improving the position and keeping the plan flexible.",
+                                "es": "Las negras juegan b6, mejorando la posición y manteniendo el plan flexible."
+                              }
                             }
-                          ]
+                          ],
+                          "comment": {
+                            "en": "White develops the knight to f3, improving piece activity and preparing castling.",
+                            "es": "Las blancas desarrollan el pieza a f3, mejorando la actividad y preparando el enroque."
+                          }
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black plays e6, supporting the center and shaping the pawn structure.",
+                        "es": "Las negras juegan e6, apoyando el centro y definiendo la estructura de peones."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Queen's Indian Defense: Petrosian Variation: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Queen's Indian Defense: Petrosian Variation: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-2-Nc3",
@@ -876,21 +1442,53 @@
                                         }
                                       ]
                                     }
-                                  ]
+                                  ],
+                                  "comment": {
+                                    "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                                    "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                                  }
                                 }
-                              ]
+                              ],
+                              "comment": {
+                                "en": "Black plays b6, improving the position and keeping the plan flexible.",
+                                "es": "Las negras juegan b6, mejorando la posición y manteniendo el plan flexible."
+                              }
                             }
-                          ]
+                          ],
+                          "comment": {
+                            "en": "White develops the knight to f3, improving piece activity and preparing castling.",
+                            "es": "Las blancas desarrollan el pieza a f3, mejorando la actividad y preparando el enroque."
+                          }
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black plays e6, supporting the center and shaping the pawn structure.",
+                        "es": "Las negras juegan e6, apoyando el centro y definiendo la estructura de peones."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Queen's Indian Defense: Kasparov Variation: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Queen's Indian Defense: Kasparov Variation: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-3-e3",
@@ -1157,21 +1755,53 @@
                                         }
                                       ]
                                     }
-                                  ]
+                                  ],
+                                  "comment": {
+                                    "en": "White plays e3, supporting the center and shaping the pawn structure.",
+                                    "es": "Las blancas juegan e3, apoyando el centro y definiendo la estructura de peones."
+                                  }
                                 }
-                              ]
+                              ],
+                              "comment": {
+                                "en": "Black plays b6, improving the position and keeping the plan flexible.",
+                                "es": "Las negras juegan b6, mejorando la posición y manteniendo el plan flexible."
+                              }
                             }
-                          ]
+                          ],
+                          "comment": {
+                            "en": "White develops the knight to f3, improving piece activity and preparing castling.",
+                            "es": "Las blancas desarrollan el pieza a f3, mejorando la actividad y preparando el enroque."
+                          }
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black plays e6, supporting the center and shaping the pawn structure.",
+                        "es": "Las negras juegan e6, apoyando el centro y definiendo la estructura de peones."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White plays c4, supporting the center and shaping the pawn structure.",
+                    "es": "Las blancas juegan c4, apoyando el centro y definiendo la estructura de peones."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with d4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con d4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Queen's Indian Defense: Spassky System: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Queen's Indian Defense: Spassky System: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     }
   ],
   "ratingIndex": {
@@ -2475,5 +3105,15 @@
       "score": 14,
       "bestScore": 32
     }
-  ]
+  ],
+  "ecoName": "Queen's Indian Defense",
+  "middlegamePlan": {
+    "goal": "Black should finish development, castle, and place pieces toward the center in Queen's Indian Defence.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push ...d5 or ...c5 to challenge the center when your pieces are ready."
+  },
+  "stats": {
+    "positions": 176,
+    "moves": 176
+  }
 }

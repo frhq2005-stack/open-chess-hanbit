@@ -101,9 +101,10 @@ function Setup({ variant }: { variant: Variant }) {
         <PageHeader
           title={name}
           back="/variants"
+          sub={t('variants.setupIntro', 'Choose your side and opponent, then start the game.')}
           right={
             <button className="btn px-3 text-ui" onClick={() => setSheet('local')} aria-haspopup="dialog">
-              <Users size={18} weight="bold" /> {t('play.local')}
+              <Users size={18} weight="bold" aria-hidden="true" /> {t('play.local')}
             </button>
           }
         />
@@ -142,22 +143,40 @@ function Setup({ variant }: { variant: Variant }) {
       }
       list={<BotGrid selected={selected} onSelect={pickRival} />}
       footer={
-        // as Play: colour on its own row, the clock and the helps beside each other, Play alone below
         <>
           <ColorPicker value={color} onChange={pickColor} />
           <div className="grid grid-cols-2 gap-2">
-            <button className="btn min-w-0 px-3" onClick={() => setSheet('time')} aria-haspopup="dialog" aria-label={`${t('play.time')}: ${timeLabel}`}>
-              <Timer size={20} weight="bold" className="shrink-0 text-fg-3" />
-              <span className="tabular truncate">{timeLabel}</span>
+            <button
+              type="button"
+              className="btn min-w-0 justify-start gap-2.5 !px-3"
+              onClick={() => setSheet('time')}
+              aria-haspopup="dialog"
+              aria-label={`${t('play.time')}: ${timeLabel}`}
+            >
+              <Timer size={22} weight="bold" className="shrink-0 text-accent" aria-hidden="true" />
+              <span className="min-w-0 flex-1 text-left">
+                <span className="block text-[10px] font-bold uppercase tracking-wide text-fg-3">{t('play.time')}</span>
+                <span className="tabular block truncate text-sm font-bold leading-tight text-fg">{timeLabel}</span>
+              </span>
             </button>
-            <button className="btn min-w-0 px-3" onClick={() => setSheet('assist')} aria-haspopup="dialog">
-              <SlidersHorizontal size={20} weight="bold" className="shrink-0 text-fg-3" />
-              <span className="tabular truncate">{helps ? t('play.assistCount', { n: helps }) : t('play.assist')}</span>
+            <button
+              type="button"
+              className="btn min-w-0 justify-start gap-2.5 !px-3"
+              onClick={() => setSheet('assist')}
+              aria-haspopup="dialog"
+              aria-label={`${t('play.assist')}: ${helps ? helps : t('play.assistOff', 'Off')}`}
+            >
+              <SlidersHorizontal size={22} weight="bold" className="shrink-0 text-accent" aria-hidden="true" />
+              <span className="min-w-0 flex-1 text-left">
+                <span className="block text-[10px] font-bold uppercase tracking-wide text-fg-3">{t('play.assist')}</span>
+                <span className="tabular block truncate text-sm font-bold leading-tight text-fg">
+                  {helps ? `${helps}` : t('play.assistOff', 'Off')}
+                </span>
+              </span>
             </button>
           </div>
-          {/* with a saved game, Continue is the one primary action: a new game is the second choice */}
-          <button className={`btn btn-lg w-full ${live ? '' : 'btn-primary'}`} onClick={start}>
-            {t('play.play')}
+          <button type="button" className="btn btn-primary btn-lg w-full" onClick={start}>
+            {live ? t('play.newGame', 'New game') : t('play.play')}
           </button>
         </>
       }

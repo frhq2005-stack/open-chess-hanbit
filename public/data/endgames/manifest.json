@@ -1,0 +1,16 @@
+{
+  "format": "hanbit-endgames-manifest",
+  "version": 2,
+  "file": "endgames.unified.json",
+  "sha256": "2ba9f5628559566fe1ab0164d8f2612303ca31c519cd7433811e56987d36103c",
+  "count": 26,
+  "canonical": "v3",
+  "categories": [
+    "fundamental-checkmates",
+    "minor-piece-endgames",
+    "mixed-material-endgames",
+    "pawn-endgames",
+    "queen-endgames",
+    "rook-endgames"
+  ]
+}

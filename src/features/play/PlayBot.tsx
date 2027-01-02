@@ -281,7 +281,16 @@ function PlayBotGame({ bot }: { bot: Bot }) {
   useBoardKeys({ ply: game.ply, total: game.moves.length, goto: game.goto, flip })
 
   const userTurn = turn === userColor && game.atLive && !end
-  const help = useAssist({ assist, fen: game.fen, moves: game.moves, ply: game.ply, rate: userColor, userTurn, paused: thinking })
+  const help = useAssist({
+    assist,
+    fen: game.fen,
+    moves: game.moves,
+    ply: game.ply,
+    rate: userColor,
+    userTurn,
+    paused: thinking,
+    backgroundReview: !rated && game.moves.length > 0,
+  })
 
   // the clock re-renders this screen every 100ms: keep the board's props stable so its memo holds
   // (help.lines is a new empty array on every render while the position is unevaluated)
@@ -493,7 +502,7 @@ function PlayBotGame({ bot }: { bot: Bot }) {
                 aside={
                   !rated && (
                     <button className="btn btn-ghost btn-icon -mr-1 shrink-0" onClick={() => setAssistOpen(true)} aria-label={t('play.assist')} title={t('play.assist')}>
-                      <SlidersHorizontal size={20} weight="bold" />
+                      <SlidersHorizontal size={20} weight="bold" aria-hidden="true" />
                     </button>
                   )
                 }
@@ -504,9 +513,19 @@ function PlayBotGame({ bot }: { bot: Bot }) {
               </BotCard>
             }
             extra={
-              assist.engine && (
+              (assist.engine || (assist.coach && userTurn && !end)) && (
                 <div className="border-b border-line py-1 max-lg:order-5">
-                  {[0, 1, 2].map((i) => {
+                  {assist.coach && userTurn && !end && (
+                    <div className="mx-3 my-2 rounded-lg bg-panel-2 px-3 py-2 text-sm text-fg-2">
+                      <span className="font-semibold text-fg">{t('play.coachTitle', 'Coach')}:</span>{' '}
+                      {assist.coachLevel >= 3 && suggestion
+                        ? t('play.coachHintStrong', 'Try to spot the best move. Hint: look at the most forcing move.')
+                        : assist.coachLevel >= 2
+                          ? t('play.coachHintMedium', 'Before moving: checks, captures, threats. What changed after the last move?')
+                          : t('play.coachHintGentle', 'Take a breath. What is your opponent threatening?')}
+                    </div>
+                  )}
+                  {assist.engine && [0, 1, 2].map((i) => {
                     const l = help.lines[i]
                     return (
                       <div key={i} className="flex items-baseline gap-2 px-3 py-1 text-sm">
@@ -533,7 +552,7 @@ function PlayBotGame({ bot }: { bot: Bot }) {
                     )}
                     {!rated && (
                       <ActionButton
-                        icon={<ArrowCounterClockwise size={22} weight="bold" />}
+                        icon={<ArrowCounterClockwise size={22} weight="bold" aria-hidden="true" />}
                         label={t('play.undo')}
                         onClick={takeback}
                         disabled={game.moves.length < undoPlies}
@@ -541,7 +560,7 @@ function PlayBotGame({ bot }: { bot: Bot }) {
                       />
                     )}
                     <ActionButton
-                      icon={<Handshake size={22} weight="bold" />}
+                      icon={<Handshake size={22} weight="bold" aria-hidden="true" />}
                       label={t('play.draw')}
                       onClick={offerDraw}
                       disabled={thinking || offering || canAbort}
@@ -549,9 +568,9 @@ function PlayBotGame({ bot }: { bot: Bot }) {
                       className={rated ? 'col-span-2' : ''}
                     />
                     {canAbort ? (
-                      <ActionButton icon={<X size={22} weight="bold" />} label={t('play.abort')} onClick={abort} className={rated ? 'col-span-2' : ''} />
+                      <ActionButton icon={<X size={22} weight="bold" aria-hidden="true" />} label={t('play.abort')} onClick={abort} className={rated ? 'col-span-2' : ''} />
                     ) : (
-                      <ActionButton icon={<Flag size={22} weight="bold" />} label={t('play.resign')} onClick={() => setConfirmResign(true)} className={rated ? 'col-span-2' : ''} />
+                      <ActionButton icon={<Flag size={22} weight="bold" aria-hidden="true" />} label={t('play.resign')} onClick={() => setConfirmResign(true)} className={rated ? 'col-span-2' : ''} />
                     )}
                   </>
                 )}

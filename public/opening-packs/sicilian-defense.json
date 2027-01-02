@@ -1,0 +1,626 @@
+{
+  "format": "open-chess-opening-pack",
+  "id": "sicilian-defense",
+  "version": 3,
+  "name": "Sicilian Defense",
+  "eco": "B50",
+  "color": "b",
+  "summary": {
+    "en": "A fighting reply to 1.e4: Black creates imbalance and counterplays on the c-file.",
+    "es": "Una respuesta combativa a 1.e4: las negras crean desequilibrio y contrajuego por la columna c."
+  },
+  "ideas": [
+    {
+      "en": "Trade the c-pawn for d4 and fight for the center.",
+      "es": "Cambia el peón c por d4 y lucha por el centro."
+    }
+  ],
+  "guide": {
+    "goal": {
+      "en": "Reach an open Sicilian middlegame with active counterplay.",
+      "es": "Llegar a un medio juego abierto de la Siciliana con contrajuego activo."
+    },
+    "plans": [
+      {
+        "en": "Pressure e4 and the c-file.",
+        "es": "Presiona e4 y la columna c."
+      }
+    ],
+    "strengths": [
+      {
+        "en": "Asymmetrical winning chances.",
+        "es": "Chances asimétricas de victoria."
+      }
+    ],
+    "weaknesses": [
+      {
+        "en": "Can become sharp if underdeveloped.",
+        "es": "Puede volverse aguda si no se desarrolla bien."
+      }
+    ]
+  },
+  "source": {
+    "name": "Starter line (original)",
+    "url": "",
+    "license": "Original content"
+  },
+  "updated": "2026-12-28",
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "Najdorf English Attack Setup",
+      "default": true,
+      "startFen": "start",
+      "tree": [
+        {
+          "san": "e4",
+          "comment": {
+            "en": "White claims central space and opens development lines.",
+            "es": "Las blancas ocupan el centro y abren líneas de desarrollo."
+          },
+          "children": [
+            {
+              "san": "c5",
+              "comment": {
+                "en": "Black challenges d4 from the side and chooses the Sicilian Defense.",
+                "es": "Las negras desafían d4 desde el flanco y eligen la Defensa Siciliana."
+              },
+              "children": [
+                {
+                  "san": "Nf3",
+                  "comment": {
+                    "en": "White develops and prepares d4.",
+                    "es": "Las blancas desarrollan y preparan d4."
+                  },
+                  "children": [
+                    {
+                      "san": "d6",
+                      "comment": {
+                        "en": "Black supports c5 and opens a diagonal for the dark-square bishop.",
+                        "es": "Las negras apoyan c5 y abren una diagonal para el alfil de casillas oscuras."
+                      },
+                      "children": [
+                        {
+                          "san": "d4",
+                          "comment": {
+                            "en": "White opens the center.",
+                            "es": "Las blancas abren el centro."
+                          },
+                          "children": [
+                            {
+                              "san": "cxd4",
+                              "comment": {
+                                "en": "Black exchanges to change the pawn structure.",
+                                "es": "Las negras cambian para modificar la estructura de peones."
+                              },
+                              "children": [
+                                {
+                                  "san": "Nxd4",
+                                  "comment": {
+                                    "en": "White recaptures with the knight toward the center.",
+                                    "es": "Las blancas recapturan con el caballo hacia el centro."
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "comment": {
+                                        "en": "Black attacks e4 and develops.",
+                                        "es": "Las negras atacan e4 y se desarrollan."
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nc3",
+                                          "comment": {
+                                            "en": "White defends e4 and develops.",
+                                            "es": "Las blancas defienden e4 y desarrollan."
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "a6",
+                                              "comment": {
+                                                "en": "Black prepares ...e5/...b5 ideas and defines the Najdorf setup.",
+                                                "es": "Las negras preparan ideas de ...e5/...b5 y definen la Najdorf."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Be3",
+                                                  "comment": {
+                                                    "en": "White develops and supports a queenside-castle plan.",
+                                                    "es": "Las blancas desarrollan y apoyan un plan de enroque largo."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "e5",
+                                                      "comment": {
+                                                        "en": "Black gains space and challenges the d4 knight.",
+                                                        "es": "Las negras ganan espacio y desafían el caballo de d4."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Nb3",
+                                                          "comment": {
+                                                            "en": "The knight retreats to a safe square, keeping pieces on board.",
+                                                            "es": "El caballo se retira a una casilla segura y mantiene piezas en el tablero."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Be6",
+                                                              "comment": {
+                                                                "en": "Black develops and controls key central squares.",
+                                                                "es": "Las negras desarrollan y controlan casillas centrales clave."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "f3",
+                                                                  "comment": {
+                                                                    "en": "White supports the center and controls g4.",
+                                                                    "es": "Las blancas apoyan el centro y controlan g4."
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Be7",
+                                                                      "comment": {
+                                                                        "en": "Black develops calmly and prepares castling.",
+                                                                        "es": "Las negras desarrollan con calma y preparan el enroque."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Qd2",
+                                                                          "comment": {
+                                                                            "en": "White connects rooks and prepares queenside castling.",
+                                                                            "es": "Las blancas conectan torres y preparan el enroque largo."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "O-O",
+                                                                              "comment": {
+                                                                                "en": "Black castles to safety.",
+                                                                                "es": "Las negras se enrocan para ponerse a salvo."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "O-O-O",
+                                                                                  "comment": {
+                                                                                    "en": "White castles long, leading to a sharp Sicilian middlegame.",
+                                                                                    "es": "Las blancas se enrocan largo, llevando a un medio juego agudo de la Siciliana."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Nbd7",
+                                                                                      "comment": {
+                                                                                        "en": "Black develops and keeps flexible plans with ...b5 or ...Rc8.",
+                                                                                        "es": "Las negras desarrollan y mantienen planes flexibles con ...b5 o ...Tc8."
+                                                                                      },
+                                                                                      "children": []
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "Qg4",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Amazon Attack",
+                    "es": "B20 Sicilian Defense: Amazon Attack"
+                  }
+                },
+                {
+                  "san": "d3",
+                  "children": [
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "c3",
+                          "children": [
+                            {
+                              "san": "d6",
+                              "children": [
+                                {
+                                  "san": "f4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B20 Sicilian Defense: Big Clamp Formation",
+                                    "es": "B20 Sicilian Defense: Big Clamp Formation"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "Bc4",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Bowdler Attack",
+                    "es": "B20 Sicilian Defense: Bowdler Attack"
+                  }
+                },
+                {
+                  "san": "Nh3",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Brick Variation",
+                    "es": "B20 Sicilian Defense: Brick Variation"
+                  }
+                },
+                {
+                  "san": "b3",
+                  "children": [
+                    {
+                      "san": "b6",
+                      "children": [],
+                      "comment": {
+                        "en": "B20 Sicilian Defense: Czerniak Attack, Queen Fianchetto Variation",
+                        "es": "B20 Sicilian Defense: Czerniak Attack, Queen Fianchetto Variation"
+                      }
+                    },
+                    {
+                      "san": "d5",
+                      "children": [
+                        {
+                          "san": "Bb2",
+                          "children": [],
+                          "comment": {
+                            "en": "B20 Sicilian Defense: Euwe Attack, Prins Gambit",
+                            "es": "B20 Sicilian Defense: Euwe Attack, Prins Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Czerniak Attack",
+                    "es": "B20 Sicilian Defense: Czerniak Attack"
+                  }
+                },
+                {
+                  "san": "c4",
+                  "children": [
+                    {
+                      "san": "d6",
+                      "children": [
+                        {
+                          "san": "Nc3",
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "children": [
+                                {
+                                  "san": "g3",
+                                  "children": [
+                                    {
+                                      "san": "h5",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "B20 Sicilian Defense: Gloria Variation",
+                                        "es": "B20 Sicilian Defense: Gloria Variation"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "g4",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Grob Variation",
+                    "es": "B20 Sicilian Defense: Grob Variation"
+                  }
+                },
+                {
+                  "san": "Ne2",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Keres Variation",
+                    "es": "B20 Sicilian Defense: Keres Variation"
+                  }
+                },
+                {
+                  "san": "Ke2",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: King David's Opening",
+                    "es": "B20 Sicilian Defense: King David's Opening"
+                  }
+                },
+                {
+                  "san": "Na3",
+                  "children": [
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "d4",
+                          "children": [
+                            {
+                              "san": "cxd4",
+                              "children": [
+                                {
+                                  "san": "Bc4",
+                                  "children": [],
+                                  "comment": {
+                                    "en": "B20 Sicilian Defense: Kronberger Variation, Nemeth Gambit",
+                                    "es": "B20 Sicilian Defense: Kronberger Variation, Nemeth Gambit"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Kronberger Variation",
+                    "es": "B20 Sicilian Defense: Kronberger Variation"
+                  }
+                },
+                {
+                  "san": "g3",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Lasker-Dunne Attack",
+                    "es": "B20 Sicilian Defense: Lasker-Dunne Attack"
+                  }
+                },
+                {
+                  "san": "a3",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Mengarini Variation",
+                    "es": "B20 Sicilian Defense: Mengarini Variation"
+                  }
+                },
+                {
+                  "san": "a4",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Myers Attack, with a4",
+                    "es": "B20 Sicilian Defense: Myers Attack, with a4"
+                  }
+                },
+                {
+                  "san": "h4",
+                  "children": [],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Myers Attack, with h4",
+                    "es": "B20 Sicilian Defense: Myers Attack, with h4"
+                  }
+                },
+                {
+                  "san": "b4",
+                  "children": [
+                    {
+                      "san": "cxb4",
+                      "children": [
+                        {
+                          "san": "Bb2",
+                          "children": [],
+                          "comment": {
+                            "en": "B20 Sicilian Defense: Wing Gambit, Abrahams Variation",
+                            "es": "B20 Sicilian Defense: Wing Gambit, Abrahams Variation"
+                          }
+                        },
+                        {
+                          "san": "a3",
+                          "children": [
+                            {
+                              "san": "bxa3",
+                              "children": [],
+                              "comment": {
+                                "en": "B20 Sicilian Defense: Wing Gambit, Carlsbad Variation",
+                                "es": "B20 Sicilian Defense: Wing Gambit, Carlsbad Variation"
+                              }
+                            },
+                            {
+                              "san": "d5",
+                              "children": [
+                                {
+                                  "san": "exd5",
+                                  "children": [
+                                    {
+                                      "san": "Qxd5",
+                                      "children": [
+                                        {
+                                          "san": "Bb2",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B20 Sicilian Defense: Wing Gambit, Marienbad Variation",
+                                            "es": "B20 Sicilian Defense: Wing Gambit, Marienbad Variation"
+                                          }
+                                        },
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "e5",
+                                              "children": [
+                                                {
+                                                  "san": "c4",
+                                                  "children": [
+                                                    {
+                                                      "san": "Qe6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Bd3",
+                                                          "children": [],
+                                                          "comment": {
+                                                            "en": "B20 Sicilian Defense: Wing Gambit, Nanu Gambit",
+                                                            "es": "B20 Sicilian Defense: Wing Gambit, Nanu Gambit"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Bb2",
+                                                  "children": [
+                                                    {
+                                                      "san": "Nc6",
+                                                      "children": [
+                                                        {
+                                                          "san": "c4",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qe6",
+                                                              "children": [],
+                                                              "comment": {
+                                                                "en": "B20 Sicilian Defense: Wing Gambit, Romanian Defense",
+                                                                "es": "B20 Sicilian Defense: Wing Gambit, Romanian Defense"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "c4",
+                          "children": [],
+                          "comment": {
+                            "en": "B20 Sicilian Defense: Wing Gambit, Santasiere Variation",
+                            "es": "B20 Sicilian Defense: Wing Gambit, Santasiere Variation"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "B20 Sicilian Defense: Wing Gambit",
+                    "es": "B20 Sicilian Defense: Wing Gambit"
+                  }
+                },
+                {
+                  "san": "d4",
+                  "children": [
+                    {
+                      "san": "cxd4",
+                      "children": [
+                        {
+                          "san": "Qxd4",
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "children": [
+                                {
+                                  "san": "Qd1",
+                                  "children": [
+                                    {
+                                      "san": "Nf6",
+                                      "children": [
+                                        {
+                                          "san": "Bc4",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "B21 Sicilian Defense: Coles Sicilian Gambit",
+                                            "es": "B21 Sicilian Defense: Coles Sicilian Gambit"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "f4",
+                          "children": [],
+                          "comment": {
+                            "en": "B21 Sicilian Defense: Halasz Gambit",
+                            "es": "B21 Sicilian Defense: Halasz Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "san": "f4",
+                  "children": [],
+                  "comment": {
+                    "en": "B21 Sicilian Defense: McDonnell Attack",
+                    "es": "B21 Sicilian Defense: McDonnell Attack"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "plan": {
+        "en": "Najdorf setup: Black challenges the center and queenside while preparing ...b5/...d5 breaks in a sharp middlegame.",
+        "es": "Esquema Najdorf: las negras desafían el centro y el flanco de dama mientras preparan rupturas ...b5/...d5 en un medio juego agudo."
+      }
+    }
+  ],
+  "traps": [],
+  "ecoName": "Sicilian Defense",
+  "middlegamePlan": {
+    "goal": "Fight for the center from the side and use the open c-file for active pieces.",
+    "watchFor": "Watch for d5 breaks and tactics on the e4 pawn/king.",
+    "pawnBreak": "Push ...d5 or ...b5 to challenge White’s center and gain space."
+  },
+  "stats": {
+    "positions": 78,
+    "moves": 78
+  }
+}

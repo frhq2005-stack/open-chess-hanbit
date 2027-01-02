@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { DownloadSimple, ArrowsClockwise, FilmStrip } from '@phosphor-icons/react'
 import { QualityIcon } from '../../board/QualityIcon'
 import type { GameRow } from '../../db/db'
@@ -97,6 +98,8 @@ export function Summary({
       <div className="mt-4">
         <EvalGraph curve={curve} moves={moves} ply={ply} onSelect={onSelect} startFen={startFen} height={72} />
       </div>
+      <CapPanel moves={moves} userColor={userColor} />
+      <MistakeList moves={moves} userColor={userColor} onSelect={onSelect} startFen={startFen} />
 
       <table className="mt-3 w-full">
         <caption className="sr-only">{t('review.qualityTable')}</caption>
@@ -196,6 +199,84 @@ export function ReviewActions({
           <FilmStrip size={18} weight="bold" /> {t('review.video.button')}
         </button>
       )}
+    </div>
+  )
+}
+
+function MistakeList({ moves, userColor, onSelect, startFen }: { moves: MoveReview[]; userColor?: 'w' | 'b'; onSelect: (p: number) => void; startFen: string }) {
+  const { t } = useTranslation()
+  const color = userColor ?? (moves.filter(m=>m.color==='w').length ? 'w' : 'b')
+  const bad = moves.filter((m) => m.color === color && (m.quality === 'blunder' || m.quality === 'mistake' || m.quality === 'inaccuracy')).slice(0, 6)
+  if (!bad.length) return null
+  const prevent: Record<string, string> = {
+    blunder: t('review.prevent.blunder', 'Before moving, check: are any pieces hanging? What is my opponent threatening?'),
+    mistake: t('review.prevent.mistake', 'Compare your move with the best line. Look for tactics and undefended pieces.'),
+    inaccuracy: t('review.prevent.inaccuracy', 'Small slip. Ask: was there a more active move or better piece placement?'),
+  }
+  return (
+    <div className="mt-4 border-t border-line pt-3">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h2 className="text-sm font-bold text-fg-3">{t('review.mistakesToFix', 'Mistakes to fix')}</h2>
+        <Link to="/puzzles/mistakes" className="btn btn-sm !min-h-11">{t('review.oneClickDrill', 'One-click drill')}</Link>
+      </div>
+      <ul className="grid gap-2">
+        {bad.map((m) => (
+          <li key={m.ply}>
+            <button className="w-full rounded-lg border border-line bg-panel-2 p-3 text-left hover:bg-raise" onClick={() => onSelect(m.ply)}>
+              <div className="flex items-center gap-2">
+                <QualityIcon quality={m.quality} size={18} />
+                <span className="tabular text-sm text-fg-3">{moveNumberLabel(m.ply, startFen, '...')}</span>
+                <span className="font-bold">{m.san}</span>
+                <span className="ml-auto text-xs font-semibold" style={{ color: qualityText(m.quality) }}>{t(`review.q.${m.quality}`)}</span>
+              </div>
+              <div className="mt-2 grid gap-1 text-xs text-fg-2">
+                <p><span className="font-semibold text-fg">{t('review.whyLabel', 'Why')}:</span> {t(`review.explain.${m.quality}`, { san: m.san })}</p>
+                {m.bestSan && <p><span className="font-semibold text-fg">{t('review.betterLabel', 'Better')}:</span> {t('review.bestWas', { san: m.bestSan })}</p>}
+                <p><span className="font-semibold text-fg">{t('review.preventLabel', 'Prevent')}:</span> {prevent[m.quality] || prevent.inaccuracy}</p>
+                <p><span className="font-semibold text-fg">{t('review.teachLabel', 'Teach')}:</span> {t('review.teachTip', 'Review the best line, then drill similar mistakes.')}</p>
+              </div>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function CapPanel({ moves, userColor }: { moves: MoveReview[]; userColor?: 'w' | 'b' }) {
+  const { t } = useTranslation()
+  const color = userColor ?? (moves.filter(m=>m.color==='w').length ? 'w' : 'b')
+  const mine = moves.filter((m) => m.color === color)
+  if (mine.length < MIN_RATED_MOVES) return null
+  const c = countQualities(moves, color)
+  // rough "cap" estimate from error counts (shown as estimate only)
+  const baseAcc = Math.max(0, Math.min(100, 100 - (c.blunder * 12 + c.mistake * 5 + c.inaccuracy * 2) / Math.max(1, mine.length)))
+  const now = estimateRating(baseAcc)
+  const noBlunders = estimateRating(Math.min(100, baseAcc + (c.blunder * 12) / Math.max(1, mine.length)))
+  const noMistakes = estimateRating(Math.min(100, baseAcc + (c.blunder * 12 + c.mistake * 5) / Math.max(1, mine.length)))
+  const clean = estimateRating(Math.min(100, baseAcc + (c.blunder * 12 + c.mistake * 5 + c.inaccuracy * 2) / Math.max(1, mine.length)))
+  const rows = [
+    { label: t('review.capNow', 'Now'), value: now },
+    { label: t('review.capNoBlunders', 'No blunders'), value: noBlunders },
+    { label: t('review.capNoMistakes', 'No mistakes'), value: noMistakes },
+    { label: t('review.capClean', 'Clean game'), value: clean },
+  ]
+  const max = Math.max(...rows.map(r=>r.value), now + 1)
+  return (
+    <div className="mt-4 border-t border-line pt-3">
+      <h2 className="mb-2 text-sm font-bold text-fg-3">{t('review.whatsMyCap', "What's my cap?")}</h2>
+      <div className="grid gap-1.5">
+        {rows.map((r) => (
+          <div key={r.label} className="flex items-center gap-2 text-sm">
+            <span className="w-28 shrink-0 text-fg-2">{r.label}</span>
+            <div className="h-2 min-w-0 flex-1 rounded-full bg-panel-2">
+              <div className="h-2 rounded-full bg-accent" style={{ width: `${Math.max(4, (r.value / max) * 100)}%` }} />
+            </div>
+            <span className="tabular w-12 text-right font-semibold">{r.value}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-fg-3">{t('review.capHint', 'Estimate based on this game. Fixing mistakes raises your ceiling.')}</p>
     </div>
   )
 }

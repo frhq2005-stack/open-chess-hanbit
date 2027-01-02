@@ -10,7 +10,7 @@ import { GOALS, GOAL_IDS, goalProgress, type GoalId } from './progress'
 import AccountsPanel from '../accounts/AccountsPanel'
 
 /** Where each goal is worked on. */
-const WHERE: Record<GoalId, string> = { puzzles: '/puzzles/rated', mistakes: '/puzzles/mistakes', games: '/play' }
+const WHERE: Record<GoalId, string> = { puzzles: '/puzzles/rated', mistakes: '/puzzles/mistakes', games: '/play', lessons: '/lessons' }
 
 /** Today's three goals, the last week, the streak and the badges, all read from the history. */
 export default function Goals() {
@@ -19,7 +19,7 @@ export default function Goals() {
   // `now` only re-runs the query: the day changes at midnight with the screen open
   const now = useNow()
   const progress = useLiveQuery(
-    async () => goalProgress(await db.puzzleAttempts.toArray(), await botGameDays()),
+    async () => goalProgress(await db.puzzleAttempts.toArray(), await botGameDays(), await db.lessonProgress.toArray()),
     [now],
   )
   const weekday = new Intl.DateTimeFormat(lang, { weekday: 'short' })
@@ -28,7 +28,7 @@ export default function Goals() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('goals.title')} back="/" />
+      <PageHeader title={t('goals.title')} back="/" sub={t('goals.intro', 'Set a few clear targets and track your progress.')} />
       <div className="grid gap-5 px-4 lg:px-6">
         <p className="text-fg-2">{t('goals.intro')}</p>
         <AccountsPanel />
@@ -68,22 +68,30 @@ export default function Goals() {
                   )
                 })}
               </Panel>
-              <p className="mt-2 text-sm text-fg-3">{t('goals.streakHelp')}</p>
+              <p className="mt-2 text-sm text-fg-3">
+                {t('goals.streakHelp')} {progress.longestStreak > 0 ? t('goals.bestStreak', { count: progress.longestStreak, defaultValue: `Best streak: ${progress.longestStreak} days.` }) : ''}
+              </p>
+              <p className="mt-1 text-sm text-fg-3">{t('goals.humaneStreak', 'Missed a day? No stress — your longest streak stays with you.')}</p>
+              {progress.today.met === total && (
+                <div className="mt-3 rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-sm font-semibold text-fg">
+                  {t('goals.allDone', 'All goals done today. Solid work — that is real progress.')}
+                </div>
+              )}
             </section>
 
             <section>
               <SectionTitle className="mb-2">{t('goals.week')}</SectionTitle>
               <Panel className="p-3">
-                <ol className="grid grid-cols-7 gap-1.5">
+                <ol className="grid grid-cols-7 gap-1">
                   {progress.week.map((d) => (
-                    <li key={d.day} className={`flex flex-col items-center gap-2 rounded-lg px-1 py-2.5 ${d.day === progress.today.day ? 'bg-raise' : ''}`}>
+                    <li key={d.day} className={`flex min-w-0 flex-col items-center gap-1.5 rounded-lg px-0.5 py-2 ${d.day === progress.today.day ? 'bg-raise' : ''}`}>
                       <span className="sr-only">{t('goals.dayLabel', { date: fullDay.format(d.date), done: d.met, total })}</span>
-                      <span aria-hidden="true" className="text-xs font-semibold capitalize text-fg-3">
+                      <span aria-hidden="true" className="max-w-full truncate text-[11px] font-semibold capitalize text-fg-3">
                         {weekday.format(d.date)}
                       </span>
-                      <span aria-hidden="true" className="flex gap-1">
+                      <span aria-hidden="true" className="grid grid-cols-2 gap-0.5" title={`${d.met}/${total}`}>
                         {GOAL_IDS.map((id, i) => (
-                          <span key={id} className={`h-2 w-2 rounded-full ${i < d.met ? 'bg-accent-mark' : 'border border-line-strong'}`} />
+                          <span key={id} className={`h-1.5 w-1.5 rounded-full ${i < d.met ? 'bg-accent-mark' : 'border border-line-strong'}`} />
                         ))}
                       </span>
                     </li>
@@ -93,7 +101,16 @@ export default function Goals() {
             </section>
 
             <section>
-              <SectionTitle className="mb-2">{t('goals.badges')}</SectionTitle>
+              <SectionTitle className="mb-2">{t('goals.story', 'Your story')}</SectionTitle>
+              <Panel className="grid gap-3 p-4 sm:grid-cols-3">
+                <div><div className="text-xs font-semibold uppercase tracking-wide text-fg-3">{t('goals.xp', 'XP (proof)')}</div><div className="mt-1 text-2xl font-extrabold tabular-nums">{progress.badges.filter(b=>b.earned).length * 100 + progress.streak * 10}</div><div className="text-xs text-fg-3">{t('goals.xpHint', 'Earned from medals and streak days.')}</div></div>
+                <div><div className="text-xs font-semibold uppercase tracking-wide text-fg-3">{t('goals.medalsEarned', 'Medals earned')}</div><div className="mt-1 text-2xl font-extrabold tabular-nums">{progress.badges.filter(b=>b.earned).length} / {progress.badges.length}</div><div className="text-xs text-fg-3">{t('goals.medalsHint', 'Real milestones from your history.')}</div></div>
+                <div><div className="text-xs font-semibold uppercase tracking-wide text-fg-3">{t('goals.bestStreakLabel', 'Best streak')}</div><div className="mt-1 text-2xl font-extrabold tabular-nums">{progress.longestStreak}</div><div className="text-xs text-fg-3">{t('goals.bestStreakHint', 'Your record stays even if you miss a day.')}</div></div>
+              </Panel>
+            </section>
+
+            <section>
+              <SectionTitle className="mb-2">{t('goals.badges', 'Medals')}</SectionTitle>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {progress.badges.map((b) => (
                   <li key={b.id}>

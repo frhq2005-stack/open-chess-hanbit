@@ -190,3 +190,21 @@ test('two players: a reload goes back to the game, leaving says it is saved, a r
   await page.goto('/#/play')
   await expect(page.getByRole('status').getByText('Game saved.')).toBeVisible()
 })
+
+test('two-player games pre-analyze moves in the background with visible assistance disabled', async ({ page }) => {
+  const engineWorkers: string[] = []
+  page.on('worker', (worker) => engineWorkers.push(worker.url()))
+  await page.goto('/')
+  await page.evaluate(() => localStorage.setItem('oc-settings', JSON.stringify({
+    state: {
+      assist: { eval: false, threats: false, suggest: false, feedback: false, engine: false, coach: false, coachLevel: 1 },
+    },
+    version: 1,
+  })))
+
+  await page.goto('/#/play/local')
+  await page.getByRole('button', { name: 'Play', exact: true }).click()
+  await clickSquare(page, 'e2')
+  await clickSquare(page, 'e4')
+  await expect.poll(() => engineWorkers.some((url) => url.includes('stockfish-19-lite-single.js'))).toBe(true)
+})

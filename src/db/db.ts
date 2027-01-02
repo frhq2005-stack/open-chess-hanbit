@@ -13,6 +13,9 @@ export interface SyncRow {
 
 export type GameSource = 'bot' | 'local' | 'chesscom' | 'lichess' | 'pgn'
 
+/** The personal game pipeline labels (R-GM). */
+export type GameOwnership = 'mine' | 'study' | 'other' | 'unsorted'
+
 export interface GameRow extends SyncRow {
   source: GameSource
   pgn: string
@@ -46,13 +49,24 @@ export interface GameRow extends SyncRow {
     /** engine lines per position, PVs shortened; missing on older reviews */
     lines?: PvLine[][]
   }
+  /** personal game pipeline labels (R-GM) */
+  ownership?: GameOwnership
+  /** which side the user played, when known (R-GM) */
+  mySide?: 'w' | 'b'
+  /** plies after a hint, takeback or engine view are assisted (R-GM) */
+  assisted?: boolean
+  /** the plies that are assisted, by index */
+  assistedPlies?: number[]
+  /** when the game was last played/considered for the pipeline (R-GM) */
+  playedAt?: number
+  tags?: string[]
 }
 
 export interface PuzzleAttemptRow extends SyncRow {
   puzzleId: string
   rating: number
   solved: boolean
-  mode: 'rated' | 'rush' | 'daily' | 'theme' | 'mistakes'
+  mode: 'rated' | 'rush' | 'daily' | 'theme' | 'mistakes' | 'opening'
   /** the theme trained, for mode 'theme' */
   theme?: string
   date: number
@@ -79,6 +93,26 @@ export interface LessonProgressRow extends SyncRow {
   lessonId: string
   stepsDone: number
   completed: boolean
+}
+
+/** Spaced-repetition state for any learnable item (Phase 3 / FSRS). */
+export type SrsKind = 'puzzle' | 'endgame' | 'lesson' | 'opening' | 'trap' | 'review'
+export interface SrsRow extends SyncRow {
+  kind: SrsKind
+  /** domain id (puzzleId, lessonId, endgameId, packId:nodeKey, trapId) */
+  refId: string
+  /** optional leak tags for opening/trap/review practice */
+  openingId?: string
+  trapId?: string
+  due: number
+  stability: number
+  difficulty: number
+  reps: number
+  lapses: number
+  /** ts-fsrs State numeric (0=New,1=Learning,2=Review,3=Relearning) */
+  state: number
+  lastReview?: number
+  lastRating?: number
 }
 
 /** How often a player errs in one phase of the game, counted over their moves. */
@@ -128,6 +162,7 @@ export class OpenChessDB extends Dexie {
   kv!: EntityTable<KvRow, 'id'>
   clones!: EntityTable<CloneRow, 'id'>
   openingPacks!: EntityTable<OpeningPackRow, 'id'>
+  srs!: EntityTable<SrsRow, 'id'>
 
   constructor() {
     super('open-chess')
@@ -142,12 +177,14 @@ export class OpenChessDB extends Dexie {
     // the record against one bot reads only that bot's games, not every game with its PGN and review
     this.version(3).stores({ games: 'id, updatedAt, date, source, externalId, [source+botId]' })
     this.version(4).stores({ openingPacks: 'id, version, installedAt' })
+    // Phase 3: spaced repetition state (FSRS)
+    this.version(5).stores({ srs: 'id, updatedAt, kind, refId, due, [kind+due]' })
   }
 }
 
 export const db = new OpenChessDB()
 
-export const SYNC_TABLES = ['games', 'puzzleAttempts', 'repertoire', 'lessonProgress', 'kv'] as const
+export const SYNC_TABLES = ['games', 'puzzleAttempts', 'repertoire', 'lessonProgress', 'kv', 'srs'] as const
 export type SyncTable = (typeof SYNC_TABLES)[number]
 
 /** Writes a row stamping updatedAt so the sync engine picks it up. */

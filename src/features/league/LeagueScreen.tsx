@@ -51,7 +51,7 @@ export default function League() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('league.title')} />
+      <PageHeader title={t('league.title')} sub={t('league.subtitle', 'Play rated games against a steady rival pool and track your rating.')} />
       {/* minmax(0) lets a narrow screen shrink the cards instead of clipping them */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 px-4 lg:px-6">
         {league === undefined ? (
@@ -62,7 +62,7 @@ export default function League() {
           <LeagueHome league={league} />
         )}
         <p className="flex gap-2 text-sm text-fg-3">
-          <Info size={18} weight="bold" className="shrink-0" />
+          <Info size={18} weight="bold" className="shrink-0" aria-hidden="true" />
           {t('league.note')}
         </p>
       </div>
@@ -240,7 +240,7 @@ function RivalCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <SectionTitle>{t('league.findTitle')}</SectionTitle>
         <button className="btn" onClick={onAnother}>
-          <ArrowsClockwise size={18} weight="bold" /> {t('league.another')}
+          <ArrowsClockwise size={18} weight="bold" aria-hidden="true" /> {t('league.another')}
         </button>
       </div>
       {/* a new rival is read out: the focus stays on "Another rival" */}
@@ -266,7 +266,7 @@ function RivalCard({
           {t('play.play')}
         </button>
         <p className="flex gap-2 text-sm text-fg-2">
-          <ShieldCheck size={18} weight="bold" className="shrink-0" />
+          <ShieldCheck size={18} weight="bold" className="shrink-0" aria-hidden="true" />
           {t('league.ratedRules')}
         </p>
       </div>

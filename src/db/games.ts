@@ -1,6 +1,6 @@
 import { Chess } from 'chess.js'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { db, put, type GameRow, type GameSource } from './db'
+import { db, put, type GameRow, type GameOwnership, type GameSource } from './db'
 import { uid } from '../chess/util'
 import { latestOpening } from '../chess/openings'
 import { variantPgn } from '../chess/pgn'
@@ -16,6 +16,13 @@ interface SaveGameBase {
   botId?: string
   timeControl?: string
   termination?: string
+  /** personal game pipeline labels (R-GM); app games default to mine */
+  ownership?: GameOwnership
+  mySide?: 'w' | 'b'
+  assisted?: boolean
+  assistedPlies?: number[]
+  playedAt?: number
+  tags?: string[]
 }
 
 /** A variant game: chess.js can't hold it, so its moves come as the rules library gave them. */
@@ -76,6 +83,12 @@ export async function saveGame(input: SaveGameInput): Promise<GameRow> {
     timeControl: input.timeControl,
     date: Date.now(),
     opening,
+    ownership: input.ownership ?? 'mine',
+    mySide: input.mySide,
+    assisted: input.assisted ?? false,
+    assistedPlies: input.assistedPlies ?? [],
+    playedAt: input.playedAt ?? Date.now(),
+    tags: input.tags ?? [],
     ...(input.variant ? { variant: input.variant.id, moves: input.variant.moves, startFen: input.variant.startFen } : {}),
   }
   return put<GameRow>('games', row)

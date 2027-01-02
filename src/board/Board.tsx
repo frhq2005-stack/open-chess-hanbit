@@ -15,10 +15,16 @@ import { QualityBadge } from './QualityIcon'
 import { PieceSprite } from './PieceIcon'
 import { OutcomeMarks } from './OutcomeMarks'
 import { cornerPercent, squareCell, toSide, type BoardSide } from './geometry'
+import { knightArrowPath } from './arrowPath'
 import { useBoardPrefs } from './useBoardPrefs'
 import { addPremove, plyOf, premoveLegal, virtualPlacement, type Premove } from './premoves'
 import { PromotionPicker } from './PromotionPicker'
 import { BRUSHES } from './brushes'
+import { PencilSimple } from '@phosphor-icons/react'
+
+const DRAW_COLORS = ['green', 'red', 'blue', 'yellow'] as const
+type DrawColor = (typeof DRAW_COLORS)[number]
+const DRAW_HEX: Record<DrawColor, string> = { green: '#00E676', red: '#FF1744', blue: '#00B0FF', yellow: '#FFEA00' }
 
 export interface BoardProps {
   fen: string
@@ -31,6 +37,9 @@ export interface BoardProps {
   badge?: { square: string; quality: Quality } | null
   /** extra square classes, e.g. hints or wrong-move flashes */
   highlights?: Map<string, string>
+  /** dim all squares except these (lesson explanation). Tap board to dismiss via onSpotlightDismiss. */
+  spotlight?: string[] | null
+  onSpotlightDismiss?: () => void
   premoves?: boolean
   /** finished game: marks both kings with the outcome (an imported game's reason may be any text) */
   outcome?: GameEnd<string> | null
@@ -54,6 +63,8 @@ function BoardView({
   shapes,
   badge,
   highlights,
+  spotlight,
+  onSpotlightDismiss,
   premoves = false,
   outcome,
   className = '',
@@ -74,6 +85,8 @@ function BoardView({
   // moves queued while the opponent thinks; chessground holds only one, so the queue lives here
   const [queue, setQueue] = useState<Premove[]>([])
   const queueOn = premoves && (movable === 'white' || movable === 'black')
+  const [drawColor, setDrawColor] = useState<DrawColor | null>(null)
+  const [userShapes, setUserShapes] = useState<DrawShape[]>([])
 
   const chess = useMemo(() => {
     try {
@@ -88,20 +101,28 @@ function BoardView({
   const shown = queueOn && queue.length && (!myTurn || premoveLegal(fen, queue[0])) ? queue : null
   const boardFen = useMemo(() => (shown ? virtualPlacement(fen, shown) : fen), [fen, shown])
   const queued = useMemo(() => {
-    if (!shown) return highlights
-    const out = new Map(highlights)
-    for (const m of shown) {
-      out.set(m.from, 'current-premove')
-      out.set(m.to, 'current-premove')
+    const base = new Map(highlights)
+    if (shown) {
+      for (const m of shown) {
+        base.set(m.from, 'current-premove')
+        base.set(m.to, 'current-premove')
+      }
     }
-    return out
-  }, [shown, highlights])
+    if (spotlight && spotlight.length > 0) {
+      for (const sq of spotlight) base.set(sq as Key, ((base.get(sq as Key) ? base.get(sq as Key) + ' ' : '') + 'spotlight-lit'))
+    }
+    return base.size > 0 ? base : highlights
+  }, [shown, highlights, spotlight])
+
+  const arrowShapes = useMemo(() => userShapes.filter((s) => s.dest), [userShapes])
+  const highlightShapes = useMemo(() => userShapes.filter((s) => !s.dest), [userShapes])
+  const mergedShapes = useMemo(() => [...(shapes ?? []), ...arrowShapes], [shapes, arrowShapes])
 
   const config: Config = useMemo(() => {
     const turn = chess?.turn() === 'b' ? 'black' : 'white'
     // a bare FEN has no history, and the 50-move rule needs a claim: only a position with no
     // legal play locks the board (games that ended otherwise pass movable 'none')
-    const canMove = movable !== 'none' && chess && !chess.isCheckmate() && !chess.isStalemate() && !chess.isInsufficientMaterial()
+    const canMove = !drawColor && movable !== 'none' && chess && !chess.isCheckmate() && !chess.isStalemate() && !chess.isInsufficientMaterial()
     return {
       fen: boardFen,
       orientation,
@@ -117,11 +138,12 @@ function BoardView({
         dests: canMove && chess ? toDests(chess) : new Map(),
         showDests: settings.showDests,
       },
-      premovable: { enabled: queueOn },
-      draggable: { enabled: true, showGhost: true },
-      drawable: { enabled: true, autoShapes: shapes ?? [], brushes: BRUSHES },
+      premovable: { enabled: queueOn && !drawColor },
+      draggable: { enabled: !drawColor, showGhost: true },
+      selectable: { enabled: !drawColor },
+      drawable: { enabled: true, autoShapes: mergedShapes, brushes: BRUSHES, defaultBrush: drawColor ?? 'green' },
     }
-  }, [boardFen, orientation, movable, lastMove, settings.coords, settings.animation, settings.showDests, shapes, queued, chess, queueOn])
+  }, [boardFen, orientation, movable, lastMove, settings.coords, settings.animation, settings.showDests, mergedShapes, queued, chess, queueOn, drawColor])
 
   // mount once
   useEffect(() => {
@@ -187,6 +209,41 @@ function BoardView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fen, myTurn, queueOn, queue.length])
 
+  // draw mode: drag to draw arrows, tap to highlight squares
+  const drawDrag = useRef<{ from: Key | null; drawing: boolean }>({ from: null, drawing: false })
+  const keyAt = (clientX: number, clientY: number) => api.current?.getKeyAtDomPos([clientX, clientY]) ?? null
+  const onDrawDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!drawColor || e.button !== 0) return
+    const k = keyAt(e.clientX, e.clientY)
+    if (!k) return
+    drawDrag.current = { from: k, drawing: true }
+    e.preventDefault()
+    e.stopPropagation()
+    try { (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId) } catch {}
+  }
+  const onDrawUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const { from, drawing } = drawDrag.current
+    if (!drawColor || !drawing || e.button !== 0 || !from) return
+    const to = keyAt(e.clientX, e.clientY) ?? from
+    const brush = drawColor
+    if (from === to) {
+      setUserShapes((cur) => {
+        const exists = cur.findIndex((s) => !s.dest && s.orig === to && s.brush === brush)
+        if (exists >= 0) return cur.filter((_, i) => i !== exists)
+        return [...cur, { orig: to, brush }]
+      })
+    } else {
+      setUserShapes((cur) => {
+        const exists = cur.findIndex((s) => s.orig === from && s.dest === to && s.brush === brush)
+        if (exists >= 0) return cur.filter((_, i) => i !== exists)
+        return [...cur, { orig: from as Key, dest: to, brush }]
+      })
+    }
+    drawDrag.current = { from: null, drawing: false }
+    e.preventDefault()
+    e.stopPropagation()
+  }
+
   // a right-click, tapping an empty or enemy square with nothing selected, or Escape cancels the queue
   useEffect(() => {
     const root = el.current
@@ -210,31 +267,114 @@ function BoardView({
     }
   }, [queue.length])
 
+
+  // clear user drawings when board position context fully resets? no - keep them.
   // Badge position as a percentage of the board
   const badgePos = useMemo(() => (badge ? cornerPercent(badge.square, side, 1.5) : null), [badge, side])
   const kings = useMemo(() => (outcome && chess ? kingSquares(chess) : null), [outcome, chess])
 
   const promoColor = chess?.turn() === 'b' ? 'b' : 'w'
 
+  const spotlightActive = !!spotlight && spotlight.length > 0
   return (
-    <div className={`relative aspect-square w-full select-none ${className}`}>
-      {/* chessground rounds the board down to whole pixels per square: centre it so the spare pixels split on both sides */}
-      <div ref={el} style={{ position: 'absolute', inset: 0 }} className="[&_cg-container]:left-1/2 [&_cg-container]:-translate-x-1/2" />
-      {badge && badgePos && <QualityBadge quality={badge.quality} style={badgePos} />}
-      {outcome && kings && <OutcomeMarks kings={kings} outcome={outcome} orientation={side} />}
-      {promo && (
-        <PromotionPicker
-          col={squareCell(promo.to, side).col}
-          fromTop={promoColor === side}
-          options={PROMOTIONS.map((p) => ({ id: p, label: t(`common.piece.${ROLE_BY_LETTER[p]}`), piece: <PieceSprite role={ROLE_BY_LETTER[p]} color={promoColor} /> }))}
-          onPick={(p) => {
-            const m = promo
-            setPromo(null)
-            if (p) onMoveRef.current?.(m.from, m.to, p)
-            else api.current?.set(config)
-          }}
-        />
-      )}
+    <div className={`w-full ${className} ${spotlightActive ? 'board-spotlight' : ''}`} onClick={spotlightActive ? onSpotlightDismiss : undefined}>
+      <div className={`relative aspect-square w-full select-none overflow-hidden rounded-[14px] border-[2.5px] border-[#23262F] shadow-[4px_4px_0_0_#23262F] ${drawColor ? 'touch-none' : ''}`}>
+        {/* chessground rounds the board down to whole pixels per square: centre it so the spare pixels split on both sides */}
+        <div ref={el} style={{ position: 'absolute', inset: 0 }} className="[&_cg-container]:left-1/2 [&_cg-container]:-translate-x-1/2" />
+        {highlightShapes.length > 0 && (
+          <svg viewBox="0 0 8 8" className="pointer-events-none absolute inset-0 z-20 h-full w-full" aria-hidden>
+            {highlightShapes.map((s, i) => {
+              const file = s.orig.charCodeAt(0) - 97
+              const rank = Number(s.orig[1]) - 1
+              const x = side === 'w' ? file : 7 - file
+              const y = side === 'w' ? 7 - rank : rank
+              const color = DRAW_HEX[(s.brush as DrawColor)] ?? '#00E676'
+              return <rect key={`${s.orig}-${s.brush}-${i}`} x={x} y={y} width={1} height={1} fill={color} opacity={0.45} />
+            })}
+          </svg>
+        )}
+        {drawColor && <div className="absolute inset-0 z-30 touch-none cursor-crosshair" aria-hidden onPointerDown={onDrawDown} onPointerUp={onDrawUp} onPointerMove={(e)=>{ if(drawDrag.current.drawing) e.preventDefault() }} onPointerCancel={()=>{ drawDrag.current = {from:null,drawing:false} }} />}
+        {badge && badgePos && <QualityBadge quality={badge.quality} style={badgePos} />}
+        {outcome && kings && <OutcomeMarks kings={kings} outcome={outcome} orientation={side} />}
+        {promo && (
+          <PromotionPicker
+            col={squareCell(promo.to, side).col}
+            fromTop={promoColor === side}
+            options={PROMOTIONS.map((p) => ({ id: p, label: t(`common.piece.${ROLE_BY_LETTER[p]}`), piece: <PieceSprite role={ROLE_BY_LETTER[p]} color={promoColor} /> }))}
+            onPick={(p) => {
+              const m = promo
+              setPromo(null)
+              if (p) onMoveRef.current?.(m.from, m.to, p)
+              else api.current?.set(config)
+            }}
+          />
+        )}
+      </div>
+      <div className="board-controls mt-1 flex w-full min-w-0 items-center justify-start gap-2 overflow-x-auto">
+        <button
+          type="button"
+          className={`btn btn-sm btn-icon shrink-0 ${drawColor ? 'btn-primary' : ''}`}
+          aria-label={t('common.draw', 'Draw')}
+          aria-pressed={!!drawColor}
+          title={t('common.draw', 'Draw')}
+          onClick={() => setDrawColor((cur) => (cur ? null : 'green'))}
+        >
+          <PencilSimple size={18} weight="bold" />
+        </button>
+        {drawColor && (
+          <>
+            {DRAW_COLORS.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-label={`draw ${c}`}
+                aria-pressed={drawColor === c}
+                title={c}
+                className={`h-6 w-6 shrink-0 rounded-full border-2 transition-transform ${drawColor === c ? 'border-fg scale-110' : 'border-transparent opacity-70'}`}
+                style={{ backgroundColor: DRAW_HEX[c] }}
+                onClick={() => setDrawColor(c)}
+              />
+            ))}
+            <button
+              type="button"
+              className="btn btn-sm shrink-0 whitespace-nowrap px-2 text-xs"
+              onClick={() => setUserShapes((cur) => cur.slice(0, -1))}
+              disabled={userShapes.length === 0}
+              title={t('common.undo', 'Undo')}
+            >
+              {t('common.undo', 'Undo')}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm shrink-0 whitespace-nowrap px-2 text-xs"
+              onClick={() => setUserShapes([])}
+              title={t('common.clear', 'Clear')}
+            >
+              {t('common.clear', 'Clear')}
+            </button>
+          </>
+        )}
+        {!drawColor && userShapes.length > 0 && (
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              className="btn btn-sm px-2 text-xs"
+              onClick={() => setUserShapes((cur) => cur.slice(0, -1))}
+              title={t('common.undo', 'Undo')}
+            >
+              {t('common.undo', 'Undo')}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm px-2 text-xs"
+              onClick={() => setUserShapes([])}
+              title={t('common.clear', 'Clear')}
+            >
+              {t('common.clear', 'Clear')}
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
@@ -259,23 +399,13 @@ function bendKnightArrows(root: HTMLElement): () => void {
       const y1 = Number(line.getAttribute('y1'))
       const x2 = Number(line.getAttribute('x2'))
       const y2 = Number(line.getAttribute('y2'))
-      const tx = Math.round(x2 - x1)
-      const ty = Math.round(y2 - y1)
-      const ax = Math.abs(tx)
-      const ay = Math.abs(ty)
-      if (!((ax === 1 && ay === 2) || (ax === 2 && ay === 1))) continue
-      // chessground stops the line short of the target centre by this margin
-      const margin = Math.hypot(x1 + tx - x2, y1 + ty - y2)
-      const horizontalFirst = ax > ay
-      const cx = horizontalFirst ? x1 + tx : x1
-      const cy = horizontalFirst ? y1 : y1 + ty
-      const ex = horizontalFirst ? x1 + tx : x1 + tx - Math.sign(tx) * margin
-      const ey = horizontalFirst ? y1 + ty - Math.sign(ty) * margin : y1 + ty
+      const d = knightArrowPath(x1, y1, x2, y2)
+      if (!d) continue
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
       for (const attr of line.getAttributeNames()) {
         if (!['x1', 'y1', 'x2', 'y2'].includes(attr)) path.setAttribute(attr, line.getAttribute(attr)!)
       }
-      path.setAttribute('d', `M${x1},${y1} L${cx},${cy} L${ex},${ey}`)
+      path.setAttribute('d', d)
       path.setAttribute('fill', 'none')
       path.setAttribute('stroke-linejoin', 'round')
       line.replaceWith(path)

@@ -19,6 +19,8 @@ export interface PackStats {
   traps: number
 }
 
+export type OpeningStyle = 'solid' | 'balanced' | 'positional' | 'sharp' | 'aggressive'
+
 export interface PackEntry {
   id: string
   name: string
@@ -33,6 +35,10 @@ export interface PackEntry {
   updated: string
   summary: LocalizedText
   stats: PackStats
+  style?: OpeningStyle
+  riskScore?: number
+  beginnerFit?: boolean
+  side?: 'white' | 'black'
 }
 
 export interface MoveCount {
@@ -54,6 +60,7 @@ export interface Chapter {
   id: string
   title: string
   tree: TreeNode[]
+  plan?: LocalizedText
 }
 
 export interface PackTrap {
@@ -97,6 +104,18 @@ export interface PackLine {
   chapter: string
   sans: string[]
   comments: string[]
+}
+
+export function isMainPackLine(chapter: Chapter, line: PackLine): boolean {
+  const main: string[] = []
+  let node: TreeNode | undefined = chapter.tree[0]
+  while (node) {
+    main.push(node.san)
+    node = node.children?.[0]
+  }
+  return line.chapterId === chapter.id
+    && line.sans.length === main.length
+    && line.sans.every((san, index) => san === main[index])
 }
 
 export type PackErrorKind = 'network' | 'http' | 'integrity' | 'format'
@@ -171,6 +190,35 @@ export function localized(text: LocalizedText | undefined, lang: Lang): string {
 }
 
 /** One study line per leaf, with the chapter's moves and comments preserved in order. */
+
+export interface OpeningFamily {
+  key: string
+  family: string
+  color: PackColor
+  eco: string
+  summary: PackEntry['summary']
+  entries: PackEntry[]
+}
+
+export function groupByFamily(entries: PackEntry[]): OpeningFamily[] {
+  const map = new Map<string, OpeningFamily>()
+  for (const entry of entries) {
+    const key = entry.family || entry.name
+    const family = map.get(key) ?? {
+      key,
+      family: key,
+      color: entry.color,
+      eco: entry.eco,
+      summary: entry.summary,
+      entries: [],
+    }
+    family.entries.push(entry)
+    map.set(key, family)
+  }
+  return [...map.values()]
+    .map((f) => ({ ...f, entries: [...f.entries].sort((a, b) => (a.name > b.name ? 1 : -1)) }))
+    .sort((a, b) => a.family.localeCompare(b.family))
+}
 export function packLines(pack: OpeningPack, lang: Lang): PackLine[] {
   const out: PackLine[] = []
   for (const chapter of pack.chapters) {

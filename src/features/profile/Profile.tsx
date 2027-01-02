@@ -4,14 +4,22 @@ import { Trans, useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
 import {
   ArrowsClockwise,
+  BookOpen,
   CircleNotch,
+  Crown,
   DownloadSimple,
   EnvelopeSimple,
   Fire,
+  GearSix,
   GoogleLogo,
+  GraduationCap,
+  MagnifyingGlassPlus,
+  PuzzlePiece,
+  Shapes,
   SignOut,
   Trophy,
   UploadSimple,
+  Warning as WarningIcon,
   WarningCircle,
 } from '@phosphor-icons/react'
 import { EmptyState, LinkRow, PageHeader, Panel, RowChevron, SectionTitle, Skeleton, SkeletonText, TimeAgo, toast, timeAgo } from '../../ui/kit'
@@ -27,9 +35,11 @@ import { isProvisional } from '../league/league'
 import { goalProgress } from '../goals/progress'
 import { RatingChart } from './RatingChart'
 import { useSettings } from '../../settings'
+import { HubTabs } from '../../ui/HubTabs'
 import { exportBackup, importBackup, signInWithEmail, signInWithGoogle, signOut, syncConfigured, syncNow, useSync } from '../../sync/sync'
 import { saveTextFile } from '../../ui/files'
 import { fmtDecimal, localDay } from '../../i18n/format'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 import { PieceIcon } from '../../board/PieceIcon'
 import { addOutcome, emptyWdl, gameOutcome, gameSpeed, outcomeScore, SPEEDS, userAccuracy, wdlGames, type Wdl } from './gameFilter'
 
@@ -53,7 +63,7 @@ export default function Profile() {
   const lang = useSettings((s) => s.lang)
   const fmt = useNumbers(lang)
   const league = useLeague()
-  const streak = useLiveQuery(async () => goalProgress(await db.puzzleAttempts.toArray(), await botGameDays()).streak, [])
+  const streak = useLiveQuery(async () => goalProgress(await db.puzzleAttempts.toArray(), await botGameDays(), await db.lessonProgress.toArray()).streak, [])
   const data = useLiveQuery(async () => {
     // rows are streamed with each() and reduced to a few numbers, so the PGNs and
     // reviews of every game are never held in memory at once
@@ -175,8 +185,18 @@ export default function Profile() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('profile.title')} />
+      <PageHeader title={t('profile.title')} sub={t('profile.intro', 'Your progress, accounts, and settings.')} />
       <div className="grid gap-4 px-4 lg:px-6">
+        <StudyTags domain="review" state={hasResults ? 'mastered' : 'new'} />
+        <HubTabs
+          ariaLabel={t('nav.profile')}
+          tabs={[
+            { to: '/profile', label: t('nav.profile', 'Profile'), end: true },
+            { to: '/settings', label: t('settings.title', 'Settings') },
+            { to: '/goals', label: t('goals.title', 'Goals') },
+            { to: '/training', label: t('training.title', 'Training') },
+          ]}
+        />
         <Panel className="grid grid-cols-2 divide-x divide-line overflow-hidden">
           <RatingBlock to="/puzzles" label={t('profile.puzzleRating')} value={data ? fmt.int(data.rating) : undefined} />
           <RatingBlock to="/league" label={t('profile.leagueRating')} value={leagueValue} sub={leagueSub} />
@@ -202,6 +222,24 @@ export default function Profile() {
           title={t('goals.title')}
           sub={streak === undefined ? undefined : t('goals.streak', { count: streak })}
         />
+
+        <Panel className="overflow-hidden">
+          <div className="px-4 pt-4">
+            <SectionTitle>{t('nav.more', 'More')}</SectionTitle>
+          </div>
+          <div className="divide-y divide-line">
+            <LinkRow to="/settings" size="compact" icon={<GearSix size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('settings.title', 'Settings')} sub={t('settings.profileSub', 'Theme, board, engine, backup')} />
+            <LinkRow to="/openings" size="compact" icon={<BookOpen size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('openings.title', 'Openings')} sub={t('openings.titleSub', 'Explorer and courses')} />
+            <LinkRow to="/endgames" size="compact" icon={<Crown size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('endgames.title', 'Endgames')} sub={t('endgames.titleSub', 'Practice endgames')} />
+            <LinkRow to="/traps" size="compact" icon={<WarningIcon size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('traps.title', 'Traps')} sub={t('traps.titleSub', 'Opening traps')} />
+            <LinkRow to="/puzzles" size="compact" icon={<PuzzlePiece size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('puzzles.title', 'Puzzles')} sub={t('puzzles.titleSub', 'Tactics training')} />
+            <LinkRow to="/analysis" size="compact" icon={<MagnifyingGlassPlus size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('analysis.title', 'Analysis')} sub={t('analysis.titleSub', 'Analyze positions')} />
+            <LinkRow to="/import" size="compact" icon={<DownloadSimple size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('games.import', 'Import')} sub={t('games.importSub', 'Import PGN games')} />
+            <LinkRow to="/curriculum" size="compact" icon={<GraduationCap size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('curriculum.title', 'Curriculum')} sub={t('curriculum.titleSub', 'Learning path')} />
+            <LinkRow to="/variants" size="compact" icon={<Shapes size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('variants.title', 'Variants')} sub={t('variants.titleSub', 'Chess variants')} />
+            <LinkRow to="/league" size="compact" icon={<Trophy size={20} weight="bold" className="shrink-0 text-fg-3" aria-hidden />} title={t('league.title', 'League')} sub={t('league.titleSub', 'Play league')} />
+          </div>
+        </Panel>
 
         <Panel className="p-4">
           <SectionTitle className="mb-3">{t('profile.puzzleRatingHistory')}</SectionTitle>

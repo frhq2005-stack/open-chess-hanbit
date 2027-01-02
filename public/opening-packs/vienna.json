@@ -1,7 +1,7 @@
 {
   "format": "open-chess-opening-pack",
   "id": "vienna",
-  "version": 2,
+  "version": 7,
   "name": "Vienna Game",
   "eco": "C25",
   "color": "w",
@@ -46,7 +46,7 @@
     ]
   },
   "source": "Open Chess move selection over the Lichess masters explorer (CC0 opening names)",
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "chapters": [
     {
       "id": "explorer-0-Nf6",
@@ -300,16 +300,2041 @@
                               ]
                             }
                           ]
+                        },
+                        {
+                          "san": "f4",
+                          "comment": {
+                            "en": "Once we see the enemy knight enter the game to fight for the same e4 and d5 squares, it's time for brave moves! We push the 'f2-pawn' to attack the enemy central pawn on e5. We're ",
+                            "es": "Once we see the enemy knight enter the game to fight for the same e4 and d5 squares, it's time for brave moves! We push the 'f2-pawn' to attack the enemy central pawn on e5. We're "
+                          },
+                          "children": [
+                            {
+                              "san": "exf4",
+                              "children": [
+                                {
+                                  "san": "e5",
+                                  "comment": {
+                                    "en": "We lost a pawn, but not time. Use it to get more space and attack the knight.",
+                                    "es": "We lost a pawn, but not time. Use it to get more space and attack the knight."
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Qe7",
+                                      "children": [
+                                        {
+                                          "san": "Qe2",
+                                          "comment": {
+                                            "en": "Black defended actively by pinning the pawn with the queen. We should reply with the same move to unpin the pawn. Ouch! Now the Knight is under attack again.",
+                                            "es": "Black defended actively by pinning the pawn with the queen. We should reply with the same move to unpin the pawn. Ouch! Now the Knight is under attack again."
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "Ng8",
+                                              "children": [
+                                                {
+                                                  "san": "Nf3",
+                                                  "comment": {
+                                                    "en": "Pay attention to your opponent's ideas. We advance the second knight into the game and stop their Queen from jumping from e7 to h4 with check against our King.",
+                                                    "es": "Pay attention to your opponent's ideas. We advance the second knight into the game and stop their Queen from jumping from e7 to h4 with check against our King."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "d6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nd5",
+                                                          "comment": {
+                                                            "en": "It's not smart for Black to start a fight with the Queen alone. We get a chance to storm the enemy with a series of attacking moves!",
+                                                            "es": "It's not smart for Black to start a fight with the Queen alone. We get a chance to storm the enemy with a series of attacking moves!"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Qd7",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nxc7+",
+                                                                  "comment": {
+                                                                    "en": "We crush the defense with a tactical shot, attacking the King and the Rook.",
+                                                                    "es": "We crush the defense with a tactical shot, attacking the King and the Rook."
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Qxc7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "exd6+",
+                                                                          "comment": {
+                                                                            "en": "Black takes the Knight, but loses the Queen due to a pawn capture.",
+                                                                            "es": "Black takes the Knight, but loses the Queen due to a pawn capture."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Qe7",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "dxe7",
+                                                                                  "comment": {
+                                                                                    "en": "It's a free Queen! Just take it.",
+                                                                                    "es": "It's a free Queen! Just take it."
+                                                                                  },
+                                                                                  "children": []
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    },
+                                                    {
+                                                      "san": "Nc6",
+                                                      "children": [
+                                                        {
+                                                          "san": "d4",
+                                                          "comment": {
+                                                            "en": "If Black develops the Knight, there is no threat. So we grab the center by advancing the 'd2-pawn'. This move not only fights for space, but also attacks the 'f4-pawn'.",
+                                                            "es": "If Black develops the Knight, there is no threat. So we grab the center by advancing the 'd2-pawn'. This move not only fights for space, but also attacks the 'f4-pawn'."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "d6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nd5",
+                                                                  "comment": {
+                                                                    "en": "In this case, Black has Queen and Knight, but that still isn't enough to start an early fight on equal terms. We once again get a chance to storm the enemy with a series of attacki",
+                                                                    "es": "In this case, Black has Queen and Knight, but that still isn't enough to start an early fight on equal terms. We once again get a chance to storm the enemy with a series of attacki"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Qd7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nxc7+",
+                                                                          "comment": {
+                                                                            "en": "We crush the defense with a tactical shot, attacking the King and the Rook.",
+                                                                            "es": "We crush the defense with a tactical shot, attacking the King and the Rook."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Qxc7",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "exd6+",
+                                                                                  "comment": {
+                                                                                    "en": "Black takes the Knight, but loses the Queen to a pawn capture.",
+                                                                                    "es": "Black takes the Knight, but loses the Queen to a pawn capture."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Kd7",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "dxc7",
+                                                                                          "comment": {
+                                                                                            "en": "It's a free Queen! Just take it.",
+                                                                                            "es": "It's a free Queen! Just take it."
+                                                                                          },
+                                                                                          "children": []
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "san": "g5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nd5",
+                                                                  "comment": {
+                                                                    "en": "Another option for Black is to support the 'f4-pawn' by playing pawn to g5. However, this move also has a drawback. Yet another chance to storm the enemy with a series of attacking",
+                                                                    "es": "Another option for Black is to support the 'f4-pawn' by playing pawn to g5. However, this move also has a drawback. Yet another chance to storm the enemy with a series of attacking"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Qd8",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nf6+",
+                                                                          "comment": {
+                                                                            "en": "So far, the 'e-file' is semi-open, but we can attack the King by using the 'f6-square'. That was the drawback of Black's pawn move to g5.",
+                                                                            "es": "So far, the 'e-file' is semi-open, but we can attack the King by using the 'f6-square'. That was the drawback of Black's pawn move to g5."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nxf6",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "exf6+",
+                                                                                  "comment": {
+                                                                                    "en": "Trading knights on our terms opens the 'e-file' and immediately attacks the enemy King. Boom!",
+                                                                                    "es": "Trading knights on our terms opens the 'e-file' and immediately attacks the enemy King. Boom!"
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Be7",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "fxe7",
+                                                                                          "comment": {
+                                                                                            "en": "It turns out that Black has no good defensive moves. So, it's a free piece. Just take it!",
+                                                                                            "es": "It turns out that Black has no good defensive moves. So, it's a free piece. Just take it!"
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Qxe7",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Qxe7+",
+                                                                                                  "comment": {
+                                                                                                    "en": "Winning a piece is already a significant advantage in the early game. To improve your chances, trade queens as well.",
+                                                                                                    "es": "Winning a piece is already a significant advantage in the early game. To improve your chances, trade queens as well."
+                                                                                                  },
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Nxe7",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Nxg5",
+                                                                                                          "comment": {
+                                                                                                            "en": "Once the Queens are off the board, the kingside pawns are left with no support. Collect them like Pac-Man.",
+                                                                                                            "es": "Once the Queens are off the board, the kingside pawns are left with no support. Collect them like Pac-Man."
+                                                                                                          },
+                                                                                                          "children": []
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "san": "f6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Nd5",
+                                                                  "comment": {
+                                                                    "en": "If Black undermines the center from the kingside, it allows us to generate an enormous direct attack against the King. As always, first of all, we're exploiting the badly placed Qu",
+                                                                    "es": "If Black undermines the center from the kingside, it allows us to generate an enormous direct attack against the King. As always, first of all, we're exploiting the badly placed Qu"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Qd8",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "exf6+",
+                                                                          "comment": {
+                                                                            "en": "Once Black retreats with the Queen, we should use the momentum. The hunting season for the King is declared open.",
+                                                                            "es": "Once Black retreats with the Queen, we should use the momentum. The hunting season for the King is declared open."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Kf7",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Ng5+",
+                                                                                  "comment": {
+                                                                                    "en": "\"Run, Forrest, run.\"\n\nUnfortunately for Black, this time, their King can't find a safe spot to escape the attack. Pieces join the attack one after another.",
+                                                                                    "es": "\"Run, Forrest, run.\"\n\nUnfortunately for Black, this time, their King can't find a safe spot to escape the attack. Pieces join the attack one after another."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Kg6",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Qe4+",
+                                                                                          "comment": {
+                                                                                            "en": "Remember that such an early journey with the King is never a good idea, unless you're playing the \"King of the Hill\" chess variant. Ignore the \"threat\" and focus on the finish; bri",
+                                                                                            "es": "Remember that such an early journey with the King is never a good idea, unless you're playing the \"King of the Hill\" chess variant. Ignore the \"threat\" and focus on the finish; bri"
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Kxg5",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Bxf4+",
+                                                                                                  "comment": {
+                                                                                                    "en": "We lose a Knight, but win the game, as the enemy King is now totally helpless. We bring in more pieces with check.",
+                                                                                                    "es": "We lose a Knight, but win the game, as the enemy King is now totally helpless. We bring in more pieces with check."
+                                                                                                  },
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Kh5",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Be2+",
+                                                                                                          "comment": {
+                                                                                                            "en": "Always a pleasure to develop a piece with an attack.",
+                                                                                                            "es": "Always a pleasure to develop a piece with an attack."
+                                                                                                          },
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Kh4",
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Be3#",
+                                                                                                                  "comment": {
+                                                                                                                    "en": "It is a matter of taste how to checkmate the King. I'm suggesting to retreat to 1 square.",
+                                                                                                                    "es": "It is a matter of taste how to checkmate the King. I'm suggesting to retreat to 1 square."
+                                                                                                                  },
+                                                                                                                  "children": []
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "san": "Qb4",
+                                                              "children": [
+                                                                {
+                                                                  "san": "d5",
+                                                                  "comment": {
+                                                                    "en": "Probably the best practical attempt from the Black side. With an active Queen on b4, Black attacks both pawns and pins the 'c3-knight'. In this case, we should defend the 'd4-pawn'",
+                                                                    "es": "Probably the best practical attempt from the Black side. With an active Queen on b4, Black attacks both pawns and pins the 'c3-knight'. In this case, we should defend the 'd4-pawn'"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Nd4",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nxd4",
+                                                                          "comment": {
+                                                                            "en": "Black can't fight for the center with pawns, only with pieces. Just trade knights, it's in our favour.",
+                                                                            "es": "Black can't fight for the center with pawns, only with pieces. Just trade knights, it's in our favour."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Qxd4",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nb5",
+                                                                                  "comment": {
+                                                                                    "en": "Thanks to the knight trade, the 'c3-knight' is unpinned. This allows us to use the momentum to generate active play by attacking the enemy Queen and the 'c7-pawn' from the queensid",
+                                                                                    "es": "Thanks to the knight trade, the 'c3-knight' is unpinned. This allows us to use the momentum to generate active play by attacking the enemy Queen and the 'c7-pawn' from the queensid"
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Qb6",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "d6",
+                                                                                          "comment": {
+                                                                                            "en": "Black has to retreat the Queen to avoid the 'Royal fork' on c7. We have full control over the center and active pieces. Let's not stop yet! We can achieve more by maximizing pressu",
+                                                                                            "es": "Black has to retreat the Queen to avoid the 'Royal fork' on c7. We have full control over the center and active pieces. Let's not stop yet! We can achieve more by maximizing pressu"
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "cxd6",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "exd6+",
+                                                                                                  "comment": {
+                                                                                                    "en": "We recapture the pawn, opening up the Queen with check.",
+                                                                                                    "es": "We recapture the pawn, opening up the Queen with check."
+                                                                                                  },
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Kd8",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Bxf4",
+                                                                                                          "comment": {
+                                                                                                            "en": "So, at this point, we've managed not only to grab a lot of space in the center but also to delay the opponent's development. Meanwhile, we can enjoy bringing one more piece into pl",
+                                                                                                            "es": "So, at this point, we've managed not only to grab a lot of space in the center but also to delay the opponent's development. Meanwhile, we can enjoy bringing one more piece into pl"
+                                                                                                          },
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Nf6",
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "O-O-O",
+                                                                                                                  "comment": {
+                                                                                                                    "en": "Black should develop their pieces, but the only easy move is to bring the Knight out. All the other pieces are basically stuck, and there is no easy way to solve the problem. We sh",
+                                                                                                                    "es": "Black should develop their pieces, but the only easy move is to bring the Knight out. All the other pieces are basically stuck, and there is no easy way to solve the problem. We sh"
+                                                                                                                  },
+                                                                                                                  "children": []
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "comment": {
+                                "en": "Interestingly, while preparing this course, I expected pawn to f4 to be the most played move after knight to c3, but it turns out that knight to f3 is actually number one.\n\nThat ma",
+                                "es": "Interestingly, while preparing this course, I expected pawn to f4 to be the most played move after knight to c3, but it turns out that knight to f3 is actually number one.\n\nThat ma"
+                              },
+                              "children": [
+                                {
+                                  "san": "Bc4",
+                                  "children": [
+                                    {
+                                      "san": "Nxe4",
+                                      "comment": {
+                                        "en": "The most played move. The position resembles the Italian Game, but with an important difference! Just as when White played the bishop to c4 on move three, we can capture on e4!",
+                                        "es": "The most played move. The position resembles the Italian Game, but with an important difference! Just as when White played the bishop to c4 on move three, we can capture on e4!"
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nxe4",
+                                          "children": [
+                                            {
+                                              "san": "d5",
+                                              "comment": {
+                                                "en": "The best option for White is to accept that we have played all the most precise moves and capture on e4. We take the chance to fork the knight and the bishop with our d-pawn.",
+                                                "es": "The best option for White is to accept that we have played all the most precise moves and capture on e4. We take the chance to fork the knight and the bishop with our d-pawn."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Bxd5",
+                                                  "children": [
+                                                    {
+                                                      "san": "Qxd5",
+                                                      "comment": {
+                                                        "en": "Most players choose this imprecise move. Now we can immediately activate our queen on the d5 square.",
+                                                        "es": "Most players choose this imprecise move. Now we can immediately activate our queen on the d5 square."
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Nc3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qd6",
+                                                              "comment": {
+                                                                "en": "White doesn’t want to just defend but instead attacks our queen. We calmly retreat the queen to d6, where it remains active in the center and no longer interferes with our king’s p",
+                                                                "es": "White doesn’t want to just defend but instead attacks our queen. We calmly retreat the queen to d6, where it remains active in the center and no longer interferes with our king’s p"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "O-O",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bg4",
+                                                                      "comment": {
+                                                                        "en": "White brings their king to safety and hopes to finish developing before our attack arrives. We must keep the position under tension, so we immediately pin White’s knight with our l",
+                                                                        "es": "White brings their king to safety and hopes to finish developing before our attack arrives. We must keep the position under tension, so we immediately pin White’s knight with our l"
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "h3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bh5",
+                                                                              "comment": {
+                                                                                "en": "White refuses to endure the tension and immediately demands clarification. We won’t oblige; instead, we keep the knight pinned by retreating our bishop to h5.",
+                                                                                "es": "White refuses to endure the tension and immediately demands clarification. We won’t oblige; instead, we keep the knight pinned by retreating our bishop to h5."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "d3",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "O-O-O",
+                                                                                      "comment": {
+                                                                                        "en": "Since opening the position by playing pawn to d4 is no longer an option, White must find another way to activate their dark‑squared bishop. The only possibility is to advance the d",
+                                                                                        "es": "Since opening the position by playing pawn to d4 is no longer an option, White must find another way to activate their dark‑squared bishop. The only possibility is to advance the d"
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Ne4",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Qd5",
+                                                                                              "comment": {
+                                                                                                "en": "White tries to complicate the position and centralizes their knight, attacking our queen. We return the queen to d5, from where it dominates the entire board.",
+                                                                                                "es": "White tries to complicate the position and centralizes their knight, attacking our queen. We return the queen to d5, from where it dominates the entire board."
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Be3",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "f5",
+                                                                                                      "comment": {
+                                                                                                        "en": "We are not afraid of White's knight going back to c3 to hit our queen, because we take on f3 with our bishop and come out ahead in all the exchanges. White develops their dark‑squa",
+                                                                                                        "es": "We are not afraid of White's knight going back to c3 to hit our queen, because we take on f3 with our bishop and come out ahead in all the exchanges. White develops their dark‑squa"
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Nc3",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Bxf3",
+                                                                                                              "comment": {
+                                                                                                                "en": "We have forced White’s knight to retreat, and now we seize the opportunity to push for a much better endgame. As the first step, we capture on f3!",
+                                                                                                                "es": "We have forced White’s knight to retreat, and now we seize the opportunity to push for a much better endgame. As the first step, we capture on f3!"
+                                                                                                              },
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Qxf3",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Qxf3",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "If White recaptures with the pawn, we retreat our queen, and White faces serious problems with king safety. We take the chance to completely ruin White’s pawn structure by capturin",
+                                                                                                                        "es": "If White recaptures with the pawn, we retreat our queen, and White faces serious problems with king safety. We take the chance to completely ruin White’s pawn structure by capturin"
+                                                                                                                      },
+                                                                                                                      "children": [
+                                                                                                                        {
+                                                                                                                          "san": "gxf3",
+                                                                                                                          "children": [
+                                                                                                                            {
+                                                                                                                              "san": "f4",
+                                                                                                                              "comment": {
+                                                                                                                                "en": "It is important now not to allow White to activate their position by pushing the f‑pawn, since that would free them from their doubled pawns and give their bishop new life. Instead",
+                                                                                                                                "es": "It is important now not to allow White to activate their position by pushing the f‑pawn, since that would free them from their doubled pawns and give their bishop new life. Instead"
+                                                                                                                              },
+                                                                                                                              "children": [
+                                                                                                                                {
+                                                                                                                                  "san": "Bd2",
+                                                                                                                                  "children": [
+                                                                                                                                    {
+                                                                                                                                      "san": "Nd4",
+                                                                                                                                      "comment": {
+                                                                                                                                        "en": "Returning the bishop to its starting square would be tragically comical. We seize the chance to fork the f3 and c2 pawns with our knight on d4!",
+                                                                                                                                        "es": "Returning the bishop to its starting square would be tragically comical. We seize the chance to fork the f3 and c2 pawns with our knight on d4!"
+                                                                                                                                      },
+                                                                                                                                      "children": []
+                                                                                                                                    }
+                                                                                                                                  ]
+                                                                                                                                }
+                                                                                                                              ]
+                                                                                                                            }
+                                                                                                                          ]
+                                                                                                                        }
+                                                                                                                      ]
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "san": "Bd3",
+                                                  "children": [
+                                                    {
+                                                      "san": "dxe4",
+                                                      "comment": {
+                                                        "en": "This is the most stable reply. The drawback of this move is that White doesn’t pose us any real problems, and we manage to complete our development with excellent prospects for the",
+                                                        "es": "This is the most stable reply. The drawback of this move is that White doesn’t pose us any real problems, and we manage to complete our development with excellent prospects for the"
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Bxe4",
+                                                          "children": [
+                                                            {
+                                                              "san": "Bd6",
+                                                              "comment": {
+                                                                "en": "White is now ready to castle. We also need to think about our king, but before castling we must first develop our dark‑squared bishop. The best way to do this is to place it on d6,",
+                                                                "es": "White is now ready to castle. We also need to think about our king, but before castling we must first develop our dark‑squared bishop. The best way to do this is to place it on d6,"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "O-O",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "O-O",
+                                                                      "comment": {
+                                                                        "en": "White brings their king to safety, and we do the same.",
+                                                                        "es": "White brings their king to safety, and we do the same."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "d3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bg4",
+                                                                              "comment": {
+                                                                                "en": "White must activate their dark‑squared bishop, but they cannot strike in the center by pushing to d4, because after we exchange everything on d4, our bishop captures on h2 with che",
+                                                                                "es": "White must activate their dark‑squared bishop, but they cannot strike in the center by pushing to d4, because after we exchange everything on d4, our bishop captures on h2 with che"
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "h3",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Bh5",
+                                                                                      "comment": {
+                                                                                        "en": "White cannot tolerate the pressure of the pin and attacks our bishop. We maintain the pin by retreating the bishop to h5.",
+                                                                                        "es": "White cannot tolerate the pressure of the pin and attacks our bishop. We maintain the pin by retreating the bishop to h5."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "g4",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bg6",
+                                                                                              "comment": {
+                                                                                                "en": "White continues to play aggressively! At this point it’s crucial to recognize that White has weakened their kingside. The correct plan is to open the f‑file to exert pressure on Wh",
+                                                                                                "es": "White continues to play aggressively! At this point it’s crucial to recognize that White has weakened their kingside. The correct plan is to open the f‑file to exert pressure on Wh"
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Bxg6",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "fxg6",
+                                                                                                      "comment": {
+                                                                                                        "en": "White doesn’t want to allow us to play pawn to f5, which would expose their king. Now it’s important to play wisely and capture with the f‑pawn, thereby opening the f‑file! This wa",
+                                                                                                        "es": "White doesn’t want to allow us to play pawn to f5, which would expose their king. Now it’s important to play wisely and capture with the f‑pawn, thereby opening the f‑file! This wa"
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Bg5",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Be7",
+                                                                                                              "comment": {
+                                                                                                                "en": "White uses the chance to develop their bishop with tempo. We now offer a bishop exchange because we want to exploit the dark squares around White’s king, and this will be easier if",
+                                                                                                                "es": "White uses the chance to develop their bishop with tempo. We now offer a bishop exchange because we want to exploit the dark squares around White’s king, and this will be easier if"
+                                                                                                              },
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Bxe7",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Qxe7",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "Most opponents have made the mistake of capturing our bishop. Now we recapture with the queen, since we must keep an eye on the e5 pawn.",
+                                                                                                                        "es": "Most opponents have made the mistake of capturing our bishop. Now we recapture with the queen, since we must keep an eye on the e5 pawn."
+                                                                                                                      },
+                                                                                                                      "children": []
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Bxf7+",
+                                          "children": [
+                                            {
+                                              "san": "Kxf7",
+                                              "comment": {
+                                                "en": "Another attempt by White to justify their setup. We must capture the bishop.",
+                                                "es": "Another attempt by White to justify their setup. We must capture the bishop."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Nxe4",
+                                                  "children": [
+                                                    {
+                                                      "san": "d5",
+                                                      "comment": {
+                                                        "en": "White hopes that our king will be weak, but doesn’t realize that in the process they have given us the bishop pair and complete control of the center. We immediately seize the cent",
+                                                        "es": "White hopes that our king will be weak, but doesn’t realize that in the process they have given us the bishop pair and complete control of the center. We immediately seize the cent"
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Neg5+",
+                                                          "children": [
+                                                            {
+                                                              "san": "Kg8",
+                                                              "comment": {
+                                                                "en": "White hopes that this check will give them practical chances. We do not remain in the center; instead, we bring our king to safety on g8.",
+                                                                "es": "White hopes that this check will give them practical chances. We do not remain in the center; instead, we bring our king to safety on g8."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "d3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "h6",
+                                                                      "comment": {
+                                                                        "en": "White brings their dark‑squared bishop into play, but it is too far away. We take the opportunity to drive away White’s knight with our h‑pawn.",
+                                                                        "es": "White brings their dark‑squared bishop into play, but it is too far away. We take the opportunity to drive away White’s knight with our h‑pawn."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nh3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Bxh3",
+                                                                              "comment": {
+                                                                                "en": "The only square available for White’s knight to retreat to. We take the opportunity to exchange one piece and spoil White’s pawn structure by capturing on h3 with our bishop.",
+                                                                                "es": "The only square available for White’s knight to retreat to. We take the opportunity to exchange one piece and spoil White’s pawn structure by capturing on h3 with our bishop."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "gxh3",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Qf6",
+                                                                                      "comment": {
+                                                                                        "en": "White's last few moves have been forced, which casts serious doubt on the idea of capturing on f7 with the bishop. Now we activate our queen on f6 because we want to dominate the f",
+                                                                                        "es": "White's last few moves have been forced, which casts serious doubt on the idea of capturing on f7 with the bishop. Now we activate our queen on f6 because we want to dominate the f"
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Rg1",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bd6",
+                                                                                              "comment": {
+                                                                                                "en": "White plays the most active move. Now we consolidate the center and activate our dark‑squared bishop on d6, vacating the f8 square for our rook.",
+                                                                                                "es": "White plays the most active move. Now we consolidate the center and activate our dark‑squared bishop on d6, vacating the f8 square for our rook."
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Qe2",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Rf8",
+                                                                                                      "comment": {
+                                                                                                        "en": "White must find a way to develop their pieces, but it already feels too late. We bring our rook to f8, creating immediate pressure on f3 and reinforcing our control over the f‑file",
+                                                                                                        "es": "White must find a way to develop their pieces, but it already feels too late. We bring our rook to f8, creating immediate pressure on f3 and reinforcing our control over the f‑file"
+                                                                                                      },
+                                                                                                      "children": []
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d4",
+                                  "children": [
+                                    {
+                                      "san": "exd4",
+                                      "comment": {
+                                        "en": "This is an attempt to transpose into the Scotch, but with the moves knight to c3 and knight to f6 already inserted. The simplest way to deal with this is to capture on d4 with the ",
+                                        "es": "This is an attempt to transpose into the Scotch, but with the moves knight to c3 and knight to f6 already inserted. The simplest way to deal with this is to capture on d4 with the "
+                                      },
+                                      "children": [
+                                        {
+                                          "san": "Nxd4",
+                                          "children": [
+                                            {
+                                              "san": "Bb4",
+                                              "comment": {
+                                                "en": "White is forced to capture the pawn. Now we use the inserted move, knight to c3, to pin White’s knight and threaten to double their pawns and capture on e4.",
+                                                "es": "White is forced to capture the pawn. Now we use the inserted move, knight to c3, to pin White’s knight and threaten to double their pawns and capture on e4."
+                                              },
+                                              "children": [
+                                                {
+                                                  "san": "Nxc6",
+                                                  "children": [
+                                                    {
+                                                      "san": "bxc6",
+                                                      "comment": {
+                                                        "en": "No other move allows White to deal with our threats. Since complications suit us, because we are the ones with doubled pawns, we don’t recapture with the d‑pawn but with the b‑pawn",
+                                                        "es": "No other move allows White to deal with our threats. Since complications suit us, because we are the ones with doubled pawns, we don’t recapture with the d‑pawn but with the b‑pawn"
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "san": "Bd3",
+                                                          "children": [
+                                                            {
+                                                              "san": "d5",
+                                                              "comment": {
+                                                                "en": "White develops their kingside and reinforces the e4 square, preparing to castle. To keep the position balanced, the best move is to strike in the center immediately with our d‑pawn",
+                                                                "es": "White develops their kingside and reinforces the e4 square, preparing to castle. To keep the position balanced, the best move is to strike in the center immediately with our d‑pawn"
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "exd5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "cxd5",
+                                                                      "comment": {
+                                                                        "en": "Since we threatened both to take on e4 with our pawn and to push it to d4, most opponents decide to capture on d5. We recapture with our c-pawn in order to undouble our pawns.",
+                                                                        "es": "Since we threatened both to take on e4 with our pawn and to push it to d4, most opponents decide to capture on d5. We recapture with our c-pawn in order to undouble our pawns."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "O-O",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "O-O",
+                                                                              "comment": {
+                                                                                "en": "White brings their king to safety, and we will do the same.",
+                                                                                "es": "White brings their king to safety, and we will do the same."
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Bg5",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "c6",
+                                                                                      "comment": {
+                                                                                        "en": "The most active plan for White is to pin our knight and try to double the f‑pawns. But in the process, they will lose the bishop pair. Now we have to defend the d5 pawn with our c-",
+                                                                                        "es": "The most active plan for White is to pin our knight and try to double the f‑pawns. But in the process, they will lose the bishop pair. Now we have to defend the d5 pawn with our c-"
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Qf3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bd6",
+                                                                                              "comment": {
+                                                                                                "en": "White continues with their idea. There’s no need to panic! Since the white knight on c3 is no longer pinned, we can retreat our bishop to d6, where it will be much more active.",
+                                                                                                "es": "White continues with their idea. There’s no need to panic! Since the white knight on c3 is no longer pinned, we can retreat our bishop to d6, where it will be much more active."
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "h3",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "h6",
+                                                                                                      "comment": {
+                                                                                                        "en": "White creates space for their king. We do the same, but at the same time we attack White’s dark‑squared bishop.",
+                                                                                                        "es": "White creates space for their king. We do the same, but at the same time we attack White’s dark‑squared bishop."
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Bxf6",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "Qxf6",
+                                                                                                              "comment": {
+                                                                                                                "en": "The only active plan for White. We capture with the queen because we don’t want to have a weak king while the queens are still on the board, so we exchange them first.",
+                                                                                                                "es": "The only active plan for White. We capture with the queen because we don’t want to have a weak king while the queens are still on the board, so we exchange them first."
+                                                                                                              },
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Qxf6",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "gxf6",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "Otherwise White would simply lose the bishop pair. We recapture.",
+                                                                                                                        "es": "Otherwise White would simply lose the bishop pair. We recapture."
+                                                                                                                      },
+                                                                                                                      "children": []
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "san": "Bd2",
+                                                          "children": [
+                                                            {
+                                                              "san": "Qe7",
+                                                              "comment": {
+                                                                "en": "White doesn’t tolerate the pressure of the pin and defends the knight. We don’t capture immediately; instead, we first threaten the e4 pawn with the queen on e7.",
+                                                                "es": "White doesn’t tolerate the pressure of the pin and defends the knight. We don’t capture immediately; instead, we first threaten the e4 pawn with the queen on e7."
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "san": "Bd3",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bxc3",
+                                                                      "comment": {
+                                                                        "en": "White develops the kingside and defends the pawn. Now it’s time for action! First, we capture on c3 to weaken the defense of the e4 pawn.",
+                                                                        "es": "White develops the kingside and defends the pawn. Now it’s time for action! First, we capture on c3 to weaken the defense of the e4 pawn."
+                                                                      },
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bxc3",
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nxe4",
+                                                                              "comment": {
+                                                                                "en": "White activates their dark‑squared bishop. Now we have the opportunity to capture on e4 with our knight!",
+                                                                                "es": "White activates their dark‑squared bishop. Now we have the opportunity to capture on e4 with our knight!"
+                                                                              },
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "O-O",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "Nxc3",
+                                                                                      "comment": {
+                                                                                        "en": "White must take care of their king. They would gladly bring the rook to e1 if they had time, but now we capture on c3.",
+                                                                                        "es": "White must take care of their king. They would gladly bring the rook to e1 if they had time, but now we capture on c3."
+                                                                                      },
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "bxc3",
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "O-O",
+                                                                                              "comment": {
+                                                                                                "en": "White is forced to capture the knight since we were simultaneously attacking their queen. Now we bring our king to safety.",
+                                                                                                "es": "White is forced to capture the knight since we were simultaneously attacking their queen. Now we bring our king to safety."
+                                                                                              },
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Re1",
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Qg5",
+                                                                                                      "comment": {
+                                                                                                        "en": "White develops their rook with tempo. Even though we have an extra central pawn, the advantage isn’t large enough to relax. It’s crucial now to place our queen on g5, because from ",
+                                                                                                        "es": "White develops their rook with tempo. Even though we have an extra central pawn, the advantage isn’t large enough to relax. It’s crucial now to place our queen on g5, because from "
+                                                                                                      },
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "Qf3",
+                                                                                                          "children": [
+                                                                                                            {
+                                                                                                              "san": "d5",
+                                                                                                              "comment": {
+                                                                                                                "en": "White connects their rooks and hopes to play queen to e4 to threaten mate. We must not allow this idea, so we activate our light‑squared bishop and simultaneously block White’s pla",
+                                                                                                                "es": "White connects their rooks and hopes to play queen to e4 to threaten mate. We must not allow this idea, so we activate our light‑squared bishop and simultaneously block White’s pla"
+                                                                                                              },
+                                                                                                              "children": [
+                                                                                                                {
+                                                                                                                  "san": "Re3",
+                                                                                                                  "children": [
+                                                                                                                    {
+                                                                                                                      "san": "Be6",
+                                                                                                                      "comment": {
+                                                                                                                        "en": "White wants to double their rooks along the e‑file. Since we don’t have time to oppose them with our own rooks, we’ll block the e‑file using our light‑squared bishop. This way we n",
+                                                                                                                        "es": "White wants to double their rooks along the e‑file. Since we don’t have time to oppose them with our own rooks, we’ll block the e‑file using our light‑squared bishop. This way we n"
+                                                                                                                      },
+                                                                                                                      "children": []
+                                                                                                                    }
+                                                                                                                  ]
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "san": "Bc4",
+                          "comment": {
+                            "en": "We have three interesting moves here which I feel can challenge Black: pawn to f4, pawn to d4 and bishop to c4. I feel that bishop to c4 is more in the style of the course.\n\nI shou",
+                            "es": "We have three interesting moves here which I feel can challenge Black: pawn to f4, pawn to d4 and bishop to c4. I feel that bishop to c4 is more in the style of the course.\n\nI shou"
+                          },
+                          "children": [
+                            {
+                              "san": "Nxe4",
+                              "children": [
+                                {
+                                  "san": "Qh5",
+                                  "comment": {
+                                    "en": "Black went for the most forcing line. Our best idea is to go for a double attack, forcing the knight to go to d6.",
+                                    "es": "Black went for the most forcing line. Our best idea is to go for a double attack, forcing the knight to go to d6."
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "Nd6",
+                                      "children": [
+                                        {
+                                          "san": "Bb3",
+                                          "comment": {
+                                            "en": "Queen takes on e5 with check would be my second choice; it's less interesting, but if you want a more safe and sound position, it's possible. Bishop to b3 is the more aggressive ch",
+                                            "es": "Queen takes on e5 with check would be my second choice; it's less interesting, but if you want a more safe and sound position, it's possible. Bishop to b3 is the more aggressive ch"
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "Be7",
+                                              "children": [
+                                                {
+                                                  "san": "Qxe5",
+                                                  "comment": {
+                                                    "en": "There are some crazy alternatives besides this move, but I feel it's better if we stick to this normal move.",
+                                                    "es": "There are some crazy alternatives besides this move, but I feel it's better if we stick to this normal move."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "O-O",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nf3",
+                                                          "comment": {
+                                                            "en": "Simple chess.",
+                                                            "es": "Simple chess."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Nc6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qf4",
+                                                                  "comment": {
+                                                                    "en": "There is a debate about where we should move the queen, but I feel moving it to f4 is better: we keep pressure on f7, and Black can't develop easily.",
+                                                                    "es": "There is a debate about where we should move the queen, but I feel moving it to f4 is better: we keep pressure on f7, and Black can't develop easily."
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Na5",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Bd5",
+                                                                          "comment": {
+                                                                            "en": "I really love this move, which was played by Dubov in a classical game. While the engine does not fully approve, I feel our play is a lot easier.",
+                                                                            "es": "I really love this move, which was played by Dubov in a classical game. While the engine does not fully approve, I feel our play is a lot easier."
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "c6",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "b4",
+                                                                                  "comment": {
+                                                                                    "en": "The whole point behind our bishop move to d5, and a key move to remember.",
+                                                                                    "es": "The whole point behind our bishop move to d5, and a key move to remember."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "cxd5",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "bxa5",
+                                                                                          "comment": {
+                                                                                            "en": "We take the knight.",
+                                                                                            "es": "We take the knight."
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Qxa5",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "O-O",
+                                                                                                  "comment": {
+                                                                                                    "en": "We castle and finish development.",
+                                                                                                    "es": "We castle and finish development."
+                                                                                                  },
+                                                                                                  "children": []
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            },
+                                                            {
+                                                              "san": "Bf6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qf4",
+                                                                  "comment": {
+                                                                    "en": "As usual, this is the best square.",
+                                                                    "es": "As usual, this is the best square."
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Re8+",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Kf1",
+                                                                          "comment": {
+                                                                            "en": "That's our point, which is not easy to understand! While we can't castle short, Black can't stop knight to d5. Also, due to the bad position of the knight on d6, it's hard for Blac",
+                                                                            "es": "That's our point, which is not easy to understand! While we can't castle short, Black can't stop knight to d5. Also, due to the bad position of the knight on d6, it's hard for Blac"
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Nc6",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nd5",
+                                                                                  "comment": {
+                                                                                    "en": "We have other moves, but I like this one as it's straightforward and wants to take on f6.",
+                                                                                    "es": "We have other moves, but I like this one as it's straightforward and wants to take on f6."
+                                                                                  },
+                                                                                  "children": []
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "Nc6",
+                                              "children": [
+                                                {
+                                                  "san": "Nb5",
+                                                  "comment": {
+                                                    "en": "A brilliant resource! We are distracting the knight and attacking f7, while keeping an eye on the c7 pawn.",
+                                                    "es": "A brilliant resource! We are distracting the knight and attacking f7, while keeping an eye on the c7 pawn."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "g6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qf3",
+                                                          "comment": {
+                                                            "en": "Continuing the pressure on f7.",
+                                                            "es": "Continuing the pressure on f7."
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "f5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qd5",
+                                                                  "comment": {
+                                                                    "en": "very important. we are threating to mate in 2 moves!",
+                                                                    "es": "very important. we are threating to mate in 2 moves!"
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Qe7",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nxc7+",
+                                                                          "comment": {
+                                                                            "en": "Let's take everything that is free :)",
+                                                                            "es": "Let's take everything that is free :)"
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Kd8",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nxa8",
+                                                                                  "comment": {
+                                                                                    "en": "Take again.",
+                                                                                    "es": "Take again."
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "b6",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "Ne2",
+                                                                                          "comment": {
+                                                                                            "en": "Again we have many moves, but I like to develop quickly so as not to face a massive attack. Please note that the ideas with bishop to g5 are not working as before; that's why we do",
+                                                                                            "es": "Again we have many moves, but I like to develop quickly so as not to face a massive attack. Please note that the ideas with bishop to g5 are not working as before; that's why we do"
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bb7",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Qd3",
+                                                                                                  "comment": {
+                                                                                                    "en": "We retreat the queen to stop the idea of their knight jumping to d4.",
+                                                                                                    "es": "We retreat the queen to stop the idea of their knight jumping to d4."
+                                                                                                  },
+                                                                                                  "children": [
+                                                                                                    {
+                                                                                                      "san": "Bxa8",
+                                                                                                      "children": [
+                                                                                                        {
+                                                                                                          "san": "O-O",
+                                                                                                          "comment": {
+                                                                                                            "en": "Bring the king to safety.",
+                                                                                                            "es": "Bring the king to safety."
+                                                                                                          },
+                                                                                                          "children": []
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  ]
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    },
+                                                                    {
+                                                                      "san": "Qf6",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "Nxc7+",
+                                                                          "comment": {
+                                                                            "en": "OK, we take the pawn and the rook :)",
+                                                                            "es": "OK, we take the pawn and the rook :)"
+                                                                          },
+                                                                          "children": [
+                                                                            {
+                                                                              "san": "Kd8",
+                                                                              "children": [
+                                                                                {
+                                                                                  "san": "Nxa8",
+                                                                                  "comment": {
+                                                                                    "en": "What else?",
+                                                                                    "es": "What else?"
+                                                                                  },
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "san": "b6",
+                                                                                      "children": [
+                                                                                        {
+                                                                                          "san": "d3",
+                                                                                          "comment": {
+                                                                                            "en": "There are different options, but I feel this one is easier for us to handle in practice. We should know that even though we are up a rook at the moment, we are heavily behind in de",
+                                                                                            "es": "There are different options, but I feel this one is easier for us to handle in practice. We should know that even though we are up a rook at the moment, we are heavily behind in de"
+                                                                                          },
+                                                                                          "children": [
+                                                                                            {
+                                                                                              "san": "Bb7",
+                                                                                              "children": [
+                                                                                                {
+                                                                                                  "san": "Nf3",
+                                                                                                  "comment": {
+                                                                                                    "en": "Not only do we develop, but we also create a huge threat with bishop to g5.",
+                                                                                                    "es": "Not only do we develop, but we also create a huge threat with bishop to g5."
+                                                                                                  },
+                                                                                                  "children": []
+                                                                                                }
+                                                                                              ]
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      ]
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bc5",
+                              "children": [
+                                {
+                                  "san": "d3",
+                                  "comment": {
+                                    "en": "As I said at the beginning, we try not to play knight to f3, or to delay it as much as we can. We don't want to play an Italian structure, and our main idea is to aim for pawn to f",
+                                    "es": "As I said at the beginning, we try not to play knight to f3, or to delay it as much as we can. We don't want to play an Italian structure, and our main idea is to aim for pawn to f"
+                                  },
+                                  "children": [
+                                    {
+                                      "san": "d6",
+                                      "children": [
+                                        {
+                                          "san": "Na4",
+                                          "comment": {
+                                            "en": "I like this move. Pawn to f4 is quite risky here, with the g4 square accessible for Black, so we switch our play and play more positionally by going for the two bishops!",
+                                            "es": "I like this move. Pawn to f4 is quite risky here, with the g4 square accessible for Black, so we switch our play and play more positionally by going for the two bishops!"
+                                          },
+                                          "children": [
+                                            {
+                                              "san": "Bb6",
+                                              "children": [
+                                                {
+                                                  "san": "Nxb6",
+                                                  "comment": {
+                                                    "en": "There was no need to rush, but it feels easier to take and then decide what to do later.",
+                                                    "es": "There was no need to rush, but it feels easier to take and then decide what to do later."
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "san": "axb6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Ne2",
+                                                          "comment": {
+                                                            "en": "Usually we get these structures in the Italian with the knight on f3, and it's slightly misplaced; that's why I suggest putting the knight on e2. We have the f3-d4 plan, or even f4",
+                                                            "es": "Usually we get these structures in the Italian with the knight on f3, and it's slightly misplaced; that's why I suggest putting the knight on e2. We have the f3-d4 plan, or even f4"
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "san": "Nc6",
+                                                              "children": [
+                                                                {
+                                                                  "san": "O-O",
+                                                                  "comment": {
+                                                                    "en": "We castle.",
+                                                                    "es": "We castle."
+                                                                  },
+                                                                  "children": []
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "comment": {
+                        "en": "Black develops the knight to f6, improving piece activity and preparing castling.",
+                        "es": "Las negras desarrollan el pieza a f6, mejorando la actividad y preparando el enroque."
+                      }
+                    },
+                    {
+                      "san": "Nc6",
+                      "children": [
+                        {
+                          "san": "f4",
+                          "children": [
+                            {
+                              "san": "exf4",
+                              "children": [
+                                {
+                                  "san": "Nf3",
+                                  "children": [
+                                    {
+                                      "san": "Be7",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C25 Vienna Gambit, with Max Lange Defense: Cunningham Defense",
+                                        "es": "C25 Vienna Gambit, with Max Lange Defense: Cunningham Defense"
+                                      }
+                                    },
+                                    {
+                                      "san": "g5",
+                                      "children": [
+                                        {
+                                          "san": "h4",
+                                          "children": [
+                                            {
+                                              "san": "g4",
+                                              "children": [
+                                                {
+                                                  "san": "Ng5",
+                                                  "children": [
+                                                    {
+                                                      "san": "d6",
+                                                      "children": [],
+                                                      "comment": {
+                                                        "en": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit, Alapin Variation",
+                                                        "es": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit, Alapin Variation"
+                                                      }
+                                                    }
+                                                  ],
+                                                  "comment": {
+                                                    "en": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit",
+                                                    "es": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "Bc4",
+                                          "children": [
+                                            {
+                                              "san": "g4",
+                                              "children": [
+                                                {
+                                                  "san": "O-O",
+                                                  "children": [
+                                                    {
+                                                      "san": "gxf3",
+                                                      "children": [
+                                                        {
+                                                          "san": "Qxf3",
+                                                          "children": [
+                                                            {
+                                                              "san": "Ne5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "Qxf4",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Qf6",
+                                                                      "children": [],
+                                                                      "comment": {
+                                                                        "en": "C25 Vienna Game: Hamppe-Muzio, Dubois Variation",
+                                                                        "es": "C25 Vienna Game: Hamppe-Muzio, Dubois Variation"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "comment": {
+                                                        "en": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Muzio Gambit",
+                                                        "es": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Muzio Gambit"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "san": "d4",
+                                          "children": [
+                                            {
+                                              "san": "g4",
+                                              "children": [
+                                                {
+                                                  "san": "Bc4",
+                                                  "children": [
+                                                    {
+                                                      "san": "gxf3",
+                                                      "children": [
+                                                        {
+                                                          "san": "O-O",
+                                                          "children": [
+                                                            {
+                                                              "san": "d5",
+                                                              "children": [
+                                                                {
+                                                                  "san": "exd5",
+                                                                  "children": [
+                                                                    {
+                                                                      "san": "Bg4",
+                                                                      "children": [
+                                                                        {
+                                                                          "san": "dxc6",
+                                                                          "children": [],
+                                                                          "comment": {
+                                                                            "en": "C25 Vienna Game: Pierce Gambit, Rushmere Attack",
+                                                                            "es": "C25 Vienna Game: Pierce Gambit, Rushmere Attack"
+                                                                          }
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ],
+                                          "comment": {
+                                            "en": "C25 Vienna Gambit, with Max Lange Defense: Pierce Gambit",
+                                            "es": "C25 Vienna Gambit, with Max Lange Defense: Pierce Gambit"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "san": "d4",
+                                  "children": [
+                                    {
+                                      "san": "Qh4+",
+                                      "children": [
+                                        {
+                                          "san": "Ke2",
+                                          "children": [
+                                            {
+                                              "san": "b6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Fraser-Minckwitz Defense",
+                                                "es": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Fraser-Minckwitz Defense"
+                                              }
+                                            },
+                                            {
+                                              "san": "d6",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Paulsen Defense",
+                                                "es": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Paulsen Defense"
+                                              }
+                                            },
+                                            {
+                                              "san": "g5",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Sörensen Defense",
+                                                "es": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Sörensen Defense"
+                                              }
+                                            },
+                                            {
+                                              "san": "d5",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Zukertort Defense",
+                                                "es": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit, Zukertort Defense"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "comment": {
+                                    "en": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit",
+                                    "es": "C25 Vienna Gambit, with Max Lange Defense: Steinitz Gambit"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bc5",
+                              "children": [
+                                {
+                                  "san": "fxe5",
+                                  "children": [
+                                    {
+                                      "san": "d6",
+                                      "children": [],
+                                      "comment": {
+                                        "en": "C25 Vienna Gambit, with Max Lange Defense: Quelle Gambit",
+                                        "es": "C25 Vienna Gambit, with Max Lange Defense: Quelle Gambit"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "comment": {
+                            "en": "C25 Vienna Gambit, with Max Lange Defense",
+                            "es": "C25 Vienna Gambit, with Max Lange Defense"
+                          }
+                        },
+                        {
+                          "san": "d4",
+                          "children": [
+                            {
+                              "san": "f5",
+                              "children": [],
+                              "comment": {
+                                "en": "C25 Vienna Game: Philidor Countergambit",
+                                "es": "C25 Vienna Game: Philidor Countergambit"
+                              }
+                            }
+                          ],
+                          "comment": {
+                            "en": "C25 Vienna Game: Fyfe Gambit",
+                            "es": "C25 Vienna Game: Fyfe Gambit"
+                          }
+                        },
+                        {
+                          "san": "g3",
+                          "children": [
+                            {
+                              "san": "Nf6",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "Bc5",
+                                      "children": [
+                                        {
+                                          "san": "Nge2",
+                                          "children": [
+                                            {
+                                              "san": "d5",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Game: Paulsen Variation",
+                                                "es": "C25 Vienna Game: Paulsen Variation"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "san": "Bc5",
+                              "children": [
+                                {
+                                  "san": "Bg2",
+                                  "children": [
+                                    {
+                                      "san": "h5",
+                                      "children": [
+                                        {
+                                          "san": "Nf3",
+                                          "children": [
+                                            {
+                                              "san": "h4",
+                                              "children": [],
+                                              "comment": {
+                                                "en": "C25 Vienna Game: Paulsen Variation, Mariotti Gambit",
+                                                "es": "C25 Vienna Game: Paulsen Variation, Mariotti Gambit"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "comment": {
+                            "en": "C25 Vienna Game: Paulsen Variation",
+                            "es": "C25 Vienna Game: Paulsen Variation"
+                          }
+                        },
+                        {
+                          "san": "Bc4",
+                          "children": [
+                            {
+                              "san": "Bc5",
+                              "children": [
+                                {
+                                  "san": "Qg4",
+                                  "children": [
+                                    {
+                                      "san": "Qf6",
+                                      "children": [
+                                        {
+                                          "san": "Nd5",
+                                          "children": [],
+                                          "comment": {
+                                            "en": "C25 Vienna Game: Stanley Variation, Meitner-Mieses Gambit",
+                                            "es": "C25 Vienna Game: Stanley Variation, Meitner-Mieses Gambit"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Bc5",
+                      "children": [
+                        {
+                          "san": "Qg4",
+                          "children": [],
+                          "comment": {
+                            "en": "C25 Vienna Game: Giraffe Attack",
+                            "es": "C25 Vienna Game: Giraffe Attack"
+                          }
+                        },
+                        {
+                          "san": "Na4",
+                          "children": [],
+                          "comment": {
+                            "en": "C25 Vienna Game: Hamppe-Meitner Variation",
+                            "es": "C25 Vienna Game: Hamppe-Meitner Variation"
+                          }
+                        }
+                      ],
+                      "comment": {
+                        "en": "C25 Vienna Game: Anderssen Defense",
+                        "es": "C25 Vienna Game: Anderssen Defense"
+                      }
+                    },
+                    {
+                      "san": "d6",
+                      "children": [
+                        {
+                          "san": "f4",
+                          "children": [],
+                          "comment": {
+                            "en": "C25 Vienna Game: Omaha Gambit",
+                            "es": "C25 Vienna Game: Omaha Gambit"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "comment": {
+                    "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                    "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                  }
+                },
+                {
+                  "san": "f4",
+                  "children": [
+                    {
+                      "san": "exf4",
+                      "children": [
+                        {
+                          "san": "Nf3",
+                          "children": [
+                            {
+                              "san": "Nc6",
+                              "children": [
+                                {
+                                  "san": "Nc3",
+                                  "children": [
+                                    {
+                                      "san": "g5",
+                                      "children": [
+                                        {
+                                          "san": "h4",
+                                          "children": [
+                                            {
+                                              "san": "g4",
+                                              "children": [
+                                                {
+                                                  "san": "Ng5",
+                                                  "children": [
+                                                    {
+                                                      "san": "h6",
+                                                      "children": [
+                                                        {
+                                                          "san": "Nxf7",
+                                                          "children": [
+                                                            {
+                                                              "san": "Kxf7",
+                                                              "children": [
+                                                                {
+                                                                  "san": "d4",
+                                                                  "children": [],
+                                                                  "comment": {
+                                                                    "en": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit, Thorold Variation",
+                                                                    "es": "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit, Thorold Variation"
+                                                                  }
+                                                                }
+                                                              ]
+                                                            }
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with e5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Vienna Game: Falkbeer Variation: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Vienna Game: Falkbeer Variation: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-1-Nc6",
@@ -565,15 +2590,35 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black develops the knight to c6, improving piece activity and preparing castling.",
+                        "es": "Las negras desarrollan el pieza a c6, mejorando la actividad y preparando el enroque."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                    "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with e5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Vienna Game: Max Lange Defense: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Vienna Game: Max Lange Defense: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-2-Bc5",
@@ -782,15 +2827,35 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black develops the bishop to c5, improving piece activity and preparing castling.",
+                        "es": "Las negras desarrollan el pieza a c5, mejorando la actividad y preparando el enroque."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                    "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with e5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Vienna Game: Anderssen Defense: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Vienna Game: Anderssen Defense: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     },
     {
       "id": "explorer-3-d6",
@@ -1012,15 +3077,35 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "comment": {
+                        "en": "Black plays d6, supporting the center and shaping the pawn structure.",
+                        "es": "Las negras juegan d6, apoyando el centro y definiendo la estructura de peones."
+                      }
                     }
-                  ]
+                  ],
+                  "comment": {
+                    "en": "White develops the knight to c3, improving piece activity and preparing castling.",
+                    "es": "Las blancas desarrollan el pieza a c3, mejorando la actividad y preparando el enroque."
+                  }
                 }
-              ]
+              ],
+              "comment": {
+                "en": "Black occupies the center with e5, claiming space and opening lines for development.",
+                "es": "Las negras ocupan el centro con e5, ganando espacio y abriendo líneas para el desarrollo."
+              }
             }
-          ]
+          ],
+          "comment": {
+            "en": "White occupies the center with e4, claiming space and opening lines for development.",
+            "es": "Las blancas ocupan el centro con e4, ganando espacio y abriendo líneas para el desarrollo."
+          }
         }
-      ]
+      ],
+      "plan": {
+        "en": "Vienna Game 4: Both sides aims to complete development, keep the king safe, and reach a playable middlegame with clear piece plans. Key ideas: [object Object]; [object Object].",
+        "es": "Vienna Game 4: Ambos bandos buscan completar el desarrollo, mantener el rey seguro y llegar a un medio juego jugable con planes claros. Ideas clave: [object Object]; [object Object]."
+      }
     }
   ],
   "ratingIndex": {
@@ -2469,5 +4554,15 @@
       "score": 8,
       "bestScore": 26
     }
-  ]
+  ],
+  "ecoName": "Vienna Game",
+  "middlegamePlan": {
+    "goal": "White should finish development, castle, and place pieces toward the center in Vienna Game.",
+    "watchFor": "Watch for undefended pieces, checks, and sudden pawn breaks in the center.",
+    "pawnBreak": "Push d4 or e4 when your pieces are ready to open the center."
+  },
+  "stats": {
+    "positions": 372,
+    "moves": 372
+  }
 }

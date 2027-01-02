@@ -6,7 +6,7 @@ import { uciOf } from '../../chess/util'
 import { classifyMoves, terminalScore, type PositionEval, type Quality } from '../review/classify'
 import { bookChecker } from '../../chess/openings'
 import { useSettings, type AssistSettings } from '../../settings'
-import { getCachedEval, isCut, putCachedEval, reviewSearchOptions, toPositionEval } from '../review/positionEval'
+import { evalKey, getCachedEval, isCut, putCachedEval, reviewSearchOptions, toPositionEval } from '../review/positionEval'
 
 
 /** The same position with the other side to move, for "what does my opponent threaten". */
@@ -83,6 +83,7 @@ export function useAssist({
   userTurn,
   external,
   paused = false,
+  backgroundReview = false,
 }: {
   assist: AssistSettings
   /** position being viewed */
@@ -105,14 +106,17 @@ export function useAssist({
   external?: ExternalLines
   /** holds back new searches (e.g. while a bot is thinking); a running one still finishes */
   paused?: boolean
+  /** quietly evaluate every position in the game so an immediate review can reuse the searches */
+  backgroundReview?: boolean
 }) {
-  const enabled = assist.eval || assist.engine || assist.suggest || assist.threats || assist.feedback
+  const enabled = backgroundReview || assist.eval || assist.engine || assist.suggest || assist.threats || assist.feedback
   // the review's depth: feedback during the game is the same search as the review
   const depth = useSettings((s) => s.reviewDepth)
   const getEngine = useOwnEngine(enabled)
   const queue = useRef<Promise<unknown>>(Promise.resolve())
   // the review's search (two lines), per FEN; what move qualities are computed from
   const evals = useRef(new Map<string, Promise<PositionEval>>())
+  const backgroundSeen = useRef(new Set<string>())
   // a third line for the engine panel, viewed positions only
   const wide = useRef(new Map<string, Promise<PositionEval>>())
   const threatCache = useRef(new Map<string, Promise<string | null>>())
@@ -166,6 +170,11 @@ export function useAssist({
     return { startFen: moves[0].before, moves: moves.slice(0, ply).map(uciOf) }
   }
 
+  const evalCacheKey = (f: string, ply: number | undefined) => {
+    const history = historyAt(f, ply)
+    return evalKey(depth, f, history) ?? `${depth}|${f}|${history?.moves.join(' ') ?? ''}`
+  }
+
   const search = (f: string, ply: number | undefined, lines: number): Promise<PositionEval> => {
     const history = historyAt(f, ply)
     return run((e) => e.search(f, { ...reviewSearchOptions(depth, history), multipv: lines })).then((r) => {
@@ -180,7 +189,8 @@ export function useAssist({
 
   /** The review's evaluation of `f`, the position at `ply` of the history when known. */
   const evaluate = (f: string, ply?: number): Promise<PositionEval> => {
-    let p = evals.current.get(f)
+    const key = evalCacheKey(f, ply)
+    let p = evals.current.get(key)
     if (!p) {
       const term = terminalScore(f)
       const cached = getCachedEval(depth, f, historyAt(f, ply))
@@ -200,9 +210,9 @@ export function useAssist({
           }, EXTERNAL_WAIT_MS)
         })
       else p = search(f, ply, 2)
-      evals.current.set(f, p)
+      evals.current.set(key, p)
       // failures are not cached, so the position is evaluated again next time
-      p.catch(() => evals.current.get(f) === p && evals.current.delete(f))
+      p.catch(() => evals.current.get(key) === p && evals.current.delete(key))
     }
     return p
   }
@@ -219,6 +229,29 @@ export function useAssist({
     }
     return p
   }
+
+  const backgroundEval = useRef({ evaluate, historyAt })
+  backgroundEval.current = { evaluate, historyAt }
+  useEffect(() => {
+    if (!backgroundReview || moves.length === 0) return
+    let cancelled = false
+    const fens = historyFens(moves)
+    void (async () => {
+      for (let ply = 0; ply < fens.length && !cancelled; ply++) {
+        const f = fens[ply]
+        const history = backgroundEval.current.historyAt(f, ply)
+        const key = evalKey(depth, f, history) ?? `${depth}|${f}|${history?.moves.join(' ') ?? ''}`
+        if (backgroundSeen.current.has(key) || terminalScore(f) || getCachedEval(depth, f, history)) continue
+        backgroundSeen.current.add(key)
+        try {
+          await backgroundEval.current.evaluate(f, ply)
+        } catch {
+          backgroundSeen.current.delete(key)
+        }
+      }
+    })()
+    return () => { cancelled = true }
+  }, [backgroundReview, moves, depth])
 
   // hand outside lines to the position waiting for them; positions no longer covered search themselves
   useEffect(() => {

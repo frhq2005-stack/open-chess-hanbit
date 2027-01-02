@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -6,9 +6,11 @@ import { Timer, Infinity as InfinityIcon, CheckCircle, XCircle, Fire, Target } f
 import { AppIcon } from '../../ui/AppIcon'
 import { LinkCard, PageHeader, Panel, RowChevron, SectionTitle, ShowMore, SkeletonText } from '../../ui/kit'
 import { db, kvGet, type PuzzleAttemptRow } from '../../db/db'
-import { getPuzzleRating, solvedRun, THEME_GROUPS } from './puzzlesData'
+import { getPuzzleRating, solvedRun, THEME_GROUPS, loadOpeningPuzzleManifest, type OpeningPuzzlePackEntry } from './puzzlesData'
 import { forToday, mistakePuzzles } from './mistakes'
 import { useSettings } from '../../settings'
+import { HubTabs } from '../../ui/HubTabs'
+import { StudyTags } from '../catalog/StudyTaxonomy'
 
 const HISTORY_SHORT = 5
 const HISTORY_FULL = 12
@@ -81,6 +83,9 @@ export default function PuzzlesHub() {
   }
   const rows = recent?.slice(0, more ? HISTORY_FULL : HISTORY_SHORT) ?? []
 
+  const [openingPacks, setOpeningPacks] = useState<OpeningPuzzlePackEntry[]>([])
+  useEffect(() => { void loadOpeningPuzzleManifest().then((m) => setOpeningPacks(m?.packages ?? [])).catch(() => {}) }, [])
+
   const modes = [
     { mode: '3', label: t('puzzles.rush3'), rule: t('puzzles.ruleTimed'), icon: <Timer size={24} weight="bold" />, best: rush?.['3'] },
     { mode: '5', label: t('puzzles.rush5'), rule: t('puzzles.ruleTimed'), icon: <Timer size={24} weight="bold" />, best: rush?.['5'] },
@@ -90,8 +95,19 @@ export default function PuzzlesHub() {
 
   return (
     <div className="mx-auto max-w-4xl pb-8">
-      <PageHeader title={t('puzzles.title')} />
+      <PageHeader title={t('puzzles.title')} sub={t('puzzles.intro', 'Sharpen tactics with rated puzzles, daily challenges, and themed practice.')} />
       <div className="grid gap-3 px-4 lg:px-6">
+        <HubTabs
+          ariaLabel={t('puzzles.title')}
+          tabs={[
+            { to: '/puzzles', label: t('puzzles.title', 'Puzzles'), end: true, icon: <AppIcon name="puzzles" size={16} /> },
+            { to: '/puzzles/rated', label: t('puzzles.rated', 'Rated'), icon: <Target size={16} weight="bold" /> },
+            { to: '/puzzles/daily', label: t('puzzles.daily', 'Daily'), icon: <AppIcon name="daily" size={16} /> },
+            { to: '/puzzles/mistakes', label: t('puzzles.mistakes', 'Mistakes'), icon: <XCircle size={16} weight="bold" /> },
+            { to: '/puzzles/review', label: t('puzzles.review', 'Review'), icon: <CheckCircle size={16} weight="bold" /> },
+          ]}
+        />
+        <StudyTags domain="tactic" skill="club" state={due ? 'due' : 'new'} />
         <ModeRow
           to="/puzzles/rated"
           icon={<AppIcon name="puzzles" size={24} />}
@@ -120,7 +136,7 @@ export default function PuzzlesHub() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {modes.map((m) => (
               <Link key={m.mode} to={`/puzzles/rush/${m.mode}`} className="btn h-auto flex-col gap-1 px-2 py-3 text-center">
-                {m.icon}
+<span aria-hidden="true">{m.icon}</span>
                 <span className="text-ui">{m.label}</span>
                 <span className="text-xs font-semibold text-fg-3">{m.rule}</span>
                 <span className="tabular text-xs font-semibold text-fg-2">
@@ -202,6 +218,27 @@ export default function PuzzlesHub() {
                 {more ? t('puzzles.historyLess') : t('puzzles.historyMore')}
               </ShowMore>
             )}
+          </Panel>
+        )}
+
+        {openingPacks.length > 0 && (
+          <Panel className="p-4">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <SectionTitle>{t('puzzles.byOpening', 'By opening')}</SectionTitle>
+              <Link to="/openings?tab=courses" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent">{t('puzzles.byOpeningAll', 'All courses')}</Link>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {openingPacks.slice(0, 8).map((p) => (
+                <Link key={p.slug} to={`/puzzles/opening/${p.slug}`} className="btn h-auto justify-between px-3 py-2 text-left">
+                  <span className="min-w-0">
+                    <span className="block truncate font-semibold capitalize">{p.slug.replace(/-/g, ' ')}</span>
+                    <span className="block text-xs text-fg-3">{p.count} {t('puzzles.title', 'puzzles').toLowerCase()} · {p.side === 'w' ? t('common.white', 'White') : t('common.black', 'Black')}</span>
+                  </span>
+                  <RowChevron />
+                </Link>
+              ))}
+            </div>
+            {openingPacks.length > 8 && <div className="mt-2 text-xs text-fg-3">+{openingPacks.length - 8} more openings — open a course to practice its puzzles.</div>}
           </Panel>
         )}
 

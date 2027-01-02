@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js'
 import { epd, uciOf } from './util'
+import { polyglotBookChecker } from './polyglotBook'
 
 export interface Opening {
   eco: string
@@ -50,8 +51,8 @@ export async function namedContinuations(fen: string): Promise<{ san: string; uc
 
 /** Whether a position is in the opening book (used for "book" moves in review). */
 export async function bookChecker(): Promise<(fen: string) => boolean> {
-  const book = await loadOpenings()
-  return (fen: string) => book.has(epd(fen))
+  const [book, poly] = await Promise.all([loadOpenings(), polyglotBookChecker()])
+  return (fen: string) => book.has(epd(fen)) || poly(fen)
 }
 
 export async function searchOpenings(q: string, limit = 30): Promise<Opening[]> {
