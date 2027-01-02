@@ -1294,7 +1294,7 @@ cg-board square.right {
 .board-shell__strip {
   flex: 0 0 auto;
   min-height: 48px;
-  max-height: min(35dvh, 220px);
+  max-height: min(40dvh, 250px);
   overflow-y: auto;
 }
 .board-shell__strip--stable {
