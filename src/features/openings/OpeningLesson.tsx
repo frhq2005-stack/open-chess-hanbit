@@ -136,17 +136,17 @@ function VirtualTreeChoices({
         {choices.slice(first, first + visible).map((choice, offset) => {
           const index = first + offset
           return (
-            <>
-              <button
-                className={`absolute left-0 flex w-full items-center gap-2 truncate px-2 text-left text-sm ${selectedKey === choice.key ? 'text-accent-mark' : 'text-fg-2'}`}
-                style={{ height: rowHeight, top: index * rowHeight }}
-                onClick={() => onSelect(choice)}
-              >
-                {choice.trap && <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--warn)]" aria-label="Trap line" />}
-                <span className="truncate">{choice.path[0]?.san} · {choice.path.length} moves</span>
-              </button>
-
-            </>
+            <button
+              key={index}
+              className={`absolute left-0 flex w-full items-center gap-2 truncate px-2 text-left text-sm ${selectedKey === choice.key ? 'text-accent-mark' : 'text-fg-2'}`}
+              style={{ height: rowHeight, top: index * rowHeight }}
+              onClick={() => onSelect(choice)}
+            >
+              {choice.trap && <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--warn)]" aria-label="Trap line" />}
+              <span className="min-w-0 flex-1 truncate">{choice.key}</span>
+              <span className="shrink-0"> · {choice.path.length} moves</span>
+              {choice.subVariations.length > 0 && <span className="shrink-0"> · {choice.subVariations.length} sub-variations</span>}
+            </button>
           )
         })}
       </div>

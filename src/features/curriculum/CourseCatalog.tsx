@@ -71,7 +71,7 @@ export function CourseCatalog() {
 
   return (
     <div className="grid min-w-0 gap-3 overflow-x-hidden sm:grid-cols-2">
-      <Panel className="grid gap-3 p-3">
+      <Panel className="grid min-w-0 gap-3 p-3">
         <div className="relative">
           <MagnifyingGlass size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-3" aria-hidden="true" />
           <input
@@ -131,7 +131,7 @@ export function CourseCatalog() {
         )}
       </Panel>
 
-      <div className="flex items-center justify-between gap-2 px-1 text-xs text-fg-3">
+      <div className="flex min-w-0 items-center justify-between gap-2 px-1 text-xs text-fg-3">
         <span className="tabular font-semibold">{courses ? `${filtered.length} / ${courses.length}` : '…'} {t('courses.courses', 'courses')}</span>
         {hasFilters && (
           <button type="button" className="btn btn-ghost btn-sm -my-1" onClick={clear}>
@@ -140,7 +140,7 @@ export function CourseCatalog() {
         )}
       </div>
 
-      <div className="grid gap-2.5">
+      <div className="grid min-w-0 grid-cols-1 gap-2.5">
         {filtered.map((course) => {
           const tags = (course.tags ?? []).filter((x) => DESCRIPTOR_TAGS.includes(x)).slice(0, 3)
           return (
