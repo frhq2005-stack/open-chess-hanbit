@@ -210,6 +210,7 @@ export default function LessonPlayer() {
 
   return (
     <BoardLayout
+      finished={finished}
       board={
         <Board
           key={`${stepIdx}-${attempt}`}

@@ -657,6 +657,9 @@ cg-board square.right {
   /* 72px of chrome plus the bottom navigation shown below lg */
   max-width: max(300px, calc(100dvh - 72px - var(--bottom-nav) - var(--inset-top) - var(--inset-bottom) - var(--bars) * var(--bar)));
 }
+.bl-board.finished {
+  opacity: 0.5;
+}
 .bl-side {
   width: 100%;
   min-width: 0;

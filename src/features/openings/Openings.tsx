@@ -167,7 +167,7 @@ export default function Openings() {
                     ]}
                   />
                 </div>
-                <div className="min-h-[160px] flex-1 overflow-y-auto">
+                <div className="min-h-[160px] min-w-0 flex-1 overflow-y-auto">
                   {remote && stats ? (
                     <StatsTable stats={stats} onPlay={play} />
                   ) : remote && !statsError ? (

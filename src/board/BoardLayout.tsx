@@ -15,6 +15,7 @@ export function BoardLayout({
   evalBar,
   side,
   above,
+  finished,
 }: {
   top?: ReactNode
   bottom?: ReactNode
@@ -23,11 +24,14 @@ export function BoardLayout({
   side?: ReactNode
   /** mobile-only strip above the board (e.g. horizontal eval) */
   above?: ReactNode
+  /** whether the lesson/endgame is finished */
+  finished?: boolean
 }) {
+  const cls = finished ? 'bl-board finished' : 'bl-board'
   const vars = { '--bars': (top ? 1 : 0) + (bottom ? 1 : 0), '--evalw': evalBar ? '30px' : '0px' } as CSSProperties
   return (
     <div className="board-layout" style={vars}>
-      <div className="bl-board">
+      <div className={cls}>
         {above && <div className="px-2 pt-2 lg:hidden">{above}</div>}
         {top && <div className="px-2 lg:px-0">{top}</div>}
         <div className="flex gap-1.5">
