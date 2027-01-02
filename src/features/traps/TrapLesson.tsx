@@ -41,13 +41,19 @@ function sameMove(uci: string, step: Step) {
   return uci === step.uci || uci.slice(0, 4) === step.uci.slice(0, 4)
 }
 
-function MascotBubble({ text, label, tone = 'normal', compact = false }: { text: string; label: string; tone?: 'normal' | 'warn'; compact?: boolean }) {
+function MascotBubble({ text, label, tone = 'normal', compact = false, showExpand = false, onExpandToggle }: { text: string; label: string; tone?: 'normal' | 'warn'; compact?: boolean; showExpand?: boolean; onExpandToggle?: () => void }) {
+  // If expand is shown and text is long, truncate with "Read more"
+  const displayText = showExpand ? text : (text.length > 200 ? (text.substring(0, 200) + '...') : text);
+  const expandLabel = showExpand ? 'Less' : 'More';
   return (
     <div className={`flex items-start ${compact ? 'gap-2 p-2' : 'gap-3 p-3'} rounded-xl border shadow-sm ${tone === 'warn' ? 'border-danger/40 bg-danger/5' : 'border-line bg-panel'}`}>
       <div className={`flex ${compact ? 'h-8 w-8 text-base' : 'h-11 w-11 text-xl'} shrink-0 items-center justify-center rounded-full ${tone === 'warn' ? 'bg-danger/20 text-danger' : 'bg-accent text-bg'}`} aria-hidden>♞</div>
       <div className="min-w-0">
         <div className={`font-bold uppercase tracking-wide ${compact ? 'text-[10px]' : 'text-[11px]'} ${tone === 'warn' ? 'text-danger' : 'text-accent-mark'}`}>{label}</div>
-        <p className={`mt-0.5 font-medium text-fg ${compact ? 'text-sm leading-5' : 'text-[15px] leading-snug'}`}>{text}</p>
+        <p className={`mt-0.5 font-medium text-fg ${compact ? 'text-sm leading-5' : 'text-[15px] leading-snug'}`} onClick={onExpandToggle}>
+          {displayText}
+          {showExpand && <span className="text-xs text-fg-3 ml-2 cursor-pointer">{expandLabel}</span>}
+        </p>
       </div>
     </div>
   )
